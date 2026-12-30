@@ -5,6 +5,10 @@ const workspaceRoot = fileURLToPath(new URL("../..", import.meta.url));
 
 const isDevelopment = process.env.NODE_ENV !== "production";
 
+// The site stays closed to search engines until SITE_LAUNCHED is explicitly "true".
+// Keep this in sync with src/lib/site-launch.ts.
+const isSiteLaunched = process.env.SITE_LAUNCHED?.trim().toLowerCase() === "true";
+
 const scriptSrc = ["'self'", "'unsafe-inline'", "blob:", "https:"];
 if (isDevelopment) {
   scriptSrc.push("'unsafe-eval'");
@@ -54,6 +58,13 @@ if (!isDevelopment) {
   securityHeaders.push({
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",
+  });
+}
+
+if (!isSiteLaunched) {
+  securityHeaders.push({
+    key: "X-Robots-Tag",
+    value: "noindex, nofollow",
   });
 }
 

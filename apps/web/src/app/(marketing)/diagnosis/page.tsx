@@ -1,10 +1,10 @@
-import { diagnosisHero } from "@/content/diagnosis-page";
+import { pageSeo } from "@/content/seo-pages";
 import { DiagnosisPublicPage } from "@/features/diagnosis/diagnosis-public-page";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "جلسة التشخيص - سويد",
-  description: diagnosisHero.lead,
+  title: pageSeo.diagnosis.title,
+  description: pageSeo.diagnosis.description,
   path: "/diagnosis",
 });
 

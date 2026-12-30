@@ -4,10 +4,12 @@ import { useState } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Motion } from "@/components/motion";
+import { JsonLd } from "@/components/seo/json-ld";
 import { L2CompactPageHeader, L8AccordionFaq } from "@/components/sections";
 import { Accordion } from "@/components/ui/accordion";
 import { faqGroupLabels, faqItems, type FaqGroupId } from "@/content/faq";
 import { faqHero, faqPage } from "@/content/faq-page";
+import { faqPageSchema } from "@/lib/structured-data";
 import styles from "./faq-public-page.module.css";
 
 /** T14-5 القسم 8.11: الأسئلة الشائعة. L2 وبعده L8، والمجموعات بتبويب M14. */
@@ -20,6 +22,7 @@ export function FaqPublicPage() {
 
   return (
     <>
+      <JsonLd data={faqPageSchema(faqItems)} />
       <SiteHeader page="faq" />
       <main id="main">
         {/* ——— 1 العنوان، L2، من غير حركة ——— */}

@@ -4,12 +4,14 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { L9SplitForm, SectionShell } from "@/components/sections";
 import { BrandActionButtonContent, getBrandActionButtonClassName } from "@/components/ui/brand-action-button";
+import { JsonLd } from "@/components/seo/json-ld";
 import { MediaBlock } from "@/components/ui/media-block";
 import { articleEnd, articleRelatedService } from "@/content/articles-page";
 import { getServiceById } from "@/content/catalog";
 import type { Article, ArticleContentBlock, ContentSection } from "@/content/types";
 import { LeadForm } from "@/features/lead-form/lead-form";
 import { formatArticleDate } from "@/lib/format";
+import { articleSchema, breadcrumbSchema } from "@/lib/structured-data";
 import styles from "./article-detail-page.module.css";
 
 /** T14-5 القسم 8.8: صفحة المقال. آخرها خدمة واحدة ليها علاقة، والفورم. */
@@ -127,6 +129,23 @@ export function ArticleDetailPage({ article }: { article: Article }) {
 
   return (
     <>
+      {/* القسم 11: Article و BreadcrumbList. مفيش تقييمات ومفيش أسعار. */}
+      <JsonLd
+        data={articleSchema({
+          title: article.title,
+          summary: article.summary,
+          slug: article.slug,
+          publishedAt: article.publishedAt,
+          image: article.seo.image,
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "الرئيسية", path: "/" },
+          { name: "المقالات", path: "/articles" },
+          { name: article.title, path: `/articles/${article.slug}` },
+        ])}
+      />
       <SiteHeader page="articles" />
       <main id="main">
         <SectionShell id="top" tone="panel">

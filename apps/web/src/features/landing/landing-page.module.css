@@ -1,0 +1,95 @@
+/* T14-5 القسم 11: استايل صفحة الهبوط. */
+
+.bar {
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  padding: var(--cds-spacing-05);
+  background: #ffffff;
+}
+
+.offer {
+  display: inline-block;
+  margin: 0;
+  padding: var(--cds-spacing-03) var(--cds-spacing-05);
+  border-radius: 999px;
+  background: #ffffff;
+  font-weight: 600;
+}
+
+.card {
+  display: grid;
+  gap: var(--cds-spacing-03);
+  align-content: start;
+  box-sizing: border-box;
+  block-size: 100%;
+  padding: var(--cds-spacing-06);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: #ffffff;
+}
+
+.card span {
+  color: var(--color-accent-text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.voice {
+  box-sizing: border-box;
+  padding-block-end: var(--cds-spacing-09);
+  padding-inline: var(--cds-spacing-05);
+  background: var(--tone-surface, #ffffff);
+}
+
+.voice figure {
+  display: grid;
+  gap: var(--cds-spacing-04);
+  box-sizing: border-box;
+  max-inline-size: 42rem;
+  padding: var(--cds-spacing-06);
+  border: 1px dashed var(--color-line-strong);
+  border-radius: 1rem;
+  margin: 0 auto;
+}
+
+.voice blockquote {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+.voice figcaption {
+  display: grid;
+  gap: var(--cds-spacing-02);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cds-spacing-04);
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--cds-spacing-06) var(--cds-spacing-05);
+  border-block-start: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.foot a {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  color: inherit;
+}

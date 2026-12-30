@@ -1,0 +1,51 @@
+/* T14-5 القسم 11: شريط الموافقة. */
+
+.bar {
+  position: fixed;
+  z-index: 60;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: grid;
+  gap: var(--cds-spacing-05);
+  box-sizing: border-box;
+  padding: var(--cds-spacing-05);
+  border-block-start: 1px solid var(--color-line-strong);
+  background: #ffffff;
+  box-shadow: 0 -4px 24px rgb(24 34 48 / 12%);
+}
+
+.text {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  gap: var(--cds-spacing-04);
+}
+
+/* الزرارين بنفس الحجم بالظبط، زي ما القسم 11 بيقول. */
+.actions > * {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+@media (min-width: 48rem) {
+  .bar {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    max-inline-size: var(--container);
+    margin-inline: auto;
+    inset-block-end: var(--cds-spacing-05);
+    inset-inline: var(--cds-spacing-05);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 1rem;
+  }
+
+  .actions > * {
+    flex: 0 0 auto;
+    min-inline-size: 10rem;
+  }
+}

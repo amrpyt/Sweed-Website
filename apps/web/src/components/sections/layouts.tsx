@@ -123,7 +123,15 @@ export function L1ColorBlockSplitHero({
       <div
         className={styles.l1Block}
         data-sweed-tone={blockTone}
-        style={blockSurface ? ({ "--l1-surface": blockSurface } as CSSProperties) : undefined}
+        /* لون البلوك بيتحط على --tone-surface كمان: قاعدة
+           [data-sweed-tone] وزنها زي وزن .l1Block وبتيجي بعدها، فلو
+           اتحط على --l1-surface بس النغمة بتغلبه. البينك مثلا بيرجع
+           ed2062 وده تباينه مع الأبيض 4.21، والمفروض e2185b بـ 4.65. */
+        style={
+          blockSurface
+            ? ({ "--l1-surface": blockSurface, "--tone-surface": blockSurface } as CSSProperties)
+            : undefined
+        }
       >
         {/* القاعدة 2: عنوان أول الصفحة والسطر والزرار ظاهرين من أول لحظة. */}
         <div className={styles.l1Copy}>
@@ -648,7 +656,7 @@ export function L15StatementBlock({
     <Shell id={id} tone={tone}>
       <div
         className={styles.l15Block}
-        style={{ "--l15-surface": surface, "--l15-text": text } as CSSProperties}
+        style={{ "--l15-surface": surface, "--tone-surface": surface, "--l15-text": text } as CSSProperties}
       >
         <p>{statement}</p>
       </div>

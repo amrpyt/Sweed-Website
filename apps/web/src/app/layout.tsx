@@ -1,9 +1,13 @@
+import { siteConfig } from "@/content/site";
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { AnalyticsListeners, ConsentBar } from "@/features/analytics";
 import { SkipLink } from "@/components/layout/skip-link";
+import { professionalServiceSchema } from "@/lib/structured-data";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sweed.com"),
+  metadataBase: new URL(siteConfig.url),
   icons: {
     icon: [
       {
@@ -40,7 +44,10 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning>
+        <JsonLd data={professionalServiceSchema()} />
         <SkipLink />
+        <AnalyticsListeners />
+        <ConsentBar />
         {children}
       </body>
     </html>

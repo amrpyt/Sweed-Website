@@ -58,7 +58,13 @@ export function EnterprisePublicPage() {
         {/* ——— 1 أول الصفحة، L1، M2 و M3 ——— */}
         <L1ColorBlockSplitHero
           actions={
-            <Link className={getBrandActionButtonClassName({ variant: "primary" })} href="#contact">
+            <Link
+              className={getBrandActionButtonClassName({ variant: "primary" })}
+              /* القسم 11: طلب عرض للشركات الكبيرة. */
+              data-sweed-event="quote_request"
+              data-sweed-event-item="enterprise"
+              href="#contact"
+            >
               <BrandActionButtonContent>{enterpriseHero.action}</BrandActionButtonContent>
             </Link>
           }

@@ -1,10 +1,10 @@
-import { articlesHero } from "@/content/articles-page";
+import { pageSeo } from "@/content/seo-pages";
 import { ArticlesPublicPage } from "@/features/public-site/articles/articles-public-page";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "المقالات - سويد",
-  description: articlesHero.lead,
+  title: pageSeo.articles.title,
+  description: pageSeo.articles.description,
   path: "/articles",
 });
 

@@ -83,6 +83,9 @@ export function OffersPublicPage() {
               </ul>
               <Link
                 className={getBrandActionButtonClassName({ variant: entry.featured ? "primary" : "secondary" })}
+                /* القسم 11: view_package، ومعاه كود الباقة بس. */
+                data-sweed-event="view_package"
+                data-sweed-event-item={entry.id}
                 href={`/contact?package=${entry.id}`}
                 prefetch={false}
               >
@@ -130,6 +133,9 @@ export function OffersPublicPage() {
               <p className={styles.tierNote}>{entry.duration}</p>
               <Link
                 className={getBrandActionButtonClassName({ variant: entry.featured ? "primary" : "secondary" })}
+                /* القسم 11: view_package، ومعاه كود الباقة بس. */
+                data-sweed-event="view_package"
+                data-sweed-event-item={entry.id}
                 href={`/contact?package=${entry.id}`}
                 prefetch={false}
               >

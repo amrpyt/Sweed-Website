@@ -1,10 +1,10 @@
-import { portfolioHero } from "@/content/portfolio-page";
+import { pageSeo } from "@/content/seo-pages";
 import { PortfolioPublicPage } from "@/features/public-site/portfolio/portfolio-public-page";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "أعمالنا - سويد",
-  description: portfolioHero.lead,
+  title: pageSeo.portfolio.title,
+  description: pageSeo.portfolio.description,
   path: "/portfolio",
 });
 

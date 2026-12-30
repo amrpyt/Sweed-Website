@@ -1,10 +1,10 @@
-import { offersHero } from "@/content/offers-page";
+import { pageSeo } from "@/content/seo-pages";
 import { OffersPublicPage } from "@/features/public-site/offers/offers-public-page";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "الباقات - سويد",
-  description: offersHero.lead,
+  title: pageSeo.offers.title,
+  description: pageSeo.offers.description,
   path: "/offers",
 });
 

@@ -1,10 +1,10 @@
-import { productsHero } from "@/content/products-page";
+import { pageSeo } from "@/content/seo-pages";
 import { ProductsPublicPage } from "@/features/products/products-public-page";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "معرض الشغل - سويد",
-  description: productsHero.lead,
+  title: pageSeo.products.title,
+  description: pageSeo.products.description,
   path: "/products",
 });
 

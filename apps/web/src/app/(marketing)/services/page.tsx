@@ -1,10 +1,10 @@
-import { servicesHero } from "@/content/services-page";
+import { pageSeo } from "@/content/seo-pages";
 import { ServicesPublicPage } from "@/features/public-site/pages/services-public-page";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: servicesHero.title,
-  description: servicesHero.lead,
+  title: pageSeo.services.title,
+  description: pageSeo.services.description,
   path: "/services",
 });
 

@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { getServiceOptions } from "@/content/catalog";
 import { getWhatsappUrl } from "@/content/company";
 import { captureLeadOrigin } from "./lead-context";
+import { track } from "@/lib/analytics";
 import { LeadSuccess } from "./lead-success";
 import {
   CONSENT_TEXT,
@@ -155,6 +156,9 @@ export function LeadForm({
 
       if (response.ok && body?.ok && body.requestId) {
         setSuccess({ requestId: body.requestId, answersToken: body.answersToken, name: values.name });
+        /* القسم 11: generate_lead بعد نجاح الحفظ بس، ومن غير أي
+           بيانات للزائر — الصفحة والمصدر بس. */
+        track("generate_lead", { page, source });
         return;
       }
 

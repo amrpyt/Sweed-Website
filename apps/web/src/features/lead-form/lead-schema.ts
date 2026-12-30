@@ -72,8 +72,9 @@ export type LeadFormValues = z.infer<typeof leadFormSchema>;
 export const leadAnswersSchema = z.object({
   requestId: z.string().regex(/^SW-\d{6}-[A-Z0-9]{4}$/u),
   token: z.string().min(16).max(200),
-  answers: z.record(
-    z.enum(answerKeys as [typeof answerKeys[number], ...typeof answerKeys[number][]]),
+  // كل إجابة اختياري: الزائر ممكن يرد على سؤال ويسيب الباقي، أو يدوس تخطي.
+  answers: z.partialRecord(
+    z.enum(answerKeys as [(typeof answerKeys)[number], ...(typeof answerKeys)[number][]]),
     z.string().max(OTHER_OPTION.length + OTHER_MAX_LENGTH + 4),
   ),
 });

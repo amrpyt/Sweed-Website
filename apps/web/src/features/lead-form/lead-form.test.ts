@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import {
   CONSENT_TEXT,
+  leadAnswersSchema,
   leadFormMessages,
   leadFormSchema,
   normalisePhoneInput,
@@ -83,6 +84,26 @@ describe("الفورم الموحد: رقم الطلب والرمز الموقع
     expect(verifyAnswersToken(requestId, "")).toBe(false);
 
     delete process.env.SWEED_LEADS_SECRET;
+  });
+});
+
+describe("الفورم الموحد: إجابات الأسئلة", () => {
+  const base = { requestId: "SW-261230-AB12", token: "a".repeat(32) };
+
+  test("إجابة واحدة بس بتعدي، مش لازم الخمسة", () => {
+    expect(leadAnswersSchema.safeParse({ ...base, answers: { sec: "صناعة" } }).success).toBe(true);
+    expect(leadAnswersSchema.safeParse({ ...base, answers: {} }).success).toBe(true);
+    expect(
+      leadAnswersSchema.safeParse({
+        ...base,
+        answers: { sec: "صناعة", stg: "شغال من أكتر من 3 سنين", goal: "مبيعات أكتر" },
+      }).success,
+    ).toBe(true);
+  });
+
+  test("مفتاح مش من الأسئلة بيترفض، ورقم طلب غلط بيترفض", () => {
+    expect(leadAnswersSchema.safeParse({ ...base, answers: { nope: "حاجة" } }).success).toBe(false);
+    expect(leadAnswersSchema.safeParse({ ...base, requestId: "SW-1-AB", answers: {} }).success).toBe(false);
   });
 });
 

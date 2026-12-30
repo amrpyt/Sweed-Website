@@ -33,41 +33,6 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-.skeletonBlock,
-.skeletonLine,
-.skeletonLineShort {
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(90deg, var(--color-soft), var(--color-panel), var(--color-soft));
-  background-size: 200% 100%;
-  animation: shimmer 1200ms ease-in-out infinite;
-}
-
-.skeletonBlock {
-  width: min(680px, 100%);
-  height: 220px;
-}
-
-.skeletonLine {
-  width: min(560px, 80vw);
-  height: 24px;
-}
-
-.skeletonLineShort {
-  width: min(360px, 64vw);
-  height: 24px;
-}
-
-@keyframes shimmer {
-  from {
-    background-position: 100% 0;
-  }
-
-  to {
-    background-position: -100% 0;
-  }
-}
-
 
 /* القسم 8.13: الزرارين في 404 وصفحة الخطأ. */
 .actions {

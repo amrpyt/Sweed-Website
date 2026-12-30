@@ -475,49 +475,73 @@ export function L11ScrollSnapCarousel({
 
 /* ———————————— L12: Filterable Gallery ———————————— */
 
+export type GalleryFilterGroup = {
+  id: string;
+  /** عنوان الصف، للقارئ الصوتي. */
+  label: string;
+  options: readonly { id: string; label: string }[];
+};
+
 export function L12FilterableGallery<T extends { id: string }>({
-  filters,
+  filterGroups,
   items,
   matches,
   renderItem,
+  empty,
   id,
   tone = "light",
   ...head
 }: HeadProps & {
-  filters: readonly { id: string; label: string }[];
+  /** صف فلاتر أو أكتر. القسم 8.5 عايز صفين: المجال والخدمة. */
+  filterGroups: readonly GalleryFilterGroup[];
   items: readonly T[];
-  matches: (item: T, filterId: string) => boolean;
+  matches: (item: T, selected: Readonly<Record<string, string>>) => boolean;
   renderItem: (item: T, index: number) => ReactNode;
+  /** الكلام اللي يظهر لما مفيش نتيجة. */
+  empty?: ReactNode;
   id?: string;
   tone?: SectionTone;
 }) {
-  const [active, setActive] = useState(filters[0]?.id ?? "");
-  const visible = items.filter((item) => matches(item, active));
+  const [selected, setSelected] = useState<Record<string, string>>(() =>
+    Object.fromEntries(filterGroups.map((group) => [group.id, group.options[0]?.id ?? ""])),
+  );
+
+  const visible = items.filter((item) => matches(item, selected));
+  const activeKey = filterGroups.map((group) => selected[group.id]).join("|");
 
   return (
     <Shell id={id} tone={tone}>
       <Head {...head} />
-      <div className={styles.l12Filters}>
-        {filters.map((filter) => (
-          <button
-            aria-pressed={filter.id === active}
-            className={styles.l12Filter}
-            key={filter.id}
-            onClick={() => setActive(filter.id)}
-            type="button"
-          >
-            {filter.label}
-          </button>
-        ))}
-      </div>
-      {/* M7: الكروت بتتحرك لمكانها الجديد من غير نطة. */}
-      <Motion className={styles.l12Grid} code="M7" key={active}>
-        {visible.map((item, index) => (
-          <div data-motion-item key={item.id}>
-            {renderItem(item, index)}
-          </div>
-        ))}
-      </Motion>
+      {filterGroups.map((group) => (
+        <div aria-label={group.label} className={styles.l12Filters} key={group.id} role="group">
+          <span aria-hidden="true" className={styles.l12FilterLabel}>
+            {group.label}
+          </span>
+          {group.options.map((option) => (
+            <button
+              aria-pressed={option.id === selected[group.id]}
+              className={styles.l12Filter}
+              key={option.id}
+              onClick={() => setSelected((current) => ({ ...current, [group.id]: option.id }))}
+              type="button"
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      ))}
+      {visible.length === 0 && empty ? (
+        <p className={styles.l12Empty}>{empty}</p>
+      ) : (
+        /* M7: الكروت بتتحرك لمكانها الجديد من غير نطة. */
+        <Motion className={styles.l12Grid} code="M7" key={activeKey}>
+          {visible.map((item, index) => (
+            <div data-motion-item key={item.id}>
+              {renderItem(item, index)}
+            </div>
+          ))}
+        </Motion>
+      )}
     </Shell>
   );
 }

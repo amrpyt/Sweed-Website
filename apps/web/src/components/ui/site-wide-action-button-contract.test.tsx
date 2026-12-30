@@ -5,7 +5,7 @@ import { articles } from "@/content/local-data";
 import { getKnowledgeArticles } from "@/content/public-site/articles-page";
 import { AiAdvisorWidget } from "@/features/ai-advisor/ai-advisor-widget";
 import { ArticleBrowser } from "@/features/public-site/articles/article-browser";
-import { PortfolioExecutivePage } from "@/features/public-site/portfolio/portfolio-executive-page";
+import { PortfolioPublicPage } from "@/features/public-site/portfolio/portfolio-public-page";
 import { ServicesPublicPage } from "@/features/public-site/pages/services-public-page";
 import { Button, ButtonLink } from "./button";
 
@@ -41,14 +41,15 @@ describe("site-wide SWEED CTA contract", () => {
 
   test("public marketing CTAs use the canonical action mechanism", () => {
     const services = renderToStaticMarkup(<ServicesPublicPage />);
-    const portfolio = renderToStaticMarkup(<PortfolioExecutivePage />);
+    const portfolio = renderToStaticMarkup(<PortfolioPublicPage />);
     const articleBrowser = renderToStaticMarkup(<ArticleBrowser articles={getKnowledgeArticles(articles)} />);
 
     // T14-5 §7: الكلام المسموح على الزراير. "ناقش خدمة" كان اتشال من
     // الصفحة من زمان والاختبار فضل بيدور عليه، فكان بيرسب.
-    expectCanonicalAction(services, "التفاصيل", 6);
-    expectCanonicalAction(services, "احجز جلسة التشخيص");
-    expectCanonicalAction(portfolio, "شوف المشروع");
+    expectCanonicalAction(services, "التفاصيل", 16);
+    expectCanonicalAction(services, "اطلب الخدمة", 16);
+    /* القسم 8.5: كارت المشروع كله لينك، فالكلام اللي عليه مش زرار. */
+    expect(portfolio).toContain("شوف المشروع");
     expectCanonicalAction(articleBrowser, "اقرا المقال");
   });
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { getCatalog, productFilters, type ProductFilterId } from "@/content/catalog";
 import { projects } from "@/content/projects";
@@ -53,9 +54,10 @@ export function ProductsGallery() {
               <p className={styles.cardMeta}>{project.group}</p>
               <h3 data-placeholder={project.placeholder ? "project-name" : undefined}>{project.title}</h3>
               <p className={styles.cardLine}>{project.line}</p>
-              <a className={styles.cardAction} href="/portfolio">
+              {/* القسم 8.5: صفحة كل مشروع بقت موجودة. */}
+              <Link className={styles.cardAction} href={`/portfolio/${project.slug}`} prefetch={false}>
                 شوف المشروع
-              </a>
+              </Link>
             </div>
           </article>
         ))}

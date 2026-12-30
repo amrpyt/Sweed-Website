@@ -11,7 +11,6 @@ import {
 } from "./reference-html-normalizer";
 
 const heroMarkers = {
-  portfolio: 'class="w-hero"',
   offers: 'class="o-hero"',
 } as const satisfies Record<ReferenceHtmlPage, string>;
 

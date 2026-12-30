@@ -335,14 +335,20 @@ export function DesignSystemGallery() {
         <Code code="L12" name="Filterable Gallery" />
       </div>
       <L12FilterableGallery
-        filters={[
-          { id: "all", label: "الكل" },
-          { id: "web", label: "مواقع" },
-          { id: "system", label: "أنظمة" },
-          { id: "brand", label: "براند" },
+        filterGroups={[
+          {
+            id: "kind",
+            label: "النوع",
+            options: [
+              { id: "all", label: "الكل" },
+              { id: "web", label: "مواقع" },
+              { id: "system", label: "أنظمة" },
+              { id: "brand", label: "براند" },
+            ],
+          },
         ]}
         items={galleryItems}
-        matches={(item, filterId) => filterId === "all" || item.kind === filterId}
+        matches={(item, selected) => selected.kind === "all" || item.kind === selected.kind}
         renderItem={(item) => (
           <div className={styles.card}>
             <MediaBlock placeholder="project-media" ratio="project" />

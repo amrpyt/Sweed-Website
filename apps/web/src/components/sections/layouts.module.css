@@ -377,6 +377,21 @@
   color: #ffffff;
 }
 
+/* اسم صف الفلاتر، عشان الزائر يفرق بين صف المجال وصف الخدمة. */
+.l12FilterLabel {
+  align-self: center;
+  margin-inline-end: var(--cds-spacing-03);
+  color: var(--tone-muted, var(--color-muted));
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.l12Empty {
+  margin: 0;
+  color: var(--tone-muted, var(--color-muted));
+  font-size: 1.125rem;
+}
+
 .l12Grid {
   display: grid;
   margin-block-start: var(--cds-spacing-06);

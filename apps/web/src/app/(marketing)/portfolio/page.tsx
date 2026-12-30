@@ -1,9 +1,13 @@
-import { LegacyPage } from "@/features/legacy-site/legacy-page";
+import { portfolioHero } from "@/content/portfolio-page";
+import { PortfolioPublicPage } from "@/features/public-site/portfolio/portfolio-public-page";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "أعمال سويد | استشارات وبراند وتسويق ومحتوى ودعاية",
-};
+export const metadata = createPageMetadata({
+  title: "أعمالنا - سويد",
+  description: portfolioHero.lead,
+  path: "/portfolio",
+});
 
 export default function PortfolioPage() {
-  return <LegacyPage page="portfolio" presentation="branded" />;
+  return <PortfolioPublicPage />;
 }

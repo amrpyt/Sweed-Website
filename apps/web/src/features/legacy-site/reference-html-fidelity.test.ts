@@ -3,7 +3,6 @@ import { describe, expect, test } from "bun:test";
 import { getReferenceHtmlBuffer, type ReferenceHtmlPage } from "./reference-html-sources";
 
 const expectedFingerprints = {
-  portfolio: "bfcc2e73fda056cf0103472438a3d93c998bf0f51c04999d83cc009a64fba240",
   offers: "6aeb87c77f01f475936352a966c00de6f412d12380e56e74e41803183d1ebfde",
 } as const satisfies Record<ReferenceHtmlPage, string>;
 

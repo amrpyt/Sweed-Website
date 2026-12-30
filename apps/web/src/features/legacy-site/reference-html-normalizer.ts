@@ -154,6 +154,32 @@ function buildFormStub(removed: string) {
   return `<div class="sweed-reference-form-removed" data-sweed-lead-form="true" hidden>${fields}</div>`;
 }
 
+/**
+ * T14-5 B11: لينك في صفحة أعمالنا كان بيودي على السيرفر القديم الواقف
+ * sweed-demo.coderaai.com. بيتشال مع الزرار اللي شايله.
+ * B9: ومعاه أي زرار بـ href="#" مش بيفتح حاجة.
+ */
+export function stripDeadReferenceLinks(html: string) {
+  const withoutOldServer = html.replace(
+    /<a\b[^>]*href=["']https?:\/\/[^"']*coderaai\.com[^"']*["'][^>]*>[\s\S]*?<\/a>/gi,
+    "",
+  );
+
+  return withoutOldServer.replace(
+    /<a\b([^>]*)href=["']#["']([^>]*)>([\s\S]*?)<\/a>/gi,
+    (_match, before: string, after: string, content: string) => {
+      const attributes = `${before} ${after}`;
+      const ariaLabel = /aria-label=["']([^"']*)["']/i.exec(attributes)?.[1] ?? "";
+      const text = content.replace(/<[^>]+>/g, "").trim();
+
+      // لو مالوش كلام ولا وصف، يتشال خالص. لو له، يفضل نص من غير لينك.
+      if (!text && !ariaLabel) return "";
+
+      return `<span${before}${after}>${content}</span>`.replace(/\s*href=["']#["']/i, "");
+    },
+  );
+}
+
 export function stripReferenceForms(html: string) {
   let output = html;
   let guard = 0;

@@ -5,15 +5,14 @@ import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { BrandActionButtonContent, getBrandActionButtonClassName } from "@/components/ui/brand-action-button";
 import { homepageContent } from "@/content/homepage";
-import { HomeVideoDialog } from "./home-video-dialog";
 import styles from "./home-blit-scroll-section.module.css";
+import { MediaBlock } from "@/components/ui/media-block";
 
 function removeStatementLabel(statement: string) {
   return statement.replace(/^[^:]+:\s*/, "");
 }
 
 export function HomeBlitScrollSection() {
-  const video = homepageContent.hero.media[0];
   const about = homepageContent.about;
   const [lead, ...storyParagraphs] = about.paragraphs;
 
@@ -31,29 +30,9 @@ export function HomeBlitScrollSection() {
         <div className={styles.storyGrid}>
           <div className={styles.mediaColumn} data-about-media>
             <div className={styles.mediaUnit}>
-              <HomeVideoDialog
-                title="تعرف على SWEED"
-                videoSrc={video.src}
-                poster={video.poster}
-                triggerClassName={styles.videoTrigger}
-                triggerTestId="home-about-video-trigger"
-              >
-                <span className={styles.mediaFrame}>
-                  <Image
-                    src={video.poster}
-                    alt={video.alt}
-                    fill
-                    loading="lazy"
-                    sizes="(max-width: 900px) 94vw, 48vw"
-                    className={styles.poster}
-                  />
-                  <span className={styles.mediaShade} aria-hidden="true" />
-                  <span className={styles.mediaCopy}>
-                    <small>فيديو تعريفي</small>
-                    <strong>{about.videoLabel}</strong>
-                  </span>
-                </span>
-              </HomeVideoDialog>
+              {/* T14-5 B14: الفيديو 8.8 ميجا اتشال. فيديو سويد الحقيقي في
+                  قايمة القسم 12، ولحد ما يوصل البلوك ده مكانه. */}
+              <MediaBlock placeholder="project-media" ratio="wide" />
 
               <div className={styles.mediaMeta} aria-label="نطاق خبرة سويد">
                 <span>

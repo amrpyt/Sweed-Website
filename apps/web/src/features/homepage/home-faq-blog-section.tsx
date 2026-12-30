@@ -140,7 +140,7 @@ export function HomeFaqBlogSection() {
                   >
                     <Link className={styles.articleMedia} href={article.href ?? "/articles"}>
                       <Image
-                        src={article.image ?? "/images/hero/custom-image.png"}
+                        src={article.image ?? "/images/hero/sweed-building.png"}
                         alt={`صورة مقال ${article.title}`}
                         fill
                         loading="lazy"

@@ -299,7 +299,6 @@ export const articles: Article[] = [
     seo: {
       title: "5 قرارات قبل إطلاق البراند",
       description: "القرارات الأساسية التي يجب تثبيتها قبل تصميم اللوجو والهوية البصرية.",
-      image: "/images/hero/custom-image.png",
     },
     order: 8,
   },

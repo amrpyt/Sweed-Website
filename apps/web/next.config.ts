@@ -84,6 +84,31 @@ const nextConfig: NextConfig = {
         destination: "/services/software-development",
         permanent: true,
       },
+      // T14-5 B10: 17 لينك مشروع كانوا بيدوا 404. بيتحولوا 301 على /portfolio،
+      // وصفحات المشاريع الجديدة على /portfolio/[slug].
+      ...[
+        "boubyan",
+        "damer",
+        "damer-boubyan",
+        "damer-boubyan-brand",
+        "elmaher-group",
+        "elmaher-ooh",
+        "elmaher-brand",
+        "snap-shop",
+        "snap-shop-brand",
+        "snap-shop-marketing",
+        "sweed-brand",
+        "sweed-method",
+        "crm-system",
+        "ecommerce",
+        "lead-automation",
+        "ops-platform",
+        "sweed-website",
+      ].map((slug) => ({
+        source: `/work/${slug}`,
+        destination: "/portfolio",
+        statusCode: 301 as const,
+      })),
     ];
   },
   async headers() {

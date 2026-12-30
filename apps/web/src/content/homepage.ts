@@ -1,7 +1,8 @@
 export type HomeAction = {
   label: string;
   href: string;
-  icon: string;
+  /* T14-5 §7: مفيش أيقونة على الزرار الأساسي، واتساب بس ليه أيقونته. */
+  icon?: string;
   variant?: "primary" | "secondary";
 };
 
@@ -42,16 +43,12 @@ export const homepageContent = {
     subtitle: "نحدد لك الاتجاه، ونلتزم معك بالوصول — معًا ستصل.",
     trustLine: "خبرة من 2011 · اتجاه واضح · متابعة مستمرة",
     actions: [
-      { label: "احجز استشارتك المجانية", href: "/contact?source=home-hero", icon: "fa-calendar-check", variant: "primary" },
-      { label: "شاهد أعمالنا", href: "/#portfolio", icon: "fa-arrow-up-right", variant: "secondary" },
+      { label: "احجز جلسة التشخيص", href: "/diagnosis", variant: "primary" },
+      { label: "شوف الشغل", href: "/portfolio", variant: "secondary" },
     ] satisfies HomeAction[],
     media: [
-      {
-        kind: "video",
-        src: "/videos/blit-scroll-effect-demo.mp4",
-        poster: "/images/hero/custom-image.png",
-        alt: "اتفرج في دقيقتين: مين سويد، وبنشتغل إزاي",
-      },
+      /* T14-5 B14: الفيديو كان 8.8 ميجا والصورة 1.7 ميجا، واتشالوا. فيديو
+         سويد الحقيقي في قايمة القسم 12، ولحد ما يوصل القسم بيعرض MediaBlock. */
       {
         kind: "image",
         src: "/images/hero/entrepreneur-laptop-office.jpg",
@@ -310,7 +307,6 @@ export const homepageContent = {
       summary: "بنصنع هوية بتعبر عن حقيقتك وبتخدم مبيعاتك — ترجمة لمسار، مش ألوان ولوجو وبس.",
       icon: "fa-palette",
       href: "/services/branding",
-      image: "/images/hero/custom-image.png",
     },
     {
       title: "التسويق الرقمي وإدارة الحملات",

@@ -26,64 +26,46 @@ Last verified: **2026-07-08**. Update this section whenever the demo domain, VPS
 - On the VPS, use Bun through `/home/amr/.bun/bin` when it is not already available in `PATH`.
 - The deployable Next.js application is `apps/web`.
 
-### Public Demo Environment
+### Public Environment
 
-- Canonical demo URL: `https://sweed-demo.coderaai.com`
-- This URL is a **demo/staging environment**, not the production website.
-- systemd service: `sweed-demo.service`
-- Service unit: `/etc/systemd/system/sweed-demo.service`
-- Service user/group: `amr:amr`
-- Service working directory: `/home/amr/devspace-src/SWEED-Website`
-- Internal listener: `127.0.0.1:3010`
-- Caddy configuration: `/etc/caddy/Caddyfile`
-- Caddy maps `sweed-demo.coderaai.com` to `127.0.0.1:3010` and handles HTTPS plus compression.
-- Do not expose port `3010` publicly or change the domain, port, service user, or Caddy route silently. Document and verify any infrastructure change.
-- After changing Caddy configuration, run `caddy validate --config /etc/caddy/Caddyfile` before `systemctl reload caddy`, then verify the public HTTPS URL.
+- The site runs on Vercel: `https://sweed-website.vercel.app`
+- T14-5 B11: the old VPS at `sweed-demo.coderaai.com` is down and is no longer
+  part of this project. The systemd unit, the Caddy route and port 3010 that
+  used to be documented here are gone with it.
+- Until launch the site is closed to search engines (A5). `SITE_LAUNCHED` must
+  stay unset or `false`; setting it to `true` is the owner's call, not an
+  agent's.
 
-### Standard Validation and Demo Deployment
+### Standard Validation
 
-Run commands from the repository root unless a command explicitly changes directory.
+Run commands from the repository root unless a command explicitly changes
+directory.
 
 ```bash
 # Install only when dependencies are missing or the lockfile changed.
-PATH=/home/amr/.bun/bin:$PATH bun install --frozen-lockfile
+bun install --frozen-lockfile
 
-# Required before deployment.
-PATH=/home/amr/.bun/bin:$PATH bun run check
-PATH=/home/amr/.bun/bin:$PATH bun run build
-
-# Normal deployment: restart the configured demo service after a successful build.
-systemctl restart sweed-demo.service
-
-# If the systemd unit itself changed, use these commands instead of the normal restart.
-systemctl daemon-reload
-systemctl restart sweed-demo.service
-
-# Verify both the local runtime and public HTTPS route.
-systemctl is-active sweed-demo.service
-curl -I http://127.0.0.1:3010/
-curl -I https://sweed-demo.coderaai.com/
+# Required before every push.
+bun run check
+bun run build
 ```
 
-Expected healthy state:
-
-- `systemctl is-active sweed-demo.service` returns `active`.
-- The local and public HTTP checks return a successful status, normally `200`.
-- Never report deployment success from a build result alone; verify the service and public URL.
+Deployment is Vercel's own build from the pushed branch. Never report success
+from a build result alone; open the deployed URL and check the pages you
+changed.
 
 ### Browser and Regression Testing
 
 - Playwright configuration: `apps/web/playwright.config.ts`
-- Local demo test base URL: `http://localhost:3010`
-- The VPS has system Chromium available at `/usr/bin/chromium-browser`; the Playwright config supports the system executable.
+- Local test base URL: `http://localhost:3000`
+- The Playwright config picks up a system Chromium when `PLAYWRIGHT_CHROMIUM_PATH` is set.
 - Run focused tests for the changed feature, then the relevant public-site smoke suite when shared navigation or homepage behavior changes.
 
 Example:
 
 ```bash
 cd apps/web
-PLAYWRIGHT_BASE_URL=http://localhost:3010 \
-  PATH=/home/amr/.bun/bin:$PATH \
+PLAYWRIGHT_BASE_URL=http://localhost:3000 \
   bun x playwright test tests/smoke/staggered-menu.spec.ts -c playwright.config.ts
 ```
 

@@ -1,7 +1,8 @@
 import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
-const productionBaseUrl = process.env.PROD_BASE_URL ?? "https://sweed-demo.coderaai.com";
+// T14-5 B11: السيرفر القديم sweed-demo.coderaai.com واقف. الموقع على Vercel.
+const productionBaseUrl = process.env.PROD_BASE_URL ?? "https://sweed-website.vercel.app";
 const systemChromiumPath = "/usr/bin/chromium-browser";
 const chromiumPath =
   process.env.PLAYWRIGHT_CHROMIUM_PATH ??

@@ -5,6 +5,7 @@ import {
   guardReferenceScript,
   scopeReferenceHeadHtml,
   stripReferenceChrome,
+  stripDeadReferenceLinks,
   stripReferenceForms,
 } from "./reference-html-normalizer";
 import { getReferenceHtml, hasReferenceHtml } from "./reference-html-sources";
@@ -255,7 +256,8 @@ export function getLegacyPage(page: LegacyPageKey, options: LegacyPageOptions = 
   const body = extractFirst(/<body[^>]*>([\s\S]*?)<\/body>/i, raw);
   const bodyWithoutChrome = presentation === "exact" ? body : stripReferenceChrome(body);
   // A1: مفيش فورم في الموقع غير الفورم الموحد، فبنشيل فورمات الـ HTML القديمة.
-  const bodyWithoutForms = stripReferenceForms(bodyWithoutChrome);
+  // B9 و B11: اللينكات الميتة ولينكات # اللي مش بتفتح حاجة بتتشال.
+  const bodyWithoutForms = stripDeadReferenceLinks(stripReferenceForms(bodyWithoutChrome));
   const { html: bodyWithoutScripts, scripts } = extractScripts(bodyWithoutForms, page, presentation);
   const headAssets = head
     .replace(/<title>[\s\S]*?<\/title>/gi, "")

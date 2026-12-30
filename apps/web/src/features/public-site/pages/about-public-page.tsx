@@ -3,12 +3,12 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { aboutPageContent } from "@/content/about-page";
 import { homepageContent } from "@/content/homepage";
-import { HomeVideoDialog } from "@/features/homepage/home-video-dialog";
 import { AboutPageMotion } from "./about-page-motion";
 import { PublicPageShell } from "./public-page-shell";
 import styles from "./about-public-page.module.css";
 import { ChevronLeft } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
+import { MediaBlock } from "@/components/ui/media-block";
 
 function SectionHeader({ title, summary }: { title: string; summary?: string }) {
   return (
@@ -21,7 +21,6 @@ function SectionHeader({ title, summary }: { title: string; summary?: string }) 
 
 export function AboutPublicPage() {
   const content = aboutPageContent;
-  const video = homepageContent.hero.media[0];
 
   return (
     <PublicPageShell page="about" sectionIds={[...content.sectionIds]} showBreadcrumb={false}>
@@ -50,24 +49,8 @@ export function AboutPublicPage() {
               <SectionHeader title={content.story.title} summary={content.story.intro} />
               <div className={styles.storyLayout}>
                 <div className={styles.storyMediaColumn}>
-                  <HomeVideoDialog
-                    title="تعرف على SWEED"
-                    videoSrc={video.src}
-                    poster={video.poster}
-                    triggerClassName={styles.videoTrigger}
-                    triggerTestId="about-story-video"
-                  >
-                    <span className={styles.videoFrame}>
-                      <Image
-                        src={video.poster}
-                        alt={video.alt}
-                        fill
-                        loading="lazy"
-                        sizes="(max-width: 860px) 94vw, 46vw"
-                        className={styles.videoPoster}
-                      />
-                    </span>
-                  </HomeVideoDialog>
+                  {/* T14-5 B14: الفيديو 8.8 ميجا اتشال. القسم 12. */}
+                  <MediaBlock placeholder="project-media" ratio="wide" />
                   <p className={styles.videoCaption}>{content.story.videoCaption}</p>
                 </div>
 

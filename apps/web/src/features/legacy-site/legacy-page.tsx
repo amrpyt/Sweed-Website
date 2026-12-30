@@ -2512,7 +2512,7 @@ const offersExactPresentationOverride = `
   .sweed-exact-reference-page .o-cta {
     background:
       linear-gradient(100deg, rgba(24, 11, 40, .96), rgba(38, 27, 62, .68)),
-      url("/images/hero/custom-image.png") 14% 82% / min(34rem, 44%) auto no-repeat,
+      url("/images/hero/sweed-building.png") 14% 82% / min(34rem, 44%) auto no-repeat,
       #261b3e;
   }
 

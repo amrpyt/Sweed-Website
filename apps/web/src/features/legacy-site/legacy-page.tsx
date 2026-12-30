@@ -2818,7 +2818,7 @@ const offersExactRuntime = `
     const logo = nav?.querySelector(".logo");
     if (!nav || !logo || nav.dataset.sweedHomeHeaderReady === "true") return;
     nav.dataset.sweedHomeHeaderReady = "true";
-    logo.setAttribute("aria-label", "SWEED الرئيسية");
+    logo.setAttribute("aria-label", "سويد الرئيسية");
     logo.innerHTML = '<img src="/sweed-logo-official.svg" alt="SWEED" />';
   };
 

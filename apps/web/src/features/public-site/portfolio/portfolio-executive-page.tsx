@@ -114,7 +114,7 @@ function ProjectStory({ project, featured }: { project: PortfolioProjectSource; 
           <p>{project.challenge}</p>
         </div>
         <div>
-          <span>دور SWEED</span>
+          <span>دور سويد</span>
           <p>{project.role}</p>
         </div>
         <div>

@@ -32,5 +32,5 @@ export function ServicesRouteMap({ services }: { services: readonly ExecutiveSer
     return () => observer.disconnect();
   }, [services]);
 
-  return <StickyChipStrip ariaLabel="خريطة خدمات SWEED" items={items} activeId={activeId} />;
+  return <StickyChipStrip ariaLabel="خريطة خدمات سويد" items={items} activeId={activeId} />;
 }

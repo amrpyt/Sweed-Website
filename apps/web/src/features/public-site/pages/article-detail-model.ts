@@ -43,7 +43,7 @@ const categoryServiceMap: Array<{ match: RegExp; service: RelatedService }> = [
 ];
 
 const fallbackService: RelatedService = {
-  title: "خدمات SWEED",
+  title: "خدمات سويد",
   summary: "لو محتاج تربط الفكرة في المقال بوضع مشروعك، ابدأ من خريطة الخدمات واختار التخصص الأقرب.",
   href: "/services",
 };

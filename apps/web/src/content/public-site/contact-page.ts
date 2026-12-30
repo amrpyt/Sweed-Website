@@ -3,8 +3,8 @@ import type { ContactPageSource } from "@/features/public-site/page-composers/ty
 
 export const contactPageSource: ContactPageSource = {
   seo: {
-    title: "تواصل معنا | SWEED",
-    description: "تواصل مع SWEED عبر الهاتف أو واتساب أو البريد الإلكتروني، أو أرسل تفاصيل مشروعك من نموذج التواصل.",
+    title: "تواصل معنا | سويد",
+    description: "تواصل مع سويد عبر الهاتف أو واتساب أو البريد الإلكتروني، أو أرسل تفاصيل مشروعك من نموذج التواصل.",
   },
   breadcrumb: "تواصل معنا",
   hero: {
@@ -24,7 +24,7 @@ export const contactPageSource: ContactPageSource = {
       id: "contact-info",
       header: {
         title: "معلومات التواصل",
-        summary: "لو تفضل التواصل المباشر، استخدم بيانات SWEED الحالية الموثقة.",
+        summary: "لو تفضل التواصل المباشر، استخدم بيانات سويد الحالية الموثقة.",
       },
       items: [
         { title: "المبيعات", summary: siteSettings.primaryPhone },

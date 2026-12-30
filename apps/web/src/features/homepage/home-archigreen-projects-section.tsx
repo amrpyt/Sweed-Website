@@ -129,7 +129,7 @@ export function HomeArchigreenProjectsSection() {
             data-testid="home-portfolio-viewport"
             role="region"
             aria-roledescription="carousel"
-            aria-label="أعمال SWEED المختارة"
+            aria-label="أعمال سويد المختارة"
             aria-live="off"
             onPointerUp={resumeAutoScroll}
           >

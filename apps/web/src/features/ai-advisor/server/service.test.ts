@@ -139,7 +139,7 @@ describe("sanitizeAdvisorText", () => {
     const { enforceAdvisorAnswerPolicy } = await import("./service");
 
     expect(enforceAdvisorAnswerPolicy("باقة Scale مناسبة لك.", "هل لها سعر ثابت؟")).toContain(
-      "أي سعر نهائي يحتاج تأكيد من فريق SWEED",
+      "أي سعر نهائي يحتاج تأكيد من فريق سويد",
     );
   });
 

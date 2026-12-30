@@ -20,7 +20,7 @@ describe("public-site page composers", () => {
     const page = getAboutPageModel();
 
     expect(page.breadcrumb).toBe("من نحن");
-    expect(page.seo.title).toBe("من نحن - SWEED");
+    expect(page.seo.title).toBe("من نحن - سويد");
     expect(page.sections.map((section) => section.id)).toEqual(["story", "team", "pillars"]);
     expect(page.sections[0]?.items.some((item) => item.title === "رؤيتنا")).toBe(true);
   });
@@ -28,7 +28,7 @@ describe("public-site page composers", () => {
   test("builds the services page model from sorted service entities", () => {
     const page = getServicesPageModel();
 
-    expect(page.seo.title).toBe("خدمات SWEED المتكاملة");
+    expect(page.seo.title).toBe("خدمات سويد المتكاملة");
     expect(page.hero.title).toBe("مش كل مشكلة محتاجة نفس الخدمة");
     expect(page.section.id).toBe("services");
     expect(page.services.map((service) => service.slug)).toEqual([
@@ -47,7 +47,7 @@ describe("public-site page composers", () => {
   test("builds the articles page model with a featured article", () => {
     const page = getArticlesPageModel();
 
-    expect(page.seo.title).toBe("مقالات وأدلة SWEED");
+    expect(page.seo.title).toBe("مقالات وأدلة سويد");
     expect(page.section.id).toBe("latest");
     expect(page.articles[0]?.slug).toBe("how-to-choose-marketing-package");
     expect(page.featuredArticle?.slug).toBe("how-to-choose-marketing-package");
@@ -56,16 +56,16 @@ describe("public-site page composers", () => {
   test("builds the faq page model with a stable faq anchor", () => {
     const page = getFaqPageModel();
 
-    expect(page.seo.title).toBe("الأسئلة الشائعة - SWEED");
+    expect(page.seo.title).toBe("الأسئلة الشائعة - سويد");
     expect(page.sections.map((section) => section.id)).toEqual(["faq"]);
     expect(page.sections[0]?.items).toHaveLength(4);
-    expect(page.sections[0]?.items.some((item) => item.title === "ما الذي تقدمه SWEED؟")).toBe(true);
+    expect(page.sections[0]?.items.some((item) => item.title === "ما الذي تقدمه سويد؟")).toBe(true);
   });
 
   test("builds the contact page model with a real contact form anchor and service options", () => {
     const page = getContactPageModel();
 
-    expect(page.seo.title).toBe("تواصل معنا | SWEED");
+    expect(page.seo.title).toBe("تواصل معنا | سويد");
     expect(page.form.id).toBe("contact-form");
     expect(page.form.elementId).toBe("contact-inquiry-form");
     expect(page.form.serviceOptions.map((option) => option.value)).toEqual([

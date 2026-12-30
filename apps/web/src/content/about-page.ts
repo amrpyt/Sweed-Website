@@ -49,7 +49,7 @@ export type AboutTestimonial = {
 
 export const aboutPageContent = {
   seo: {
-    title: "من نحن | SWEED",
+    title: "من نحن | سويد",
     description:
       "تعرف على قصة سويد، وطريقة شغلنا، ورؤيتنا وقيمنا، والفريق اللي بيساعد أصحاب المشاريع في مصر والوطن العربي ياخدوا القرار الصح.",
   },

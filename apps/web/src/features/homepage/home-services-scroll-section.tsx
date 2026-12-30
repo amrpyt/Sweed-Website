@@ -12,7 +12,7 @@ export function HomeServicesScrollSection() {
       <div className={styles.container}>
         <div className={styles.intro}>
           <div className={styles.introInner}>
-            <span className={styles.sectionLabel}>خدمات SWEED</span>
+            <span className={styles.sectionLabel}>خدمات سويد</span>
             <h2 id="home-services-title">خدماتنا... كلها بتشتغل في اتجاه واحد: نمو مشروعك</h2>
             <span className={styles.scope}>استشارات · هوية · تسويق · تطوير · إعلان · ميديا</span>
           </div>

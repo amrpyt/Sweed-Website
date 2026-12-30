@@ -45,7 +45,7 @@ export function LegacyFooter() {
               ))}
             </nav>
 
-            <nav className={styles.linkGroup} aria-label="خدمات SWEED">
+            <nav className={styles.linkGroup} aria-label="خدمات سويد">
               <p className={styles.groupTitle}>خدماتنا</p>
               {serviceLinks.map((item) => (
                 <Link prefetch={false} href={item.href} key={item.href}>

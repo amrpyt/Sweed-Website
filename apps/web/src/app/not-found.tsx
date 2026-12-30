@@ -10,7 +10,7 @@ export default function NotFound() {
       <main id="main-content" className={styles.statePage}>
         <p className={styles.eyebrow}>404</p>
         <h1 className={styles.title}>الصفحة دي مش موجودة</h1>
-        <p className={styles.description}>ارجع للرئيسية أو تواصل مع فريق SWEED لو كنت تبحث عن خدمة محددة.</p>
+        <p className={styles.description}>ارجع للرئيسية أو تواصل مع فريق سويد لو كنت تبحث عن خدمة محددة.</p>
         <ButtonLink href="/">العودة للرئيسية</ButtonLink>
       </main>
       <LegacyFooter />

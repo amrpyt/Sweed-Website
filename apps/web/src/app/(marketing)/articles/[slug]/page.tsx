@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   if (!article) return {};
 
   const metadata = createPageMetadata({
-    title: `${article.seo.title} | SWEED`,
+    title: `${article.seo.title} | سويد`,
     description: article.seo.description,
     path: `/articles/${article.slug}`,
     image: article.seo.image,

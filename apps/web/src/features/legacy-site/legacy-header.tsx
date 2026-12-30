@@ -132,7 +132,7 @@ export function LegacyHeader({ page }: { page: LegacyPageKey }) {
         data-testid="sweed-standard-header"
       >
       <nav aria-label="القائمة الرئيسية" className={styles.nav}>
-        <Link prefetch={false} className={styles.logo} href="/" aria-label="SWEED الرئيسية" onClick={closeMenuBeforeNavigation}>
+        <Link prefetch={false} className={styles.logo} href="/" aria-label="سويد الرئيسية" onClick={closeMenuBeforeNavigation}>
           <Image alt="SWEED" height={80} priority src="/sweed-logo-official.svg" width={300} />
         </Link>
 

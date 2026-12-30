@@ -34,7 +34,7 @@ export async function generateMetadata({
 
   const document = getServiceReferenceDocument(slug);
   return createPageMetadata({
-    title: document.title || "SWEED",
+    title: document.title || "سويد",
     description: document.description || undefined,
     path: `/services/${slug}`,
   });

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ar_EG",
     url: "https://sweed.com/",
-    siteName: "SWEED",
+    siteName: "سويد",
     title: "سويد | استشارات إدارية وتسويقية وتنفيذ متكامل",
     description:
       "نفهم وضع مشروعك، نحدد الأولويات بالبيانات، وننفذ معاك بخطة ومؤشرات واضحة.",

@@ -3,8 +3,8 @@ import type { FaqPageSource } from "@/features/public-site/page-composers/types"
 
 export const faqPageSource: FaqPageSource = {
   seo: {
-    title: "الأسئلة الشائعة - SWEED",
-    description: "إجابات واضحة عن خدمات SWEED والباقات وتجربة الموقع والذكاء الاصطناعي التوضيحية.",
+    title: "الأسئلة الشائعة - سويد",
+    description: "إجابات واضحة عن خدمات سويد والباقات وتجربة الموقع والذكاء الاصطناعي التوضيحية.",
   },
   breadcrumb: "الأسئلة الشائعة",
   hero: {

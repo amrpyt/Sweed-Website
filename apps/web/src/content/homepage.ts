@@ -55,7 +55,7 @@ export const homepageContent = {
       },
       {
         kind: "image",
-        alt: "جلسة استشارة بين فريق SWEED وعميل",
+        alt: "جلسة استشارة بين فريق سويد وعميل",
       },
       {
         kind: "image",

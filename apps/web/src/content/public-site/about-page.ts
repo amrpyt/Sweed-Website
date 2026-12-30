@@ -3,14 +3,14 @@ import type { AboutPageSource } from "@/features/public-site/page-composers/type
 
 export const aboutPageSource: AboutPageSource = {
   seo: {
-    title: "من نحن - SWEED",
-    description: "تعرف على SWEED وفريقها ورؤيتها وكيف نبني حضورًا أوضح وتجارب تسويق أقوى.",
+    title: "من نحن - سويد",
+    description: "تعرف على سويد وفريقها ورؤيتها وكيف نبني حضورًا أوضح وتجارب تسويق أقوى.",
   },
   breadcrumb: "من نحن",
   hero: {
     eyebrow: "من نحن",
     title: "نبني حضورًا أوضح وقرارات أسرع للنمو",
-    summary: "SWEED تجمع الخطة والمحتوى والتنفيذ التقني في نظام واحد يساعد الشركات تظهر بشكل أوضح وتتحرك بثقة أكبر.",
+    summary: "سويد تجمع الخطة والمحتوى والتنفيذ التقني في نظام واحد يساعد الشركات تظهر بشكل أوضح وتتحرك بثقة أكبر.",
     stats: [
       { value: "+15", label: "سنة خبرة" },
       { value: "+478", label: "عميل راض" },
@@ -47,7 +47,7 @@ export const aboutPageSource: AboutPageSource = {
     {
       id: "pillars",
       header: {
-        title: "ركائز عملنا في SWEED",
+        title: "ركائز عملنا في سويد",
         summary: "كيف نضمن تقديم أفضل تجربة وقيمة حقيقية لمشروعك.",
       },
       items: [

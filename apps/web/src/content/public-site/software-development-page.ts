@@ -25,7 +25,7 @@ export type SoftwareUseCase = {
 
 export const softwareDevelopmentPageSource = {
   seo: {
-    title: "البرمجة والتطوير | SWEED",
+    title: "البرمجة والتطوير | سويد",
     description: "حلول برمجية تربط تجربة المستخدم بالتشغيل والبيانات: مواقع، تطبيقات، CRM، ERP، تجارة إلكترونية، أتمتة وتكاملات.",
   },
   hero: {

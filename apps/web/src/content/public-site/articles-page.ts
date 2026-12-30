@@ -36,7 +36,7 @@ export function getKnowledgeArticles(articles: readonly Article[]): KnowledgeArt
 
 export const articlesPageSource = {
   seo: {
-    title: "مقالات وأدلة SWEED",
+    title: "مقالات وأدلة سويد",
     description: "مقالات وأدلة عملية في الإدارة والتسويق والبراند والمحتوى والرقمنة تساعد صاحب المشروع يفهم قبل ما يصرف ويقرر قبل ما ينفذ.",
   },
   breadcrumb: "المقالات",

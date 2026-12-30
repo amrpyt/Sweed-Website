@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { LegacyFooter } from "./legacy-footer";
 
 describe("shared public footer", () => {
-  // T14-5 القسم 7 الفوتر: كلمة SWEED العملاقة المقصوصة اتشالت.
+  // T14-5 القسم 7 الفوتر: كلمة سويد العملاقة المقصوصة اتشالت.
   test("keeps the production shell hook without the oversized SWEED wordmark", () => {
     const html = renderToStaticMarkup(<LegacyFooter />);
 

@@ -37,11 +37,12 @@ export const MobileMenuButton = forwardRef<HTMLButtonElement, MobileMenuButtonPr
 
 export function HeaderLogo() {
   return (
-    <Link prefetch={false} className="logo-container sweed-common-logo" href="/" aria-label="SWEED الرئيسية">
+    <Link prefetch={false} className="logo-container sweed-common-logo" href="/" aria-label="سويد الرئيسية">
       <Image alt="SWEED" className="sweed-official-logo" height={80} src="/sweed-logo-official.svg" width={300} />
       <div className="logo-text">
+        {/* T14-5 القسم 4: السطر اللي كان تحت اللوجو "التسويق والإعلان"
+            اتشال. اللوجو بس هو اللي بيفضل إنجليزي. */}
         <div className="logo-main">SWEED</div>
-        <div className="logo-subtitle">التسويق والإعلان</div>
       </div>
     </Link>
   );

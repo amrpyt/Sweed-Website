@@ -31,8 +31,8 @@ const packageHref = (packageId: string, serviceId = "integrated") =>
 
 export const offersPageSource = {
   seo: {
-    title: "عروض وباقات SWEED",
-    description: "اختار بداية تناسب مرحلة مشروعك، قارن بين باقات SWEED، أو استخدم محدد الاحتياج للوصول إلى ترشيح مبدئي قبل التواصل.",
+    title: "عروض وباقات سويد",
+    description: "اختار بداية تناسب مرحلة مشروعك، قارن بين باقات سويد، أو استخدم محدد الاحتياج للوصول إلى ترشيح مبدئي قبل التواصل.",
   },
   hero: {
     eyebrow: "العروض والباقات",

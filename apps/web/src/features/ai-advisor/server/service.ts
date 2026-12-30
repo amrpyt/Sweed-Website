@@ -63,8 +63,8 @@ const SENSITIVE_DATA_PATTERN = /(?:كلمة\s*السر|باسورد|password|pas
 
 const SENSITIVE_DATA_RESPONSE: AdvisorResponse = {
   message:
-    "من الأفضل ما تبعتش بيانات حساسة هنا. قل لي هدف مشروعك أو نوع الخدمة المطلوبة فقط، وفريق SWEED يساعدك بأمان.",
-  recommendation: "تواصل آمن مع فريق SWEED",
+    "من الأفضل ما تبعتش بيانات حساسة هنا. قل لي هدف مشروعك أو نوع الخدمة المطلوبة فقط، وفريق سويد يساعدك بأمان.",
+  recommendation: "تواصل آمن مع فريق سويد",
   cta: {
     label: "افتح صفحة التواصل",
     href: CONTACT_HREF,
@@ -155,14 +155,14 @@ function asksAboutPricing(message: string) {
 }
 
 function includesPricingConfirmation(text: string) {
-  return /(?:SWEED team must confirm|team must confirm|تأكيد من فريق SWEED|فريق SWEED.*(?:يأكد|يؤكد)|السعر.*(?:يتأكد|يتحدد))/i.test(text);
+  return /(?:سويد team must confirm|team must confirm|تأكيد من فريق سويد|فريق سويد.*(?:يأكد|يؤكد)|السعر.*(?:يتأكد|يتحدد))/i.test(text);
 }
 
 export function enforceAdvisorAnswerPolicy(text: string, visitorMessage: string) {
   const sanitized = sanitizeAdvisorText(text).trim();
 
   if (asksAboutPricing(visitorMessage) && !includesPricingConfirmation(sanitized)) {
-    return `${sanitized}\n\nأي سعر نهائي يحتاج تأكيد من فريق SWEED حسب نطاق العمل.`;
+    return `${sanitized}\n\nأي سعر نهائي يحتاج تأكيد من فريق سويد حسب نطاق العمل.`;
   }
 
   return sanitized;
@@ -171,9 +171,9 @@ export function enforceAdvisorAnswerPolicy(text: string, visitorMessage: string)
 function responseFromText(text: string, fallback: boolean): AdvisorResponse {
   return {
     message: sanitizeAdvisorText(text).trim() || FALLBACK_MESSAGE,
-    recommendation: fallback ? "تواصل مع فريق SWEED" : "باقة SWEED المناسبة",
+    recommendation: fallback ? "تواصل مع فريق سويد" : "باقة سويد المناسبة",
     cta: {
-      label: "تواصل مع SWEED",
+      label: "تواصل مع سويد",
       href: CONTACT_HREF,
     },
     references: ["/services", "/offers", CONTACT_HREF],

@@ -123,7 +123,7 @@ export function HomeFaqBlogSection() {
               data-testid="home-articles-viewport"
               role="region"
               aria-roledescription="carousel"
-              aria-label="مقالات SWEED المختارة"
+              aria-label="مقالات سويد المختارة"
               aria-live="off"
               onPointerUp={resumeArticles}
             >

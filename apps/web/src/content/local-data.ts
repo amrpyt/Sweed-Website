@@ -52,7 +52,7 @@ export const services: Service[] = [
     process: ["تحليل الوضع", "تحديد الجمهور والعرض", "تشغيل الحملات", "قياس وتحسين"],
     seo: {
       title: "التسويق الشهري",
-      description: "خدمات تسويق رقمي من SWEED للحملات والمحتوى والقياس والتحسين المستمر.",
+      description: "خدمات تسويق رقمي من سويد للحملات والمحتوى والقياس والتحسين المستمر.",
     },
     order: 3,
   },
@@ -113,7 +113,7 @@ export const offers: Offer[] = [
     features: ["موقع تعريفي", "صفحات أساسية", "تحسين موبايل", "نموذج تواصل"],
     seo: {
       title: "الأساس",
-      description: "باقة SWEED للشركات التي تريد بداية رقمية منظمة.",
+      description: "باقة سويد للشركات التي تريد بداية رقمية منظمة.",
     },
     order: 1,
   },
@@ -127,7 +127,7 @@ export const offers: Offer[] = [
     highlighted: true,
     seo: {
       title: "المتكاملة",
-      description: "باقة SWEED للنمو التسويقي والموقع والمحتوى.",
+      description: "باقة سويد للنمو التسويقي والموقع والمحتوى.",
     },
     order: 2,
   },
@@ -155,7 +155,7 @@ export const products: Product[] = [
     status: "custom",
     seo: {
       title: "Brand Kit",
-      description: "حزمة هوية ونصوص أساسية من SWEED.",
+      description: "حزمة هوية ونصوص أساسية من سويد.",
     },
     order: 1,
   },
@@ -383,7 +383,7 @@ export const faqGroups: FAQGroup[] = [
     title: "أسئلة عامة",
     items: [
       {
-        question: "ما الذي تقدمه SWEED؟",
+        question: "ما الذي تقدمه سويد؟",
         answer: "نقدم مواقع وتسويق وتجارب AI وأتمتة تساعد الشركة تعرض خدماتها وتستقبل طلبات أفضل.",
       },
       {

@@ -353,7 +353,7 @@ export const typedPages: Record<TypedPageKey, TypedPageContent> = {
           { title: "واتساب", summary: "راسلنا مباشرة لطلب استشارة." },
           { title: "البريد الإلكتروني", summary: "info@sweed.com" },
           { title: "العنوان", summary: "القاهرة، مصر" },
-          { title: "مواعيد العمل", summary: "السبت - الخميس: 9:00 ص - 6:00 م" },
+          { title: "مواعيد العمل", summary: "من السبت للخميس، من 10 الصبح لحد 7 بالليل." },
         ],
       },
       {

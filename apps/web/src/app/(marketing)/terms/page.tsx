@@ -1,8 +1,8 @@
 import { LegalPublicPage } from "@/features/public-site/pages/legal-public-page";
 
 export const metadata = {
-  title: "شروط الاستخدام | SWEED",
-  description: "معلومات مبدئية عن استخدام موقع SWEED والتواصل من خلاله.",
+  title: "شروط الاستخدام | سويد",
+  description: "معلومات مبدئية عن استخدام موقع سويد والتواصل من خلاله.",
 };
 
 export default function TermsPage() {

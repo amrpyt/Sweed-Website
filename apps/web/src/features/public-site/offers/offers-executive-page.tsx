@@ -51,7 +51,7 @@ export function OffersExecutivePage() {
         </section>
 
         <StickyChipStrip
-          ariaLabel="اختيار نوع باقات SWEED"
+          ariaLabel="اختيار نوع باقات سويد"
           items={offersPageSource.serviceGroups.map((group) => ({
             id: group.id,
             label: group.label,

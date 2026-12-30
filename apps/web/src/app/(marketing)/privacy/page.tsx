@@ -1,8 +1,8 @@
 import { LegalPublicPage } from "@/features/public-site/pages/legal-public-page";
 
 export const metadata = {
-  title: "سياسة الخصوصية | SWEED",
-  description: "معلومات مبدئية عن طريقة تعامل SWEED مع بيانات نماذج التواصل.",
+  title: "سياسة الخصوصية | سويد",
+  description: "معلومات مبدئية عن طريقة تعامل سويد مع بيانات نماذج التواصل.",
 };
 
 export default function PrivacyPage() {

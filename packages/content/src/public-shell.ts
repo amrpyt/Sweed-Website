@@ -8,5 +8,6 @@ export const publicSiteShellSettings: SiteSettings = {
   primaryEmail: "info@sweed.com",
   whatsappUrl: "https://wa.me/201068274662",
   address: "مدينة السادات، مصر",
-  workingHours: "السبت - الخميس: 9:00 ص - 6:00 م",
+  /* T14-5 القسم 5 جدول بيانات الشركة: المواعيد الحقيقية. */
+  workingHours: "من السبت للخميس، من 10 الصبح لحد 7 بالليل",
 };

@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { articles } from "@/content/local-data";
-import { ArticleDetailPublicPage } from "@/features/public-site/pages/article-detail-public-page";
+import { ArticleDetailPage } from "@/features/public-site/articles/article-detail-page";
 import { createPageMetadata } from "@/lib/seo";
 
-type ArticlePageProps = {
-  params: Promise<{ slug: string }>;
-};
+type ArticlePageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return articles.map((article) => ({ slug: article.slug }));
@@ -15,11 +13,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
   const article = articles.find((item) => item.slug === slug);
-
   if (!article) return {};
 
   const metadata = createPageMetadata({
-    title: `${article.seo.title} | سويد`,
+    title: `${article.seo.title} - سويد`,
     description: article.seo.description,
     path: `/articles/${article.slug}`,
     image: article.seo.image,
@@ -41,8 +38,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const article = articles.find((item) => item.slug === slug);
-
   if (!article) notFound();
 
-  return <ArticleDetailPublicPage article={article} allArticles={articles} />;
+  return <ArticleDetailPage article={article} />;
 }

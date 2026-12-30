@@ -1,6 +1,4 @@
 import type {
-  AboutPageModel,
-  ArticlesPageModel,
   ContactPageModel,
   FaqPageModel,
   PublicSiteShellData,
@@ -9,24 +7,6 @@ import { publicSiteContentRepository } from "../repositories/public-site-content
 
 export function getPublicSiteShellData(): PublicSiteShellData {
   return publicSiteContentRepository.getShellData();
-}
-
-export function getAboutPageModel(): AboutPageModel {
-  return publicSiteContentRepository.getAboutPageSource();
-}
-
-export function getArticlesPageModel(): ArticlesPageModel {
-  const source = publicSiteContentRepository.getArticlesPageSource();
-
-  return {
-    seo: source.seo,
-    breadcrumb: source.breadcrumb,
-    hero: source.hero,
-    section: source.section,
-    articles: source.articles,
-    featuredArticle: source.articles[0] ?? null,
-    cta: source.cta,
-  };
 }
 
 export function getFaqPageModel(): FaqPageModel {

@@ -1,7 +1,5 @@
 import { describe, expect, test } from "bun:test";
 import {
-  getAboutPageModel,
-  getArticlesPageModel,
   getContactPageModel,
   getFaqPageModel,
   getPublicSiteShellData,
@@ -13,24 +11,6 @@ describe("public-site page composers", () => {
 
     expect(shell.navigation[0]?.href).toBe("/");
     expect(shell.contactAction.href).toBe("/contact");
-  });
-
-  test("builds the about page model with stable section ids", () => {
-    const page = getAboutPageModel();
-
-    expect(page.breadcrumb).toBe("من نحن");
-    expect(page.seo.title).toBe("من نحن - سويد");
-    expect(page.sections.map((section) => section.id)).toEqual(["story", "team", "pillars"]);
-    expect(page.sections[0]?.items.some((item) => item.title === "رؤيتنا")).toBe(true);
-  });
-
-  test("builds the articles page model with a featured article", () => {
-    const page = getArticlesPageModel();
-
-    expect(page.seo.title).toBe("مقالات وأدلة سويد");
-    expect(page.section.id).toBe("latest");
-    expect(page.articles[0]?.slug).toBe("how-to-choose-marketing-package");
-    expect(page.featuredArticle?.slug).toBe("how-to-choose-marketing-package");
   });
 
   test("builds the faq page model with a stable faq anchor", () => {

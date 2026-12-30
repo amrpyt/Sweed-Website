@@ -1,6 +1,5 @@
 import { contactAction, primaryNavigation } from "@/content/navigation";
 import { aboutPageSource } from "@/content/public-site/about-page";
-import { articlesPageSource } from "@/content/public-site/articles-page";
 import { contactPageSource } from "@/content/public-site/contact-page";
 import { faqPageSource } from "@/content/public-site/faq-page";
 import { publicSiteShellSettings } from "@/content/public-site/shell";
@@ -64,13 +63,6 @@ export const publicSiteContentRepository = {
         ...service,
         detailHref: getServiceDetailHref(service.slug),
       })),
-    };
-  },
-
-  getArticlesPageSource(): ArticlesPageRepositoryData {
-    return {
-      ...articlesPageSource,
-      articles: contentRepository.getArticles(),
     };
   },
 

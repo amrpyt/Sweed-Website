@@ -36,9 +36,12 @@ describe("final v4 P0 public-site contract", () => {
     expect(leadForm).toContain('<div aria-hidden="true" className={styles.honeypot}>');
   });
 
-  test("article breadcrumb uses the opened article title", () => {
-    const source = read("src/features/public-site/pages/article-detail-public-page.tsx");
-    expect(source).toContain('<span aria-current="page">{article.title}</span>');
+  test("the opened article's own title is the page heading", () => {
+    /* القسم 8.8: صفحة المقال اتبنت من أول، والمسار اللي كان فوقها اتشال
+       لأن جدول القسم فيه تلات أقسام بس. عنوان المقال بقى H1 الصفحة. */
+    const source = read("src/features/public-site/articles/article-detail-page.tsx");
+    expect(source).toContain("<h1>{article.title}</h1>");
+    expect(existsSync(resolve(root, "src/features/public-site/pages/article-detail-public-page.tsx"))).toBe(false);
   });
 
   test("the homepage no longer ships the metrics section", () => {

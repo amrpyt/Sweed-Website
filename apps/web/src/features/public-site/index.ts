@@ -1,6 +1,4 @@
 export {
-  getAboutPageModel,
-  getArticlesPageModel,
   getContactPageModel,
   getFaqPageModel,
   getPublicSiteShellData,

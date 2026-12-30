@@ -1,29 +1,13 @@
+import { termsPage } from "@/content/legal-pages";
 import { LegalPublicPage } from "@/features/public-site/pages/legal-public-page";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "شروط الاستخدام | سويد",
-  description: "معلومات مبدئية عن استخدام موقع سويد والتواصل من خلاله.",
-};
+export const metadata = createPageMetadata({
+  title: "الشروط - سويد",
+  description: termsPage.lead,
+  path: "/terms",
+});
 
 export default function TermsPage() {
-  return (
-    <LegalPublicPage
-      title="شروط الاستخدام"
-      summary="الموقع بيساعدك تفهم خدمات سويد وتتواصل مع الفريق، وأي نطاق شغل فعلي بيتحدد في عرض واتفاق منفصل."
-      sections={[
-        {
-          title: "محتوى الموقع",
-          body: "المحتوى هدفه التعريف بخدماتنا وطريقة شغلنا. تفاصيل النطاق والمدة والتكلفة لا تصبح ملزمة إلا بعد عرض مكتوب واتفاق واضح بين الطرفين.",
-        },
-        {
-          title: "النتائج ودراسات الحالة",
-          body: "بننشر النتايج اللي عندنا عليها إثبات بس، وأي حاجة لسه بنجهزها بتبقى مكتوب عليها كده بوضوح.",
-        },
-        {
-          title: "تحديث المحتوى",
-          body: "ممكن نحدّث الصفحات والخدمات والمعلومات التشغيلية مع تطور الشغل. النسخة القانونية النهائية تعتمد قبل الإطلاق الرسمي.",
-        },
-      ]}
-    />
-  );
+  return <LegalPublicPage lead={termsPage.lead} paragraphs={termsPage.paragraphs} title={termsPage.title} />;
 }

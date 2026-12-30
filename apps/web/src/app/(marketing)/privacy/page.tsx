@@ -1,29 +1,15 @@
+import { privacyPage } from "@/content/legal-pages";
 import { LegalPublicPage } from "@/features/public-site/pages/legal-public-page";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "سياسة الخصوصية | سويد",
-  description: "معلومات مبدئية عن طريقة تعامل سويد مع بيانات نماذج التواصل.",
-};
+export const metadata = createPageMetadata({
+  title: "الخصوصية - سويد",
+  description: privacyPage.lead,
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
-    <LegalPublicPage
-      title="سياسة الخصوصية"
-      summary="بنوضح هنا بصورة مباشرة إيه البيانات اللي بتوصلنا من نماذج التواصل، وليه بنستخدمها."
-      sections={[
-        {
-          title: "البيانات اللي بتبعتها",
-          body: "نموذج التواصل ممكن يستقبل اسمك، رقم الموبايل، نوع النشاط، موقع النشاط، نوع الطلب، والنبذة اللي بتكتبها عن مشروعك.",
-        },
-        {
-          title: "استخدام البيانات",
-          body: "بنستخدم البيانات لمراجعة طلبك، التواصل معاك، وفهم الخدمة أو الباقة الأقرب لاحتياجك. البيانات لا تُستخدم كوعد بنتيجة أو موافقة تلقائية على أي مشروع.",
-        },
-        {
-          title: "التواصل والاستفسار",
-          body: "لو محتاج تسأل عن بياناتك أو تطلب تحديثها، استخدم بيانات التواصل الرسمية الموجودة في الفوتر.",
-        },
-      ]}
-    />
+    <LegalPublicPage lead={privacyPage.lead} paragraphs={privacyPage.paragraphs} title={privacyPage.title} />
   );
 }

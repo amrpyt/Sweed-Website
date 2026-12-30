@@ -1,18 +1,14 @@
 .statePage {
   display: grid;
-  width: var(--container);
-  min-height: 68dvh;
+  box-sizing: border-box;
+  inline-size: min(100%, var(--container));
+  min-block-size: 68dvh;
+  padding-inline: var(--cds-spacing-05);
   margin-inline: auto;
   align-content: center;
   justify-items: start;
-  gap: 16px;
-  padding-block: 64px;
-}
-
-.eyebrow {
-  margin: 0;
-  color: var(--tone-accent, var(--color-accent-text));
-  font-weight: 900;
+  gap: var(--cds-spacing-05);
+  padding-block: var(--cds-spacing-10);
 }
 
 .title {
@@ -72,3 +68,10 @@
   }
 }
 
+
+/* القسم 8.13: الزرارين في 404 وصفحة الخطأ. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cds-spacing-04);
+}

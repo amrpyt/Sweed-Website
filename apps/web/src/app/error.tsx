@@ -1,8 +1,11 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { BrandActionButtonContent, getBrandActionButtonClassName } from "@/components/ui/brand-action-button";
+import { getWhatsappUrl } from "@/content/company";
+import { errorPage } from "@/content/legal-pages";
 import styles from "./state-pages.module.css";
 
+/** T14-5 القسم 8.13: صفحة الخطأ. زرارين: جرب تاني، كلمنا واتساب. */
 export default function ErrorPage({
   error,
   reset,
@@ -11,17 +14,26 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   return (
-    <main id="main-content" className={styles.statePage}>
-      <p className={styles.eyebrow}>حدث خطأ</p>
-      <h1 className={styles.title}>الصفحة وقفت لحظة</h1>
-      <p className={styles.description}>
-        جرب تعيد التحميل. لو المشكلة اتكررت، ابعتلنا تفاصيل الصفحة اللي كنت عليها.
-      </p>
+    <main className={styles.statePage} id="main">
+      <h1 className={styles.title}>{errorPage.title}</h1>
       {error.digest ? <p className={styles.digest}>Ref: {error.digest}</p> : null}
-      <Button type="button" onClick={reset}>
-        حاول مرة تانية
-      </Button>
+      <div className={styles.actions}>
+        <button
+          className={getBrandActionButtonClassName({ variant: "primary" })}
+          onClick={reset}
+          type="button"
+        >
+          <BrandActionButtonContent>{errorPage.retry}</BrandActionButtonContent>
+        </button>
+        <a
+          className={getBrandActionButtonClassName({ variant: "secondary" })}
+          href={getWhatsappUrl()}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <BrandActionButtonContent>{errorPage.whatsapp}</BrandActionButtonContent>
+        </a>
+      </div>
     </main>
   );
 }
-

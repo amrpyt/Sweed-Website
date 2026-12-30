@@ -14,24 +14,29 @@ Use OpenSpec.
 
 ## Project Operations Reference
 
-Last verified: **2026-07-08**. Update this section whenever the demo domain, VPS path, runtime service, reverse-proxy route, package manager, or deployment procedure changes.
+Last verified: **2026-12-30**. Update this section whenever the deployment target,
+review branch, or validation commands change.
 
 ### Repository and Runtime
 
-- VPS checkout: `/home/amr/devspace-src/SWEED-Website`
 - Default branch: `main`; verify the active branch before committing, pulling, or pushing.
 - Git remote: `github-sweed:amrpyt/Sweed-Website.git`
-- GitHub access uses an existing VPS deploy-key configuration. Never print, copy, replace, or commit private keys, tokens, credentials, or `.env` values.
-- Package manager: Bun. The repository declares `bun@1.3.7` and uses `bun.lock`; do not replace it with npm, pnpm, or Yarn unless the project owner explicitly requests a migration.
-- On the VPS, use Bun through `/home/amr/.bun/bin` when it is not already available in `PATH`.
+- Never print, copy, replace, or commit private keys, tokens, or passwords. All
+  secrets live in environment variables; `.env.example` lists the names only.
+- Package manager: Bun, declared in `package.json`; do not replace it with npm,
+  pnpm, or yarn.
 - The deployable Next.js application is `apps/web`.
 
 ### Public Environment
 
 - The site runs on Vercel: `https://sweed-website.vercel.app`
-- T14-5 B11: the old VPS at `sweed-demo.coderaai.com` is down and is no longer
-  part of this project. The systemd unit, the Caddy route and port 3010 that
-  used to be documented here are gone with it.
+- T14-5 §13: deployment is Vercel only, from a review branch. There is no VPS,
+  no systemd unit, no reverse proxy and no port of our own any more.
+- Work happens on `redesign/t14-5`. Merging to `main`, publishing to the real
+  site, and opening the site to search engines are the owner's calls, not an
+  agent's.
+- `vercel.json` runs `bun run check` before the build, so a red suite stops the
+  deployment.
 - Until launch the site is closed to search engines (A5). `SITE_LAUNCHED` must
   stay unset or `false`; setting it to `true` is the owner's call, not an
   agent's.
@@ -76,7 +81,7 @@ For visual or interaction bugs, do not rely only on computed styles or test attr
 - Commit completed atomic changes before starting an independent task, as stated above.
 - Do not push to GitHub unless the user explicitly asks for a push.
 - Before declaring a task complete, run `git status --short --branch` and report whether the branch is ahead of `origin/main`.
-- Do not store generated screenshots, temporary review assets, service credentials, or VPS-only secrets in the repository.
+- Do not store generated screenshots, temporary review assets or service credentials in the repository.
 - When sharing the demo with the user, use the canonical URL above and mention that a hard refresh may be required after CSS or JavaScript deployments.
 
 <!-- convex-ai-start -->

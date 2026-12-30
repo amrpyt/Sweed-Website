@@ -1,33 +1,68 @@
 # SWEED Product Context
 
-SWEED is an Arabic-first agency website for marketing, advertising, creative production, offers, products, portfolio, articles, FAQs, and contact conversion.
+<!-- T14-5 §13: مكتوبة من القسم 4 والقسم 5 والقسم 2. -->
+
+**سويد للإستشارات وتأسيس البراندات** — شغالين من **2011**.
+السلوجن: **في مستوى تاني**.
+
+الموقع عربي أولا، بالعامية المصرية البسيطة، وكل صفحة بتنتهي بالفورم
+الموحد من القسم 6.
 
 ## Users
 
-- Egyptian business owners.
-- Marketing managers.
-- Founders comparing agency options.
-- Leads who prefer WhatsApp over long forms.
+- أصحاب المشاريع في مصر.
+- مديرو التسويق.
+- مؤسسون بيقارنوا بين أكتر من شركة.
+- ناس بتفضل واتساب على الفورم الطويل.
 
 ## Jobs To Be Done
 
-- Understand what SWEED does quickly.
-- Trust the agency from visual quality, copy, portfolio, and offers.
-- Pick a service or offer.
-- Contact SWEED with minimal friction.
+- يعرف سويد بتعمل إيه بسرعة.
+- يثق من الشكل والكلام والشغل اللي اتعمل.
+- يختار خدمة أو باقة.
+- يوصل لسويد بأقل مجهود.
+
+## الخدمات، القسم 4
+
+سبع مجموعات:
+
+1. الاستشارات وتطوير الأعمال
+2. البراند والهوية البصرية
+3. التسويق الشهري
+4. البرمجة والتطوير
+5. الدعاية واللوحات والمطبوعات
+6. المحتوى والفيديو
+7. الذكاء الاصطناعي والأتمتة
+
+الكتالوج كله في `apps/web/src/content/catalog.ts` وبيتقرا بـ
+`getCatalog()`. ولما `SWEED_CATALOG_ENDPOINT` يتملا، بيتقرا من نظام سويد.
+
+## الباقات، القسم 5
+
+- **تأسيس البراند**: الأساس، المتكاملة، الشاملة.
+- **التسويق الشهري**: المستوى الأول، المستوى التاني، المستوى التالت.
+- **الشركات الكبيرة**: عرض لوحده بعد جلسة مع المؤسس، في `/enterprise`.
+
+مفيش أسعار ولا خصومات ولا نسب في أي صفحة، إلا جوه
+`content/ads-without-return-article.ts`.
 
 ## Brand Voice
 
-- Direct.
-- Confident.
-- Practical.
-- Arabic-first.
-- No overhyped AI-style copy.
+- مباشر، واثق، عملي، عربي أولا.
+- من غير كلام مبالغ فيه، ومن غير وعود.
+- الكلمات الممنوعة كلها في القسم 2 من `docs/T14-5.md`، والاختبار
+  `content/approved-copy.test.ts` بيرفض أي واحدة منهم.
 
 ## Design Constraints
 
-- Use SWEED pink `#ed2062` and deep purple `#261b3e`.
-- Keep typography readable in Arabic.
-- Preserve existing route structure unless explicitly approved.
-- Prefer modular React sections under `apps/web/src`.
-- Do not expand legacy HTML except for urgent temporary fixes.
+- الألوان وحجم الخط والمسافات والأشكال والحركة كلهم في `DESIGN.md`،
+  مكتوبين من القسم 7.
+- البينك `#ed2062` للمساحات والأشكال بس. النص الوردي `#c9164f` على
+  الأبيض، و`#a81040` على الليلك والخوخي، والمساحة اللي عليها نص أبيض
+  `#e2185b`. كل واحد فيهم متقاس ومكتوب تباينه في DESIGN.md.
+- البنفسجي الغامق `#261b3e`.
+- خصائص منطقية بس (`inline-start` مش `left`)، عشان الاتجاه من اليمين.
+- الأرقام والتليفونات والإيميلات جوه `<bdi dir="ltr">`.
+- أقسام الصفحات من الأشكال L1 لـ L20، والحركة من M1 لـ M15، وكلهم في
+  `components/sections/layouts.tsx` و`components/motion/`.
+- مفيش HTML قديم خالص: كل صفحة مكوّنات React.

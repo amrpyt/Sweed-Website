@@ -17,11 +17,29 @@ SWEED is a marketing and consulting agency website for Egyptian and Arab busines
 
 ## Brand
 
-- Accent: `#ed2062`
-- Primary ink: `#261b3e`
-- Neutral text: `#6d6e70`
-- Surface: `#f7f8fb`
-- Panel: `#ffffff`
+T14-5 §7. Every pairing below was measured in a browser, not guessed, and the
+ratio is the WCAG AA contrast against the surface named.
+
+| Role | Colour | Where it may be used |
+|---|---|---|
+| Brand pink | `#ed2062` | Shapes and areas only — **never** text, and never behind white text (white on it is only 4.21) |
+| Action pink | `#e2185b` | An area that carries white text (4.65 both ways) |
+| Pink text | `#c9164f` | Text on white 5.66, near-white 5.37, panel 5.37 |
+| Pink text, tinted surfaces | `#a81040` | Text on lilac 5.20 and peach 5.73, where `#c9164f` drops to 3.94 and 4.34 |
+| Primary ink | `#261b3e` | Dark sections, dark pills; white on it is ~14 |
+| Pink on dark | `#ff6fa3` | 6.15 on `#261b3e` |
+| Muted on dark | `#b6b1c4` | 7.70 on `#261b3e` |
+| Muted text | `#6d6e70` | Only on white and near-white (4.81) |
+| Muted on tints | `#5a5b5d` | lilac 4.74, peach 5.22, cream 6.13, panel 6.14 |
+| Block lilac | `#ddd3ef` | Hero and section blocks |
+| Block peach | `#ffd9d3` | Hero and section blocks |
+| Block cream | `#fff0ec` | Hero and section blocks |
+| Surface | `#f7f8fb` | Page background |
+| Panel | `#ffffff` | Cards |
+
+A block colour passed as `blockSurface` is written to **both** `--l1-surface`
+and `--tone-surface`, because `[data-sweed-tone]` and `.l1Block` carry equal
+specificity and the tone rule loads later.
 - Typography: the existing SWEED Arabic family with Cairo fallback.
 - Visual voice: direct, structured, confident, high-contrast, and distinctly SWEED.
 
@@ -164,3 +182,51 @@ Every visual-system change must pass:
 7. Mobile review at 390×844 and 320×568
 8. Overflow, clipping, focus, console, and reduced-motion checks
 9. Visual comparison for affected sections
+
+
+## Section Layouts, L1–L20
+
+T14-5 §7. All twenty live in `apps/web/src/components/sections/layouts.tsx`
+with their styles beside them, and all twenty are rendered in `/design-system`.
+
+| Code | Layout | Code | Layout |
+|---|---|---|---|
+| L1 | Colour-block split hero | L11 | Scroll-snap carousel |
+| L2 | Compact page header | L12 | Filterable gallery |
+| L3 | Bento grid | L13 | Side drawer |
+| L4 | Equal card grid | L14 | Team cards |
+| L5 | Numbered timeline | L15 | Statement block |
+| L6 | Pricing cards | L16 | Checklist split |
+| L7 | Comparison table | L17 | Sticky bottom bar |
+| L8 | Accordion FAQ | L18 | Featured post grid |
+| L9 | Split form | L19 | One-question stepper |
+| L10 | Logo strip | L20 | Split section |
+
+## Motion, M1–M15
+
+In `apps/web/src/components/motion/`. GSAP is the only animation library;
+lenis and the older effects are gone. Every one of them is switched off by
+`prefers-reduced-motion: reduce`, and nothing is hidden until its animation
+runs — the page is complete without JavaScript.
+
+| Code | Motion | Code | Motion |
+|---|---|---|---|
+| M1 | Staggered fade up | M9 | Slide-in drawer |
+| M2 | Geometric assemble | M10 | Tint hover with arrow nudge |
+| M3 | Subtle parallax | M11 | Press scale |
+| M4 | SVG line draw | M12 | Success check draw |
+| M5 | Marker highlight sweep | M13 | Soft error shake |
+| M6 | Smooth accordion | M14 | Sliding tab pill |
+| M7 | FLIP filter | M15 | Slide-up bar |
+| M8 | Marquee, pauses on hover | | |
+
+Durations and easings are tokens, not literals:
+`--motion-instant` 100ms, `--motion-fast` 160ms, `--motion-base` 240ms,
+`--motion-layout` 420ms, `--motion-slow` 620ms, with `--ease-out-quint` and
+`--ease-out-expo`.
+
+## Section Tones
+
+`[data-sweed-tone]` sets `--tone-surface`, `--tone-text`, `--tone-muted`,
+`--tone-accent` and `--tone-line`; everything inside inherits them. The seven
+tones are `light`, `panel`, `lilac`, `peach`, `cream`, `dark`, `pink`.

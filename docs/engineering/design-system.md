@@ -36,3 +36,12 @@ This gives us accessible primitives and consistent behavior without forcing the 
 - One website typeface: Cairo first, with `SF Arabic` only as fallback.
 - No default HeroUI theme leakage on customer-facing sections.
 - No route or SEO changes as part of design-system migration.
+
+## T14-5 §7
+
+The colour table with its measured contrast ratios, the twenty section layouts
+L1–L20, the fifteen motion codes M1–M15 and the seven section tones are all in
+the root `DESIGN.md`. That file is the contract; this one holds the engineering
+notes around it.
+
+Live reference: `/design-system` renders every layout and every motion code.

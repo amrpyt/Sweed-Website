@@ -9,7 +9,7 @@
  */
 
 /* ——— M1: Staggered Fade Up ——— */
-.m1 {
+.m1[data-motion-armed="true"] {
   opacity: 0;
   transform: translateY(16px);
   transition:
@@ -18,13 +18,13 @@
   transition-delay: calc(var(--stagger-index, 0) * 60ms);
 }
 
-.m1[data-motion-visible="true"] {
+.m1[data-motion-armed="true"][data-motion-visible="true"] {
   opacity: 1;
   transform: none;
 }
 
 /* ——— M2: Geometric Assemble ——— */
-.m2 > * {
+.m2[data-motion-armed="true"] > * {
   opacity: 0;
   transform: scale(0.8) rotate(12deg);
   transition:
@@ -33,7 +33,7 @@
   transition-delay: calc(var(--stagger-index, 0) * 70ms);
 }
 
-.m2[data-motion-visible="true"] > * {
+.m2[data-motion-armed="true"][data-motion-visible="true"] > * {
   opacity: 1;
   transform: none;
 }
@@ -225,12 +225,12 @@
 
 /* ——— الموبايل: مسافة 10 وفرق 40، والـ parallax والـ marquee مقفولين ——— */
 @media (width <= 48rem) {
-  .m1 {
+  .m1[data-motion-armed="true"] {
     transform: translateY(10px);
     transition-delay: calc(var(--stagger-index, 0) * 40ms);
   }
 
-  .m2 > * {
+  .m2[data-motion-armed="true"] > * {
     transform: scale(0.8);
     transition-delay: calc(var(--stagger-index, 0) * 40ms);
   }
@@ -255,8 +255,8 @@
 
 /* ——— القاعدة 4 ——— */
 @media (prefers-reduced-motion: reduce) {
-  .m1,
-  .m2 > *,
+  .m1[data-motion-armed="true"],
+  .m2[data-motion-armed="true"] > *,
   .m4 path[data-motion-line],
   .m5 mark::before,
   .m5 [data-motion-marker]::before,

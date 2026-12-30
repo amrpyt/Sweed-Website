@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties, ElementType, ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import styles from "./motion-codes.module.css";
 import { type MotionCode, staggerDelay } from "./motion-codes";
 
@@ -54,6 +54,17 @@ export function Motion({ as, code, children, className, index = 0, immediate = f
   const ref = useRef<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(immediate);
 
+  /**
+   * T14-5 B7: المحتوى ما يختفيش أبدا لو الجافاسكربت وقف أو الـ observer
+   * ما اشتغلش. الحركة بتتسلّح من الجافاسكربت الأول، وقبل كده الكارت ظاهر.
+   * useLayoutEffect عشان التسليح يحصل قبل الرسم فالحركة تفضل ناعمة.
+   */
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    node.dataset.motionArmed = "true";
+  }, []);
+
   useEffect(() => {
     if (immediate) {
       /* زي M2: بتشتغل مع فتح الصفحة، بعد ما الكلام يظهر. */
@@ -71,6 +82,16 @@ export function Motion({ as, code, children, className, index = 0, immediate = f
       return () => window.cancelAnimationFrame(frame);
     }
 
+    /*
+     * العنصر اللي أطول من الشاشة، 15 في المية منه ممكن تبقى أطول من الشاشة
+     * نفسها، فالعتبة عمرها ما توصل والكارت يفضل مخفي. فالعتبة بتنزل بحيث
+     * نص الشاشة يكفي، وفيه هامش 15 في المية تحت عشان الكارت يبان قبل ما
+     * يوصل بالظبط، زي ما بيحصل في الاستخدام العادي.
+     */
+    const height = node.getBoundingClientRect().height;
+    const threshold =
+      height > 0 ? Math.min(visibilityThreshold, (window.innerHeight * 0.5) / height) : visibilityThreshold;
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -79,7 +100,7 @@ export function Motion({ as, code, children, className, index = 0, immediate = f
           observer.disconnect();
         }
       },
-      { threshold: visibilityThreshold },
+      { rootMargin: "0px 0px 15% 0px", threshold },
     );
 
     observer.observe(node);

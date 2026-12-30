@@ -38,7 +38,7 @@ export function HomeServicesScrollSection() {
                       fill
                       loading="lazy"
                       sizes="(max-width: 720px) 92vw, (max-width: 1100px) 34vw, 220px"
-                      src={service.image ?? "/images/hero/sweed-building.png"}
+                      src={service.image ?? "/images/hero/sweed-building.webp"}
                     />
                   </span>
 

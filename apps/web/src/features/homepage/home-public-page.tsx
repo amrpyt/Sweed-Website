@@ -278,7 +278,7 @@ export function HomePublicPage() {
                   <div className={styles.heroMediaArtwork}>
                       <div className={styles.buildingBeamFrame}>
                         <Image
-                          src="/images/hero/sweed-building.png"
+                          src="/images/hero/sweed-building.webp"
                           alt="واجهة مبنى SWEED"
                           width={800}
                           height={450}

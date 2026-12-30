@@ -18,7 +18,7 @@ export const metadata: Metadata = {
       "نفهم وضع مشروعك، نحدد الأولويات بالبيانات، وننفذ معاك بخطة ومؤشرات واضحة.",
     images: [
       {
-        url: "https://sweed.com/images/hero/sweed-building.png",
+        url: "https://sweed.com/images/hero/sweed-building.webp",
         width: 1200,
         height: 675,
         alt: "SWEED للاستشارات الإدارية والتسويقية والتنفيذ المتكامل",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "سويد | استشارات إدارية وتسويقية وتنفيذ متكامل",
     description: "نفهم وضع مشروعك، نحدد الأولويات بالبيانات، وننفذ معاك بخطة ومؤشرات واضحة.",
-    images: ["https://sweed.com/images/hero/sweed-building.png"],
+    images: ["https://sweed.com/images/hero/sweed-building.webp"],
   },
 };
 

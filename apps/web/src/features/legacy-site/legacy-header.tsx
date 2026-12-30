@@ -132,7 +132,7 @@ export function LegacyHeader({ page }: { page: LegacyPageKey }) {
         data-testid="sweed-standard-header"
       >
       <nav aria-label="القائمة الرئيسية" className={styles.nav}>
-        <Link className={styles.logo} href="/" aria-label="SWEED الرئيسية" onClick={closeMenuBeforeNavigation}>
+        <Link prefetch={false} className={styles.logo} href="/" aria-label="SWEED الرئيسية" onClick={closeMenuBeforeNavigation}>
           <Image alt="SWEED" height={80} priority src="/sweed-logo-official.svg" width={300} />
         </Link>
 
@@ -170,7 +170,7 @@ export function LegacyHeader({ page }: { page: LegacyPageKey }) {
 
               return (
                 <li key={item.href}>
-                  <Link
+                  <Link prefetch={false}
                     aria-current={isActive ? "page" : undefined}
                     className={isActive ? styles.activeLink : undefined}
                     href={item.href}
@@ -221,7 +221,7 @@ export function LegacyHeader({ page }: { page: LegacyPageKey }) {
           {/* القسم 15 بند 32: ده زرار لمس على الموبايل، مش بند في القايمة،
               فبياخد المقاس العادي (48) مش مقاس القايمة (40). */}
           <div className={styles.mobileCta}>
-            <Link
+            <Link prefetch={false}
               className={getBrandActionButtonClassName({})}
               href={diagnosisHref}
               aria-label="احجز جلسة التشخيص"
@@ -232,7 +232,7 @@ export function LegacyHeader({ page }: { page: LegacyPageKey }) {
           </div>
         </div>
 
-        <Link
+        <Link prefetch={false}
           className={getBrandActionButtonClassName({ className: styles.desktopCta, size: "nav" })}
           href={diagnosisHref}
           aria-label="احجز جلسة التشخيص"

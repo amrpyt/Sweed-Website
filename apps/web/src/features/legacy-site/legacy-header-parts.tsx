@@ -37,7 +37,7 @@ export const MobileMenuButton = forwardRef<HTMLButtonElement, MobileMenuButtonPr
 
 export function HeaderLogo() {
   return (
-    <Link className="logo-container sweed-common-logo" href="/" aria-label="SWEED الرئيسية">
+    <Link prefetch={false} className="logo-container sweed-common-logo" href="/" aria-label="SWEED الرئيسية">
       <Image alt="SWEED" className="sweed-official-logo" height={80} src="/sweed-logo-official.svg" width={300} />
       <div className="logo-text">
         <div className="logo-main">SWEED</div>
@@ -62,7 +62,7 @@ export function PrimaryNavigation({
     <ul className={`nav-menu ${isOpen ? "active" : ""}`} id={primaryNavigationId}>
       {navItems.map((item) => (
         <li key={item.href}>
-          <Link className={item.active && isActivePage(page, item.active) ? "active" : undefined} href={item.href} onClick={onNavigate}>
+          <Link prefetch={false} className={item.active && isActivePage(page, item.active) ? "active" : undefined} href={item.href} onClick={onNavigate}>
             {item.label}
           </Link>
         </li>
@@ -74,7 +74,7 @@ export function PrimaryNavigation({
 export function HeaderCta() {
   return (
     <div className="nav-buttons">
-      <Link
+      <Link prefetch={false}
         className={getBrandActionButtonClassName({ size: "nav" })}
         href="/diagnosis"
         aria-label="احجز جلسة التشخيص"

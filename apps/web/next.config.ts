@@ -74,6 +74,10 @@ const nextConfig: NextConfig = {
     root: workspaceRoot,
   },
   images: {
+    // T14-5 B14: الصور تتبعت avif أو webp، والمقاسات دي بتغطي من 390 لحد 1440.
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [390, 640, 768, 1024, 1280, 1440, 1920],
+    imageSizes: [64, 96, 128, 200, 256, 360, 480],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   poweredByHeader: false,

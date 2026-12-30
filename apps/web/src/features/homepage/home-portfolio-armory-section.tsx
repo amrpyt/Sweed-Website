@@ -7,10 +7,10 @@ import { homepageContent } from "@/content/homepage";
 import styles from "./home-portfolio-armory-section.module.css";
 
 const projectImages = [
-  "/images/hero/two-men-consultation.jpg",
-  "/images/hero/entrepreneur-laptop-office.jpg",
-  "/images/hero/businessman-laptop-standing.jpg",
-  "/images/hero/sweed-building.png",
+  "/images/hero/two-men-consultation.webp",
+  "/images/hero/entrepreneur-laptop-office.webp",
+  "/images/hero/businessman-laptop-standing.webp",
+  "/images/hero/sweed-building.webp",
 ];
 
 function SignalText({ as: Tag, children }: { as: "h2" | "h3"; children: string }) {

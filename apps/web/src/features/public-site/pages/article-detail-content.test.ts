@@ -24,7 +24,7 @@ describe("article detail model", () => {
     expect(schema?.["@type"]).toBe("Article");
     expect(schema?.url).toBe("https://sweed.com/articles/project-needs-direction");
     expect(schema?.datePublished).toBe("2026-07-20");
-    expect(schema?.image).toContain("/images/hero/two-men-consultation.jpg");
+    expect(schema?.image).toContain("/images/hero/two-men-consultation.webp");
     expect(createArticleJsonLd({ ...article, seo: { ...article.seo, image: undefined } })).toBeNull();
   });
 

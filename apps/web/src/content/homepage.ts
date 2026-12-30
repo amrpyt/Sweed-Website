@@ -51,17 +51,17 @@ export const homepageContent = {
          سويد الحقيقي في قايمة القسم 12، ولحد ما يوصل القسم بيعرض MediaBlock. */
       {
         kind: "image",
-        src: "/images/hero/entrepreneur-laptop-office.jpg",
+        src: "/images/hero/entrepreneur-laptop-office.webp",
         alt: "فريق يعمل على مشروع تسويقي",
       },
       {
         kind: "image",
-        src: "/images/hero/two-men-consultation.jpg",
+        src: "/images/hero/two-men-consultation.webp",
         alt: "جلسة استشارة بين فريق SWEED وعميل",
       },
       {
         kind: "image",
-        src: "/images/hero/businessman-laptop-standing.jpg",
+        src: "/images/hero/businessman-laptop-standing.webp",
         alt: "متابعة تنفيذ مشروع رقمي",
       },
     ],
@@ -149,7 +149,7 @@ export const homepageContent = {
     start: "نحدد لك الاتجاه",
     end: "ونلتزم معك بالوصول",
     caption: "معًا ستصل",
-    image: "/images/homepage/compass-problems.png",
+    image: "/images/homepage/compass-problems.webp",
   },
   stats: [] as HomeMetric[],
   why: [
@@ -300,7 +300,7 @@ export const homepageContent = {
       summary: "بنثبت اتجاه مشروعك ونبني قرار واضح بخطة قابلة للتنفيذ. بنعالج السبب الحقيقي مش العرض الظاهر.",
       icon: "fa-compass-drafting",
       href: "/services/consulting",
-      image: "/images/hero/two-men-consultation.jpg",
+      image: "/images/hero/two-men-consultation.webp",
     },
     {
       title: "بناء البراند والهوية البصرية",
@@ -313,28 +313,28 @@ export const homepageContent = {
       summary: "بننفذ على أساس هدف ومؤشرات، مش محتوى كتير من غير نتيجة. بنقيس العائد ونحسّن خطوة بخطوة.",
       icon: "fa-bullhorn",
       href: "/services/digital-marketing",
-      image: "/images/hero/entrepreneur-laptop-office.jpg",
+      image: "/images/hero/entrepreneur-laptop-office.webp",
     },
     {
       title: "المواقع والأنظمة والحلول الرقمية",
       summary: "مواقع ومتاجر وأنظمة بتخدم التشغيل وبتزود الكفاءة، مرتبطة باحتياج حقيقي وتجربة مستخدم واضحة.",
       icon: "fa-code",
       href: "/services/software-development",
-      image: "/images/hero/businessman-laptop-standing.jpg",
+      image: "/images/hero/businessman-laptop-standing.webp",
     },
     {
       title: "الدعاية والإعلان",
       summary: "حملات ومطبوعات ولافتات بهدف محدد ورسالة واضحة، عشان السوق يشوفك بالشكل اللي يليق بشغلك.",
       icon: "fa-rectangle-ad",
       href: "/services/advertising",
-      image: "/images/hero/sweed-building.png",
+      image: "/images/hero/sweed-building.webp",
     },
     {
       title: "إنتاج المحتوى والميديا",
       summary: "صور وفيديوهات ومحتوى بيحكي قصة براندك صح — إنتاج مدروس بيخدم الحملة، مش لقطات حلوة وخلاص.",
       icon: "fa-video",
       href: "/services/media",
-      image: "/images/hero/businessman-laptop-standing.jpg",
+      image: "/images/hero/businessman-laptop-standing.webp",
     },
   ] satisfies HomeCard[],
   process: [

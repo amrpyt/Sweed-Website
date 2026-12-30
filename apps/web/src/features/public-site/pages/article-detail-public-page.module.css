@@ -743,7 +743,7 @@
   border-color: transparent;
   background:
     linear-gradient(145deg, rgb(43 29 77 / 96%), rgb(43 29 77 / 88%)),
-    url("/images/hero/sweed-building.png") center / cover;
+    url("/images/hero/sweed-building.webp") center / cover;
 }
 
 .serviceBlock > p { color: color-mix(in srgb, var(--color-accent) 76%, white); }
@@ -862,7 +862,7 @@
   color: white;
   background:
     linear-gradient(112deg, rgb(43 29 77 / 98%) 15%, rgb(43 29 77 / 92%) 59%, rgb(226 32 99 / 55%)),
-    url("/images/hero/businessman-laptop-standing.jpg") center / cover;
+    url("/images/hero/businessman-laptop-standing.webp") center / cover;
 }
 
 .finalCta::after {

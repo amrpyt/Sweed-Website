@@ -68,7 +68,7 @@ const servicesPageRefinementCss = `
     width: min(48vw, 48rem);
     background:
       linear-gradient(90deg, #261b3e 0%, rgba(38, 27, 62, .26) 62%, rgba(38, 27, 62, .48) 100%),
-      url("/images/hero/two-men-consultation.jpg") center / cover no-repeat;
+      url("/images/hero/two-men-consultation.webp") center / cover no-repeat;
     clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
     opacity: .94;
     animation: sweedServicesPhotoFloat 12s ease-in-out infinite alternate;
@@ -760,7 +760,7 @@ const servicesPageRefinementCss = `
     border-radius: 1rem;
     background:
       linear-gradient(100deg, rgba(38, 27, 62, .72), rgba(38, 27, 62, .15)),
-      url("/images/hero/entrepreneur-laptop-office.jpg") center / cover no-repeat;
+      url("/images/hero/entrepreneur-laptop-office.webp") center / cover no-repeat;
     box-shadow: 0 16px 32px rgba(38, 27, 62, .14);
   }
 
@@ -844,11 +844,11 @@ const servicesPageRefinementCss = `
   }
 
   .sweed-services-refine .sweed-services-business-slide-one {
-    background-image: linear-gradient(120deg, rgba(38, 27, 62, .74), rgba(38, 27, 62, .14)), url("/images/hero/two-men-consultation.jpg");
+    background-image: linear-gradient(120deg, rgba(38, 27, 62, .74), rgba(38, 27, 62, .14)), url("/images/hero/two-men-consultation.webp");
   }
 
   .sweed-services-refine .sweed-services-business-slide-two {
-    background-image: linear-gradient(120deg, rgba(38, 27, 62, .68), rgba(38, 27, 62, .12)), url("/images/hero/entrepreneur-laptop-office.jpg");
+    background-image: linear-gradient(120deg, rgba(38, 27, 62, .68), rgba(38, 27, 62, .12)), url("/images/hero/entrepreneur-laptop-office.webp");
     animation-delay: 5s;
   }
 
@@ -997,17 +997,17 @@ const servicesPageRefinementCss = `
 
   .sweed-services-refine .sweed-services-digital-photo-one,
   .sweed-services-refine .sweed-services-digital-photo-four {
-    background-image: linear-gradient(rgba(38,27,62,.15), rgba(38,27,62,.15)), url("/images/hero/two-men-consultation.jpg");
+    background-image: linear-gradient(rgba(38,27,62,.15), rgba(38,27,62,.15)), url("/images/hero/two-men-consultation.webp");
   }
 
   .sweed-services-refine .sweed-services-digital-photo-two,
   .sweed-services-refine .sweed-services-digital-photo-five {
-    background-image: linear-gradient(rgba(38,27,62,.12), rgba(38,27,62,.12)), url("/images/hero/entrepreneur-laptop-office.jpg");
+    background-image: linear-gradient(rgba(38,27,62,.12), rgba(38,27,62,.12)), url("/images/hero/entrepreneur-laptop-office.webp");
   }
 
   .sweed-services-refine .sweed-services-digital-photo-three,
   .sweed-services-refine .sweed-services-digital-photo-six {
-    background-image: linear-gradient(rgba(38,27,62,.18), rgba(38,27,62,.18)), url("/images/hero/businessman-laptop-standing.jpg");
+    background-image: linear-gradient(rgba(38,27,62,.18), rgba(38,27,62,.18)), url("/images/hero/businessman-laptop-standing.webp");
   }
 
   .sweed-services-refine .sweed-services-advertising-icon {

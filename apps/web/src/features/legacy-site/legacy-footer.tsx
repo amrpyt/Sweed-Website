@@ -21,7 +21,7 @@ export function LegacyFooter() {
       <div className={styles.inner}>
         <div className={styles.topGrid}>
           <div className={styles.brandBlock}>
-            <Link className={styles.brandName} href="/">
+            <Link prefetch={false} className={styles.brandName} href="/">
               SWEED
             </Link>
             <p>{homepageContent.footer.description}</p>
@@ -39,7 +39,7 @@ export function LegacyFooter() {
             <nav className={styles.linkGroup} aria-label="روابط سريعة">
               <p className={styles.groupTitle}>استكشف</p>
               {footerQuickLinks.map((item) => (
-                <Link href={item.href} key={item.href}>
+                <Link prefetch={false} href={item.href} key={item.href}>
                   {item.label}
                 </Link>
               ))}
@@ -48,7 +48,7 @@ export function LegacyFooter() {
             <nav className={styles.linkGroup} aria-label="خدمات SWEED">
               <p className={styles.groupTitle}>خدماتنا</p>
               {serviceLinks.map((item) => (
-                <Link href={item.href} key={item.href}>
+                <Link prefetch={false} href={item.href} key={item.href}>
                   {item.label}
                 </Link>
               ))}
@@ -56,7 +56,7 @@ export function LegacyFooter() {
 
             <address className={styles.contactGroup}>
               <p className={styles.groupTitle}>تواصل معانا</p>
-              <Link href="/contact">صفحة التواصل</Link>
+              <Link prefetch={false} href="/contact">صفحة التواصل</Link>
               <a href={`tel:${contact.phone.replace(/\s/g, "")}`} dir="ltr">
                 {contact.phone}
               </a>
@@ -69,8 +69,8 @@ export function LegacyFooter() {
         <div className={styles.legalRow}>
           <p>{homepageContent.footer.rights}</p>
           <nav aria-label="روابط قانونية">
-            <Link href="/privacy">سياسة الخصوصية</Link>
-            <Link href="/terms">شروط الاستخدام</Link>
+            <Link prefetch={false} href="/privacy">سياسة الخصوصية</Link>
+            <Link prefetch={false} href="/terms">شروط الاستخدام</Link>
           </nav>
         </div>
 

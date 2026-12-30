@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as cms from "../cms.js";
 import type * as offerFunnelSettings from "../offerFunnelSettings.js";
 
 import type {
@@ -17,6 +18,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  cms: typeof cms;
   offerFunnelSettings: typeof offerFunnelSettings;
 }>;
 

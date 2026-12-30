@@ -22,6 +22,7 @@ import {
 import { homeProcess } from "@/content/home-page";
 import { getPlaceholder, placeholderCounts } from "@/content/placeholders";
 import { team } from "@/content/team";
+import { ReviewList } from "@/components/ui/review-list";
 import { LeadForm } from "@/features/lead-form/lead-form";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -128,17 +129,7 @@ export function AboutPublicPage() {
           </ul>
         </section>
         <L11ScrollSnapCarousel hideTitle title={aboutClients.title} tone="light">
-          {Array.from({ length: placeholderCounts.testimonials }, (_unused, index) => (
-            <div className={styles.testimonialCard} key={`testimonial-${index}`}>
-              {/* القسم 10 بند 3: الرأي كلام مؤقت لحد موافقة صاحبه */}
-              <blockquote data-placeholder="testimonial-quote">{getPlaceholder("testimonial-quote")}</blockquote>
-              <footer>
-                <span data-placeholder="testimonial-name">{getPlaceholder("testimonial-name")}</span>
-                {". "}
-                <span data-placeholder="testimonial-activity">{getPlaceholder("testimonial-activity")}</span>
-              </footer>
-            </div>
-          ))}
+          <ReviewList className={styles.testimonialCard} />
         </L11ScrollSnapCarousel>
 
         {/* ——— 7 الفورم، L9، M12 و M13 ——— */}

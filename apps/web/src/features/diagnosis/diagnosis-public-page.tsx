@@ -6,7 +6,9 @@ import { Motion } from "@/components/motion";
 import { getSessionOfferText } from "@/content/company";
 import { diagnosisFaq, diagnosisForm, diagnosisHero, diagnosisOutcome, diagnosisProcess } from "@/content/diagnosis-page";
 import { getFaqByGroup } from "@/content/faq";
+import { SlotPicker } from "@/features/booking";
 import { LeadForm } from "@/features/lead-form/lead-form";
+import { isBookingLive } from "@/lib/booking-flag";
 import styles from "./diagnosis-public-page.module.css";
 
 /** T14-5 القسم 8.10: جلسة التشخيص، صفحة جديدة بـ 4 أقسام. */
@@ -15,6 +17,7 @@ const sessionFaq = getFaqByGroup("session");
 
 export function DiagnosisPublicPage() {
   const offer = getSessionOfferText();
+  const bookingLive = isBookingLive();
 
   return (
     <>
@@ -30,12 +33,16 @@ export function DiagnosisPublicPage() {
                   label: diagnosisForm.placeLabel,
                   options: [...diagnosisForm.placeOptions],
                 },
-                {
-                  key: "slot",
-                  label: diagnosisForm.timeLabel,
-                  hint: diagnosisForm.timeHint,
-                },
+                /* N4: الباب مقفول، فخانة نص بس. أول ما
+                   NEXT_PUBLIC_BOOKING_LIVE يبقى true، SlotPicker بياخد
+                   مكانها بمواعيد فاضية حقيقية. */
+                ...(bookingLive
+                  ? []
+                  : [{ key: "slot", label: diagnosisForm.timeLabel, hint: diagnosisForm.timeHint }]),
               ]}
+              extraAfterFields={
+                bookingLive ? <SlotPicker hint={diagnosisForm.timeHint} label={diagnosisForm.timeLabel} /> : null
+              }
               note={diagnosisForm.note}
               page="diagnosis"
               source="diagnosis-main"

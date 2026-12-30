@@ -25,7 +25,14 @@ export const defaultNavItems: NavItem[] = [
 
 export const homeNavItems: NavItem[] = defaultNavItems;
 
-export const footerQuickLinks: NavItem[] = defaultNavItems.filter((item) => item.active !== "contact");
+/**
+ * N9: لينك الشركات الكبيرة في الفوتر. مش في القايمة الرئيسية عشان
+ * القسم 8.6 بيوديه من صفحة الباقات، والفوتر مكانه التاني.
+ */
+export const footerQuickLinks: NavItem[] = [
+  ...defaultNavItems.filter((item) => item.active !== "contact"),
+  { href: "/enterprise", label: "للمطورين والمصانع والسلاسل" },
+];
 
 export function isActivePage(page: SitePageKey, active: SitePageKey) {
   if (page === "service-detail") return active === "services";

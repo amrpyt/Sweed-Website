@@ -2,6 +2,7 @@ import { siteConfig } from "@/content/site";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/json-ld";
 import { AnalyticsListeners, ConsentBar } from "@/features/analytics";
+import { FloatingWhatsapp } from "@/features/whatsapp";
 import { SkipLink } from "@/components/layout/skip-link";
 import { professionalServiceSchema } from "@/lib/structured-data";
 import "./globals.css";
@@ -48,6 +49,7 @@ export default function RootLayout({
         <SkipLink />
         <AnalyticsListeners />
         <ConsentBar />
+        <FloatingWhatsapp />
         {children}
       </body>
     </html>

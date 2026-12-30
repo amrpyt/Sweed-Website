@@ -17,8 +17,9 @@ describe("public navigation route policy", () => {
     expect(homeNavItems.some((item) => item.href.includes("#"))).toBe(false);
   });
 
-  test("uses standalone page routes in the shared footer", () => {
-    expect(footerQuickLinks.map((item) => item.href)).toEqual(pageRoutes.slice(0, -1));
+  test("uses standalone page routes in the shared footer, and links the enterprise page", () => {
+    /* N9: لينك الشركات الكبيرة في الفوتر، مش في القايمة الرئيسية. */
+    expect(footerQuickLinks.map((item) => item.href)).toEqual([...pageRoutes.slice(0, -1), "/enterprise"]);
     expect(footerQuickLinks.some((item) => item.href.includes("#"))).toBe(false);
   });
 });

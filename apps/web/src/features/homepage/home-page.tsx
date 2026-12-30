@@ -15,6 +15,7 @@ import {
   L8AccordionFaq,
   L9SplitForm,
 } from "@/components/sections";
+import { ReviewList } from "@/components/ui/review-list";
 import { Accordion } from "@/components/ui/accordion";
 import { BrandActionButtonContent, getBrandActionButtonClassName } from "@/components/ui/brand-action-button";
 import { Icon } from "@/components/ui/icon";
@@ -212,17 +213,7 @@ export function HomePage() {
         />
 
         <L11ScrollSnapCarousel title="ناس اشتغلنا معاهم" tone="panel">
-          {Array.from({ length: placeholderCounts.testimonials }, (_unused, index) => (
-            <div className={styles.testimonialCard} key={`testimonial-${index}`}>
-              {/* القسم 10 بند 3: الرأي كلام مؤقت لحد موافقة صاحبه */}
-              <blockquote data-placeholder="testimonial-quote">{getPlaceholder("testimonial-quote")}</blockquote>
-              <footer>
-                <span data-placeholder="testimonial-name">{getPlaceholder("testimonial-name")}</span>
-                {". "}
-                <span data-placeholder="testimonial-activity">{getPlaceholder("testimonial-activity")}</span>
-              </footer>
-            </div>
-          ))}
+          <ReviewList className={styles.testimonialCard} />
         </L11ScrollSnapCarousel>
 
         {/* ——— 7 الأسئلة والمقالات، L8 ثم L18، M6 و M1 ——— */}

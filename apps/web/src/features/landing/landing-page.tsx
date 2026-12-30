@@ -17,6 +17,7 @@ import { BrandActionButtonContent, getBrandActionButtonClassName } from "@/compo
 import { company, getSessionOfferText } from "@/content/company";
 import { landingFaq, type LandingPage } from "@/content/landing";
 import { getPlaceholder } from "@/content/placeholders";
+import { reviews } from "@/content/reviews";
 import { LeadForm } from "@/features/lead-form/lead-form";
 import styles from "./landing-page.module.css";
 
@@ -27,6 +28,7 @@ import styles from "./landing-page.module.css";
  */
 export function LandingPage({ page }: { page: LandingPage }) {
   const offer = getSessionOfferText();
+  const firstReview = reviews[0];
 
   return (
     <>
@@ -89,13 +91,24 @@ export function LandingPage({ page }: { page: LandingPage }) {
         {/* ——— 5 ليه سويد، L15، من غير حركة ——— */}
         <L15StatementBlock id="why" statement={page.why} tone="light" />
         <section className={styles.voice} data-sweed-tone="light">
-          <figure data-placeholder="testimonial-quote">
-            <blockquote>{getPlaceholder("testimonial-quote")}</blockquote>
-            <figcaption>
-              <span data-placeholder="testimonial-name">{getPlaceholder("testimonial-name")}</span>
-              <span data-placeholder="testimonial-activity">{getPlaceholder("testimonial-activity")}</span>
-            </figcaption>
-          </figure>
+          {/* N8: أول رأي من content/reviews.ts، ولو فاضي فالمؤقت. */}
+          {firstReview ? (
+            <figure>
+              <blockquote>{firstReview.text}</blockquote>
+              <figcaption>
+                <span>{firstReview.name}</span>
+                <span>{firstReview.activity}</span>
+              </figcaption>
+            </figure>
+          ) : (
+            <figure data-placeholder="testimonial-quote">
+              <blockquote>{getPlaceholder("testimonial-quote")}</blockquote>
+              <figcaption>
+                <span data-placeholder="testimonial-name">{getPlaceholder("testimonial-name")}</span>
+                <span data-placeholder="testimonial-activity">{getPlaceholder("testimonial-activity")}</span>
+              </figcaption>
+            </figure>
+          )}
         </section>
 
         {/* ——— 6 أسئلة، L8، M6 ——— */}

@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { getServiceOptions } from "@/content/catalog";
 import { getWhatsappUrl } from "@/content/company";
 import { captureLeadOrigin } from "./lead-context";
+import type { ReactNode } from "react";
 import { track } from "@/lib/analytics";
 import { LeadSuccess } from "./lead-success";
 import {
@@ -45,6 +46,8 @@ export type LeadFormProps = {
   readonly submitLabel?: string;
   readonly note?: string;
   readonly extraFields?: readonly LeadFormExtraField[];
+  /** خانة جاهزة بتتحط بعد الخانات الزيادة، زي اختيار ميعاد N4. */
+  readonly extraAfterFields?: ReactNode;
   /** بيانات سياق زيادة بتتبعت مع الطلب، زي اختيار الزائر في الصفحة الرئيسية. */
   readonly presetExtras?: Readonly<Record<string, string>>;
 };
@@ -66,6 +69,7 @@ export function LeadForm({
   submitLabel = leadFormDefaults.submitLabel,
   note,
   extraFields = [],
+  extraAfterFields,
   presetExtras,
 }: LeadFormProps) {
   const formId = useId();
@@ -344,6 +348,8 @@ export function LeadForm({
             {field.hint ? <span className={styles.hint}>{field.hint}</span> : null}
           </label>
         ))}
+
+        {extraAfterFields}
 
         <label className={styles.field} htmlFor={`${formId}-note`}>
           <span className={styles.label}>إيه اللي تاعبك أو محتاجه؟</span>

@@ -1,30 +1,20 @@
 import { describe, expect, test } from "bun:test";
 import { defaultNavItems, footerQuickLinks, homeNavItems } from "./legacy-header.config";
 
-const pageRoutes = ["/", "/about", "/services", "/portfolio", "/offers", "/articles", "/contact"];
+/** T14-5 §7 الهيدر بند 4: الترتيب والروابط بالحرف. */
+const pageRoutes = ["/", "/services", "/offers", "/portfolio", "/about", "/articles", "/contact"];
+const pageLabels = ["الرئيسية", "الخدمات", "الباقات", "أعمالنا", "من نحن", "المقالات", "تواصل معنا"];
 
 describe("public navigation route policy", () => {
   test("uses standalone routes on internal pages", () => {
     expect(defaultNavItems.map((item) => item.href)).toEqual(pageRoutes);
+    expect(defaultNavItems.map((item) => item.label)).toEqual(pageLabels);
   });
 
-  test("opens the full About page from the homepage navigation", () => {
-    const aboutItem = homeNavItems.find((item) => item.label === "من نحن");
-
-    expect(aboutItem?.href).toBe("/about");
-    expect(homeNavItems.some((item) => item.href === "/#about")).toBe(false);
-  });
-
-  test("keeps intentional homepage section links for the remaining homepage items", () => {
-    expect(homeNavItems.map((item) => item.href)).toEqual([
-      "/#home",
-      "/about",
-      "/#services",
-      "/#portfolio",
-      "/#offers",
-      "/#blog",
-      "/contact",
-    ]);
+  test("the homepage navigation is the same navigation", () => {
+    // B8: كل اللينكات كانت /#home ومشتقاتها، فكانت بترمي الزائر على الرئيسية.
+    expect(homeNavItems.map((item) => item.href)).toEqual(pageRoutes);
+    expect(homeNavItems.some((item) => item.href.includes("#"))).toBe(false);
   });
 
   test("uses standalone page routes in the shared footer", () => {

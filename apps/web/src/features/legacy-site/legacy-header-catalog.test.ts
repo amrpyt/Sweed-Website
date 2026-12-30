@@ -42,8 +42,9 @@ describe("header diagnosis CTA", () => {
     expect(headerCss).not.toContain("background: #e02269;");
   });
 
+  // T14-5 §7 الهيدر بند 4: البند اسمه "تواصل معنا" مش "اتصل بنا".
   test("keeps the approved contact item in desktop and mobile navigation lists", () => {
-    expect(defaultNavItems.some((item) => item.label === "اتصل بنا")).toBe(true);
-    expect(homeNavItems.some((item) => item.label === "اتصل بنا")).toBe(true);
+    expect(defaultNavItems.some((item) => item.label === "تواصل معنا")).toBe(true);
+    expect(homeNavItems.some((item) => item.label === "تواصل معنا")).toBe(true);
   });
 });

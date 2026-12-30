@@ -8,25 +8,22 @@ export type NavItem = {
 
 export const primaryNavigationId = "sweed-primary-navigation";
 
+/**
+ * T14-5 B8 و §7 الهيدر بند 4: كل بند بيفتح صفحته.
+ * قبل كده كل اللينكات كانت /#home ومشتقاتها، فكانت بترمي الزائر على
+ * الرئيسية مهما دوس على إيه.
+ */
 export const defaultNavItems: NavItem[] = [
-  { href: "/#home", label: "الرئيسية", active: "home" },
-  { href: "/#about", label: "من نحن", active: "about" },
-  { href: "/#services", label: "خدماتنا", active: "services" },
-  { href: "/#portfolio", label: "أعمالنا", active: "portfolio" },
-  { href: "/#offers", label: "العروض", active: "offers" },
-  { href: "/#blog", label: "المقالات", active: "articles" },
-  { href: "/#contact", label: "اتصل بنا", active: "contact" },
+  { href: "/", label: "الرئيسية", active: "home" },
+  { href: "/services", label: "الخدمات", active: "services" },
+  { href: "/offers", label: "الباقات", active: "offers" },
+  { href: "/portfolio", label: "أعمالنا", active: "portfolio" },
+  { href: "/about", label: "من نحن", active: "about" },
+  { href: "/articles", label: "المقالات", active: "articles" },
+  { href: "/contact", label: "تواصل معنا", active: "contact" },
 ];
 
-export const homeNavItems: NavItem[] = [
-  { href: "/#home", label: "الرئيسية", active: "home" },
-  { href: "/#about", label: "من نحن" },
-  { href: "/#services", label: "خدماتنا" },
-  { href: "/#portfolio", label: "أعمالنا" },
-  { href: "/#offers", label: "العروض" },
-  { href: "/#blog", label: "المقالات" },
-  { href: "/#contact", label: "اتصل بنا" },
-];
+export const homeNavItems: NavItem[] = defaultNavItems;
 
 export const footerQuickLinks: NavItem[] = defaultNavItems.filter((item) => item.active !== "contact");
 

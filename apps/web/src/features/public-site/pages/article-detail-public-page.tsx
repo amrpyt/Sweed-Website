@@ -172,7 +172,8 @@ export function ArticleDetailPublicPage({ article, allArticles }: { article: Art
               <span aria-hidden="true">/</span>
               <Link href="/articles">المقالات</Link>
               <span aria-hidden="true">/</span>
-              <span aria-current="page">{article.category}</span>
+              {/* آخر بند في المسار هو المقال المفتوح نفسه، مش تصنيفه. */}
+              <span aria-current="page">{article.title}</span>
             </nav>
 
             <div className={styles.heroCopy}>

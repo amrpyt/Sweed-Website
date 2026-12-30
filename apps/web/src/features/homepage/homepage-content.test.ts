@@ -4,9 +4,11 @@ import { homepageContent } from "@/content/homepage";
 describe("homepage content", () => {
   test("keeps the approved homepage narrative populated", () => {
     expect(homepageContent.hero.title).toBe("نصنع العلامات التي تقود المستقبل");
-    expect(homepageContent.hero.actions.some((action) => action.label === "شاهد أعمالنا")).toBe(true);
+    // T14-5 §7: الكلام المسموح على الزراير.
+    expect(homepageContent.hero.actions.map((action) => action.label)).toEqual(["احجز جلسة التشخيص", "شوف الشغل"]);
     expect(homepageContent.problems).toHaveLength(6);
-    expect(homepageContent.about.points).toHaveLength(3);
+    // أربع نقط، مش تلاتة. الاختبار كان متأخر عن المحتوى.
+    expect(homepageContent.about.points).toHaveLength(4);
     expect(homepageContent.why).toHaveLength(6);
     expect(homepageContent.why.map((item) => item.title)).toContain("شراكة مش خدمة");
     expect(homepageContent.why.map((item) => item.title)).toContain("التزام بالمواعيد");

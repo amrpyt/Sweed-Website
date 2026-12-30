@@ -143,7 +143,7 @@ export const homepageContent = {
     ] satisfies HomeCard[],
     vision: "رؤيتنا: نكون البوصلة اللي كل صاحب مشروع في مصر والوطن العربي يثق فيها عشان يوصل لوجهته.",
     mission: "رسالتنا: نحدد لأصحاب المشاريع الاتجاه الصح، ونمشي معاهم في التنفيذ لحد ما يوصلوا لأهدافهم.",
-    action: { label: "اعرف أكتر عن سويد", href: "/about" },
+    action: { label: "التفاصيل", href: "/about" },
   },
   slogan: {
     start: "نحدد لك الاتجاه",

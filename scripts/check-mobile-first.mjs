@@ -4,7 +4,7 @@ import path from "node:path";
 const ROOT = path.resolve("apps/web/src");
 /* T14-5 القسم 8.1: الأقسام القديمة اتشالت، فالعدد نزل من 40 لـ 21.
    السقف بينزل معاه عشان ما يرجعش تاني. */
-const LEGACY_MAX_WIDTH_BUDGET = 21;
+const LEGACY_MAX_WIDTH_BUDGET = 20;
 const EXCLUDED_PATH_FRAGMENTS = [
   `${path.sep}admin${path.sep}`,
   `${path.sep}offer-funnel${path.sep}admin-settings-form.module.css`,

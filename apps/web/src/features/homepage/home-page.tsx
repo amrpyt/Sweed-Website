@@ -192,15 +192,14 @@ export function HomePage() {
           title={homeWork.title}
         >
           {homeProjects.map((project, index) => (
-            <Motion code="M1" index={index} key={project.slug}>
-              <Link className={styles.projectCard} href={`/portfolio/${project.slug}`} prefetch={false}>
-                <MediaBlock placeholder="project-media" ratio="project" />
-                <h3>{project.title}</h3>
-                <p className={styles.projectSector}>{project.sector}</p>
-                {/* القسم 10 بند 5: المشكلة كلام مؤقت لحد ما محمد سويد يبعتها */}
-                <p data-placeholder="project-problem">{getPlaceholder("project-problem")}</p>
-                <CardAction label="شوف المشروع" />
-              </Link>
+            /* جدول القسم 8.1 مادّي للقسم ده زرار واحد بس، شوف الشغل، على
+               /portfolio. فالكارت نفسه بيعرض ومش بيفتح صفحة لوحده. */
+            <Motion className={styles.projectCard} code="M1" index={index} key={project.slug}>
+              <MediaBlock placeholder="project-media" ratio="project" />
+              <h3>{project.title}</h3>
+              <p className={styles.projectSector}>{project.sector}</p>
+              {/* القسم 10 بند 5: المشكلة كلام مؤقت لحد ما محمد سويد يبعتها */}
+              <p data-placeholder="project-problem">{getPlaceholder("project-problem")}</p>
             </Motion>
           ))}
         </L4EqualCardGrid>
@@ -208,6 +207,7 @@ export function HomePage() {
         <L10LogoStrip
           items={Array.from({ length: placeholderCounts.clientLogos }, () => getPlaceholder("client-logo"))}
           label={homeWork.logosLabel}
+          labelLevel="h3"
           tone="panel"
         />
 

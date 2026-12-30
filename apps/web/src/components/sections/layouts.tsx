@@ -46,9 +46,14 @@ type HeadProps = {
   lead?: string;
   /** M5: الكلمة اللي الخلفية الفاتحة بتعدي وراها. */
   highlight?: string;
+  /**
+   * القسم اللي البرومت مادّيلوش عنوان ظاهر: العنوان بيفضل موجود للقارئ
+   * الصوتي وللبنية، بس مش بيتشاف. أحسن من قسم من غير عنوان خالص.
+   */
+  hideTitle?: boolean;
 };
 
-function Head({ eyebrow, title, lead, highlight }: HeadProps) {
+function Head({ eyebrow, title, lead, highlight, hideTitle }: HeadProps) {
   const marked = highlight && title.includes(highlight);
 
   return (
@@ -62,7 +67,7 @@ function Head({ eyebrow, title, lead, highlight }: HeadProps) {
           ])}
         </Motion>
       ) : (
-        <h2 className={styles.title}>{title}</h2>
+        <h2 className={hideTitle ? "sweed-visually-hidden" : styles.title}>{title}</h2>
       )}
       {lead ? <p className={styles.lead}>{lead}</p> : null}
     </>
@@ -400,21 +405,25 @@ export function L9SplitForm({
 export function L10LogoStrip({
   items,
   label,
+  labelLevel = "h2",
   id,
   tone = "light",
 }: {
   items: readonly string[];
   label: string;
+  /** القسم بتاعه عنوانه H2، إلا لما يبقى جوه قسم ليه عنوان أصلا. */
+  labelLevel?: "h2" | "h3";
   id?: string;
   tone?: SectionTone;
 }) {
+  const Label = labelLevel;
   /* M8: الشعارات بتمشي بهدوء وتقف لما الماوس يعدي. الشريط متكرر مرتين
      عشان اللفة تبقى من غير فراغ. */
   const loop = [...items, ...items];
 
   return (
     <Shell id={id} tone={tone}>
-      <p className={styles.eyebrow}>{label}</p>
+      <Label className={styles.l10Label}>{label}</Label>
       <Motion className={styles.l10} code="M8">
         <div className={styles.l10Track} data-motion-track>
           {loop.map((item, index) => (

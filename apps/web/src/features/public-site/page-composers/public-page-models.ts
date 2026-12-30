@@ -4,7 +4,6 @@ import type {
   ContactPageModel,
   FaqPageModel,
   PublicSiteShellData,
-  ServicesPageModel,
 } from "./types";
 import { publicSiteContentRepository } from "../repositories/public-site-content-repository";
 
@@ -14,19 +13,6 @@ export function getPublicSiteShellData(): PublicSiteShellData {
 
 export function getAboutPageModel(): AboutPageModel {
   return publicSiteContentRepository.getAboutPageSource();
-}
-
-export function getServicesPageModel(): ServicesPageModel {
-  const source = publicSiteContentRepository.getServicesPageSource();
-
-  return {
-    seo: source.seo,
-    breadcrumb: source.breadcrumb,
-    hero: source.hero,
-    section: source.section,
-    services: source.services,
-    cta: source.cta,
-  };
 }
 
 export function getArticlesPageModel(): ArticlesPageModel {

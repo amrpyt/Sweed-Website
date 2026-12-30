@@ -261,6 +261,13 @@
 
 /* ——— L10: Logo Strip ——— */
 /* صف شعارات بارتفاع واحد 40 جوه كروت فاتحة. على الموبايل شبكة عمودين. */
+.l10Label {
+  margin: 0 0 var(--cds-spacing-05);
+  color: var(--tone-muted, var(--color-muted));
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
 .l10 {
   margin-block-start: var(--cds-spacing-06);
   overflow: hidden;

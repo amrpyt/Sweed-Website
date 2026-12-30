@@ -5,7 +5,6 @@ import {
   getContactPageModel,
   getFaqPageModel,
   getPublicSiteShellData,
-  getServicesPageModel,
 } from "./public-page-models";
 
 describe("public-site page composers", () => {
@@ -23,25 +22,6 @@ describe("public-site page composers", () => {
     expect(page.seo.title).toBe("من نحن - سويد");
     expect(page.sections.map((section) => section.id)).toEqual(["story", "team", "pillars"]);
     expect(page.sections[0]?.items.some((item) => item.title === "رؤيتنا")).toBe(true);
-  });
-
-  test("builds the services page model from sorted service entities", () => {
-    const page = getServicesPageModel();
-
-    expect(page.seo.title).toBe("خدمات سويد المتكاملة");
-    expect(page.hero.title).toBe("مش كل مشكلة محتاجة نفس الخدمة");
-    expect(page.section.id).toBe("services");
-    expect(page.services.map((service) => service.slug)).toEqual([
-      "consulting",
-      "branding",
-      "digital-marketing",
-      "development",
-      "advertising",
-      "media",
-    ]);
-    expect(page.services.find((service) => service.slug === "development")?.detailHref).toBe(
-      "/services/software-development",
-    );
   });
 
   test("builds the articles page model with a featured article", () => {

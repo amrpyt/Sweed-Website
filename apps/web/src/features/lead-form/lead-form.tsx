@@ -35,6 +35,11 @@ export type LeadFormProps = {
   readonly packageId?: string;
   readonly campaign?: string;
   readonly title?: string;
+  /**
+   * صفحة زي التواصل عنوانها هو نفسه طلب الفورم، فالعنوان بيتكرر مرتين
+   * جنب بعض. بيتخفى بالعين ويفضل للقارئ الصوتي.
+   */
+  readonly hideTitle?: boolean;
   readonly lead?: string;
   readonly submitLabel?: string;
   readonly note?: string;
@@ -55,6 +60,7 @@ export function LeadForm({
   packageId,
   campaign,
   title = leadFormDefaults.title,
+  hideTitle = false,
   lead = leadFormDefaults.lead,
   submitLabel = leadFormDefaults.submitLabel,
   note,
@@ -193,7 +199,7 @@ export function LeadForm({
   return (
     <div className={styles.wrapper}>
       <div className={styles.intro}>
-        <h2 className={styles.title}>{title}</h2>
+        <h2 className={hideTitle ? "sweed-visually-hidden" : styles.title}>{title}</h2>
         <p className={styles.lead}>{lead}</p>
         {note ? <p className={styles.sessionNote}>{note}</p> : null}
       </div>

@@ -15,25 +15,6 @@ export type SitePageKey =
 /** الصفحات الجديدة (زي /diagnosis) مبنية بـ React، فمالهاش ملف HTML قديم. */
 /* T14-5 B5: خريطة ملفات الـ HTML اتشالت مع مجلد apps/web/site. */
 
-export type SiteBreadcrumbItem = {
-  label: string;
-  href?: string;
-};
-
-export const siteBreadcrumbs: Partial<Record<SitePageKey, SiteBreadcrumbItem[]>> = {
-  about: [{ label: "من نحن" }],
-  diagnosis: [{ label: "جلسة التشخيص" }],
-  services: [{ label: "خدماتنا" }],
-  "service-detail": [{ label: "خدماتنا", href: "/services" }, { label: "الاستشارات الإدارية" }],
-  offers: [{ label: "العروض" }],
-  products: [{ label: "المنتجات" }],
-  portfolio: [{ label: "أعمالنا" }],
-  articles: [{ label: "المدونة" }],
-  "article-detail": [{ label: "المدونة", href: "/articles" }, { label: "10 خطط مبتكرة للتسويق الرقمي" }],
-  faq: [{ label: "الأسئلة الشائعة" }],
-  contact: [{ label: "تواصل معنا" }],
-};
-
 export const legacyHrefMap: Record<string, string> = {
   "index.html": "/",
   "../index.html": "/",

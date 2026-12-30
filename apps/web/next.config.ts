@@ -23,14 +23,17 @@ const securityHeaders = [
   {
     key: "Content-Security-Policy",
     value: [
-      "default-src 'self' https: data: blob:",
+      // القسم 9: مفيش صورة ولا خط ولا استايل بيتحمل من برة الموقع دلوقتي،
+      // فالسماح العام اتشال وبقى كل نوع على قد اللي بيستعمله بجد.
+      "default-src 'self' data: blob:",
       `script-src ${scriptSrc.join(" ")}`,
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
-      "img-src 'self' data: blob: https:",
-      "font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: blob:",
+      "font-src 'self' data:",
       `connect-src ${connectSrc.join(" ")}`,
       "worker-src 'self' blob:",
-      "frame-src https://www.youtube.com https://www.google.com",
+      // الفيديو الوحيد في الموقع هو فيديوهات مقال الإعلانات، وكلها nocookie.
+      "frame-src https://www.youtube-nocookie.com",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",

@@ -90,7 +90,9 @@ small {
   /* الرمادي العادي #6d6e70 تباينه على الليلك 3.56 وده تحت 4.5.
      #5a5b5d تباينه 4.74 على الليلك و6.14 على اللوحة. */
   --tone-muted: #5a5b5d;
-  --tone-accent: var(--color-action-hover);
+  /* #c9164f تباينه 3.94 على الليلك و4.34 على الخوخي، والسطر الصغير
+     فوق العنوان محتاج 4.5. #a81040 بيدي 5.2 و5.73. */
+  --tone-accent: #a81040;
   --tone-line: var(--color-line-strong);
 }
 
@@ -99,7 +101,9 @@ small {
   --tone-text: var(--color-text);
   /* الرمادي العادي #6d6e70 تباينه على الخوخي 3.92 وده تحت 4.5. */
   --tone-muted: #5a5b5d;
-  --tone-accent: var(--color-accent-on-peach);
+  /* #c9164f تباينه 3.94 على الليلك و4.34 على الخوخي، والسطر الصغير
+     فوق العنوان محتاج 4.5. #a81040 بيدي 5.2 و5.73. */
+  --tone-accent: #a81040;
   --tone-line: var(--color-line-strong);
 }
 

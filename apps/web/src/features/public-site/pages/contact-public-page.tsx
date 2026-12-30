@@ -49,7 +49,7 @@ export function ContactPublicPage() {
         </div>
 
         <L9SplitForm
-          form={<LeadForm page="contact" source="contact-main" />}
+          form={<LeadForm hideTitle page="contact" source="contact-main" />}
           headingLevel="h1"
           id="contact"
           lead={contactHero.lead}

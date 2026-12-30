@@ -24,6 +24,6 @@
 
 .tab[aria-selected="true"] {
   border-color: transparent;
-  background: var(--sweed-primary-ink);
+  background: var(--sweed-primary-purple);
   color: #ffffff;
 }

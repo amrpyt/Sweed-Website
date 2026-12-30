@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { advisorRequestSchema } from "@/features/ai-advisor/contracts";
 import { askSweedAdvisor } from "@/features/ai-advisor/server/service";
+import { isAdvisorEnabled } from "@/features/ai-advisor/advisor-flag";
 import { getClientKey, readJsonBody, SlidingWindowRateLimiter } from "@/lib/request-guards";
 
 export const runtime = "nodejs";
@@ -19,6 +20,11 @@ function jsonResponse(body: unknown, init?: ResponseInit) {
 }
 
 export async function POST(request: Request) {
+  // The visitor-facing advisor is switched off: the route answers 404 until ADVISOR_ENABLED is true.
+  if (!isAdvisorEnabled()) {
+    return new NextResponse(null, { status: 404 });
+  }
+
   const rateLimit = advisorRateLimiter.check(getClientKey(request.headers));
   if (rateLimit.limited) {
     return jsonResponse(

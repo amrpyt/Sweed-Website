@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { AiAdvisorWidget } from "@/features/ai-advisor";
 import { Footer } from "./footer";
 import { Header } from "./header";
 
@@ -9,7 +8,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <Header />
       {children}
       <Footer />
-      <AiAdvisorWidget />
     </>
   );
 }

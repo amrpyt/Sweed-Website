@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getClientKey, readJsonBody, SlidingWindowRateLimiter } from "@/lib/request-guards";
+import { isAdvisorEnabled } from "@/features/ai-advisor/advisor-flag";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -69,7 +70,7 @@ function authorizeProxy(request: Request) {
 }
 
 function getUpstreamConfig() {
-  const upstreamBaseUrl = process.env.RORK_OPENAI_BASE_URL ?? "https://rork-openai-proxy-v2.amremaad11.workers.dev/v1";
+  const upstreamBaseUrl = process.env.RORK_OPENAI_BASE_URL?.trim() ?? "";
   const apiKey = process.env.OPENAI_API_KEY?.trim();
 
   return { upstreamBaseUrl: upstreamBaseUrl.replace(/\/$/, ""), apiKey };
@@ -151,7 +152,9 @@ function createResponsesStream(chat: ChatCompletionResponse, fallbackModel: stri
 
 async function forwardChatCompletions(body: unknown) {
   const { upstreamBaseUrl, apiKey } = getUpstreamConfig();
-  if (!apiKey) return noStoreJson({ error: "Upstream AI credentials are not configured" }, { status: 503 });
+  if (!apiKey || !upstreamBaseUrl) {
+    return noStoreJson({ error: "Upstream AI credentials are not configured" }, { status: 503 });
+  }
 
   const response = await fetch(`${upstreamBaseUrl}/chat/completions`, {
     method: "POST",
@@ -214,6 +217,11 @@ async function handleResponses(body: ResponsesBody) {
 }
 
 export async function POST(request: Request, context: { params: Promise<{ path?: string[] }> }) {
+  // The visitor-facing advisor is switched off: the route answers 404 until ADVISOR_ENABLED is true.
+  if (!isAdvisorEnabled()) {
+    return new NextResponse(null, { status: 404 });
+  }
+
   const authorization = authorizeProxy(request);
   if (!authorization.ok) {
     return noStoreJson(

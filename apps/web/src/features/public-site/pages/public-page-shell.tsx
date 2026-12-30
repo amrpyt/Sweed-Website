@@ -1,4 +1,3 @@
-import { AiAdvisorWidget } from "@/features/ai-advisor";
 import { LegacyBreadcrumb } from "@/features/legacy-site/legacy-breadcrumb";
 import { LegacyFooter } from "@/features/legacy-site/legacy-footer";
 import { LegacyHeader } from "@/features/legacy-site/legacy-header";
@@ -23,7 +22,6 @@ export function PublicPageShell({
       {sectionIds?.length ? <SectionHashSync sectionIds={sectionIds} /> : null}
       {children}
       <LegacyFooter />
-      <AiAdvisorWidget />
     </>
   );
 }

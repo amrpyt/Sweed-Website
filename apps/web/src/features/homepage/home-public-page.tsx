@@ -8,7 +8,6 @@ import { BorderBeam } from "border-beam";
 import { homepageContent, type HomeAction } from "@/content/homepage";
 import { HeroTextReveal, HeroFadeIn } from "@/components/motion/hero-text-reveal";
 import { BackToTop, BrandActionButtonContent, getBrandActionButtonClassName, ProgressIndicator, ToastContainer } from "@/components/ui";
-import { AiAdvisorWidget } from "@/features/ai-advisor";
 import { LegacyFooter } from "@/features/legacy-site/legacy-footer";
 import { LegacyHeader } from "@/features/legacy-site/legacy-header";
 import { OfferFunnelController } from "@/features/offer-funnel";
@@ -323,7 +322,6 @@ export function HomePublicPage() {
       </HomeConversionProvider>
       <LegacyFooter />
       <OfferFunnelController page="home" />
-      <AiAdvisorWidget />
       <BackToTop />
       <ToastContainer />
     </>

@@ -1,5 +1,4 @@
 import Script from "next/script";
-import { AiAdvisorWidget, AutomationDemo } from "@/features/ai-advisor";
 import { OfferFunnelController } from "@/features/offer-funnel";
 import { LegacyBreadcrumb } from "./legacy-breadcrumb";
 import { LegacyEnhancements } from "./legacy-enhancements";
@@ -3400,11 +3399,9 @@ const homepageBriefRuntime = `
 export function LegacyPage({
   page,
   presentation = "legacy",
-  showAdvisor = true,
 }: {
   page: LegacyPageKey;
   presentation?: LegacyPresentation;
-  showAdvisor?: boolean;
 }) {
   const isReference = presentation === "reference";
   const isExact = presentation === "exact";
@@ -3575,10 +3572,8 @@ export function LegacyPage({
         <main className={legacyBodyClassName} id="main-content" tabIndex={-1} dangerouslySetInnerHTML={{ __html: document.bodyHtml }} />
       )}
       {isReference || isExact || isBranded ? null : <LegacyEnhancements page={page} />}
-      {!isReference && !isExact && !isBranded && page === "services" ? <AutomationDemo /> : null}
       {isExact ? (page === "portfolio" ? <LegacyFooter /> : null) : <LegacyFooter />}
       {isReference || isExact || isBranded ? null : <OfferFunnelController page={page} />}
-      {!isExact && !isBranded && showAdvisor ? <AiAdvisorWidget /> : null}
       {page === "home" ? <script dangerouslySetInnerHTML={{ __html: homepageBriefRuntime }} /> : null}
       {isReference && page === "about" ? (
         <Script id="sweed-about-live-layout" strategy="afterInteractive">

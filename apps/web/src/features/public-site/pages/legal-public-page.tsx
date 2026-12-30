@@ -1,4 +1,3 @@
-import { AiAdvisorWidget } from "@/features/ai-advisor";
 import { LegacyFooter } from "@/features/legacy-site/legacy-footer";
 import { LegacyHeader } from "@/features/legacy-site/legacy-header";
 import styles from "./legal-public-page.module.css";
@@ -43,7 +42,6 @@ export function LegalPublicPage({
         </section>
       </main>
       <LegacyFooter />
-      <AiAdvisorWidget />
     </>
   );
 }

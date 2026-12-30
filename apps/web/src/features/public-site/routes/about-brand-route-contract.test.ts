@@ -9,8 +9,9 @@ describe("About brand route contract", () => {
   test("keeps the approved About reference inside the shared SWEED theme and chrome", () => {
     const source = readFileSync(aboutRoutePath, "utf8");
 
-    expect(source).toContain('<LegacyPage page="about" presentation="reference" showAdvisor={false} />');
+    expect(source).toContain('<LegacyPage page="about" presentation="reference" />');
     expect(source).not.toContain('presentation="exact"');
+    expect(source).not.toContain("showAdvisor");
   });
 
   test("keeps About-only CTA overrides scoped away from other reference pages", () => {

@@ -1,3 +1,5 @@
+import { sweedBrand } from "@sweed/brand";
+
 export type HomeAction = {
   label: string;
   href: string;
@@ -459,9 +461,10 @@ export const homepageContent = {
     location: "مدينة السادات، مصر",
   },
   footer: {
-    description:
-      "سويد للإستشارات وتأسيس البراندات — بنحدد اتجاه مشروعك وبنمشي معاك لحد ما توصل. خبرة في السوق المصري والعربي من 2011.",
-    rights: "© 2026 سويد للإستشارات وتأسيس البراندات — كل الحقوق محفوظة.",
+    /* القسم 4، التالت في جدول الاسم والسلوجن: السطر القديم اتبدل بسطر
+       سويد المعتمد. الاسم والسطر والسنة بيتقروا من packages/brand. */
+    description: `${sweedBrand.nameAr} — ${sweedBrand.about}. خبرة في السوق المصري والعربي من ${sweedBrand.since}.`,
+    rights: `© 2026 ${sweedBrand.nameAr} — كل الحقوق محفوظة.`,
   },
   aiSupport: {
     greeting:

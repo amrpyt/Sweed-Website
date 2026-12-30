@@ -1,0 +1,61 @@
+/* T14-5 القسم 8.3: استايل صفحات الخدمات الستة، بسلم مسافات القسم 7. */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cds-spacing-03);
+  box-sizing: border-box;
+  block-size: 100%;
+  padding: var(--cds-spacing-06);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: #ffffff;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.card h4 {
+  margin: var(--cds-spacing-03) 0 0;
+  color: var(--color-accent-text);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.card ul {
+  margin: 0;
+  padding-inline-start: var(--cds-spacing-06);
+  color: var(--color-text);
+  line-height: 1.8;
+}
+
+.cardDescription {
+  margin: 0;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.cardDuration {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.cardAction {
+  margin-block-start: auto;
+}
+
+.exampleName {
+  margin: var(--cds-spacing-05) 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.exampleSector {
+  margin: 0;
+  color: var(--color-accent-text);
+  font-weight: 600;
+}

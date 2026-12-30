@@ -10,11 +10,14 @@ function read(relativePath: string) {
 
 describe("final v4 P0 public-site contract", () => {
   test("service detail uses real deliverables and the contact route", () => {
+    /* T14-5 القسم 8.3: الصفحة اتبنت من أول. اللي بتستلمه بيتجاب من
+       الكتالوج، وزرار الطلب بيروح /contact بكود الخدمة. */
     const source = read("src/features/public-site/pages/service-detail-public-page.tsx");
 
     expect(source).not.toContain("بنحدد اللي بتستلمه من الخطوة ومؤشرها قبل الانتقال للخطوة اللي بعدها");
     expect(source).not.toContain('href="/#contact"');
-    expect(source).toContain("ناقش خدمة");
+    expect(source).toContain("service.deliverables.map");
+    expect(source).toContain("`/contact?service=${service.id}`");
   });
 
   test("AI advisor links to real pages and has Arabic launcher labelling", () => {

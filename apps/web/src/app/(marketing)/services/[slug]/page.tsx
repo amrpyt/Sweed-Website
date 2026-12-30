@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
-import { services } from "@/content/local-data";
-import {
-  getServiceReferenceDocument,
-  serviceReferenceSlugs,
-  type ServiceReferenceSlug,
-} from "@/features/legacy-site/service-reference-html";
-import { ServiceReferencePage } from "@/features/public-site/pages/service-reference-page";
+import { getServicePage, servicePages } from "@/content/service-pages";
+import { ServiceDetailPublicPage } from "@/features/public-site/pages/service-detail-public-page";
 import { createPageMetadata } from "@/lib/seo";
 
 type ServicePageProps = {
@@ -14,28 +9,17 @@ type ServicePageProps = {
 };
 
 export function generateStaticParams() {
-  return [
-    ...services
-      .filter((service) => service.slug !== "development")
-      .map((service) => ({ slug: service.slug })),
-    { slug: "software-development" },
-  ];
+  return servicePages.map((page) => ({ slug: page.slug }));
 }
 
-function isServiceReferenceSlug(slug: string): slug is ServiceReferenceSlug {
-  return serviceReferenceSlugs.includes(slug as ServiceReferenceSlug);
-}
-
-export async function generateMetadata({
-  params,
-}: ServicePageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
-  if (!isServiceReferenceSlug(slug)) return {};
+  const page = getServicePage(slug);
+  if (!page) return {};
 
-  const document = getServiceReferenceDocument(slug);
   return createPageMetadata({
-    title: document.title || "سويد",
-    description: document.description || undefined,
+    title: `${page.eyebrow} - سويد`,
+    description: page.lead,
     path: `/services/${slug}`,
   });
 }
@@ -43,11 +27,11 @@ export async function generateMetadata({
 export default async function ServicePage({ params }: ServicePageProps) {
   const { slug } = await params;
 
-  if (slug === "development") {
-    permanentRedirect("/services/software-development");
-  }
+  /* الاسم القديم بيفضل شغال، بيوديك على الجديد. */
+  if (slug === "development") permanentRedirect("/services/software-development");
 
-  if (!isServiceReferenceSlug(slug)) notFound();
+  const page = getServicePage(slug);
+  if (!page) notFound();
 
-  return <ServiceReferencePage slug={slug} />;
+  return <ServiceDetailPublicPage page={page} />;
 }

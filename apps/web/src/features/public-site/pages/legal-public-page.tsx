@@ -19,7 +19,7 @@ export function LegalPublicPage({
   return (
     <>
       <LegacyHeader page="home" />
-      <main className={styles.page}>
+      <main id="main-content" className={styles.page}>
         <header className={styles.hero}>
           <div className={styles.container}>
             <p>معلومات قانونية</p>

@@ -3426,7 +3426,7 @@ export function LegacyPage({
   const isExact = presentation === "exact";
   const isBranded = presentation === "branded";
   const document = getLegacyPage(page, { presentation });
-  const bodyHasMainLandmark = /<main\b/i.test(document.bodyHtml);
+  const bodyHasMainLandmark = /<main id="main-content"\b/i.test(document.bodyHtml);
   const legacyBodyClassName = `sweed-legacy-page sweed-legacy-page-${page}`;
 
   return (
@@ -3563,11 +3563,6 @@ export function LegacyPage({
           {offersExactPresentationOverride.replaceAll("sweed-exact-reference-page", "sweed-reference-page")}
         </style>
       ) : null}
-      {isExact ? null : (
-        <a className="sweed-skip-link" href="#main-content">
-          تخطي إلى المحتوى
-        </a>
-      )}
       {isExact ? null : <LegacyHeader page={page} />}
       {isReference || isExact ? null : <LegacyBreadcrumb page={page} />}
       {isExact ? (

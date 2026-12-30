@@ -16,7 +16,7 @@ export function OffersExecutivePage() {
 
   return (
     <PublicPageShell page="offers" sectionIds={sectionIds}>
-      <main className={styles.page}>
+      <main id="main-content" className={styles.page}>
         <PublicPageHero
           eyebrow={offersPageSource.hero.eyebrow}
           title={offersPageSource.hero.title}

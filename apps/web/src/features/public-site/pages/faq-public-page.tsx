@@ -10,7 +10,7 @@ export function FaqPublicPage() {
 
   return (
     <PublicPageShell page="faq" sectionIds={page.sections.map((section) => section.id)}>
-      <main className={aboutStyles.page}>
+      <main id="main-content" className={aboutStyles.page}>
         <LegacyDerivedHero className={aboutStyles.hero} content={page.hero} />
         {page.sections.map((section) => (
           <LegacyDerivedSection

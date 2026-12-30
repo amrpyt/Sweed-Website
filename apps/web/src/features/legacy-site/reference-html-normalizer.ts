@@ -154,6 +154,15 @@ ${darkSectionSelectors
 ${darkSectionSelectors
   .flatMap((selector) => darkMutedChildren.map((child) => `.sweed-reference-page ${selector} ${child}`))
   .join(",\n")}{color:#b6b1c4}
+
+/* T14-5 القسم 15 بند 32: أقل مساحة لمس 44 في 44. أزرار التبويبات
+   والفلترة في الصفحات المرجعية كانت 40 و41 بكسل. */
+.sweed-reference-page button,
+.sweed-reference-page [role="button"],
+.sweed-reference-page input[type="button"],
+.sweed-reference-page input[type="submit"]{min-block-size:44px!important}
+.sweed-reference-page input[type="checkbox"],
+.sweed-reference-page input[type="radio"]{box-sizing:content-box;padding:12px;margin:-12px}
 `;
 
 /**
@@ -196,12 +205,19 @@ export function enforceReferenceTypeFloor(css: string) {
 }
 
 export function stripReferenceChrome(html: string) {
-  return html
-    .replace(
-      /<nav\b[^>]*class=["'][^"']*\bnav\b[^"']*["'][^>]*>[^]*?<\/nav>\s*/i,
-      "",
-    )
-    .replace(/\s*<footer\b[^>]*>[^]*?<\/footer>\s*(?=(?:<script\b|$))/i, "");
+  return (
+    html
+      .replace(
+        /<nav\b[^>]*class=["'][^"']*\bnav\b[^"']*["'][^>]*>[^]*?<\/nav>\s*/i,
+        "",
+      )
+      .replace(/\s*<footer\b[^>]*>[^]*?<\/footer>\s*(?=(?:<script\b|$))/i, "")
+      /* T14-5 القسم 15 بند 32: <main> واحد في الصفحة. الـ HTML المحفوظ
+         بتاع الميديا والدعاية والمواقع شايل <main> بتاعه، والصفحة بتحطه
+         جوه <main> تاني، فبيبقى اتنين. بنحوّله لـ <div>. */
+      .replace(/<main\b([^>]*)>/gi, (_match, attributes: string) => `<div${attributes}>`)
+      .replace(/<\/main>/gi, "</div>")
+  );
 }
 
 /**

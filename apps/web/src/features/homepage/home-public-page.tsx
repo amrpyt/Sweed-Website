@@ -217,7 +217,7 @@ export function HomePublicPage() {
       <LegacyHeader page="home" />
       <HomeConversionProvider>
         <HomeConversionStateMarker />
-        <main className={styles.homepage}>
+        <main id="main-content" className={styles.homepage}>
         <section ref={heroSectionRef} className={styles.hero} id="home">
           {/* Decorative Grid Lines */}
           <div ref={gridLineLeftRef} className={styles.gridLineLeft} aria-hidden="true">

@@ -442,8 +442,13 @@
   white-space: nowrap;
 }
 
+/* T14-5 القسم 15 بند 32: أقل مساحة لمس 44 في 44. اللينك ده هو اللي
+   بيفتح المقال، فبياخد عرض الكارت كله وارتفاع 44 على الأقل. */
 .articleBody h3 a {
-  color: #261b3e;
+  display: flex;
+  min-block-size: 44px;
+  align-items: center;
+  color: inherit;
   text-decoration: none;
 }
 

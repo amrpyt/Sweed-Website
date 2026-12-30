@@ -107,20 +107,28 @@
   font-weight: var(--font-weight-strong);
 }
 
+/* T14-5 القسم 15 بند 32: أقل مساحة لمس 44 في 44. المربع نفسه 20 في 20
+   زي ما المتصفح بيرسمه، بس اللي بيتلمس هو اللابل كله، وارتفاعه 44 على
+   الأقل، والمربع متمدد لـ 44 بـ padding شفاف. */
 .consent {
   display: flex;
+  min-block-size: 44px;
   align-items: flex-start;
   gap: var(--inline-xs);
   color: var(--tone-muted, var(--color-muted));
   font-size: var(--type-small-size);
   line-height: 1.7;
+  cursor: pointer;
 }
 
 .consent input {
   flex: none;
+  box-sizing: content-box;
   inline-size: 20px;
   block-size: 20px;
-  margin-block-start: var(--cds-spacing-01);
+  padding: 12px;
+  margin-block-start: calc(var(--cds-spacing-01) - 12px);
+  margin-inline-start: -12px;
   accent-color: var(--color-action);
 }
 
@@ -193,6 +201,9 @@
 }
 
 .privacy a {
+  display: inline-block;
+  min-block-size: 44px;
+  padding-block: 12px;
   color: var(--color-action-hover);
   text-decoration: underline;
 }

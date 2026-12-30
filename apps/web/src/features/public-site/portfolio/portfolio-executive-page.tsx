@@ -16,7 +16,7 @@ const sectionIds = [
 export function PortfolioExecutivePage() {
   return (
     <PublicPageShell page="portfolio" sectionIds={sectionIds}>
-      <main className={styles.page}>
+      <main id="main-content" className={styles.page}>
         <PublicPageHero
           eyebrow={portfolioPageSource.hero.eyebrow}
           title={portfolioPageSource.hero.title}

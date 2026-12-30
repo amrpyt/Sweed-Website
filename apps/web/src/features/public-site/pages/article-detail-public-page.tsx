@@ -155,7 +155,7 @@ export function ArticleDetailPublicPage({ article, allArticles }: { article: Art
 
   return (
     <PublicPageShell page="article-detail" sectionIds={sectionIds} showBreadcrumb={false}>
-      <main className={styles.page}>
+      <main id="main-content" className={styles.page}>
         <ArticleReadingProgress />
         {schema ? (
           <script

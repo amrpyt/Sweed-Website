@@ -22,7 +22,7 @@ export function AboutPublicPage() {
 
   return (
     <PublicPageShell page="about" sectionIds={[...content.sectionIds]} showBreadcrumb={false}>
-      <main className={styles.page}>
+      <main id="main-content" className={styles.page}>
         <AboutPageMotion>
           <section className={styles.hero} id="about-hero" aria-labelledby="about-page-title">
             <div className={styles.container}>

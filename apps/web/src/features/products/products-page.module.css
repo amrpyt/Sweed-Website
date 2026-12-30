@@ -52,7 +52,7 @@
 }
 
 .filterButton {
-  min-block-size: 40px;
+  min-block-size: 44px; /* القسم 15 بند 32: أقل مساحة لمس 44 */
   padding-inline: var(--cds-spacing-05);
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-full);

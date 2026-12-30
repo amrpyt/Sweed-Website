@@ -11,7 +11,7 @@ export function ContactPublicPage() {
 
   return (
     <PublicPageShell page="contact" sectionIds={[page.form.id, "contact-info"]}>
-      <main className={styles.page}>
+      <main id="main-content" className={styles.page}>
         <PublicPageHero
           eyebrow={page.hero.eyebrow}
           title={page.hero.title}

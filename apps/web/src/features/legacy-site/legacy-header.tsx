@@ -218,9 +218,11 @@ export function LegacyHeader({ page }: { page: LegacyPageKey }) {
             </div>
           ) : null}
 
+          {/* القسم 15 بند 32: ده زرار لمس على الموبايل، مش بند في القايمة،
+              فبياخد المقاس العادي (48) مش مقاس القايمة (40). */}
           <div className={styles.mobileCta}>
             <Link
-              className={getBrandActionButtonClassName({ size: "nav" })}
+              className={getBrandActionButtonClassName({})}
               href={diagnosisHref}
               aria-label="احجز جلسة التشخيص"
               onClick={(event) => handleNavigationClick(event, diagnosisHref)}

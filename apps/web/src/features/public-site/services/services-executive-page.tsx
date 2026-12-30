@@ -13,7 +13,7 @@ export function ServicesExecutivePage() {
       page="services"
       sectionIds={[...serviceIds, servicesPageSource.integratedPath.id, servicesPageSource.finalCta.id]}
     >
-      <main className={styles.page}>
+      <main id="main-content" className={styles.page}>
         <PublicPageHero
           eyebrow={servicesPageSource.hero.eyebrow}
           title={servicesPageSource.hero.title}

@@ -63,7 +63,7 @@ export function ArticlesExecutivePage() {
 
   return (
     <PublicPageShell page="articles" sectionIds={sectionIds}>
-      <main className={styles.page}>
+      <main id="main-content" className={styles.page}>
         <div className={styles.articlesHero}>
           <PublicPageHero
             eyebrow={articlesPageSource.hero.eyebrow}

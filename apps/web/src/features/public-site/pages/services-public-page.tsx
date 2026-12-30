@@ -1434,7 +1434,7 @@ export function ServicesPublicPage() {
 
   return (
     <PublicPageShell page="services" sectionIds={["services-hero", "methodology", "consulting", "branding", "digital-marketing", "development", "advertising", "media", "services-gallery", "integrated-path", "services-promise", "services-partners", "services-cta"]} showBreadcrumb={false}>
-      <main className={`${styles.page} sweed-services-refine`}><style>{servicesPageRefinementCss}</style>
+      <main id="main-content" className={`${styles.page} sweed-services-refine`}><style>{servicesPageRefinementCss}</style>
         <section className={`${styles.hero} sweed-services-hero-section`} id="services-hero" aria-labelledby="services-page-title"><div className="sweed-services-hero-photo" aria-hidden="true" />
           <div className={`${styles.container} sweed-services-container`}>
             <div className={`${styles.heroGrid} sweed-services-hero-grid`}>

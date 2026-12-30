@@ -19,7 +19,7 @@ const sectionIds = [
 export function SoftwareDevelopmentPage() {
   return (
     <PublicPageShell page="service-detail" sectionIds={sectionIds}>
-      <main className={styles.page}>
+      <main id="main-content" className={styles.page}>
         <PublicPageHero
           eyebrow={softwareDevelopmentPageSource.hero.eyebrow}
           title={softwareDevelopmentPageSource.hero.title}

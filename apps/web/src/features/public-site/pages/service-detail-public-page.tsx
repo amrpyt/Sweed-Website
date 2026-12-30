@@ -19,7 +19,7 @@ export function ServiceDetailPublicPage({ service }: { service: Service }) {
 
   return (
     <PublicPageShell page="service-detail">
-      <main className={styles.page}>
+      <main id="main-content" className={styles.page}>
         <header className={styles.hero}>
           <div className={`${styles.container} ${styles.heroGrid}`}>
             <div className={styles.heroCopy}>

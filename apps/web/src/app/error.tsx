@@ -11,7 +11,7 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   return (
-    <main className={styles.statePage}>
+    <main id="main-content" className={styles.statePage}>
       <p className={styles.eyebrow}>حدث خطأ</p>
       <h1 className={styles.title}>الصفحة وقفت لحظة</h1>
       <p className={styles.description}>

@@ -23,6 +23,9 @@ type MotionProps = {
   /** الحركات اللي بتشتغل مع فتح الصفحة مش مع السكرول، زي M2. */
   immediate?: boolean;
   style?: CSSProperties;
+  /** بيعدي للعنصر اللي تحت، زي href لما as تبقى Link. */
+  href?: string;
+  prefetch?: boolean;
 } & Record<`data-${string}`, string | undefined>;
 
 const motionClass: Record<MotionCode, string> = {

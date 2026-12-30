@@ -85,7 +85,9 @@ small {
 [data-sweed-tone="lilac"] {
   --tone-surface: var(--block-lilac);
   --tone-text: var(--color-text);
-  --tone-muted: var(--color-muted);
+  /* الرمادي العادي #6d6e70 تباينه على الليلك 3.56 وده تحت 4.5.
+     #5a5b5d تباينه 4.74 على الليلك و6.14 على اللوحة. */
+  --tone-muted: #5a5b5d;
   --tone-accent: var(--color-action-hover);
   --tone-line: var(--color-line-strong);
 }

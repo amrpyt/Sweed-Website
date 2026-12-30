@@ -23,45 +23,21 @@ describe("homepage control consistency", () => {
     expect(headerCss).not.toContain(".mobileCta {\n    display: flex;\n    min-height: 52px;");
   });
 
-  test("keeps the mobile touch floor from overriding component control sizes or shapes", () => {
-    const css = readSource("home-public-page.module.css");
 
-    expect(css).toContain(":where(.homepage) :where(a, button) {");
-
-    const focusStart = css.indexOf(".homepage a:focus-visible,");
-    const focusEnd = css.indexOf(".homepage *:focus:not(:focus-visible)", focusStart);
-    const focusCss = css.slice(focusStart, focusEnd);
-
-    expect(focusCss).not.toContain("border-radius:");
-  });
-
+  /* T14-5 القسم 8.1: الرئيسية اتبنت من أول بمكونات القسم 7، فالأقسام القديمة
+     اللي كانت بتتفحص هنا اتشالت. الفحص بقى على الصفحة الجديدة. */
   test("routes homepage CTA-style actions through the canonical shared button mechanism", () => {
-    const sources = [
-      readSource("home-blit-scroll-section.tsx"),
-      readSource("home-offers-section.tsx"),
-      readSource("home-faq-blog-section.tsx"),
-    ];
-
-    for (const source of sources) {
-      expect(source).toContain("getBrandActionButtonClassName");
-      expect(source).toContain("BrandActionButtonContent");
-    }
-
-    // القسم 6: زرار إرسال الطلب بقى جوه الفورم الموحد.
-    expect(readSource("home-contact-section.tsx")).toContain("<LeadForm");
+    const source = readSource("home-page.tsx");
+    expect(source).toContain("getBrandActionButtonClassName");
+    expect(source).toContain("BrandActionButtonContent");
+    /* القسم 6: زرار إرسال الطلب جوه الفورم الموحد. */
+    expect(source).toContain("<LeadForm");
   });
 
-  test("keeps mobile problem options as individual rounded cards", () => {
-    const css = readSource("home-problems-compass-section.module.css");
-    const mobileStart = css.indexOf("@media (max-width: 720px)");
-    const mobileEnd = css.indexOf("@media (max-height: 500px)", mobileStart);
-    const mobileCss = css.slice(mobileStart, mobileEnd);
-
-    const cardStart = mobileCss.indexOf(".problemCard,\n  .problemCard:nth-child(n) {");
-    const cardEnd = mobileCss.indexOf(".problemCard:focus-visible", cardStart);
-    const cardCss = mobileCss.slice(cardStart, cardEnd);
-
-    expect(cardCss).toContain("border-radius: var(--shape-card);");
-    expect(cardCss).not.toContain("border-radius: 0;");
+  test("keeps the problem cards on the shared bento shape", () => {
+    /* القسم 8.1 القسم 2: الكروت الستة بشكل L3، فالمقاسات من layouts وحده. */
+    const source = readSource("home-page.tsx");
+    expect(source).toContain("L3BentoGrid");
+    expect(source).toContain("homeProblems.cards");
   });
 });

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HomePublicPage } from "@/features/homepage";
+import { HomePage } from "@/features/homepage";
 
 export const metadata: Metadata = {
   title: "سويد | استشارات إدارية وتسويقية وتنفيذ متكامل",
@@ -26,4 +26,4 @@ export const metadata: Metadata = {
   },
 };
 
-export default HomePublicPage;
+export default HomePage;

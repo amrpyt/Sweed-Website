@@ -2,8 +2,9 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Motion } from "@/components/motion";
-import { Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { Motion, motionClassName } from "@/components/motion";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import styles from "./layouts.module.css";
 
@@ -92,6 +93,7 @@ export function L1ColorBlockSplitHero({
   actions,
   tone = "light",
   blockSurface,
+  blockTone,
   id,
 }: {
   eyebrow?: string;
@@ -101,11 +103,20 @@ export function L1ColorBlockSplitHero({
   tone?: SectionTone;
   /** لون البلوك نفسه، من البلوكات المسموحة في القسم 7. */
   blockSurface?: string;
+  /**
+   * نغمة ألوان البلوك. البلوك جواه نص وزراير، فلازم ياخد نغمته هو مش نغمة
+   * القسم: على بينك أو غامق النص أبيض، زي ما القسم 7 بيقول.
+   */
+  blockTone?: SectionTone;
   id?: string;
 }) {
   return (
     <Shell className={styles.l1} id={id} tone={tone}>
-      <div className={styles.l1Block} style={blockSurface ? ({ "--l1-surface": blockSurface } as CSSProperties) : undefined}>
+      <div
+        className={styles.l1Block}
+        data-sweed-tone={blockTone}
+        style={blockSurface ? ({ "--l1-surface": blockSurface } as CSSProperties) : undefined}
+      >
         {/* القاعدة 2: عنوان أول الصفحة والسطر والزرار ظاهرين من أول لحظة. */}
         <div className={styles.l1Copy}>
           {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
@@ -148,6 +159,8 @@ export type BentoCell = {
   id: string;
   title: string;
   body: string;
+  /** لو فيه رابط، الكارت كله بيبقى لينك ومساحة اللمس هي الكارت. */
+  href?: string;
   /** لون الكارت، من بلوكات القسم 7. */
   surface?: string;
   text?: string;
@@ -167,10 +180,13 @@ export function L3BentoGrid({
       <div className={styles.l3Grid}>
         {cells.map((cell, index) => (
           <Motion
-            className={styles.l3Cell}
+            as={cell.href ? Link : "div"}
+            className={[styles.l3Cell, cell.href ? motionClassName.M10 : ""].filter(Boolean).join(" ")}
             code="M1"
+            href={cell.href}
             index={index}
             key={cell.id}
+            prefetch={cell.href ? false : undefined}
             style={
               {
                 "--cell-surface": cell.surface,
@@ -180,7 +196,10 @@ export function L3BentoGrid({
             }
           >
             <h3>{cell.title}</h3>
-            <p>{cell.body}</p>
+            <p>
+              {cell.body}
+              {cell.href ? <Icon data-motion-arrow icon={ArrowLeft} size={16} /> : null}
+            </p>
           </Motion>
         ))}
       </div>

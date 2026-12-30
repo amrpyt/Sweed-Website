@@ -10,7 +10,7 @@ const visitorPages = [
   "../../components/layout/site-shell.tsx",
   "../../features/public-site/pages/legal-public-page.tsx",
   "../../features/public-site/pages/public-page-shell.tsx",
-  "../../features/homepage/home-public-page.tsx",
+  "../../features/homepage/home-page.tsx",
   "../../features/legacy-site/legacy-page.tsx",
 ];
 

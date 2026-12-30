@@ -97,6 +97,9 @@
 }
 
 .l3Cell {
+  /* الخلية ممكن تبقى <a>، واللينك inline بالظبط فالحشو الرأسي مابيأثرش على
+     الارتفاع ومساحة اللمس بتطلع 24. block بيصلحها. */
+  display: block;
   box-sizing: border-box;
   padding: var(--cds-spacing-06);
   border-radius: 1.25rem;

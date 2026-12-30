@@ -1,1 +1,2 @@
-export { HomePublicPage } from "./home-public-page";
+/* T14-5 القسم 8.1: الرئيسية اتبنت من أول بمكونات القسم 7، 8 أقسام بدل 11. */
+export { HomePage } from "./home-page";

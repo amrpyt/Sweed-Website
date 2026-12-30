@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dir, "../../../..");
@@ -38,9 +38,9 @@ describe("final v4 P0 public-site contract", () => {
     expect(source).toContain('<span aria-current="page">{article.title}</span>');
   });
 
-  test("homepage metric HTML starts from the final supplied value", () => {
-    const source = read("src/features/homepage/home-why-metrics-section.tsx");
-    expect(source).not.toContain('useState("0")');
-    expect(source).toContain("{metric.value}");
+  test("the homepage no longer ships the metrics section", () => {
+    /* T14-5 القسم 8.1: "يتشال من القديم: قسم home-why-metrics-section.tsx".
+       الأرقام اللي كانت فيه مكانش عليها إثبات. */
+    expect(existsSync(resolve(root, "src/features/homepage/home-why-metrics-section.tsx"))).toBe(false);
   });
 });

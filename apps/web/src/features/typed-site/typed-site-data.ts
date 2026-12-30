@@ -1,7 +1,8 @@
 import type { CTAContent, HeroContent, IconTextItem, SeoMeta, StatItem } from "@/content/types";
 import type { LegacyPageKey } from "@/features/legacy-site";
 
-export type TypedPageKey = LegacyPageKey;
+/** الصفحات الجديدة مبنية بـ React مباشرة، مش من بيانات القالب القديم. */
+export type TypedPageKey = Exclude<LegacyPageKey, "diagnosis">;
 
 export type TypedPageContent = {
   key: TypedPageKey;

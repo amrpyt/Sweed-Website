@@ -31,10 +31,10 @@ const exactReferenceNavigationRuntime = `
   });
 
   document.querySelectorAll("nav .btn").forEach((link) => {
-    link.setAttribute("href", "/sweed-company-catalog.pdf");
-    link.setAttribute("target", "_blank");
-    link.setAttribute("rel", "noreferrer");
-    link.textContent = "حمل الكتالوج";
+    link.setAttribute("href", "/diagnosis");
+    link.removeAttribute("target");
+    link.removeAttribute("rel");
+    link.textContent = "احجز جلسة التشخيص";
   });
 })();
 `;

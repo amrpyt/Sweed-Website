@@ -16,7 +16,8 @@ export function LegacyHeader({ page }: { page: LegacyPageKey }) {
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const navItems = page === "home" ? homeNavItems : defaultNavItems;
-  const catalogHref = "/sweed-company-catalog.pdf";
+  // A6: زرار الهيدر بقى بياخد الزائر لصفحة الجلسة، مش لملف PDF.
+  const diagnosisHref = "/diagnosis";
   const isHidden = useScrollHeaderVisibility({ disabled: isOpen });
 
   const closeMenuBeforeNavigation = () => {
@@ -218,26 +219,22 @@ export function LegacyHeader({ page }: { page: LegacyPageKey }) {
           <div className={styles.mobileCta}>
             <Link
               className={getBrandActionButtonClassName({ size: "nav" })}
-              href={catalogHref}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="فتح بروفايل شركة سويد"
-              onClick={(event) => handleNavigationClick(event, catalogHref)}
+              href={diagnosisHref}
+              aria-label="احجز جلسة التشخيص"
+              onClick={(event) => handleNavigationClick(event, diagnosisHref)}
             >
-              <BrandActionButtonContent>بروفايل الشركة</BrandActionButtonContent>
+              <BrandActionButtonContent>احجز جلسة التشخيص</BrandActionButtonContent>
             </Link>
           </div>
         </div>
 
         <Link
           className={getBrandActionButtonClassName({ className: styles.desktopCta, size: "nav" })}
-          href={catalogHref}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="فتح بروفايل شركة سويد"
-          onClick={(event) => handleNavigationClick(event, catalogHref)}
+          href={diagnosisHref}
+          aria-label="احجز جلسة التشخيص"
+          onClick={(event) => handleNavigationClick(event, diagnosisHref)}
         >
-          <BrandActionButtonContent>بروفايل الشركة</BrandActionButtonContent>
+          <BrandActionButtonContent>احجز جلسة التشخيص</BrandActionButtonContent>
         </Link>
 
         <button

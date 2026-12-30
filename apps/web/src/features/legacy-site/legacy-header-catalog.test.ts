@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
 import { defaultNavItems, homeNavItems } from "./legacy-header.config";
@@ -7,11 +7,13 @@ const headerSource = readFileSync(join(import.meta.dir, "legacy-header.tsx"), "u
 const headerPartsSource = readFileSync(join(import.meta.dir, "legacy-header-parts.tsx"), "utf8");
 const headerCss = readFileSync(join(import.meta.dir, "legacy-header.module.css"), "utf8");
 
-describe("header company profile CTA", () => {
-  test("keeps compact desktop and mobile profile actions without leaking the mobile CTA into desktop layout", () => {
-    expect(headerSource.match(/handleNavigationClick\(event, catalogHref\)/g)).toHaveLength(2);
-    expect(headerSource.match(/بروفايل الشركة/g)).toHaveLength(2);
+describe("header diagnosis CTA", () => {
+  test("keeps compact desktop and mobile diagnosis actions without leaking the mobile CTA into desktop layout", () => {
+    expect(headerSource.match(/handleNavigationClick\(event, diagnosisHref\)/g)).toHaveLength(2);
+    expect(headerSource.match(/احجز جلسة التشخيص/g)).toHaveLength(4);
     expect(headerSource).not.toContain("حمل الكتالوج");
+    expect(headerSource).not.toContain("بروفايل الشركة");
+    expect(headerSource).not.toContain("sweed-company-catalog");
     expect(headerSource).toContain("className={getBrandActionButtonClassName({ className: styles.desktopCta");
     expect(headerSource).toContain("<div className={styles.mobileCta}>");
     expect(headerSource).not.toContain("className={getBrandActionButtonClassName({ className: styles.mobileCta");
@@ -19,10 +21,16 @@ describe("header company profile CTA", () => {
     expect(headerSource).not.toContain("consultationHref");
   });
 
-  test("uses the company profile label in the shared legacy header parts too", () => {
-    expect(headerPartsSource).toContain("بروفايل الشركة");
+  test("uses the diagnosis label in the shared legacy header parts too", () => {
+    expect(headerPartsSource).toContain("احجز جلسة التشخيص");
+    expect(headerPartsSource).not.toContain("بروفايل الشركة");
     expect(headerPartsSource).not.toContain("حمل الكتالوج");
     expect(headerPartsSource).not.toContain("فتح كتالوج سويد");
+  });
+
+  // A6: الملف القديم اتشال خالص، والرابط لازم يرجع 404.
+  test("no longer ships the 40-page company catalog PDF", () => {
+    expect(existsSync(join(import.meta.dir, "../../../public/sweed-company-catalog.pdf"))).toBe(false);
   });
 
   test("keeps the approved compact navbar geometry instead of the oversized pill variant", () => {

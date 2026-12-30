@@ -9,9 +9,11 @@ export type LegacyPageKey =
   | "articles"
   | "article-detail"
   | "faq"
-  | "contact";
+  | "contact"
+  | "diagnosis";
 
-export const legacyPageFiles: Record<LegacyPageKey, string> = {
+/** الصفحات الجديدة (زي /diagnosis) مبنية بـ React، فمالهاش ملف HTML قديم. */
+export const legacyPageFiles: Partial<Record<LegacyPageKey, string>> = {
   home: "index.html",
   about: "pages/about.html",
   services: "pages/services.html",
@@ -32,6 +34,7 @@ export type LegacyBreadcrumbItem = {
 
 export const legacyBreadcrumbs: Partial<Record<LegacyPageKey, LegacyBreadcrumbItem[]>> = {
   about: [{ label: "من نحن" }],
+  diagnosis: [{ label: "جلسة التشخيص" }],
   services: [{ label: "خدماتنا" }],
   "service-detail": [{ label: "خدماتنا", href: "/services" }, { label: "الاستشارات الإدارية" }],
   offers: [{ label: "العروض" }],

@@ -565,13 +565,11 @@ export function StaggeredMenu({
             <Link
               className={styles.headerAction}
               data-testid="sweed-header-contact-action"
-              href="/sweed-company-catalog.pdf"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="فتح كتالوج سويد"
+              href="/diagnosis"
+              aria-label="احجز جلسة التشخيص"
               onClick={() => closeMenu(false)}
             >
-              حمل الكتالوج
+              احجز جلسة التشخيص
             </Link>
 
             <button

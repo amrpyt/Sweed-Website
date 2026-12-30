@@ -42,7 +42,10 @@ type LegacyPageOptions = {
 const siteRoot = join(process.cwd(), "site");
 
 function readLegacyFile(page: LegacyPageKey) {
-  return readFileSync(join(siteRoot, legacyPageFiles[page]), "utf8");
+  const file = legacyPageFiles[page];
+  if (!file) throw new Error(`الصفحة ${page} مالهاش ملف HTML قديم`);
+
+  return readFileSync(join(siteRoot, file), "utf8");
 }
 
 function readPageSource(page: LegacyPageKey, presentation: LegacyPresentation) {

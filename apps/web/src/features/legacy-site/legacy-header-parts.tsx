@@ -104,12 +104,10 @@ export function HeaderCta({ page: _page }: { page: LegacyPageKey }) {
     <div className="nav-buttons">
       <Link
         className={getBrandActionButtonClassName({ size: "nav" })}
-        href="/sweed-company-catalog.pdf"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="فتح بروفايل شركة سويد"
+        href="/diagnosis"
+        aria-label="احجز جلسة التشخيص"
       >
-        <BrandActionButtonContent>بروفايل الشركة</BrandActionButtonContent>
+        <BrandActionButtonContent>احجز جلسة التشخيص</BrandActionButtonContent>
       </Link>
     </div>
   );

@@ -14,7 +14,7 @@
     "mastra:build": "bun run --cwd apps/web mastra:build",
     "mastra:studio:deploy": "bun run --cwd apps/web mastra:studio:deploy",
     "mastra:server:deploy": "bun run --cwd apps/web mastra:server:deploy",
-    "build": "bun run --cwd apps/web build",
+    "build": "bun run placeholders && bun run --cwd apps/web build",
     "start": "bun run --cwd apps/web start",
     "unit": "bun run --cwd apps/web unit",
     "typecheck": "bun run --cwd apps/web typecheck",
@@ -30,6 +30,7 @@
     "capture:studio": "bun run --cwd apps/capture-studio build && bun run --cwd apps/capture-studio dev",
     "capture:test": "node tests/capture-core-smoke.mjs",
     "design:detect": "bun x impeccable detect apps/web/src/app apps/web/src/components apps/web/src/features/homepage apps/web/src/features/public-site apps/web/src/features/offer-funnel",
-    "clean": "bun run --cwd apps/web clean"
+    "clean": "bun run --cwd apps/web clean",
+    "placeholders": "bun scripts/list-placeholders.mjs"
   }
 }

@@ -16,12 +16,13 @@ describe("homepage portfolio carousel", () => {
     expect((html.match(/data-carousel-slide="true"/g) ?? [])).toHaveLength(homepageContent.portfolio.length);
   });
 
-  test("keeps verified and pending proof states visible in the track", () => {
+  // A7: مفيش ادعاء بالتأكيد على أي مشروع، والصور لسه جاية.
+  test("shows no proof-state claim and marks the project names as placeholders", () => {
     const html = renderToStaticMarkup(<HomeArchigreenProjectsSection />);
 
-    expect(html).toContain("نتيجة موثقة");
-    expect(html).toContain("قيد التوثيق");
-    expect(homepageContent.portfolio.some((project) => project.verification === "verified")).toBe(true);
-    expect(homepageContent.portfolio.some((project) => project.verification === "pending")).toBe(true);
+    expect(html).not.toContain("نتيجة موثقة");
+    expect(html).not.toContain("قيد التوثيق");
+    expect(html).toContain('data-placeholder="project-name"');
+    expect(html).toContain('data-placeholder="project-media"');
   });
 });

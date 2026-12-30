@@ -206,131 +206,72 @@ export const aboutPageContent = {
     ] satisfies AboutMethodologyStep[],
     action: { label: "احجز استشارتك المجانية", href: "/contact?source=about" },
   },
-  numbers: [] as AboutMetric[],
+  // §10: 3 أرقام، كلها 00 لحد ما يبقى في أرقام عليها إثبات.
+  numbers: [
+    { value: 0, label: "مشروع" },
+    { value: 0, label: "عميل" },
+    { value: 0, label: "مدينة" },
+  ] as AboutMetric[],
   team: {
-    title: "الناس اللي ماسكين البوصلة",
+    title: "دول اللي هترد عليهم",
+    // §5: الأسماء والوظايف من ملفات سويد. الصورة المؤقتة دايرة لون فيها
+    // أول حرفين من الاسم، مش صورة شخص.
     members: [
       {
         name: "محمد سويد",
-        role: "المؤسس والمدير التنفيذي",
-        summary: "استشاري تسويق دولي وتطوير أعمال — صاحب منهج البوصلة وصوت سويد الأول.",
-        initials: "م س",
+        role: "المؤسس، استشاري تسويق دولي وتطوير أعمال",
+        summary: "بيقعد معاك في أول جلسة في أغلب المشروعات، وأي قرار كبير بيعدي عليه",
+        initials: "مح",
         verification: "verified",
       },
       {
         name: "مصطفى سويد",
-        role: "شريك مؤسس — مدير الإبداع",
-        summary: "بيحوّل الاستراتيجية لأفكار وسيناريوهات بتوصل وتتقاس.",
-        initials: "م س",
+        role: "مسؤول الدعاية والإعلان والتركيبات",
+        summary: "من أول المقاس لحد ما اللوحة تتركب في مكانها",
+        initials: "مص",
         verification: "verified",
       },
       {
-        name: "الاسم قيد التسليم",
-        role: "مدير التسويق والحملات",
-        summary: "بيدير الحملات بالأرقام؛ كل جنيه ليه هدف، وكل هدف ليه مؤشر.",
-        initials: "ت",
-        verification: "placeholder",
+        name: "محمود سويد",
+        role: "مسؤول التسويق الإلكتروني",
+        summary: "ماسك خطة الشهر والمحتوى والنشر",
+        initials: "مح",
+        verification: "verified",
       },
       {
-        name: "الاسم قيد التسليم",
-        role: "مديرة التصميم والهوية",
-        summary: "بتترجم شخصية البراند لشكل ثابت في كل نقطة تواصل.",
-        initials: "ه",
-        verification: "placeholder",
-      },
-      {
-        name: "الاسم قيد التسليم",
-        role: "مدير البرمجة والتطوير",
-        summary: "بيبني مواقع وأنظمة بتخدم التشغيل، مش الشكل بس.",
-        initials: "ب",
-        verification: "placeholder",
-      },
-      {
-        name: "الاسم قيد التسليم",
-        role: "مديرة علاقات العملاء",
-        summary: "حلقة الوصل بينك وبين الفريق؛ متابعة ماتعرفش الاختفاء.",
-        initials: "ع",
-        verification: "placeholder",
+        name: "أحمد شعلان",
+        role: "متخصص الإعلانات الممولة",
+        summary: "بيظبط الإعلان ويتابع كل جنيه اتصرف على إيه",
+        initials: "أح",
+        verification: "verified",
       },
     ] satisfies AboutTeamMember[],
   },
   alliances: {
-    title: "تحالفات بتكمّل قوتنا",
-    intro:
-      "في شغل بيحتاج عمق أكتر في تخصص معين؛ فبنينا أماكن واضحة لتحالفات ثابتة مع جهات بنثق في شغلها، وتتبدل بالبيانات الرسمية قبل الإطلاق.",
+    title: "شركاء بيكملوا شغلنا",
+    intro: "الأماكن دي محجوزة للشركاء الحقيقيين، وبتتملى قبل الإطلاق.",
+    // §10: 4 أماكن، كل واحد شعار الشريك وتحته تخصص الشريك.
     items: [
-      {
-        title: "تحالف طباعة وإنتاج",
-        summary: "جودة مطبوعات وتركيبات بمعايير ثابتة ومواعيد ملتزمة.",
-        icon: "fa-print",
-        verification: "placeholder",
-      },
-      {
-        title: "تحالف إنتاج مرئي",
-        summary: "تصوير سينمائي وإخراج للحملات الكبيرة.",
-        icon: "fa-clapperboard",
-        verification: "placeholder",
-      },
-      {
-        title: "تحالف تقني",
-        summary: "بنية تحتية وأنظمة متقدمة للمشاريع اللي بتحتاج تشغيل ضخم.",
-        icon: "fa-server",
-        verification: "placeholder",
-      },
-      {
-        title: "تحالف قانوني",
-        summary: "تأسيس الكيانات وحماية العلامات التجارية لعملائنا.",
-        icon: "fa-building-columns",
-        verification: "placeholder",
-      },
+      { title: "شعار الشريك", summary: "تخصص الشريك", icon: "fa-print", verification: "placeholder" },
+      { title: "شعار الشريك", summary: "تخصص الشريك", icon: "fa-clapperboard", verification: "placeholder" },
+      { title: "شعار الشريك", summary: "تخصص الشريك", icon: "fa-server", verification: "placeholder" },
+      { title: "شعار الشريك", summary: "تخصص الشريك", icon: "fa-building-columns", verification: "placeholder" },
     ] satisfies AboutAlliance[],
   },
   partners: {
-    title: "علامات وثقت فينا",
-    notice:
-      "اللوجوهات الرسمية قيد الاستلام والموافقة على النشر. العناصر التالية أماكن حجز تصميمية وليست أسماء عملاء.",
-    placeholders: Array.from({ length: 16 }, (_, index) => `شعار ${String(index + 1).padStart(2, "0")}`),
+    title: "عملاء شغالين معانا",
+    notice: "الشعارات الرسمية بتتحط قبل الإطلاق.",
+    // §10: 8 أماكن، كل واحد شعار العميل.
+    placeholders: Array.from({ length: 8 }, () => "شعار العميل"),
   },
   testimonials: {
-    title: "اللي عملاؤنا بيقولوه... مش اللي إحنا بنقوله",
-    notice:
-      "نماذج لبنية التقييم فقط. لا تُعتبر شهادات عملاء منشورة، وتُستبدل بتقييمات موثقة بعد الموافقة الكتابية.",
+    title: "آراء العملاء",
+    notice: "الآراء بتتنشر بموافقة أصحابها، ولسه ما وصلتش.",
+    // §10: 3 أماكن، كل واحد نص رأي العميل هنا، واسم العميل، والنشاط.
     items: [
-      {
-        person: "تقييم موثق قيد التسليم",
-        role: "صاحب مشروع — البيانات قيد الموافقة",
-        quote:
-          "أول جهة تقولي استنى، الإعلانات مش أولويتك دلوقتي. اشتغلنا على التسعير وتجربة العميل الأول، وبعدها الإعلانات جابت نتيجة فعلًا.",
-        verification: "placeholder",
-      },
-      {
-        person: "تقييم موثق قيد التسليم",
-        role: "مديرة تسويق — البيانات قيد الموافقة",
-        quote:
-          "الفرق إن كل حاجة بتتقاس: تقرير شهري بأرقام حقيقية، اللي اشتغل واللي محتاج تعديل، من غير تجميل ولا كلام عام.",
-        verification: "placeholder",
-      },
-      {
-        person: "تقييم موثق قيد التسليم",
-        role: "صاحب متجر — البيانات قيد الموافقة",
-        quote:
-          "المتابعة كملت بعد تسليم الخطة؛ فضلوا يعدّلوا ويحسّنوا لحد ما النتيجة ظهرت، وده كان الفرق الحقيقي.",
-        verification: "placeholder",
-      },
-      {
-        person: "تقييم موثق قيد التسليم",
-        role: "مدير مصنع — البيانات قيد الموافقة",
-        quote:
-          "دخلوا في تفاصيل التشغيل قبل ما يتكلموا في التسويق؛ الاستشارة كانت مبنية على فهم حقيقي، مش قالب جاهز.",
-        verification: "placeholder",
-      },
-      {
-        person: "تقييم موثق قيد التسليم",
-        role: "صاحبة براند — البيانات قيد الموافقة",
-        quote:
-          "الهوية مش بس شكل حلو؛ كل تفصيلة ليها سبب مرتبط بالجمهور، وبقت ثابتة في كل نقطة تواصل أونلاين وأوفلاين.",
-        verification: "placeholder",
-      },
+      { quote: "نص رأي العميل هنا", person: "اسم العميل", role: "النشاط", verification: "placeholder" },
+      { quote: "نص رأي العميل هنا", person: "اسم العميل", role: "النشاط", verification: "placeholder" },
+      { quote: "نص رأي العميل هنا", person: "اسم العميل", role: "النشاط", verification: "placeholder" },
     ] satisfies AboutTestimonial[],
   },
   cta: {

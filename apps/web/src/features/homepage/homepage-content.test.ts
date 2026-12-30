@@ -27,14 +27,15 @@ describe("homepage content", () => {
     ]);
   });
 
-  test("does not present pending portfolio metrics as verified", () => {
-    const verified = homepageContent.portfolio.filter((item) => item.verification === "verified");
-    const pending = homepageContent.portfolio.filter((item) => item.verification === "pending");
+  // A7: مفيش نتيجة ولا رقم ولا كلمة تأكيد على أي مشروع، وكل الأسماء مؤقتة.
+  test("presents no invented result or metric on any project", () => {
+    const cards: readonly Record<string, unknown>[] = homepageContent.portfolio;
 
-    expect(verified).toHaveLength(1);
-    expect(verified[0]?.result).toContain("22%");
-    expect(pending).toHaveLength(5);
-    expect(pending.every((item) => item.result === "النتيجة الرقمية قيد التوثيق")).toBe(true);
+    expect(cards.every((item) => item.placeholder === true)).toBe(true);
+    expect(cards.every((item) => item.result === undefined)).toBe(true);
+    expect(cards.every((item) => item.verification === undefined)).toBe(true);
+    expect(cards.every((item) => item.image === undefined)).toBe(true);
+    expect(cards.every((item) => item.meta === undefined)).toBe(true);
   });
 
   test("keeps public links internal except WhatsApp contact CTA", () => {

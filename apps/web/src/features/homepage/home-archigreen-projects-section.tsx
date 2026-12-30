@@ -137,35 +137,34 @@ export function HomeArchigreenProjectsSection() {
                   className={styles.projectCard}
                   data-carousel-index={index}
                   data-carousel-slide
-                  data-status={project.verification}
+                  data-placeholder={project.placeholder ? "project-name" : undefined}
                   data-testid="home-portfolio-card"
                   key={project.title}
                   role="group"
                   aria-roledescription="slide"
                   aria-label={`${index + 1} من ${projects.length}: ${project.title}`}
                 >
-                  <figure className={styles.projectMedia}>
-                    <Image
-                      src={project.image ?? "/images/hero/custom-image.png"}
-                      alt={`عرض بصري لمشروع ${project.title}`}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 640px) 88vw, (max-width: 1100px) 56vw, 36vw"
-                    />
-                  </figure>
+                  {project.image ? (
+                    <figure className={styles.projectMedia}>
+                      <Image
+                        src={project.image}
+                        alt={`عرض بصري لمشروع ${project.title}`}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 640px) 88vw, (max-width: 1100px) 56vw, 36vw"
+                      />
+                    </figure>
+                  ) : (
+                    // §10: الصور الرسمية لسه جاية، فالمكان بياخد MediaBlock.
+                    <div className={styles.projectMedia} data-placeholder="project-media" aria-hidden="true" />
+                  )}
 
                   <div className={styles.projectBody}>
                     <div className={styles.projectMeta}>
                       <span>{project.category}</span>
-                      <span className={styles.proofState} data-status={project.verification}>
-                        {project.verification === "verified" ? "نتيجة موثقة" : "قيد التوثيق"}
-                      </span>
                     </div>
                     <h3>{project.title}</h3>
                     <p>{project.summary}</p>
-                    <strong className={styles.result} data-pending={project.verification === "pending" ? "true" : "false"}>
-                      {project.result}
-                    </strong>
                   </div>
                 </article>
               ))}

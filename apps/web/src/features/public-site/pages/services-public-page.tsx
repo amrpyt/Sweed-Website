@@ -35,7 +35,9 @@ const galleryImages = [
   "https://images.unsplash.com/photo-1531497865144-0464ef8fb9a9?auto=format&fit=crop&w=900&q=82",
 ] as const;
 
-const trustedPartners = ["NOVA", "VISTA", "ORBIT", "MADA", "LINEA", "CIRCA", "MASAR", "NEXA"] as const;
+// A7 و§10 بند 2: الأسماء المخترعة اتشالت. 6 أماكن محجوزة للشركاء الحقيقيين،
+// كل واحد شعار الشريك وتحته تخصص الشريك، وبتتملى قبل الإطلاق.
+const partnerPlaceholderCount = 6;
 
 const integratedProjects = [
   ["فكرة أو بداية مش واضحة", "استشارات ← هوية", "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=82"],
@@ -1569,13 +1571,18 @@ export function ServicesPublicPage() {
 
         <section className="sweed-services-partners" id="services-partners" aria-labelledby="services-partners-title">
           <div className="sweed-services-partners-head">
-            <span className={`${styles.eyebrow} sweed-services-eyebrow`}>الثقة</span>
-            <h2 id="services-partners-title">شركاء وثقوا فينا</h2>
-            <p>نفخر بشراكتنا مع كبرى الشركات</p>
+            <span className={`${styles.eyebrow} sweed-services-eyebrow`}>الشركاء</span>
+            <h2 id="services-partners-title">شركاء بيكملوا شغلنا</h2>
+            <p>الأماكن دي محجوزة للشركاء الحقيقيين، وبتتملى قبل الإطلاق.</p>
           </div>
-          <div className="sweed-services-partner-rail" aria-label="شعارات الشركاء">
+          <div className="sweed-services-partner-rail" aria-label="أماكن شعارات الشركاء">
             <div className="sweed-services-partner-track">
-              {[...trustedPartners, ...trustedPartners].map((partner, index) => <span className="sweed-services-partner-logo" aria-hidden={index >= trustedPartners.length} key={`${partner}-${index}`}>{partner}</span>)}
+              {Array.from({ length: partnerPlaceholderCount }, (_, index) => (
+                <span className="sweed-services-partner-logo" data-placeholder="partner-logo" key={index}>
+                  <strong>شعار الشريك</strong>
+                  <small data-placeholder="partner-field">تخصص الشريك</small>
+                </span>
+              ))}
             </div>
           </div>
         </section>

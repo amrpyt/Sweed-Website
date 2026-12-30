@@ -27,6 +27,8 @@ export type HomeCard = {
   featured?: boolean;
   ctaLabel?: string;
   verification?: "verified" | "pending";
+  /** §10: العنصر لسه بكلام مؤقت لحد ما البيانات الرسمية توصل. */
+  placeholder?: boolean;
 };
 
 export type HomeProcessStep = HomeCard & {
@@ -190,82 +192,60 @@ export const homepageContent = {
     label: "أعمال مختارة",
     title: "شغلنا بيتكلم بالأرقام",
     description:
-      "كل مشروع هنا بدأ بسؤال واحد: رايحين فين؟ ودي عينة من النتايج لما الاتجاه بيبقى واضح.",
+      "كل مشروع هنا بدأ بهدف واحد واضح، وده اللي وصلناله سوا.",
   },
+  // A7: أسماء المشاريع من القسم 5، كلها مؤقتة لحد ما القايمة الرسمية توصل.
+  // اتشالت النتايج والأرقام وأي ادعاء بالتأكيد، والصور بقت MediaBlock.
   portfolio: [
     {
-      title: "مصنع النخبة",
-      summary:
-        "المصنع كان بيكبر والإدارة بتغرق — قرارات متضاربة ومفيش حد عارف مسؤوليته بالظبط. أعدنا هيكلة الأدوار وبنينا نظام متابعة بمؤشرات واضحة لكل قسم.",
-      icon: "fa-industry",
+      title: "سناب شوب، خطة نمو",
+      summary: "سألنا العملاء والتجار والكباتن، وطلعنا بخطة تشغيل وتسويق",
+      icon: "fa-compass-drafting",
       href: "/portfolio",
-      category: "الاستشارات الإدارية",
-      meta: "حالة موثقة",
-      image: "/images/articles/mixed/mixed-strategy.webp",
-      result: "انخفاض التكاليف التشغيلية 22% خلال 6 شهور",
-      verification: "verified",
+      category: "استشارات",
+      placeholder: true,
     },
     {
-      title: "قطاع المطاعم",
-      summary:
-        "نموذج الصيغة النهائية لدراسة حالة في التسعير وتجربة العميل. اسم العميل والنتيجة الرقمية يضافان بعد اكتمال التوثيق والموافقة.",
-      icon: "fa-utensils",
+      title: "الماهر جروب، خطة نمو",
+      summary: "خطة مبيعات مقسومة على مراحل، ومراجعة كل 3 شهور",
+      icon: "fa-building",
       href: "/portfolio",
-      category: "الاستشارات التسويقية",
-      meta: "قيد التوثيق",
-      image: "/images/articles/mixed/mixed-budget.webp",
-      result: "النتيجة الرقمية قيد التوثيق",
-      verification: "pending",
+      category: "استشارات",
+      placeholder: true,
     },
     {
-      title: "متجر إلكتروني",
-      summary:
-        "نموذج الصيغة النهائية لمشروع محتوى وتسويق رقمي. اسم العميل والأرقام لا تنشر قبل اعتماد دراسة الحالة.",
-      icon: "fa-cart-shopping",
-      href: "/portfolio",
-      category: "التسويق الرقمي",
-      meta: "قيد التوثيق",
-      image: "/images/articles/mixed/mixed-package.webp",
-      result: "النتيجة الرقمية قيد التوثيق",
-      verification: "pending",
-    },
-    {
-      title: "منصة خدمات رقمية",
-      summary:
-        "منصة تجمع رحلة العميل في مسار واضح من أول الاستفسار حتى إتمام الطلب، مع تجربة استخدام سريعة وقابلة للقياس.",
-      icon: "fa-laptop-code",
-      href: "/portfolio",
-      category: "المواقع والحلول الرقمية",
-      meta: "قيد التوثيق",
-      image: "/images/articles/mixed/mixed-ai.webp",
-      result: "النتيجة الرقمية قيد التوثيق",
-      verification: "pending",
-    },
-    {
-      title: "حملة نمو وتسويق",
-      summary:
-        "إعادة ترتيب الرسائل والإعلانات والقياس حول هدف تجاري واحد، عشان الميزانية تتحرك في اتجاه مفهوم وقابل للتحسين.",
-      icon: "fa-chart-line",
-      href: "/portfolio",
-      category: "التسويق الرقمي",
-      meta: "قيد التوثيق",
-      image: "/images/articles/mixed/mixed-ads.webp",
-      result: "النتيجة الرقمية قيد التوثيق",
-      verification: "pending",
-    },
-    {
-      title: "هوية تجارية جديدة",
-      summary:
-        "نظام بصري ورسائل متماسكة يخلوا العلامة واضحة في كل نقطة تواصل، من المطبوعات لحد الظهور الرقمي.",
+      title: "سويد، البراند",
+      summary: "شخصية البراند والدليل والكتالوج",
       icon: "fa-palette",
       href: "/portfolio",
-      category: "البراند والهوية",
-      meta: "قيد التوثيق",
-      image: "/images/articles/mixed/mixed-brand.webp",
-      result: "النتيجة الرقمية قيد التوثيق",
-      verification: "pending",
+      category: "براند",
+      placeholder: true,
     },
-  ] satisfies HomeCard[],
+    {
+      title: "الضامر العقارية",
+      summary: "محتوى وسكريبتات بتشرح المشروع بكلام واضح",
+      icon: "fa-chart-line",
+      href: "/portfolio",
+      category: "تسويق",
+      placeholder: true,
+    },
+    {
+      title: "بوبيان، الفيديو",
+      summary: "فيديوهات بالخرايط والمخططات والمشروع لسه أرض",
+      icon: "fa-film",
+      href: "/portfolio",
+      category: "فيديو",
+      placeholder: true,
+    },
+    {
+      title: "الماهر جروب، لوحات الطرق",
+      summary: "كل لوحة بكلام ومقاس يناسب مكانها",
+      icon: "fa-sign-hanging",
+      href: "/portfolio",
+      category: "دعاية",
+      placeholder: true,
+    },
+  ] as HomeCard[],
   offersIntro:
     "مشروعك النهارده في مرحلة معينة، والباقة الصح هي اللي بتخدم المرحلة دي بالظبط، مش الأكبر ولا الأغلى.",
   offers: [

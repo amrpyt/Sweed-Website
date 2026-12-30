@@ -1,0 +1,22 @@
+.section {
+  padding-block: var(--section-space-default);
+  padding-inline: var(--page-gutter);
+  background: var(--sweed-white);
+  color: var(--color-text);
+}
+
+.sectionPanel {
+  composes: section;
+  background: var(--block-lilac);
+}
+
+.inner {
+  inline-size: min(640px, 100%);
+  margin-inline: auto;
+}
+
+@media (min-width: 48rem) {
+  .inner {
+    inline-size: min(720px, 100%);
+  }
+}

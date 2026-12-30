@@ -113,6 +113,76 @@ export function stripReferenceChrome(html: string) {
     .replace(/\s*<footer\b[^>]*>[^]*?<\/footer>\s*(?=(?:<script\b|$))/i, "");
 }
 
+/**
+ * A1: الفورمات القديمة في الصفحات المرجعية مكانتش بتبعت أي حاجة، وبعضها كان
+ * بيقول للزائر "طلبك وصل". بنشيلها كلها هنا، والصفحة بتركب الفورم الموحد بدالها.
+ * بنسيب مكانها خانات مخفية بنفس الـ id عشان سكربتات الصفحة ما تقعش.
+ */
+const referenceFormIds = new Set(["leadForm", "briefForm", "discForm"]);
+
+function isReferenceFormTag(attributes: string) {
+  const className = /\bclass=["']([^"']*)["']/i.exec(attributes)?.[1] ?? "";
+  const id = /\bid=["']([^"']*)["']/i.exec(attributes)?.[1] ?? "";
+
+  if (referenceFormIds.has(id)) return true;
+
+  return className
+    .trim()
+    .split(/\s+/)
+    .some((token) => /^(?:[a-z]-)?form$/.test(token) || token === "stepper");
+}
+
+function findMatchingClose(html: string, tag: string, openEnd: number) {
+  const pattern = new RegExp(`<(/?)${tag}\\b[^>]*>`, "gi");
+  pattern.lastIndex = openEnd;
+
+  let depth = 1;
+  let match: RegExpExecArray | null;
+
+  while ((match = pattern.exec(html)) !== null) {
+    depth += match[1] === "/" ? -1 : 1;
+    if (depth === 0) return pattern.lastIndex;
+  }
+
+  return -1;
+}
+
+function buildFormStub(removed: string) {
+  const ids = [...removed.matchAll(/\bid=["']([^"']+)["']/gi)].map((match) => match[1]);
+  const fields = ids.map((id) => `<input id="${id}" type="hidden" value="">`).join("");
+
+  return `<div class="sweed-reference-form-removed" data-sweed-lead-form="true" hidden>${fields}</div>`;
+}
+
+export function stripReferenceForms(html: string) {
+  let output = html;
+  let guard = 0;
+
+  while (guard < 12) {
+    guard += 1;
+
+    const opener = /<(form|div)\b([^>]*)>/gi;
+    let target: { tag: string; start: number; openEnd: number } | null = null;
+    let match: RegExpExecArray | null;
+
+    while ((match = opener.exec(output)) !== null) {
+      if (!isReferenceFormTag(match[2] ?? "")) continue;
+      target = { tag: match[1], start: match.index, openEnd: opener.lastIndex };
+      break;
+    }
+
+    if (!target) break;
+
+    const end = findMatchingClose(output, target.tag, target.openEnd);
+    if (end < 0) break;
+
+    const removed = output.slice(target.start, end);
+    output = `${output.slice(0, target.start)}${buildFormStub(removed)}${output.slice(end)}`;
+  }
+
+  return output;
+}
+
 export function decorateReferenceActionButtons(input: string) {
   return input.replace(
     /<(a|button)\b([^>]*)>([^]*?)<\/\1>/gi,
@@ -143,7 +213,13 @@ export function scopeReferenceHeadHtml(headHtml: string) {
 }
 
 export function guardReferenceScript(content: string) {
-  const guarded = content.replace(
+  // A1: رسالة "طلبك وصل" الوهمية كانت بتظهر من غير ما يتبعت أي حاجة.
+  const withoutFakeSuccess = content.replace(
+    /alert\(\s*(['"`])[^'"`]*\u0637\u0644\u0628[^'"`]*\1\s*\)/g,
+    "void 0",
+  );
+
+  const guarded = withoutFakeSuccess.replace(
     /document\.getElementById\((['"])nav\1\)\.classList/g,
     "document.getElementById($1nav$1)?.classList",
   );

@@ -38,13 +38,15 @@ describe("homepage control consistency", () => {
       readSource("home-blit-scroll-section.tsx"),
       readSource("home-offers-section.tsx"),
       readSource("home-faq-blog-section.tsx"),
-      readSource("home-contact-section.tsx"),
     ];
 
     for (const source of sources) {
       expect(source).toContain("getBrandActionButtonClassName");
       expect(source).toContain("BrandActionButtonContent");
     }
+
+    // القسم 6: زرار إرسال الطلب بقى جوه الفورم الموحد.
+    expect(readSource("home-contact-section.tsx")).toContain("<LeadForm");
   });
 
   test("keeps mobile problem options as individual rounded cards", () => {

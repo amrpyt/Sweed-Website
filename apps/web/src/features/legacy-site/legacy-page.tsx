@@ -1,5 +1,5 @@
 import Script from "next/script";
-import { OfferFunnelController } from "@/features/offer-funnel";
+import { LeadFormSection } from "@/features/lead-form";
 import { LegacyBreadcrumb } from "./legacy-breadcrumb";
 import { LegacyEnhancements } from "./legacy-enhancements";
 import { LegacyFooter } from "./legacy-footer";
@@ -3396,6 +3396,32 @@ const homepageBriefRuntime = `
 })();
 `;
 
+/**
+ * A1: الصفحات دي كان فيها فورمات ما بتبعتش حاجة. بقت بتركب الفورم الموحد،
+ * والعنوان والكلام متاخدين من كلام الصفحة نفسه زي ما هو.
+ */
+const legacyLeadFormCopy: Partial<Record<LegacyPageKey, { title: string; lead: string }>> = {
+  offers: {
+    title: "مش لاقي مشروعك جوه باقة جاهزة؟",
+    lead: "كل مشروع له بوصلته الخاصة. سيب اسمك ورقمك واحكيلنا وضعك وهدفك، وهنكلمك خلال 5 دقايق، وأقصى حاجة 15 في مواعيد الشغل",
+  },
+  portfolio: {
+    title: "شفت شغل قريب من تحدي مشروعك؟",
+    lead: "خلينا نبدأ من وضعك إنت، مش من قالب جاهز. سيب اسمك ورقمك، وهنكلمك خلال 5 دقايق، وأقصى حاجة 15 في مواعيد الشغل",
+  },
+  services: {
+    title: "مش محتاج تختار لوحدك",
+    lead: "احكيلنا وضع مشروعك في سطرين، وإحنا نبدأ معاك من سؤال واحد: إيه أول خطوة تستحق تتعمل دلوقتي؟",
+  },
+};
+
+const legacyPagePath: Partial<Record<LegacyPageKey, string>> = {
+  offers: "/offers",
+  portfolio: "/portfolio",
+  services: "/services",
+  about: "/about",
+};
+
 export function LegacyPage({
   page,
   presentation = "legacy",
@@ -3571,9 +3597,16 @@ export function LegacyPage({
       ) : (
         <main className={legacyBodyClassName} id="main-content" tabIndex={-1} dangerouslySetInnerHTML={{ __html: document.bodyHtml }} />
       )}
+      {legacyLeadFormCopy[page] ? (
+        <LeadFormSection
+          lead={legacyLeadFormCopy[page]?.lead}
+          page={legacyPagePath[page] ?? "/"}
+          source={`${page}-cta`}
+          title={legacyLeadFormCopy[page]?.title}
+        />
+      ) : null}
       {isReference || isExact || isBranded ? null : <LegacyEnhancements page={page} />}
       {isExact ? (page === "portfolio" ? <LegacyFooter /> : null) : <LegacyFooter />}
-      {isReference || isExact || isBranded ? null : <OfferFunnelController page={page} />}
       {page === "home" ? <script dangerouslySetInnerHTML={{ __html: homepageBriefRuntime }} /> : null}
       {isReference && page === "about" ? (
         <Script id="sweed-about-live-layout" strategy="afterInteractive">

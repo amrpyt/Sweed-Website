@@ -1,6 +1,6 @@
 import { getContactPageModel, getPublicSiteShellData } from "@/features/public-site";
 import { PublicPageHero } from "@/features/public-site/shared/public-page-hero";
-import { ContactInquiryForm } from "./contact-inquiry-form";
+import { LeadForm } from "@/features/lead-form";
 import { PublicPageShell } from "./public-page-shell";
 import styles from "./contact-public-page.module.css";
 
@@ -32,7 +32,7 @@ export function ContactPublicPage() {
 
         <div className={styles.contactJourney}>
           <section className={styles.formSection} id={page.form.id} aria-labelledby="contact-form-title">
-            <ContactInquiryForm form={page.form} />
+            <LeadForm page="/contact" source="contact-main" />
           </section>
 
           <section className={styles.detailsSection} id="contact-info" aria-labelledby="contact-info-title">

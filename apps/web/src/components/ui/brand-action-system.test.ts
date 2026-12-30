@@ -54,9 +54,13 @@ describe("canonical SWEED action button system", () => {
     const blog = readSource("../../features/homepage/home-faq-blog-section.tsx");
     const contact = readSource("../../features/homepage/home-contact-section.tsx");
 
-    for (const source of [about, services, offers, blog, contact]) {
+    for (const source of [about, services, offers, blog]) {
       expect(source).toContain("BrandActionButtonContent");
     }
+
+    // القسم 6: سيكشن التواصل بقى بيركب الفورم الموحد، وزرار الإرسال جواه.
+    expect(contact).toContain("<LeadForm");
+    expect(contact).not.toContain("<form");
   });
 
   test("bridges reference-page CTAs to the hero fill mechanism without editing source HTML", () => {

@@ -11,6 +11,7 @@ import {
   decorateReferenceActionButtons,
   guardReferenceScript,
   stripReferenceChrome,
+  stripReferenceForms,
 } from "./reference-html-normalizer";
 import { getSweedReferenceButtonThemeCss } from "./reference-button-theme";
 
@@ -416,6 +417,8 @@ export function getServiceReferenceDocument(slug: ServiceReferenceSlug): Service
 
   body = body.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, "");
   body = stripReferenceChrome(body);
+  // A1: مفيش فورم في الموقع غير الفورم الموحد.
+  body = stripReferenceForms(body);
   body = applySweedReferenceTheme(body);
   body = normalizePrototypeLinks(body, slug);
   body = decorateReferenceActionButtons(body);

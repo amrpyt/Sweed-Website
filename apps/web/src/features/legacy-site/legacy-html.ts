@@ -9,6 +9,7 @@ import {
   guardReferenceScript,
   scopeReferenceHeadHtml,
   stripReferenceChrome,
+  stripReferenceForms,
 } from "./reference-html-normalizer";
 import { getReferenceHtml, hasReferenceHtml } from "./reference-html-sources";
 import {
@@ -290,7 +291,9 @@ export function getLegacyPage(page: LegacyPageKey, options: LegacyPageOptions = 
       : presentation === "reference" || presentation === "branded"
         ? stripReferenceChrome(body)
         : removeLegacyChrome(body);
-  const { html: bodyWithoutScripts, scripts } = extractScripts(bodyWithoutChrome, page, presentation);
+  // A1: مفيش فورم في الموقع غير الفورم الموحد، فبنشيل فورمات الـ HTML القديمة.
+  const bodyWithoutForms = stripReferenceForms(bodyWithoutChrome);
+  const { html: bodyWithoutScripts, scripts } = extractScripts(bodyWithoutForms, page, presentation);
   const headAssets = head
     .replace(/<title>[\s\S]*?<\/title>/gi, "")
     .replace(/<meta[^>]+>/gi, "")

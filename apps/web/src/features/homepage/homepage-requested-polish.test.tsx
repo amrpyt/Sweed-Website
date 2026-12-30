@@ -46,7 +46,7 @@ describe("requested homepage polish", () => {
 
     expect(html).not.toContain('href="tel:');
     expect(html).not.toContain('href="https://wa.me/');
-    expect(html).toContain('data-testid="home-contact-form"');
+    expect(html).toContain('data-testid="lead-form"');
   });
 
   test("keeps the Services to Why transition compact without a standalone divider row", () => {

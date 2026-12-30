@@ -1,3 +1,4 @@
+import { LeadFormSection } from "@/features/lead-form";
 import { getServiceReferenceDocument, type ServiceReferenceSlug } from "../../legacy-site/service-reference-html";
 import { ServiceReferenceRuntime } from "../../legacy-site/service-reference-runtime";
 import { LegacyBreadcrumb } from "../../legacy-site/legacy-breadcrumb";
@@ -7,6 +8,16 @@ import { createServiceJsonLd, getServiceReferenceModel } from "./service-referen
 
 type Props = {
   slug: ServiceReferenceSlug;
+};
+
+/** A1: الفورم الموحد بيتحط في آخر كل صفحة خدمة، والخدمة متحددة من الأول. */
+const serviceLeadIds: Record<ServiceReferenceSlug, string> = {
+  consulting: "SV10",
+  branding: "SV01",
+  "digital-marketing": "SV08",
+  "software-development": "SV16",
+  media: "SV06",
+  advertising: "ADS",
 };
 
 /**
@@ -36,6 +47,12 @@ export function ServiceReferencePage({ slug }: Props) {
         <div dangerouslySetInnerHTML={{ __html: document.bodyHtml }} />
         <ServiceReferenceRuntime scripts={document.scripts} />
       </main>
+      <LeadFormSection
+        lead={`احكيلنا إيه اللي تاعبك في ${service.title}. سيب اسمك ورقمك، وهنكلمك خلال 5 دقايق، وأقصى حاجة 15 في مواعيد الشغل`}
+        page={`/services/${slug}`}
+        serviceId={serviceLeadIds[slug]}
+        source={`service-${slug}-cta`}
+      />
       <LegacyFooter />
     </>
   );

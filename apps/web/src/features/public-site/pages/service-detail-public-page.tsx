@@ -3,15 +3,13 @@ import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { getServiceDetailExperience } from "@/content/public-site/service-detail-pages";
 import type { Service } from "@/content/types";
-import { getContactPageModel } from "../page-composers/public-page-models";
-import { ContactInquiryForm } from "./contact-inquiry-form";
+import { LeadForm } from "@/features/lead-form";
 import { PublicPageShell } from "./public-page-shell";
 import { ServicePathTabs } from "./service-path-tabs";
 import styles from "./content-detail-public-page.module.css";
 
 export function ServiceDetailPublicPage({ service }: { service: Service }) {
   const experience = getServiceDetailExperience(service.slug);
-  const form = getContactPageModel().form;
 
   if (!experience) {
     return null;
@@ -165,7 +163,7 @@ export function ServiceDetailPublicPage({ service }: { service: Service }) {
               <p>ابعتلنا وضع مشروعك باختصار. اسم الخدمة ومصدر الطلب بيتسجلوا تلقائيًا عشان نبدأ من السياق الصح.</p>
               <Link href="/privacy">سياسة الخصوصية</Link>
             </div>
-            <ContactInquiryForm form={form} defaultService={service.slug} source={`service-${service.slug}`} />
+            <LeadForm page={`/services/${service.slug}`} source={`service-${service.slug}`} />
           </div>
         </section>
       </main>

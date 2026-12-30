@@ -10,7 +10,6 @@ import { HeroTextReveal, HeroFadeIn } from "@/components/motion/hero-text-reveal
 import { BackToTop, BrandActionButtonContent, getBrandActionButtonClassName, ProgressIndicator, ToastContainer } from "@/components/ui";
 import { LegacyFooter } from "@/features/legacy-site/legacy-footer";
 import { LegacyHeader } from "@/features/legacy-site/legacy-header";
-import { OfferFunnelController } from "@/features/offer-funnel";
 import { HomeBlitScrollSection } from "./home-blit-scroll-section";
 import { HomeClientLogoMarqueeSection } from "./home-client-logo-marquee-section";
 import { HomeContactSection } from "./home-contact-section";
@@ -321,7 +320,6 @@ export function HomePublicPage() {
         </main>
       </HomeConversionProvider>
       <LegacyFooter />
-      <OfferFunnelController page="home" />
       <BackToTop />
       <ToastContainer />
     </>

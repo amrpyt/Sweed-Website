@@ -27,11 +27,10 @@ describe("final v4 P0 public-site contract", () => {
   });
 
   test("honeypots expose no visitor-facing helper text", () => {
-    const contactForm = read("src/features/public-site/pages/contact-inquiry-form.tsx");
-    const homeForm = read("src/features/homepage/home-contact-section.tsx");
+    const leadForm = read("src/features/lead-form/lead-form.tsx");
 
-    expect(contactForm).not.toContain("اترك هذا الحقل فارغًا");
-    expect(homeForm).not.toContain("اترك هذا الحقل فارغًا");
+    expect(leadForm).not.toContain("اترك هذا الحقل فارغًا");
+    expect(leadForm).toContain('<div aria-hidden="true" className={styles.honeypot}>');
   });
 
   test("article breadcrumb uses the opened article title", () => {

@@ -39,6 +39,8 @@ export type LeadFormProps = {
   readonly submitLabel?: string;
   readonly note?: string;
   readonly extraFields?: readonly LeadFormExtraField[];
+  /** بيانات سياق زيادة بتتبعت مع الطلب، زي اختيار الزائر في الصفحة الرئيسية. */
+  readonly presetExtras?: Readonly<Record<string, string>>;
 };
 
 type FieldErrors = Record<string, string>;
@@ -57,6 +59,7 @@ export function LeadForm({
   submitLabel = leadFormDefaults.submitLabel,
   note,
   extraFields = [],
+  presetExtras,
 }: LeadFormProps) {
   const formId = useId();
   const formRef = useRef<HTMLFormElement>(null);
@@ -105,6 +108,7 @@ export function LeadForm({
     if (state === "sending") return;
 
     const origin = captureLeadOrigin();
+    const allExtras = { ...presetExtras, ...extras };
     const payload = {
       ...values,
       service: values.service || undefined,
@@ -114,7 +118,7 @@ export function LeadForm({
       referrer: origin.referrer,
       qr: origin.qr,
       utm: campaign ? { ...origin.utm, campaign: origin.utm?.campaign ?? campaign } : origin.utm,
-      extras: Object.keys(extras).length ? extras : undefined,
+      extras: Object.keys(allExtras).length ? allExtras : undefined,
     };
 
     const parsed = leadFormSchema.safeParse(payload);
@@ -194,7 +198,7 @@ export function LeadForm({
         {note ? <p className={styles.sessionNote}>{note}</p> : null}
       </div>
 
-      <form className={styles.form} noValidate onSubmit={handleSubmit} ref={formRef}>
+      <form className={styles.form} data-testid="lead-form" noValidate onSubmit={handleSubmit} ref={formRef}>
         <label className={styles.field} htmlFor={`${formId}-name`}>
           <span className={styles.label}>اسمك</span>
           <input

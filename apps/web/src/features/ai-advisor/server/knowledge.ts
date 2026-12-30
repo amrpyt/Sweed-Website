@@ -37,7 +37,7 @@ export function buildSweedKnowledge(): SweedKnowledge {
       {
         title: "الذكاء الاصطناعي والأتمتة",
         details: "مساعدات ذكية وسيناريوهات أتمتة لتسريع الردود وفرز العملاء وتوجيههم.",
-        url: "/crm-ai-demo",
+        url: "/services/software-development",
       },
     ],
     packages: [

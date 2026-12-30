@@ -21,7 +21,6 @@ const CARBON_REM_VALUES = new Set([
 
 const EXCLUDED_PATH_FRAGMENTS = [
   `${path.sep}admin${path.sep}`,
-  `${path.sep}midu-clone${path.sep}`,
   `${path.sep}styles${path.sep}tokens.css`,
   `${path.sep}offer-funnel${path.sep}admin-settings-form.module.css`,
 ];

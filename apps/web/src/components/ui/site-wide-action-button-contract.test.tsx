@@ -1,10 +1,9 @@
 import { describe, expect, test } from "bun:test";
+import { existsSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import MiduClonePage from "@/app/(marketing)/midu-clone/page";
 import { articles } from "@/content/local-data";
 import { getKnowledgeArticles } from "@/content/public-site/articles-page";
 import { AiAdvisorWidget } from "@/features/ai-advisor/ai-advisor-widget";
-import { CrmAiDemoPage } from "@/features/crm-ai-demo/crm-ai-demo-page";
 import { ArticleBrowser } from "@/features/public-site/articles/article-browser";
 import { PortfolioExecutivePage } from "@/features/public-site/portfolio/portfolio-executive-page";
 import { ServicesPublicPage } from "@/features/public-site/pages/services-public-page";
@@ -47,20 +46,17 @@ describe("site-wide SWEED CTA contract", () => {
     expectCanonicalAction(articleBrowser, "اقرأ المقال");
   });
 
-  test("interactive product CTAs use the same canonical action mechanism", () => {
-    const crm = renderToStaticMarkup(<CrmAiDemoPage />);
+  test("the advisor widget keeps the canonical action mechanism behind its flag", () => {
     const advisor = renderToStaticMarkup(<AiAdvisorWidget />);
 
-    expectCanonicalAction(crm, "شغّل الـAI Agent");
     expectCanonicalAction(advisor, "إرسال التذكرة");
   });
 
-  test("the Midu body and shared shell use the canonical CTA design", () => {
-    const html = renderToStaticMarkup(<MiduClonePage />);
+  test("the retired demo routes are gone from the app", () => {
+    for (const route of ["crm-ai-demo", "midu-clone"]) {
+      expect(existsSync(new URL(`../../app/(marketing)/${route}`, import.meta.url))).toBe(false);
+    }
 
-    expectCanonicalAction(html, "احجز استشارتك المجانية");
-    expectCanonicalAction(html, "Get in touch");
-    expectCanonicalAction(html, "Explore plans");
-    expectCanonicalAction(html, "Select plan", 3);
+    expect(existsSync(new URL("../../features/crm-ai-demo", import.meta.url))).toBe(false);
   });
 });

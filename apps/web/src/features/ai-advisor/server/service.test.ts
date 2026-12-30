@@ -131,7 +131,7 @@ describe("sanitizeAdvisorText", () => {
 
     expect(sanitizeAdvisorText("start here: /scale")).toBe("start here: /offers");
     expect(sanitizeAdvisorText("read more: /social-media")).toBe("read more: /services/digital-marketing");
-    expect(sanitizeAdvisorText("try it: /demo")).toBe("try it: /crm-ai-demo");
+    expect(sanitizeAdvisorText("try it: /demo")).toBe("try it: /services/software-development");
     expect(sanitizeAdvisorText("launch: /website-ai-launch")).toBe("launch: /services/software-development");
   });
 

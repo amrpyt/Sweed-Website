@@ -144,7 +144,7 @@ export function sanitizeAdvisorText(text: string) {
     .replace(/\/(?:social-media|digital-marketing|marketing)(?=[\s).,!?]|$)/gi, "/services/digital-marketing")
     .replace(/\/(?:branding|brand)(?=[\s).,!?]|$)/gi, "/services/branding")
     .replace(/\/(?:website|websites|[a-z0-9-]*website[a-z0-9-]*)(?=[\s).,!?]|$)/gi, "/services/software-development")
-    .replace(/\/(?:automation|ai-automation|demo|[a-z0-9-]*ai[a-z0-9-]*|[a-z0-9-]*automation[a-z0-9-]*)(?=[\s).,!?]|$)/gi, "/crm-ai-demo")
+    .replace(/\/(?:automation|ai-automation|demo|[a-z0-9-]*ai[a-z0-9-]*|[a-z0-9-]*automation[a-z0-9-]*)(?=[\s).,!?]|$)/gi, "/services/software-development")
     .replace(/<\/((?:[a-z0-9-]+\/)?[a-z0-9-]+#[a-z0-9-]+)>/gi, "/$1")
     .replace(/<((?:\/|#)[^>\s]+)>/g, "$1")
     .replace(/\]\((\/[^)\s]+)\)/g, "]($1)");

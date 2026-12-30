@@ -5,7 +5,6 @@ const ROOT = path.resolve("apps/web/src");
 const LEGACY_MAX_WIDTH_BUDGET = 40;
 const EXCLUDED_PATH_FRAGMENTS = [
   `${path.sep}admin${path.sep}`,
-  `${path.sep}midu-clone${path.sep}`,
   `${path.sep}offer-funnel${path.sep}admin-settings-form.module.css`,
 ];
 

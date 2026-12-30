@@ -1,10 +1,13 @@
-import { ProductsPage } from "@/features/products/products-page";
+import { productsHero } from "@/content/products-page";
+import { ProductsPublicPage } from "@/features/products/products-public-page";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "معرض الشغل، سويد",
-  description: "كل حاجة عملناها أو نقدر نعملهالك",
+  title: "معرض الشغل - سويد",
+  description: productsHero.lead,
   path: "/products",
 });
 
-export default ProductsPage;
+export default function ProductsPage() {
+  return <ProductsPublicPage />;
+}

@@ -15,9 +15,11 @@ describe("homepage control consistency", () => {
     expect(header).toContain("BrandActionButtonContent");
     expect(header).toContain("getBrandActionButtonClassName");
     expect(header).toContain('size: "nav"');
-    expect(actionCss).toContain("--brand-action-font-weight: var(--font-weight-strong);");
-    expect(actionCss).toContain("--brand-action-min-height: var(--control-height-md);");
-    expect(actionCss).toContain("transform: translate(var(--brand-action-label-shift), calc(-1 * var(--control-text-optical-shift)))");
+    // T14-5 §7 جدول الزراير: ارتفاع الهيدر 40، والوزن 700، والتوسيط بـ flex.
+    expect(actionCss).toContain("font-weight: var(--font-weight-strong);");
+    expect(actionCss).toContain(".nav {");
+    expect(actionCss).toContain("min-block-size: 40px;");
+    expect(actionCss).not.toContain("--brand-action-label-shift");
     expect(headerCss).not.toContain(".mobileCta {\n    display: flex;\n    min-height: 52px;");
   });
 

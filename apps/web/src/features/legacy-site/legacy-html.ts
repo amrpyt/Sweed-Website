@@ -8,10 +8,6 @@ import {
   stripReferenceForms,
 } from "./reference-html-normalizer";
 import { getReferenceHtml, hasReferenceHtml } from "./reference-html-sources";
-import {
-  decorateLegacyProductActionButtons,
-  getLegacyProductActionThemeCss,
-} from "./legacy-product-action-theme";
 import { legacyHrefMap, type LegacyPageKey } from "./legacy-routes";
 
 type LegacyScript = {
@@ -286,11 +282,8 @@ export function getLegacyPage(page: LegacyPageKey, options: LegacyPageOptions = 
 
   return {
     title,
-    headHtml: `${normalizeHtml(headAssets, page)}${page === "products" ? getLegacyProductActionThemeCss() : ""}`,
-    bodyHtml:
-      page === "products"
-        ? decorateLegacyProductActionButtons(normalizeHtml(bodyWithoutScripts, page))
-        : normalizeHtml(bodyWithoutScripts, page),
+    headHtml: normalizeHtml(headAssets, page),
+    bodyHtml: normalizeHtml(bodyWithoutScripts, page),
     scripts,
   };
 }

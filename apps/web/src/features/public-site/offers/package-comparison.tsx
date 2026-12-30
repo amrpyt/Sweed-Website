@@ -135,7 +135,7 @@ export function PackageComparisonButton({
 
   return (
     <>
-      <Button className={className} size="compact" type="button" onClick={() => setOpen(true)}>
+      <Button className={className} type="button" onClick={() => setOpen(true)}>
         {label}
       </Button>
       <PackageComparison comparison={comparison} open={open} onClose={() => setOpen(false)} />

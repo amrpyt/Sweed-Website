@@ -5,7 +5,6 @@ import { LegacyEnhancements } from "./legacy-enhancements";
 import { LegacyFooter } from "./legacy-footer";
 import { getLegacyPage, type LegacyPresentation } from "./legacy-html";
 import { LegacyHeader } from "./legacy-header";
-import { legacyProductActionRuntime } from "./legacy-product-action-theme";
 import type { LegacyPageKey } from "./legacy-routes";
 import { ReferenceScripts } from "./reference-scripts";
 
@@ -3637,9 +3636,6 @@ export function LegacyPage({
         <Script id="sweed-offers-branded-refresh" strategy="afterInteractive">
           {offersExactRuntime}
         </Script>
-      ) : null}
-      {!isReference && !isExact && !isBranded && page === "products" ? (
-        <script id="sweed-product-action-runtime" dangerouslySetInnerHTML={{ __html: legacyProductActionRuntime }} />
       ) : null}
       {isReference || isExact || isBranded ? (
         <ReferenceScripts scripts={document.scripts} />

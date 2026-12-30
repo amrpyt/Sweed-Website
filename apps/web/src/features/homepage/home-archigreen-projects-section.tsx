@@ -194,7 +194,7 @@ export function HomeArchigreenProjectsSection() {
         </div>
 
         <div className={styles.headingActions}>
-          <Link className={getBrandActionButtonClassName({ size: "compact", variant: "secondary" })} href="/portfolio">
+          <Link className={getBrandActionButtonClassName({ variant: "secondary" })} href="/portfolio">
             <BrandActionButtonContent>شاهد كل الأعمال</BrandActionButtonContent>
           </Link>
         </div>

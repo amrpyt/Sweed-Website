@@ -63,7 +63,7 @@ export function HomeServicesScrollSection() {
 
           <div className={styles.servicesFooter}>
             <Link
-              className={getBrandActionButtonClassName({ className: styles.allServicesLink, size: "compact" })}
+              className={getBrandActionButtonClassName({ className: styles.allServicesLink })}
               href="/services"
             >
               <BrandActionButtonContent>شوف كل الخدمات</BrandActionButtonContent>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PageScrollEffects } from "@/components/motion/page-scroll-effects";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -41,7 +40,6 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning>
         {children}
-        <PageScrollEffects />
       </body>
     </html>
   );

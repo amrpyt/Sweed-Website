@@ -24,7 +24,7 @@ export function LegacyDerivedHero({
           {content.actions?.length ? (
             <div className={styles.actions}>
               {content.actions.map((action) => (
-                <ButtonLink href={action.href} key={action.href} size="hero" variant={action.variant ?? "primary"}>
+                <ButtonLink href={action.href} key={action.href} variant={action.variant ?? "primary"}>
                   {action.label}
                 </ButtonLink>
               ))}

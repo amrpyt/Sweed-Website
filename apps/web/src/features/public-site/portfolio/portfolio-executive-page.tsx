@@ -5,6 +5,7 @@ import { ProofStateLabel } from "@/features/public-site/shared/proof-state-label
 import { PublicPageHero } from "@/features/public-site/shared/public-page-hero";
 import { PortfolioFilterStrip } from "./portfolio-filter-strip";
 import styles from "./portfolio-executive-page.module.css";
+import { ButtonLink } from "@/components/ui/button";
 
 const sectionIds = [
   ...portfolioPageSource.groups.map((group) => group.id),
@@ -128,9 +129,10 @@ function ProjectStory({ project, featured }: { project: PortfolioProjectSource; 
       </ul>
       {project.proof.metric ? <strong className={styles.metric}>{project.proof.metric}</strong> : null}
       {project.href ? (
-        <Link className={styles.projectLink} href={project.href}>
-          افتح المشروع
-        </Link>
+        /* T14-5 §7 و B4: زرار من المكون الواحد، وكلامه من القايمة المسموحة. */
+        <ButtonLink className={styles.projectLink} href={project.href} variant="text">
+          شوف المشروع
+        </ButtonLink>
       ) : null}
     </article>
   );

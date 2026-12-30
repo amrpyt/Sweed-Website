@@ -33,7 +33,7 @@ export type ContentSection = {
 export type LinkTarget = {
   label: string;
   href: string;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "text";
 };
 
 export type IconTextItem = {

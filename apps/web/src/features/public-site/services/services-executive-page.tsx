@@ -97,7 +97,7 @@ function ServiceJourneySection({ service }: { service: ExecutiveServiceSource })
             </ul>
           </div>
           <p className={styles.success}>{service.successIndicator}</p>
-          <ButtonLink href={service.href} size="compact">
+          <ButtonLink href={service.href}>
             {service.actionLabel}
           </ButtonLink>
         </div>

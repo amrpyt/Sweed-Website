@@ -116,7 +116,6 @@ export function ArticlesExecutivePage() {
                   className={styles.finalCtaAction}
                   href={action.href}
                   key={action.href}
-                  size="compact"
                   variant={action.variant}
                 >
                   {action.label}
@@ -213,7 +212,6 @@ function CarouselArticleCard({
         <ButtonLink
           className={styles.articleCardAction}
           href={`/articles/${article.slug}`}
-          size="compact"
           tabIndex={duplicate ? -1 : undefined}
         >
           اقرأ المقالة

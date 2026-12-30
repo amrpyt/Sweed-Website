@@ -106,7 +106,7 @@ export function HomeBlitScrollSection() {
             <p>{removeStatementLabel(about.mission)}</p>
           </div>
           <Link
-            className={getBrandActionButtonClassName({ className: styles.aboutLink, size: "compact" })}
+            className={getBrandActionButtonClassName({ className: styles.aboutLink })}
             href={about.action.href}
           >
             <BrandActionButtonContent>{about.action.label}</BrandActionButtonContent>

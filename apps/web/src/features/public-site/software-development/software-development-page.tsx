@@ -92,7 +92,7 @@ export function SoftwareDevelopmentPage() {
                     ))}
                   </ul>
                   <small>{useCase.note}</small>
-                  <ButtonLink href={`/contact?source=software-development&path=${useCase.id}`} size="compact">
+                  <ButtonLink href={`/contact?source=software-development&path=${useCase.id}`}>
                     ابدأ بهذا المسار
                   </ButtonLink>
                 </article>

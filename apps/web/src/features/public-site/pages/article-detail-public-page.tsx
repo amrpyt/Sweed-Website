@@ -293,7 +293,7 @@ export function ArticleDetailPublicPage({ article, allArticles }: { article: Art
                 <p>لو محتاج تطبق الفكرة</p>
                 <h2>{model.relatedService.title}</h2>
                 <span>{model.relatedService.summary}</span>
-                <ButtonLink href={model.relatedService.href} size="compact">
+                <ButtonLink href={model.relatedService.href}>
                   اعرف تفاصيل الخدمة
                 </ButtonLink>
               </div>
@@ -324,7 +324,7 @@ export function ArticleDetailPublicPage({ article, allArticles }: { article: Art
                     <h3><Link href={`/articles/${related.slug}`}>{related.title}</Link></h3>
                     <p>{related.summary}</p>
                     <small>{related.readingTime} قراءة</small>
-                    <ButtonLink className={styles.cardAction} href={`/articles/${related.slug}`} size="compact">اقرأ المقال</ButtonLink>
+                    <ButtonLink className={styles.cardAction} href={`/articles/${related.slug}`}>اقرأ المقال</ButtonLink>
                   </div>
                 </article>
               ))}
@@ -351,7 +351,7 @@ export function ArticleDetailPublicPage({ article, allArticles }: { article: Art
                     <h3><Link href={`/articles/${popular.slug}`}>{popular.title}</Link></h3>
                     <p>{popular.summary}</p>
                     <small>{popular.readingTime} قراءة</small>
-                    <ButtonLink className={styles.cardAction} href={`/articles/${popular.slug}`} size="compact">اقرأ المقال</ButtonLink>
+                    <ButtonLink className={styles.cardAction} href={`/articles/${popular.slug}`}>اقرأ المقال</ButtonLink>
                   </div>
                 </article>
               ))}

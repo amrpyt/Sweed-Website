@@ -30,7 +30,7 @@ export function ServiceDetailPublicPage({ service }: { service: Service }) {
                 <span>تشخيص قبل التنفيذ</span>
                 <span>مخرجات ومؤشرات واضحة</span>
               </div>
-              <ButtonLink href={`#service-contact-${service.slug}`} size="hero">
+              <ButtonLink href={`#service-contact-${service.slug}`}>
                 ناقش خدمة {service.title}
               </ButtonLink>
             </div>
@@ -137,7 +137,7 @@ export function ServiceDetailPublicPage({ service }: { service: Service }) {
               <h2 id={`${service.slug}-proof`}>{experience.proof.title}</h2>
               <p>{experience.proof.summary}</p>
             </div>
-            <ButtonLink href={experience.proof.href} variant="secondary" size="compact">شاهد أعمالنا</ButtonLink>
+            <ButtonLink href={experience.proof.href} variant="secondary">شاهد أعمالنا</ButtonLink>
           </div>
         </section>
 

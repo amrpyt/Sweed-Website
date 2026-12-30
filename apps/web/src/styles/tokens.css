@@ -19,7 +19,7 @@
   --color-accent-strong: var(--sweed-primary-purple);
   --color-accent-contrast: #ffffff;
   --color-action: var(--sweed-action-pink);
-  --color-action-hover: #c90d4b;
+  --color-action-hover: #c9164f;
   --color-accent-hover: #d11d57;
   --color-accent-soft: rgba(237, 32, 98, 0.1);
   --color-support: var(--sweed-primary-pink);
@@ -30,21 +30,9 @@
   --color-error: #ef4444;
 
   /* Canonical public CTA action system. Page-level CSS may size/layout these controls, never repaint them. */
-  --action-primary-bg: var(--sweed-primary-purple);
-  --action-primary-color: var(--sweed-white);
-  --action-primary-border: var(--sweed-primary-purple);
-  --action-primary-fill: var(--sweed-action-pink);
-  --action-secondary-bg: var(--sweed-white);
-  --action-secondary-color: var(--sweed-primary-purple);
-  --action-secondary-border: rgba(38, 27, 62, 0.16);
-  --action-secondary-fill: var(--sweed-primary-purple);
-  --action-light-fill: var(--sweed-action-pink);
-  --action-focus-outline: rgba(237, 32, 98, 0.28);
-  --action-primary-shadow: 0 12px 30px rgba(38, 27, 62, 0.2);
-  --action-primary-hover-shadow: 0 18px 42px rgba(237, 32, 98, 0.22);
-  --action-secondary-shadow: 0 10px 26px rgba(38, 27, 62, 0.1);
-  --action-secondary-hover-shadow: 0 16px 36px rgba(38, 27, 62, 0.16);
-  --action-light-hover-shadow: 0 16px 36px rgba(237, 32, 98, 0.16);
+  /* T14-5 §7 جدول الزراير: الزرار الأساسي بينك مش بنفسجي، ومفيش ملء ولا
+     ظلال ملونة. القيم كلها في brand-action-button.module.css. */
+  --action-focus-outline: var(--color-text);
   
   /* Shadows - Elevated & Soft */
   --shadow-xs: 0 1px 2px 0 rgba(16, 24, 40, 0.05);

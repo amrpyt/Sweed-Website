@@ -190,7 +190,6 @@ export function OfferFunnelController({ page }: { page: string }) {
         <div className={styles.actions}>
           <ButtonLink
             href="/contact#contact-form"
-            size="compact"
             onClick={() => {
               markCooldown(window.localStorage, popupKey);
               setPopup(null);

@@ -263,7 +263,7 @@ export function AiAdvisorWidget() {
                   required
                   rows={3}
                 />
-                <Button type="submit" size="compact" disabled={ticketState === "submitting"}>
+                <Button type="submit" disabled={ticketState === "submitting"}>
                   {ticketState === "submitting" ? "جاري الإرسال..." : "إرسال التذكرة"}
                 </Button>
                 <p aria-live="polite" data-ticket-state={ticketState}>{ticketMessage}</p>

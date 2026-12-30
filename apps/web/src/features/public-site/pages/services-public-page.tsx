@@ -1446,8 +1446,8 @@ export function ServicesPublicPage() {
                 <h1 id="services-page-title">مش كل مشكلة محتاجة نفس الخدمة</h1>
                 <p className={styles.heroDescription}>بنحدد مكان مشروعك، ثم نرشح أول خدمة أو مسار يحرّكه في الاتجاه الصح.</p>
                 <div className={styles.heroActions}>
-                  <ActionLink href="#services-cta">حدد نقطة البداية</ActionLink>
-                  <ActionLink href="#service-map" light>استكشف الخدمات</ActionLink>
+                  <ActionLink href="#services-cta">احجز جلسة التشخيص</ActionLink>
+                  <ActionLink href="#service-map" light>شوف الشغل</ActionLink>
                 </div>
               </div>
               <svg className={styles.heroCompass} viewBox="0 0 200 200" aria-hidden="true">
@@ -1491,14 +1491,14 @@ export function ServicesPublicPage() {
           </div>
         </section>
 
-        <ServiceSection id="consulting" number="خدمة 01" title="الاستشارات الإدارية والتسويقية" hook="قبل ما تتحرك… محتاج تتأكد إنت رايح فين" description="بنحلل الصورة، نكشف نقطة التسرب، ونثبت أولويات قابلة للتنفيذ." chips={["بحث السوق", "تحليل المنافسين", "تحديد الأهداف", "خطط إدارية وتسويقية", "هيكلة وتشغيل", "مؤشرات أداء"]} kpi="مؤشر النجاح: قرار أوضح، أولويات معتمدة، وخطة تنفيذ قابلة للمتابعة — من غير وعد بنتيجة مالية مسبقة." cta="اعرف تفاصيل الاستشارات" href="/services/consulting">
+        <ServiceSection id="consulting" number="خدمة 01" title="الاستشارات الإدارية والتسويقية" hook="قبل ما تتحرك… محتاج تتأكد إنت رايح فين" description="بنحلل الصورة، نكشف نقطة التسرب، ونثبت أولويات قابلة للتنفيذ." chips={["بحث السوق", "تحليل المنافسين", "تحديد الأهداف", "خطط إدارية وتسويقية", "هيكلة وتشغيل", "مؤشرات أداء"]} cta="التفاصيل" href="/services/consulting">
           <div className="sweed-services-photo-panel sweed-services-business-carousel" aria-label="صور أعمال لخدمة الاستشارات">
             <span className="sweed-services-business-slide sweed-services-business-slide-one" />
             <span className="sweed-services-business-slide sweed-services-business-slide-two" />
           </div>
         </ServiceSection>
 
-        <ServiceSection id="branding" number="خدمة 02" title="التصميم والهوية البصرية" hook="براندك معروف… ولا مجرد اسم وشوية تصميمات؟" description="نحوّل تميّزك إلى رسالة وهوية ثابتة يعرف بها العميل ليه يختارك." chips={["استراتيجية البراند", "الجمهور والتموضع", "الرسائل والنبرة", "الهوية البصرية", "دليل الاستخدام", "قوالب المنصات"]} kpi="مؤشر النجاح: رسالة وهوية متسقتان قابلتان للتطبيق على كل نقطة بيشوفها العميل." cta="ابنِ هوية مشروعك" href="/services/branding" reverse white>
+        <ServiceSection id="branding" number="خدمة 02" title="التصميم والهوية البصرية" hook="براندك معروف… ولا مجرد اسم وشوية تصميمات؟" description="نحوّل تميّزك إلى رسالة وهوية ثابتة يعرف بها العميل ليه يختارك." chips={["استراتيجية البراند", "الجمهور والتموضع", "الرسائل والنبرة", "الهوية البصرية", "دليل الاستخدام", "قوالب المنصات"]} cta="التفاصيل" href="/services/branding" reverse white>
           <div className="sweed-brand-logo-compare" aria-label="مقارنة تطبيقات الهوية قبل وبعد">
             <div className="sweed-brand-logo-state sweed-brand-logo-state-before">
               <h3>قبل — لوجوهات مرسومة بخط فقط</h3>
@@ -1511,11 +1511,11 @@ export function ServicesPublicPage() {
           </div>
         </ServiceSection>
 
-        <ServiceSection id="digital-marketing" number="خدمة 03" title="التسويق الرقمي" hook="الإعلان مش المشكلة… لو المسار نفسه مش واضح" description="نربط كل قناة بهدف، ونراجع الرسالة والعرض قبل زيادة الميزانية." chips={["تأسيس وتأمين المنصات", "إدارة السوشيال", "الحملات الممولة", "المحتوى التسويقي", "SEO عند الحاجة", "تقارير وتحسين دوري"]} kpi="مؤشر النجاح: هدف واضح لكل قناة وتقارير بتشرح قرار التحسين — مش أرقام مبيعات مضمونة." cta="شوف نظام التسويق الرقمي" href="/services/digital-marketing">
+        <ServiceSection id="digital-marketing" number="خدمة 03" title="التسويق الرقمي" hook="الإعلان مش المشكلة… لو المسار نفسه مش واضح" description="نربط كل قناة بهدف، ونراجع الرسالة والعرض قبل زيادة الميزانية." chips={["تأسيس وتأمين المنصات", "إدارة السوشيال", "الحملات الممولة", "المحتوى التسويقي", "SEO عند الحاجة", "تقارير وتحسين دوري"]} cta="التفاصيل" href="/services/digital-marketing">
           <div className="sweed-services-digital-grid" aria-label="مراحل التسويق الرقمي">{[["one", "وعي", "الجمهور الصح يشوفك"], ["two", "اهتمام", "رسالة واضحة"], ["three", "ثقة", "محتوى يثبت القيمة"], ["four", "عرض", "خطوة مقنعة"], ["five", "تحويل", "صفحة أسهل للقرار"], ["six", "قياس", "تحسين مستمر"]].map(([photo, title, copy]) => <article className="sweed-services-digital-card" key={title}><div className={"sweed-services-digital-photo sweed-services-digital-photo-" + photo} /><b>{title}</b><small>{copy}</small></article>)}</div>
         </ServiceSection>
 
-        <ServiceSection id="development" number="خدمة 04" title="البرمجة والتطوير" hook="لو شغلك كبر… هل نظامك كبر معاه؟" description="نبني موقعًا أو نظامًا يسهّل الشراء والمتابعة ورؤية الأرقام." chips={["مواقع تعريفية", "متاجر إلكترونية", "صفحات هبوط", "CRM وأنظمة تشغيل", "ربط وأتمتة", "تحسين تجربة المستخدم"]} kpi="مؤشر النجاح: تجربة أسهل للعميل وسير عمل أوضح للفريق حسب نطاق المشروع." cta="استكشف حلول التطوير" href="/services/software-development" reverse white>
+        <ServiceSection id="development" number="خدمة 04" title="البرمجة والتطوير" hook="لو شغلك كبر… هل نظامك كبر معاه؟" description="نبني موقعًا أو نظامًا يسهّل الشراء والمتابعة ورؤية الأرقام." chips={["مواقع تعريفية", "متاجر إلكترونية", "صفحات هبوط", "CRM وأنظمة تشغيل", "ربط وأتمتة", "تحسين تجربة المستخدم"]} cta="التفاصيل" href="/services/software-development" reverse white>
           <div className={styles.system}><div className={`${styles.systemGrid} sweed-services-system-grid`}><div><span className="sweed-services-system-photo sweed-services-system-photo-client" /><b>العميل</b><small>يشتري ويتابع بسهولة</small></div><div><span className="sweed-services-system-photo sweed-services-system-photo-team" /><b>الفريق</b><small>يشتغل بسير عمل واضح</small></div><div><span className="sweed-services-system-photo sweed-services-system-photo-admin" /><b>الإدارة</b><small>تشوف اللي بيحصل بالأرقام</small></div></div><div className={styles.systemCore}>نظام واحد<br />متصل</div></div>
         </ServiceSection>
 
@@ -1523,11 +1523,11 @@ export function ServicesPublicPage() {
           <div className={styles.container}>
             <ServiceHead number="خدمة 05" title="الدعاية والإعلان" hook="وجودك في السوق لازم يتشاف… ويتميز" description="كل نقطة ظهور تحمل نفس الرسالة وتخدم قرارًا واضحًا." />
             <div className={styles.touchpoints + " sweed-services-touchpoints"}>{[["billboard", "لوحات وبنرات", "ظهور في الشارع الصح"], ["storefront", "واجهات ولافتات", "أول انطباع عند الباب"], ["truck", "إعلانات مركبات", "رسالة بتتحرك في المدينة"], ["print", "مطبوعات وهدايا", "الهوية في إيد العميل"]].map(([icon, title, copy]) => <div className={styles.touchpoint} key={title}><span><AdvertisingIcon type={icon as AdvertisingIconType} /></span><b>{title}</b><small>{copy}</small></div>)}</div>
-            <ActionLink href="/services/advertising">خطط لظهور براندك</ActionLink>
+            <ActionLink href="/services/advertising">التفاصيل</ActionLink>
           </div>
         </section>
 
-        <ServiceSection id="media" number="خدمة 06" title="إنتاج المحتوى والميديا" hook="المحتوى الحلو مش كفاية… لازم يحرّك قرار" description="نبدأ من فكرة وسكربت ومسار عميل، لا من الكاميرا فقط." chips={["استراتيجية وخطة محتوى", "كتابة وسكربت", "تصوير منتجات وفعاليات", "فيديو إعلاني وتعريفي", "موشن جرافيك", "خطة نشر"]} kpi="مؤشر النجاح: محتوى مرئي ليه هدف ومكان معلوم في رحلة العميل — مش إنتاج لمجرد النشر." cta="ابدأ خطة المحتوى المرئي" href="/services/media">
+        <ServiceSection id="media" number="خدمة 06" title="إنتاج المحتوى والميديا" hook="المحتوى الحلو مش كفاية… لازم يحرّك قرار" description="نبدأ من فكرة وسكربت ومسار عميل، لا من الكاميرا فقط." chips={["استراتيجية وخطة محتوى", "كتابة وسكربت", "تصوير منتجات وفعاليات", "فيديو إعلاني وتعريفي", "موشن جرافيك", "خطة نشر"]} cta="التفاصيل" href="/services/media">
           <div className={styles.storyboard}><div className="sweed-services-media-poster" aria-hidden="true"><span>▶</span></div><div className={styles.storyFrames + " sweed-services-media-frames"}>{[["ريلز تعريفي", "يوصل الفكرة بسرعة"], ["فيديو براند", "يبني القصة والثقة"], ["تصوير منتجات", "يظهر التفاصيل والقيمة"]].map(([title, copy]) => <div key={title}><b>{title}</b><small>{copy}</small></div>)}</div></div>
         </ServiceSection>
 
@@ -1582,7 +1582,7 @@ export function ServicesPublicPage() {
         <section className={`${styles.cta} sweed-services-cta`} id="services-cta">
           <svg className={styles.ctaCompass} viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="#fff" strokeWidth="2"/><polygon points="100,30 112,100 100,112 88,100" fill="#fff"/><polygon points="100,170 88,100 100,88 112,100" fill="#fff"/></svg>
           <div className={`${styles.container} ${styles.ctaInner} sweed-services-cta-inner`}>
-            <div className="sweed-services-cta-actions"><ActionLink href="/contact?source=services">احجز استشارتك المجانية</ActionLink><ActionLink href="/contact?source=services&intent=services" light>ابدأ التسجيل</ActionLink></div>
+            <div className="sweed-services-cta-actions"><ActionLink href="/contact?source=services">احجز جلسة التشخيص</ActionLink><ActionLink href="/contact?source=services&intent=services" light>كلمنا واتساب</ActionLink></div>
           </div>
         </section>
       </main>
@@ -1608,6 +1608,6 @@ function Chips({ items, dark = false }: { items: string[]; dark?: boolean }) {
   return <div className={dark ? `${styles.chips} ${styles.chipsDark} sweed-services-chips` : `${styles.chips} sweed-services-chips`}>{items.slice(0, 6).map((item) => <span key={item}>{item}</span>)}</div>;
 }
 
-function ServiceSection({ id, number, title, hook, description, chips, kpi: _kpi, cta, href, children, reverse = false, white = false }: { id: string; number: string; title: string; hook: string; description: string; chips: string[]; kpi: string; cta: string; href: string; children: React.ReactNode; reverse?: boolean; white?: boolean }) {
+function ServiceSection({ id, number, title, hook, description, chips, cta, href, children, reverse = false, white = false }: { id: string; number: string; title: string; hook: string; description: string; chips: string[]; cta: string; href: string; children: React.ReactNode; reverse?: boolean; white?: boolean }) {
   return <section className={white ? `${styles.service} ${styles.serviceWhite} sweed-services-service-section` : `${styles.service} sweed-services-service-section`} id={id}><div className={`${styles.container} ${styles.serviceGrid} sweed-services-grid ${reverse ? styles.reverse : ""}`}><div><ServiceHead number={number} title={title} hook={hook} description={description}/><Chips items={chips}/><ActionLink href={href}>{cta}</ActionLink></div><div className={`${styles.serviceVisual} sweed-services-visual`}>{children}</div></div></section>;
 }

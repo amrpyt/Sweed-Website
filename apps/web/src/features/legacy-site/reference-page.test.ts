@@ -100,15 +100,12 @@ describe("reference page integration normalization", () => {
     expect(scoped).toContain(":focus-visible");
     expect(scoped).toContain("@media (prefers-reduced-motion: reduce)");
 
+    // T14-5 B4: الزرار الجديد من غير ملء ولا سهم، فالحقن في الـ HTML المرجعي
+    // اتشال. الثيم بيلون الزرار، والـ HTML بيفضل زي ما هو.
     const decorated = decorateReferenceActionButtons('<button class="btn btn-primary">احجز استشارتك</button>');
-    expect(decorated).toContain('class="sweed-action-fill"');
-    expect(decorated).toContain('class="sweed-action-icon"');
-    expect(decorated).toContain('class="sweed-action-label">احجز استشارتك</span>');
-
-    const choices = decorateReferenceActionButtons(
-      '<button class="f-btn">فلتر</button><button class="st-btn">خدمة</button><button class="drawer-btn">التفاصيل</button>',
-    );
-    expect(choices).not.toContain('class="sweed-action-fill"');
+    expect(decorated).toBe('<button class="btn btn-primary">احجز استشارتك</button>');
+    expect(decorated).not.toContain("sweed-action-fill");
+    expect(decorated).not.toContain("sweed-action-icon");
   });
 
   test("themes inline SVG and animation colors without changing source bytes", () => {

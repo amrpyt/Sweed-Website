@@ -186,7 +186,7 @@ export function HomeFaqBlogSection() {
           </div>
 
           <div className={styles.articlesActions}>
-            <Link className={getBrandActionButtonClassName({ size: "compact" })} href="/articles">
+            <Link className={getBrandActionButtonClassName({})} href="/articles">
               <BrandActionButtonContent>كل المقالات</BrandActionButtonContent>
             </Link>
           </div>

@@ -26,7 +26,7 @@ export function LegacyFooter() {
             </Link>
             <p>{homepageContent.footer.description}</p>
             <a
-              className={getBrandActionButtonClassName({ className: styles.whatsappAction, size: "compact", variant: "secondary" })}
+              className={getBrandActionButtonClassName({ className: styles.whatsappAction, variant: "secondary" })}
               href={contact.whatsappHref}
               target="_blank"
               rel="noreferrer"

@@ -131,7 +131,7 @@ function PackageCard({ packageSource }: { packageSource: OfferPackageSource }) {
           <li key={feature}>{feature}</li>
         ))}
       </ul>
-      <ButtonLink href={packageSource.href} size="compact">{packageSource.actionLabel}</ButtonLink>
+      <ButtonLink href={packageSource.href}>{packageSource.actionLabel}</ButtonLink>
     </article>
   );
 }

@@ -174,7 +174,7 @@ function DirectionHub({
         </strong>
         <p>{selectedProblem?.solution ?? "هنحوّل وصفك لاتجاه واضح وأول خطوة عملية."}</p>
         <button
-          className={getBrandActionButtonClassName({ size: "compact" })}
+          className={getBrandActionButtonClassName({})}
           type="button"
           disabled={!selectedProblem}
           onClick={onContinue}

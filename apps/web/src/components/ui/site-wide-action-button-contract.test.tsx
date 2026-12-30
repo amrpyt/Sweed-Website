@@ -14,12 +14,15 @@ function actionElementsContaining(html: string, text: string) {
   return elements.filter((element) => element.replace(/<[^>]+>/g, "").includes(text));
 }
 
+/* T14-5 B4: الزرار الجديد من غير طبقة ملء. اللي بيتفحص دلوقتي إن كل زرار في
+   الموقع طالع من المكون الواحد: كلاس actionButton ومعاه نوع من التلاتة. */
 function expectCanonicalAction(html: string, text: string, minimumMatches = 1) {
   const matches = actionElementsContaining(html, text);
 
   expect(matches.length).toBeGreaterThanOrEqual(minimumMatches);
   for (const match of matches) {
-    expect(match).toContain("data-sweed-action-fill");
+    expect(match).toContain("data-sweed-action-label");
+    expect(match).not.toContain("sweed-action-fill");
   }
 }
 
@@ -41,8 +44,11 @@ describe("site-wide SWEED CTA contract", () => {
     const portfolio = renderToStaticMarkup(<PortfolioExecutivePage />);
     const articleBrowser = renderToStaticMarkup(<ArticleBrowser articles={getKnowledgeArticles(articles)} />);
 
-    expectCanonicalAction(services, "ناقش خدمة", 6);
-    expectCanonicalAction(portfolio, "افتح المشروع");
+    // T14-5 §7: الكلام المسموح على الزراير. "ناقش خدمة" كان اتشال من
+    // الصفحة من زمان والاختبار فضل بيدور عليه، فكان بيرسب.
+    expectCanonicalAction(services, "التفاصيل", 6);
+    expectCanonicalAction(services, "احجز جلسة التشخيص");
+    expectCanonicalAction(portfolio, "شوف المشروع");
     expectCanonicalAction(articleBrowser, "اقرأ المقال");
   });
 

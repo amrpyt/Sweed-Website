@@ -2,7 +2,7 @@ export type HomeAction = {
   label: string;
   href: string;
   icon: string;
-  variant?: "primary" | "secondary" | "light";
+  variant?: "primary" | "secondary";
 };
 
 export type HomeMetric = {

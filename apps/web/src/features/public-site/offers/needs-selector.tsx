@@ -63,11 +63,10 @@ export function NeedsSelector() {
           <strong>المستوى الأقرب: {recommendation.packageLabel}</strong>
           <span>{recommendation.note}</span>
           <div className={styles.actions}>
-            <ButtonLink href={`#package-${recommendation.packageId}`} size="compact">شوف تفاصيل الترشيح</ButtonLink>
+            <ButtonLink href={`#package-${recommendation.packageId}`}>شوف تفاصيل الترشيح</ButtonLink>
             <PackageComparisonButton comparison={comparison} label="قارن الباقات" />
             <ButtonLink
               href={`/contact?source=offers-quiz&service=${encodeURIComponent(recommendation.serviceId)}&package=${encodeURIComponent(recommendation.packageId)}&timing=${encodeURIComponent(answers.timing ?? "")}`}
-              size="compact"
               variant="secondary"
             >
               اطلب تشخيص يثبت الاختيار

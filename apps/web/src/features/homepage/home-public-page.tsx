@@ -4,9 +4,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useLayoutEffect } from "react";
 import Image from "next/image";
-import { BorderBeam } from "border-beam";
 import { homepageContent, type HomeAction } from "@/content/homepage";
-import { HeroTextReveal, HeroFadeIn } from "@/components/motion/hero-text-reveal";
+import { HeroFadeIn } from "@/components/motion/hero-text-reveal";
 import { BackToTop, BrandActionButtonContent, getBrandActionButtonClassName, ProgressIndicator, ToastContainer } from "@/components/ui";
 import { LegacyFooter } from "@/features/legacy-site/legacy-footer";
 import { LegacyHeader } from "@/features/legacy-site/legacy-header";
@@ -26,7 +25,7 @@ import styles from "./home-public-page.module.css";
 
 function ActionButton({ action }: { action: HomeAction }) {
   return (
-    <HomeButton className={getBrandActionButtonClassName({ size: "hero", variant: action.variant ?? "primary" })} href={action.href}>
+    <HomeButton className={getBrandActionButtonClassName({ variant: action.variant ?? "primary" })} href={action.href}>
       <BrandActionButtonContent>{action.label}</BrandActionButtonContent>
     </HomeButton>
   );
@@ -238,7 +237,7 @@ export function HomePublicPage() {
                 <p className={styles.heroEyebrow}>{homepageContent.hero.eyebrow}</p>
               </HeroFadeIn>
 
-              <HeroTextReveal className={styles.heroH1} delay={0.15}>
+              <h1 className={styles.heroH1}>
                 <span className={styles.h1Line}>
                   <span data-word style={{ display: "inline-block", whiteSpace: "pre" }}>نصنع </span>
                   <span data-word style={{ display: "inline-block", whiteSpace: "pre" }}>العلامات </span>
@@ -249,7 +248,7 @@ export function HomePublicPage() {
                 <span className={styles.h1Line}>
                   <span data-word className={styles.highlightText} style={{ display: "inline-block", whiteSpace: "pre" }}>المستقبل</span>
                 </span>
-              </HeroTextReveal>
+              </h1>
 
               <HeroFadeIn className={styles.heroSubtitleWrapper} delay={0.25}>
                 <p className={styles.heroSubtitle}>{homepageContent.hero.subtitle}</p>
@@ -275,8 +274,8 @@ export function HomePublicPage() {
                     <path d="M-100 180 C 150 80, 350 280, 600 180 C 850 80, 1050 280, 1300 180" stroke="rgba(38, 27, 62, 0.05)" strokeWidth="1.5" fill="none" />
                     <path d="M-100 120 C 150 20, 350 220, 600 120 C 850 20, 1050 220, 1300 120" stroke="rgba(38, 27, 62, 0.04)" strokeWidth="1" fill="none" />
                   </svg>
-                  <BorderBeam size="pulse-outside" colorVariant="colorful" strength={0.7}>
-                    <div className={styles.heroMediaArtwork}>
+                  {/* T14-5 §7 الحركة بند 8 و B4: border-beam اتشال. */}
+                  <div className={styles.heroMediaArtwork}>
                       <div className={styles.buildingBeamFrame}>
                         <Image
                           src={homepageContent.hero.media[0].poster}
@@ -287,8 +286,7 @@ export function HomePublicPage() {
                           className={styles.buildingImg}
                         />
                       </div>
-                    </div>
-                  </BorderBeam>
+                  </div>
                 </div>
               </div>
 

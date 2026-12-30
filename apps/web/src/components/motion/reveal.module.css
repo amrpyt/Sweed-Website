@@ -13,7 +13,6 @@
 }
 
 .reveal[data-motion-ready="true"]:not(.visible) {
-  filter: blur(3px);
   opacity: 0;
   transform: translate3d(0, 28px, 0);
 }
@@ -49,7 +48,6 @@
 }
 
 .visible {
-  filter: blur(0);
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }

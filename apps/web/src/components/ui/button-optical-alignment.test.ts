@@ -16,10 +16,16 @@ describe("SWEED button optical alignment", () => {
     expect(tokens).toContain("--control-padding-block-end:");
   });
 
-  test("keeps brand-action labels optically centered without overflowing compact buttons", () => {
+  // T14-5 B4: الزرار الجديد بيوسط كلامه بـ flex من غير إزاحة محسوبة ولا
+  // مربع أيقونة، فالمتغيرات القديمة --brand-action-* اتشالت.
+  test("الزرار بيوسط كلامه بـ flex من غير إزاحة", () => {
     const css = readSource("brand-action-button.module.css");
 
-    expect(css).toContain("translate(var(--brand-action-label-shift), calc(-1 * var(--control-text-optical-shift)))");
-    expect(css).toContain("--brand-action-icon-size: calc(var(--cds-spacing-07) - var(--cds-spacing-02));");
+    expect(css).toContain("display: inline-flex;");
+    expect(css).toContain("align-items: center;");
+    expect(css).toContain("justify-content: center;");
+    expect(css).toContain("line-height: var(--type-button-leading);");
+    expect(css).not.toContain("--brand-action-label-shift");
+    expect(css).not.toContain("--brand-action-icon-size");
   });
 });

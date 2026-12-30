@@ -183,19 +183,11 @@ export function stripReferenceForms(html: string) {
   return output;
 }
 
+/* T14-5 B4: الدالة دي كانت بتحقن في كل زرار في الـ HTML المرجعي طبقة ملء
+   بينك وأيقونة سهم. الزرار الجديد من غير ملء ومن غير أيقونة، فاتشالت
+   وبقت بتسيب الزرار زي ما هو والثيم بيلونه. */
 export function decorateReferenceActionButtons(input: string) {
-  return input.replace(
-    /<(a|button)\b([^>]*)>([^]*?)<\/\1>/gi,
-    (match, tag: string, attributes: string, content: string) => {
-      const className = /\bclass=["']([^"']*)["']/i.exec(attributes)?.[1] ?? "";
-      const classTokens = className.trim().split(/\s+/).filter(Boolean);
-
-      if (!classTokens.includes("btn")) return match;
-      if (content.includes('class="sweed-action-fill"')) return match;
-
-      return `<${tag}${attributes}><span aria-hidden="true" class="sweed-action-fill"></span><span aria-hidden="true" class="sweed-action-icon"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" viewBox="0 0 24 24" width="18"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></span><span class="sweed-action-label">${content}</span></${tag}>`;
-    },
-  );
+  return input;
 }
 
 export function scopeReferenceHeadHtml(headHtml: string) {

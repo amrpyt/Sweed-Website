@@ -7,12 +7,15 @@ import {
   type BrandActionButtonVariant,
 } from "./brand-action-button";
 
-type ButtonVariant = "primary" | "secondary" | "ghost";
+/* T14-5 §7: تلات أنواع بس، زي المكون الأساسي بالظبط. */
+type ButtonVariant = BrandActionButtonVariant;
 
 type BaseProps = {
   children: ReactNode;
   variant?: ButtonVariant;
   size?: BrandActionButtonSize;
+  /** على خلفية غامقة أو بينك. */
+  onDark?: boolean;
   className?: string;
   icon?: ReactNode;
 };
@@ -27,14 +30,9 @@ type LinkButtonProps = BaseProps &
     href: string;
   };
 
-function variantToBrandVariant(variant: ButtonVariant): BrandActionButtonVariant {
-  if (variant === "ghost") return "light";
-  return variant;
-}
-
-export function Button({ children, icon, variant = "primary", size = "default", className = "", ...props }: ButtonProps) {
+export function Button({ children, icon, onDark, variant = "primary", size = "default", className = "", ...props }: ButtonProps) {
   return (
-    <button className={getBrandActionButtonClassName({ className, size, variant: variantToBrandVariant(variant) })} {...props}>
+    <button className={getBrandActionButtonClassName({ className, onDark, size, variant })} {...props}>
       <BrandActionButtonContent icon={icon}>{children}</BrandActionButtonContent>
     </button>
   );
@@ -44,13 +42,14 @@ export function ButtonLink({
   children,
   variant = "primary",
   size = "default",
+  onDark,
   className = "",
   icon,
   href,
   ...props
 }: LinkButtonProps) {
   return (
-    <Link className={getBrandActionButtonClassName({ className, size, variant: variantToBrandVariant(variant) })} href={href} {...props}>
+    <Link className={getBrandActionButtonClassName({ className, onDark, size, variant })} href={href} {...props}>
       <BrandActionButtonContent icon={icon}>{children}</BrandActionButtonContent>
     </Link>
   );

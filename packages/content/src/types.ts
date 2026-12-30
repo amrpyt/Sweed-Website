@@ -6,7 +6,7 @@ export type NavigationItem = {
 export type LinkTarget = {
   label: string;
   href: string;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "text";
 };
 
 export type SiteSettings = {

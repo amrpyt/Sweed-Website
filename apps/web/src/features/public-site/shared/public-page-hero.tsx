@@ -33,7 +33,6 @@ export function PublicPageHero({
                 <ButtonLink
                   href={action.href}
                   key={`${action.href}-${action.label}`}
-                  size="hero"
                   variant={action.variant ?? "primary"}
                 >
                   {action.label}

@@ -59,7 +59,7 @@ export function HomeOffersSection() {
                   </ul>
 
                   <button
-                    className={getBrandActionButtonClassName({ className: styles.offerAction, size: "compact" })}
+                    className={getBrandActionButtonClassName({ className: styles.offerAction })}
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => {
@@ -82,7 +82,6 @@ export function HomeOffersSection() {
           <Link
             className={getBrandActionButtonClassName({
               className: styles.allOffersPageLink,
-              size: "compact",
               variant: "secondary",
             })}
             href="/offers"
@@ -93,7 +92,6 @@ export function HomeOffersSection() {
           <Link
             className={getBrandActionButtonClassName({
               className: styles.customPackageLink,
-              size: "compact",
             })}
             href="/contact?source=home-offers&package=%D8%A8%D8%A7%D9%82%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%82%D8%A7%D8%B3%D9%83"
           >

@@ -38,13 +38,21 @@ export function ArticleBrowser({
     () => filterArticles(articles, { query, category, type, sort }),
     [articles, category, query, sort, type],
   );
-  const visibleArticles = filtered.slice(0, visibleCount);
-  const hasMore = visibleCount < filtered.length;
-  const featured = articles.find((article) => article.slug === articlesPageSource.featuredSlug) ?? articles[0] ?? null;
 
-  useEffect(() => {
+  /* أول ما الفلتر يتغير، القايمة ترجع لأول صفحة. ده بيتظبط وقت الرسم مش في
+     useEffect، عشان ما يحصلش رسم زيادة بالعدد القديم. */
+  const filterKey = `${category}|${query}|${sort}|${type}`;
+  const [lastFilterKey, setLastFilterKey] = useState(filterKey);
+  let shownCount = visibleCount;
+  if (filterKey !== lastFilterKey) {
+    setLastFilterKey(filterKey);
     setVisibleCount(ARTICLES_PER_PAGE);
-  }, [category, query, sort, type]);
+    shownCount = ARTICLES_PER_PAGE;
+  }
+
+  const visibleArticles = filtered.slice(0, shownCount);
+  const hasMore = shownCount < filtered.length;
+  const featured = articles.find((article) => article.slug === articlesPageSource.featuredSlug) ?? articles[0] ?? null;
 
   function clearFilters() {
     setDraftQuery("");
@@ -136,7 +144,7 @@ export function ArticleBrowser({
             <div className={styles.empty} data-testid="knowledge-results">
               <h3>ملقيناش نتيجة مطابقة</h3>
               <p>ملقيناش مقال بنفس الكلمات. جرّب كلمة أقصر أو اختار تصنيف قريب من موضوعك.</p>
-              <Button type="button" size="compact" onClick={clearFilters}>ارجع لكل المقالات</Button>
+              <Button type="button" onClick={clearFilters}>ارجع لكل المقالات</Button>
             </div>
           )}
         </div>
@@ -161,7 +169,7 @@ function FeaturedArticle({ article, image }: { article: KnowledgeArticle; image?
           <span>{formatDate(article.publishedAt)}</span>
           <span>{article.readingTime}</span>
         </div>
-        <ButtonLink href={`/articles/${article.slug}`} size="compact">اقرأ المقال</ButtonLink>
+        <ButtonLink href={`/articles/${article.slug}`}>اقرأ المقال</ButtonLink>
       </div>
     </article>
   );

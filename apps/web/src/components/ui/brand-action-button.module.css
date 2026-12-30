@@ -1,247 +1,135 @@
+/* T14-5 §7 جدول الزراير: شكل واحد في الموقع كله. النسخة القديمة كان فيها
+   93 قاعدة بأولوية قسرية، وحركة ملء بينك، ومربع أيقونة، وأقل عرض 220 بكسل.
+   كلهم اتشالوا. */
 .actionButton {
-  --brand-action-bg: var(--action-primary-bg);
-  --brand-action-color: var(--action-primary-color);
-  --brand-action-fill: var(--action-primary-fill);
-  --brand-action-fill-color: var(--action-primary-color);
-  --brand-action-border: var(--action-primary-border);
-  --brand-action-radius: var(--shape-control);
-  --brand-action-inset: var(--cds-spacing-02);
-  --brand-action-icon-size: var(--cds-spacing-07);
-  --brand-action-gap: var(--inline-sm);
-  --brand-action-pad-start: 0;
-  --brand-action-pad-end: 0;
-  --brand-action-min-width: 13.75rem;
-  --brand-action-min-height: var(--control-height-md);
-  --brand-action-font-size: 1rem;
-  --brand-action-label-shift: 0;
-  --brand-action-icon-offset-x: 0;
-  --brand-action-icon-offset-y: 0;
-  --brand-action-font-weight: var(--font-weight-strong);
-  --brand-action-inner-radius: calc(var(--brand-action-radius) - var(--brand-action-inset));
-  position: relative !important;
-  display: grid !important;
-  grid-template-columns: var(--brand-action-icon-size) minmax(0, 1fr) !important;
-  column-gap: var(--brand-action-gap) !important;
-  min-width: var(--brand-action-min-width) !important;
-  min-height: var(--brand-action-min-height) !important;
-  align-items: center !important;
-  padding: var(--brand-action-inset) calc(var(--brand-action-inset) + var(--inline-md)) var(--brand-action-inset) var(--brand-action-inset) !important;
-  border: 1px solid var(--brand-action-border) !important;
-  border-radius: var(--brand-action-radius) !important;
-  overflow: hidden !important;
-  background: var(--brand-action-bg) !important;
-  color: var(--brand-action-color) !important;
-  box-sizing: border-box !important;
-  cursor: pointer !important;
-  direction: ltr !important;
-  font-family: var(--font-body) !important;
-  font-size: var(--brand-action-font-size) !important;
-  font-weight: var(--brand-action-font-weight) !important;
-  line-height: var(--control-text-leading) !important;
-  text-decoration: none !important;
-  white-space: nowrap !important;
-  transform: translateZ(0) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cds-spacing-03);
+  inline-size: 100%;
+  min-block-size: var(--action-height);
+  padding-inline: var(--cds-spacing-06);
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: var(--type-button-size);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--type-button-leading);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
   transition:
-    transform var(--motion-fast),
+    background var(--motion-fast),
     border-color var(--motion-fast),
-    box-shadow var(--motion-base),
-    color var(--motion-fast) !important;
-}
-
-.fill {
-  position: absolute !important;
-  z-index: 0 !important;
-  inset: var(--brand-action-inset) !important;
-  border-radius: var(--brand-action-inner-radius) !important;
-  background: var(--brand-action-fill) !important;
-  clip-path: inset(0 calc(100% - var(--brand-action-icon-size)) 0 0 round var(--brand-action-inner-radius)) !important;
-  opacity: 1 !important;
-  transition:
-    clip-path var(--motion-layout),
-    opacity var(--motion-instant) !important;
-  pointer-events: none !important;
-}
-
-.actionButton:hover,
-.actionButton:focus-visible {
-  color: var(--brand-action-fill-color) !important;
-  transform: translateY(-2px) !important;
-}
-
-.actionButton:hover .fill,
-.actionButton:focus-visible .fill {
-  clip-path: inset(0 0 0 0 round var(--brand-action-inner-radius)) !important;
-  opacity: 1 !important;
-}
-
-.actionButton:active {
-  transform: translateY(0) scale(0.99) !important;
-}
-
-.actionButton:disabled,
-.actionButton[aria-disabled="true"] {
-  cursor: not-allowed !important;
-  opacity: 0.56 !important;
-  transform: none !important;
-}
-
-.actionButton:disabled .fill,
-.actionButton[aria-disabled="true"] .fill {
-  clip-path: inset(0 calc(100% - var(--brand-action-icon-size)) 0 0 round var(--brand-action-inner-radius)) !important;
-}
-
-.actionButton:focus-visible {
-  outline: 3px solid var(--action-focus-outline) !important;
-  outline-offset: 3px !important;
-}
-
-.iconBox {
-  position: relative !important;
-  z-index: 3 !important;
-  display: inline-grid !important;
-  grid-column: 1 !important;
-  flex: 0 0 var(--brand-action-icon-size) !important;
-  place-items: center !important;
-  width: var(--brand-action-icon-size) !important;
-  height: var(--brand-action-icon-size) !important;
-  border-radius: var(--brand-action-inner-radius) !important;
-  background: transparent !important;
-  color: var(--brand-action-fill-color) !important;
-  font-size: 0.88rem !important;
-  line-height: var(--control-text-leading) !important;
-  pointer-events: none !important;
-}
-
-.iconBox > i,
-.iconBox > svg {
-  display: inline-block !important;
-  line-height: var(--control-text-leading) !important;
-  transform: translate(var(--brand-action-icon-offset-x, 0), var(--brand-action-icon-offset-y, 0)) !important;
-}
-
-.label {
-  position: relative !important;
-  z-index: 2 !important;
-  grid-column: 2 !important;
-  display: inline-flex !important;
-  min-width: 0 !important;
-  align-items: center !important;
-  justify-content: center !important;
-  justify-self: center !important;
-  color: currentColor !important;
-  direction: rtl !important;
-  font-size: inherit !important;
-  line-height: var(--control-text-leading) !important;
-  text-align: center !important;
-  white-space: nowrap !important;
-  transform: translate(var(--brand-action-label-shift), calc(-1 * var(--control-text-optical-shift))) !important;
-  pointer-events: none !important;
+    color var(--motion-fast),
+    transform var(--motion-instant);
 }
 
 .primary {
-  --brand-action-bg: var(--action-primary-bg);
-  --brand-action-color: var(--action-primary-color);
-  --brand-action-border: var(--action-primary-border);
-  --brand-action-fill: var(--action-primary-fill);
-  box-shadow: var(--action-primary-shadow) !important;
+  background: var(--color-action);
+  color: var(--sweed-white);
+  box-shadow: 0 6px 16px rgb(226 24 91 / 22%);
 }
 
-.primary:hover,
-.primary:focus-visible {
-  border-color: var(--sweed-primary-pink) !important;
-  box-shadow: var(--action-primary-hover-shadow) !important;
+.primary:hover {
+  background: var(--color-action-hover);
 }
 
 .secondary {
-  --brand-action-bg: var(--action-secondary-bg);
-  --brand-action-color: var(--action-secondary-color);
-  --brand-action-border: var(--action-secondary-border);
-  --brand-action-fill: var(--action-secondary-fill);
-  box-shadow: var(--action-secondary-shadow) !important;
+  border: 1.5px solid var(--color-line-strong);
+  background: var(--sweed-white);
+  color: var(--color-text);
 }
 
-.secondary:hover,
-.secondary:focus-visible {
-  border-color: var(--sweed-primary-purple) !important;
-  box-shadow: var(--action-secondary-hover-shadow) !important;
+.secondary:hover {
+  background: var(--color-panel);
 }
 
-.light {
-  --brand-action-bg: var(--action-secondary-bg);
-  --brand-action-color: var(--action-secondary-color);
-  --brand-action-border: var(--action-secondary-border);
-  --brand-action-fill: var(--action-light-fill);
-  box-shadow: var(--action-secondary-shadow) !important;
+.text {
+  inline-size: auto;
+  min-block-size: 44px;
+  padding-inline: var(--cds-spacing-03);
+  background: none;
+  color: var(--color-action-hover);
+  box-shadow: none;
 }
 
-.light:hover,
-.light:focus-visible {
-  border-color: var(--sweed-primary-pink) !important;
-  box-shadow: var(--action-light-hover-shadow) !important;
+.text:hover {
+  text-decoration: underline;
 }
 
-.hero {
-  --brand-action-icon-size: var(--control-height-sm);
-  --brand-action-inset: var(--cds-spacing-03);
-  --brand-action-min-width: 15.5rem;
-  --brand-action-min-height: var(--control-height-lg);
-  --brand-action-font-size: 1.03rem;
-  --brand-action-gap: var(--inline-sm);
-  --brand-action-label-shift: 0;
-  --brand-action-icon-offset-x: 0;
+/* على خلفية غامقة أو بينك */
+.onDark.primary {
+  background: var(--sweed-white);
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+.onDark.primary:hover {
+  background: var(--color-panel);
+}
+
+.onDark.secondary {
+  border-color: var(--sweed-white);
+  background: transparent;
+  color: var(--sweed-white);
+}
+
+.onDark.secondary:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.onDark.text {
+  color: var(--sweed-white);
 }
 
 .nav {
-  --brand-action-icon-size: var(--cds-spacing-07);
-  --brand-action-inset: var(--cds-spacing-02);
-  --brand-action-min-width: 9.75rem;
-  --brand-action-min-height: var(--control-height-md);
-  --brand-action-font-size: 0.9rem;
-  --brand-action-gap: 0.5rem;
-  --brand-action-label-shift: 0;
-  --brand-action-icon-offset-x: 0;
-  box-shadow: none !important;
+  inline-size: auto;
+  min-block-size: 40px;
 }
 
-.nav .fill {
-  left: var(--brand-action-inset) !important;
+.actionButton:active {
+  opacity: 0.92;
+  transform: scale(0.98); /* M11 */
 }
 
-.nav:hover,
-.nav:focus-visible {
-  box-shadow: none !important;
+.actionButton:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
 }
 
-.compact {
-  --brand-action-icon-size: var(--cds-spacing-07);
-  --brand-action-min-width: 10.375rem;
-  --brand-action-min-height: var(--control-height-md);
-  --brand-action-font-size: 0.9rem;
+.onDark:focus-visible {
+  outline-color: var(--sweed-white);
 }
 
-@media (max-width: 480px) {
+.actionButton[aria-disabled="true"],
+.actionButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.label {
+  display: inline-block;
+}
+
+/* عرض كامل تحت 640، وعلى قد الكلام من 640 وطالع */
+@media (min-width: 40rem) {
   .actionButton {
-    --brand-action-min-height: var(--control-height-md);
-    --brand-action-icon-size: calc(var(--cds-spacing-07) - var(--cds-spacing-02));
-    --brand-action-inset: var(--cds-spacing-03);
-    --brand-action-gap: var(--inline-sm);
-    --brand-action-pad-start: var(--inline-md);
-    --brand-action-pad-end: var(--inline-sm);
-    --brand-action-font-size: 0.9rem;
-    min-width: 0 !important;
-    width: 100% !important;
+    inline-size: auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .actionButton,
-  .fill {
-    transition: none !important;
+  .actionButton {
+    transition: none;
   }
 
-  .actionButton:hover,
-  .actionButton:focus-visible,
   .actionButton:active {
-    transform: none !important;
+    transform: none;
   }
 }

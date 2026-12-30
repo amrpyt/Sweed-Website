@@ -113,7 +113,7 @@ export function MarketingCard({
         </ul>
       ) : null}
       {href ? (
-        <ButtonLink href={href} variant="ghost">
+        <ButtonLink href={href} variant="text">
           اعرف أكثر
         </ButtonLink>
       ) : null}

@@ -156,17 +156,17 @@
 
 .resultsSection {
   scroll-margin-block-start: var(--cds-spacing-13);
-  padding-block: clamp(2.5rem, 4vw, 3.75rem);
+  padding-block: clamp(2.5rem, 4vw, var(--cds-spacing-10));
 }
 
 .container {
   display: grid;
-  gap: clamp(1.1rem, 2.2vw, 1.75rem);
+  gap: clamp(var(--cds-spacing-05), 2.2vw, var(--cds-spacing-06));
 }
 
 .resultsHeader {
   display: grid;
-  gap: clamp(0.9rem, 1.8vw, 1.35rem);
+  gap: clamp(var(--cds-spacing-05), 1.8vw, var(--cds-spacing-06));
 }
 
 .resultsHeader > div:first-child {
@@ -183,7 +183,7 @@
 
 .resultsKicker {
   width: fit-content;
-  padding: 0.3rem 0.7rem;
+  padding: var(--cds-spacing-02) var(--cds-spacing-04);
   border-radius: var(--radius-full);
   background: color-mix(in srgb, var(--color-accent) 9%, transparent);
   color: var(--color-accent);
@@ -196,7 +196,7 @@
 .resultsHeader h2 {
   position: relative;
   max-width: none;
-  padding-block-end: 1.25rem;
+  padding-block-end: var(--cds-spacing-05);
   color: var(--color-ink);
   font-size: var(--type-section-title-size);
   font-weight: var(--font-weight-display);

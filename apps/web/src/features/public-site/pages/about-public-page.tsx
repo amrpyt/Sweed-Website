@@ -1,8 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { aboutPageContent } from "@/content/about-page";
-import { homepageContent } from "@/content/homepage";
 import { AboutPageMotion } from "./about-page-motion";
 import { PublicPageShell } from "./public-page-shell";
 import styles from "./about-public-page.module.css";

@@ -43,7 +43,7 @@
 .eyebrow {
   width: fit-content;
   margin: 0;
-  padding: 0.3rem 0.7rem;
+  padding: var(--cds-spacing-02) var(--cds-spacing-04);
   border-radius: var(--radius-full);
   background: color-mix(in srgb, var(--color-accent) 9%, transparent);
   color: var(--color-accent);
@@ -61,7 +61,7 @@
   position: relative;
   max-width: var(--measure-heading);
   margin: 0;
-  padding-block-end: 1.25rem;
+  padding-block-end: var(--cds-spacing-05);
   color: var(--color-ink);
   font-size: var(--type-section-title-size);
   font-weight: var(--font-weight-display);

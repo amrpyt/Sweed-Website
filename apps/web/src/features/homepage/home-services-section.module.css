@@ -36,7 +36,7 @@
   align-items: center;
   margin-inline: auto;
   border-radius: 0.7rem 0.7rem 0.22rem;
-  padding-inline: 0.85rem;
+  padding-inline: var(--cds-spacing-04);
   background:
     linear-gradient(90deg, rgb(237 32 98 / 15%), rgb(237 32 98 / 4%)),
     #ffffff;

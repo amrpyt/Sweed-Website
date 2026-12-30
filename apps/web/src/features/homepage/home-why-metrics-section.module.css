@@ -31,7 +31,7 @@
 .headingLayout > div {
   display: grid;
   justify-items: center;
-  gap: 0.7rem;
+  gap: var(--cds-spacing-04);
 }
 
 .headingLayout > div::before {

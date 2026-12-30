@@ -36,7 +36,7 @@
   width: fit-content;
   min-height: 2rem;
   align-items: center;
-  gap: 0.52rem;
+  gap: var(--cds-spacing-03);
   margin: 0 auto var(--stack-md);
   color: #7d2944;
   font-size: var(--type-label-size);
@@ -58,7 +58,7 @@
 
 .blogHeading .eyebrow {
   border-radius: 999px;
-  padding-inline: 0.8rem;
+  padding-inline: var(--cds-spacing-04);
   background: rgb(237 32 98 / 8%);
 }
 

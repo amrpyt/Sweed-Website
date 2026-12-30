@@ -1,6 +1,6 @@
 .section {
   overflow: hidden;
-  padding-block: clamp(2.75rem, 5vw, 4.75rem);
+  padding-block: clamp(var(--cds-spacing-08), 5vw, var(--cds-spacing-11));
   background: #261b3e;
   color: #ffffff;
   direction: rtl;
@@ -12,8 +12,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  margin: 0 auto 1.8rem;
+  gap: var(--cds-spacing-03);
+  margin: 0 auto var(--cds-spacing-07);
   text-align: center;
 }
 
@@ -22,7 +22,7 @@
   width: fit-content;
   min-height: 2rem;
   align-items: center;
-  gap: 0.48rem;
+  gap: var(--cds-spacing-03);
   border: 1px solid rgb(255 255 255 / 14%);
   border-radius: 999px;
   padding-inline: 0.75rem;
@@ -67,8 +67,8 @@
 
 .group {
   display: flex;
-  gap: 0.8rem;
-  padding-inline-end: 0.8rem;
+  gap: var(--cds-spacing-04);
+  padding-inline-end: var(--cds-spacing-04);
 }
 
 .logo {
@@ -77,10 +77,10 @@
   min-height: 3.55rem;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: var(--cds-spacing-03);
   border: 1px solid rgb(255 255 255 / 14%);
   border-radius: 1.05rem 1.05rem 0.5rem;
-  padding-inline: 1.1rem;
+  padding-inline: var(--cds-spacing-05);
   background: rgb(255 255 255 / 5%);
   color: rgb(255 255 255 / 88%);
   font-size: 0.88rem;
@@ -111,7 +111,7 @@
   .heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: var(--cds-spacing-03);
   }
 
   .logo {

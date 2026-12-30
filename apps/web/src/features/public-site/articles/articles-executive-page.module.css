@@ -18,7 +18,7 @@
 
 .articleCarouselSection {
   scroll-margin-block-start: var(--cds-spacing-13);
-  padding-block: clamp(3.25rem, 5vw, 5rem);
+  padding-block: clamp(var(--cds-spacing-09), 5vw, 5rem);
   overflow: hidden;
   background: var(--color-surface);
   border-block-start: 1px solid var(--color-line);
@@ -30,7 +30,7 @@
 
 .carouselInner {
   display: grid;
-  gap: clamp(1.75rem, 3vw, 2.75rem);
+  gap: clamp(var(--cds-spacing-06), 3vw, var(--cds-spacing-08));
   width: var(--sweed-container);
   margin-inline: auto;
 }
@@ -38,7 +38,7 @@
 .carouselHeader {
   display: grid;
   justify-items: start;
-  gap: 0.7rem;
+  gap: var(--cds-spacing-04);
   text-align: right;
 }
 
@@ -87,7 +87,7 @@
   width: 100%;
   overflow: hidden;
   direction: ltr;
-  padding-block: 0.35rem 1.25rem;
+  padding-block: var(--cds-spacing-02) var(--cds-spacing-05);
   mask-image: linear-gradient(90deg, transparent 0, black 2.5rem, black calc(100% - 2.5rem), transparent 100%);
 }
 
@@ -206,13 +206,13 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 0.85rem;
-  padding: clamp(1rem, 2vw, 1.35rem);
+  gap: var(--cds-spacing-04);
+  padding: clamp(1rem, 2vw, var(--cds-spacing-06));
 }
 
 .carouselCardCategory {
   width: fit-content;
-  padding: 0.35rem 0.75rem;
+  padding: var(--cds-spacing-02) 0.75rem;
   border-radius: var(--radius-full);
   color: var(--color-accent);
   background: color-mix(in srgb, var(--color-accent) 8%, var(--color-panel));
@@ -253,7 +253,7 @@
 
 .articleCardAction {
   width: 100%;
-  margin-block-start: 0.15rem;
+  margin-block-start: var(--cds-spacing-01);
 }
 
 @keyframes articles-carousel-rtl {
@@ -361,7 +361,7 @@
 
 .sectionIntro h2 {
   position: relative;
-  padding-block-end: 1.25rem;
+  padding-block-end: var(--cds-spacing-05);
   color: var(--color-ink);
   animation: section-heading-enter var(--motion-layout) both;
 }
@@ -582,22 +582,22 @@
 }
 
 .finalCta {
-  padding-block: clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(2rem, 4vw, var(--cds-spacing-09));
   color: var(--color-accent-contrast);
   background: var(--color-accent-strong);
 }
 
 .ctaInner {
-  gap: clamp(1.25rem, 3vw, 2.5rem);
+  gap: clamp(var(--cds-spacing-05), 3vw, 2.5rem);
   align-items: center;
-  padding: clamp(1.25rem, 2.5vw, 2rem);
+  padding: clamp(var(--cds-spacing-05), 2.5vw, 2rem);
   background: color-mix(in srgb, var(--color-accent-contrast) 6%, transparent);
   border: 1px solid color-mix(in srgb, var(--color-accent-contrast) 18%, transparent);
   border-radius: var(--shape-feature);
 }
 
 .ctaCopy {
-  gap: 0.65rem !important;
+  gap: var(--cds-spacing-04) !important;
 }
 
 .finalCta h2 {

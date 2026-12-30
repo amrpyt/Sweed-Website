@@ -7,7 +7,7 @@
 .hero {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  padding-block: clamp(var(--cds-spacing-09), 7vw, var(--cds-spacing-12));
   overflow: hidden;
   color: var(--color-accent-contrast);
   background:
@@ -40,7 +40,7 @@
 
 .heroInner {
   display: grid;
-  gap: clamp(1.75rem, 4vw, 3.25rem);
+  gap: clamp(var(--cds-spacing-06), 4vw, var(--cds-spacing-09));
 }
 
 .breadcrumb {
@@ -64,7 +64,7 @@
 .heroCopy {
   display: grid;
   align-content: center;
-  gap: 1.1rem;
+  gap: var(--cds-spacing-05);
 }
 
 .category,
@@ -84,7 +84,7 @@
 .sectionEyebrow {
   width: fit-content;
   margin: 0;
-  padding: 0.4rem 0.85rem;
+  padding: var(--cds-spacing-03) var(--cds-spacing-04);
   border: 1px solid color-mix(in srgb, var(--color-accent) 52%, transparent);
   border-radius: 999px;
   color: var(--color-accent);
@@ -114,7 +114,7 @@
   display: block;
   width: 5.25rem;
   height: 0.25rem;
-  margin-block: 0.15rem 0.35rem;
+  margin-block: var(--cds-spacing-01) var(--cds-spacing-02);
   border-radius: 99px;
   background: linear-gradient(90deg, var(--color-accent) 0 50%, currentColor 50% 72%, transparent 72%);
   color: var(--color-accent-contrast);
@@ -133,12 +133,12 @@
   flex-wrap: wrap;
   gap: 1rem 1.5rem;
   align-items: center;
-  margin-top: 0.55rem;
+  margin-top: var(--cds-spacing-03);
 }
 
 .authorInfo {
   display: flex;
-  gap: 0.65rem;
+  gap: var(--cds-spacing-04);
   align-items: center;
 }
 
@@ -160,7 +160,7 @@
 
 .authorInfo > span:last-child {
   display: grid;
-  gap: 0.1rem;
+  gap: var(--cds-spacing-01);
 }
 
 .authorInfo strong {
@@ -177,7 +177,7 @@
 .meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: var(--cds-spacing-03);
   align-items: center;
 }
 
@@ -185,7 +185,7 @@
   display: inline-block;
   width: 0.28rem;
   height: 0.28rem;
-  margin-inline-start: 0.6rem;
+  margin-inline-start: var(--cds-spacing-03);
   border-radius: 50%;
   background: var(--color-accent);
   content: "";
@@ -237,7 +237,7 @@
 
 .readingSection,
 .relatedSection {
-  padding-block: clamp(4rem, 7vw, 6.5rem);
+  padding-block: clamp(4rem, 7vw, var(--cds-spacing-12));
 }
 
 .readingSection { background: var(--color-surface); }
@@ -250,7 +250,7 @@
 
 .articleBody {
   display: grid;
-  gap: clamp(2.8rem, 5vw, 4.8rem);
+  gap: clamp(var(--cds-spacing-09), 5vw, var(--cds-spacing-11));
   min-width: 0;
   max-width: none;
 }
@@ -258,8 +258,8 @@
 .articleIntro,
 .articleTakeaway {
   display: grid;
-  gap: 0.65rem;
-  padding: clamp(1.25rem, 3vw, 1.8rem);
+  gap: var(--cds-spacing-04);
+  padding: clamp(var(--cds-spacing-05), 3vw, var(--cds-spacing-07));
   border: 1px solid color-mix(in srgb, var(--color-accent) 20%, var(--color-line));
   border-radius: 1.3rem;
   background: linear-gradient(135deg, color-mix(in srgb, white 80%, var(--color-accent-soft)), var(--color-panel));
@@ -276,11 +276,11 @@
 .articleFooterMeta > div:first-child {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: var(--cds-spacing-03);
 }
 
 .articleFooterMeta > div:first-child span {
-  padding: 0.35rem 0.75rem;
+  padding: var(--cds-spacing-02) 0.75rem;
   border: 1px solid color-mix(in srgb, var(--color-accent) 18%, var(--color-line));
   border-radius: 999px;
   color: var(--color-accent-strong);
@@ -292,9 +292,9 @@
 .authorBio {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.9rem;
+  gap: var(--cds-spacing-05);
   align-items: start;
-  padding: clamp(1.1rem, 2vw, 1.5rem);
+  padding: clamp(var(--cds-spacing-05), 2vw, 1.5rem);
   border: 1px solid color-mix(in srgb, var(--color-accent-strong) 10%, var(--color-line));
   border-radius: 1.2rem;
   background: var(--color-panel);
@@ -308,7 +308,7 @@
 
 .authorBio > div {
   display: grid;
-  gap: 0.2rem;
+  gap: var(--cds-spacing-02);
 }
 
 .authorBio strong {
@@ -322,7 +322,7 @@
 }
 
 .authorBio p {
-  margin: 0.35rem 0 0;
+  margin: var(--cds-spacing-02) 0 0;
   color: var(--color-muted);
   font-size: 0.92rem;
   line-height: 1.8;
@@ -352,13 +352,13 @@
 
 .bodySection {
   display: grid;
-  gap: 1.15rem;
-  scroll-margin-block-start: 7rem;
+  gap: var(--cds-spacing-05);
+  scroll-margin-block-start: var(--cds-spacing-12);
 }
 
 .sectionHeading {
   display: flex;
-  gap: 0.85rem;
+  gap: var(--cds-spacing-04);
   align-items: center;
 }
 
@@ -397,14 +397,14 @@
 
 .bodySection ul {
   display: grid;
-  gap: 0.7rem;
+  gap: var(--cds-spacing-04);
   padding: 0;
   list-style: none;
 }
 
 .bodySection li {
   position: relative;
-  padding-inline-start: 1.4rem;
+  padding-inline-start: var(--cds-spacing-06);
 }
 
 .bodySection li::before {
@@ -419,7 +419,7 @@
 
 .richContent {
   display: grid;
-  gap: 1.35rem;
+  gap: var(--cds-spacing-06);
 }
 
 .richContent h3 {
@@ -427,24 +427,24 @@
   color: var(--color-ink);
   font-size: clamp(1.3rem, 1.8vw, 1.75rem);
   line-height: 1.35;
-  scroll-margin-block-start: 7rem;
+  scroll-margin-block-start: var(--cds-spacing-12);
   text-wrap: balance;
 }
 
 .richContent ol,
 .richContent ul {
   display: grid;
-  gap: 0.7rem;
+  gap: var(--cds-spacing-04);
   padding: 0;
   margin: 0;
 }
 
 .richContent ol {
-  padding-inline-start: 1.45rem;
+  padding-inline-start: var(--cds-spacing-06);
 }
 
 .richContent ol li {
-  padding-inline-start: 0.35rem;
+  padding-inline-start: var(--cds-spacing-02);
 }
 
 .richContent ol li::before { display: none; }
@@ -453,8 +453,8 @@
 .richContent blockquote {
   display: grid;
   gap: 0.75rem;
-  margin: 0.6rem 0;
-  padding: clamp(1.35rem, 3vw, 2rem);
+  margin: var(--cds-spacing-03) 0;
+  padding: clamp(var(--cds-spacing-06), 3vw, 2rem);
   border: 0;
   border-inline-start: 0.35rem solid var(--color-accent);
   border-radius: 1rem;
@@ -477,8 +477,8 @@
 
 .highlightBox {
   display: grid;
-  gap: 0.55rem;
-  padding: clamp(1.2rem, 3vw, 1.65rem);
+  gap: var(--cds-spacing-03);
+  padding: clamp(var(--cds-spacing-05), 3vw, var(--cds-spacing-06));
   border: 1px solid color-mix(in srgb, var(--color-accent) 26%, var(--color-line));
   border-radius: 1.1rem;
   background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 9%, white), var(--color-panel));
@@ -509,7 +509,7 @@
   inset: auto 1rem 1rem;
   z-index: 1;
   max-width: calc(100% - 2rem);
-  padding: 0.45rem 0.75rem;
+  padding: var(--cds-spacing-03) 0.75rem;
   border-radius: 0.7rem;
   color: white;
   background: rgb(29 20 54 / 78%);
@@ -519,7 +519,7 @@
 
 .videoBlock {
   display: grid;
-  gap: 0.8rem;
+  gap: var(--cds-spacing-04);
   margin: 0.75rem 0;
 }
 
@@ -552,7 +552,7 @@
 
 .tableBlock {
   display: grid;
-  gap: 0.7rem;
+  gap: var(--cds-spacing-04);
   margin: 0.75rem 0;
 }
 
@@ -572,7 +572,7 @@
 
 .tableBlock th,
 .tableBlock td {
-  padding: 0.95rem 1rem;
+  padding: var(--cds-spacing-05) 1rem;
   border-block-end: 1px solid var(--color-line);
   color: var(--color-muted);
   font-size: 0.9rem;
@@ -594,7 +594,7 @@
 .caseStudy {
   display: grid;
   gap: 0.75rem;
-  padding: clamp(1.35rem, 3vw, 2rem);
+  padding: clamp(var(--cds-spacing-06), 3vw, 2rem);
   border-radius: 1.35rem;
   color: white;
   background: linear-gradient(145deg, var(--color-accent-strong), #4b315f);
@@ -609,15 +609,15 @@
 
 .caseStudy > p { color: color-mix(in srgb, var(--color-accent) 72%, white); font-size: var(--type-label-size); font-weight: var(--font-weight-strong); }
 .caseStudy h3 { color: white; margin: 0; }
-.caseStudy dl { display: grid; gap: 0.8rem; }
-.caseStudy dl > div { display: grid; gap: 0.25rem; padding-block-start: 0.8rem; border-block-start: 1px solid rgb(255 255 255 / 14%); }
+.caseStudy dl { display: grid; gap: var(--cds-spacing-04); }
+.caseStudy dl > div { display: grid; gap: 0.25rem; padding-block-start: var(--cds-spacing-04); border-block-start: 1px solid rgb(255 255 255 / 14%); }
 .caseStudy dt { color: color-mix(in srgb, var(--color-accent) 72%, white); font-size: 0.82rem; font-weight: var(--font-weight-strong); }
 .caseStudy dd { color: rgb(255 255 255 / 82%); font-size: 0.96rem; line-height: 1.85; }
 
 .resourceLinks {
   display: grid;
   gap: 1rem;
-  padding: clamp(1.25rem, 3vw, 1.8rem);
+  padding: clamp(var(--cds-spacing-05), 3vw, var(--cds-spacing-07));
   border: 1px solid var(--color-line);
   border-radius: 1.25rem;
   background: var(--color-panel);
@@ -629,7 +629,7 @@
 .resourceLinks li {
   display: grid;
   gap: 0.25rem;
-  padding: 0.9rem 0;
+  padding: var(--cds-spacing-05) 0;
   border-block-end: 1px solid var(--color-line);
 }
 
@@ -638,7 +638,7 @@
 
 .resourceLinks a {
   display: flex;
-  gap: 0.6rem;
+  gap: var(--cds-spacing-03);
   justify-content: space-between;
   color: var(--color-ink);
   font-weight: var(--font-weight-strong);
@@ -653,7 +653,7 @@
 .inlineVisual {
   position: relative;
   min-height: clamp(13rem, 30vw, 20rem);
-  margin: 0.6rem 0 0;
+  margin: var(--cds-spacing-03) 0 0;
   overflow: hidden;
   border-radius: 1.25rem;
   box-shadow: 0 1.25rem 2.8rem rgb(40 29 68 / 11%);
@@ -672,8 +672,8 @@
 .shareBlock,
 .serviceBlock {
   display: grid;
-  gap: 0.85rem;
-  padding: 1.15rem;
+  gap: var(--cds-spacing-04);
+  padding: var(--cds-spacing-05);
   border: 1px solid color-mix(in srgb, var(--color-accent-strong) 10%, var(--color-line));
   border-radius: 1.15rem;
   background: var(--color-panel);
@@ -696,7 +696,7 @@
 
 .tocBlock ol {
   display: grid;
-  gap: 0.1rem;
+  gap: var(--cds-spacing-01);
   padding: 0;
   margin: 0;
   list-style: none;
@@ -704,7 +704,7 @@
 
 .tocBlock a {
   display: flex;
-  gap: 0.55rem;
+  gap: var(--cds-spacing-03);
   align-items: baseline;
   padding: 0.5rem 0;
   color: var(--color-muted);
@@ -715,7 +715,7 @@
 }
 
 .tocBlock a span { color: var(--color-accent); font-size: 0.72rem; }
-.tocBlock a:hover { padding-inline-start: 0.3rem; color: var(--color-ink); }
+.tocBlock a:hover { padding-inline-start: var(--cds-spacing-02); color: var(--color-ink); }
 
 .shareLinks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
@@ -741,7 +741,7 @@
 }
 
 .serviceBlock {
-  padding: 1.35rem;
+  padding: var(--cds-spacing-06);
   color: var(--color-accent-contrast);
   border-color: transparent;
   background:
@@ -752,7 +752,7 @@
 .serviceBlock > p { color: color-mix(in srgb, var(--color-accent) 76%, white); }
 .serviceBlock h2 { color: white; font-size: 1.35rem; line-height: 1.3; text-wrap: balance; }
 .serviceBlock span { color: color-mix(in srgb, white 78%, transparent); font-size: 0.9rem; line-height: 1.75; }
-.serviceBlock :global(.brand-action-button) { margin-top: 0.35rem; }
+.serviceBlock :global(.brand-action-button) { margin-top: var(--cds-spacing-02); }
 
 .relatedSection {
   position: relative;
@@ -765,7 +765,7 @@
   border-block-start: 0;
 }
 
-.relatedInner { display: grid; gap: clamp(1.8rem, 4vw, 3.2rem); }
+.relatedInner { display: grid; gap: clamp(var(--cds-spacing-07), 4vw, var(--cds-spacing-09)); }
 
 .relatedSection header {
   display: grid;
@@ -787,7 +787,7 @@
 }
 
 .relatedSection header .titleRule,
-.finalCta .titleRule { justify-self: center; margin-block: 0.1rem 0.55rem; color: var(--color-accent-strong); }
+.finalCta .titleRule { justify-self: center; margin-block: var(--cds-spacing-01) var(--cds-spacing-03); color: var(--color-accent-strong); }
 
 .relatedSection header > p:last-child {
   color: var(--color-muted);
@@ -797,7 +797,7 @@
 
 .relatedGrid {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--cds-spacing-05);
 }
 
 .relatedGrid article {
@@ -828,12 +828,12 @@
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto auto;
   gap: 0.75rem;
-  padding: 1.2rem;
+  padding: var(--cds-spacing-05);
 }
 
 .relatedCopy > span {
   width: fit-content;
-  padding: 0.25rem 0.6rem;
+  padding: 0.25rem var(--cds-spacing-03);
   border-radius: 999px;
   color: var(--color-accent);
   background: var(--color-accent-soft);
@@ -861,7 +861,7 @@
 .finalCta {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(4rem, 7vw, 6.5rem);
+  padding-block: clamp(4rem, 7vw, var(--cds-spacing-12));
   overflow: hidden;
   color: white;
   background:
@@ -876,12 +876,12 @@
 
 .ctaInner {
   display: grid;
-  gap: 1.75rem;
+  gap: var(--cds-spacing-06);
   align-items: center;
   text-align: center;
 }
 
-.ctaInner > div:first-child { display: grid; justify-items: center; gap: 0.8rem; max-width: 52rem; margin-inline: auto; }
+.ctaInner > div:first-child { display: grid; justify-items: center; gap: var(--cds-spacing-04); max-width: 52rem; margin-inline: auto; }
 .finalCta .sectionEyebrow { color: color-mix(in srgb, var(--color-accent) 85%, white); background: color-mix(in srgb, white 9%, transparent); }
 .finalCta h2 { color: white; }
 .finalCta p { max-width: 48rem; color: color-mix(in srgb, white 82%, transparent); font-size: var(--type-lead-size); line-height: var(--type-lead-leading); }
@@ -907,7 +907,7 @@
   .heroMedia { order: 1; }
   .readingLayout {
     grid-template-columns: minmax(0, 1fr) minmax(18rem, 20rem);
-    gap: clamp(2.5rem, 4vw, 4.5rem);
+    gap: clamp(2.5rem, 4vw, var(--cds-spacing-10));
   }
   .aside { position: sticky; inset-block-start: 6.5rem; }
   .relatedGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -918,14 +918,14 @@
 }
 
 @media (max-width: 42rem) {
-  .hero { padding-block: 2.5rem 3.5rem; }
+  .hero { padding-block: 2.5rem var(--cds-spacing-09); }
   .heroCopy h1 { font-size: clamp(2.35rem, 12vw, 3.25rem); }
   .articleMeta { align-items: flex-start; }
   .relatedImage { min-height: 10.5rem; }
   .bodySection p,
   .bodySection li { text-align: start; }
   .tableBlock th,
-  .tableBlock td { padding: 0.8rem; }
+  .tableBlock td { padding: var(--cds-spacing-04); }
 }
 
 @media (max-width: 63.99rem) {

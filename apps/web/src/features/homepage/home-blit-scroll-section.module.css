@@ -34,11 +34,11 @@
   width: fit-content;
   min-height: 2rem;
   align-items: center;
-  gap: 0.48rem;
+  gap: var(--cds-spacing-03);
   margin: 0 auto var(--stack-md);
   border: 1px solid rgb(237 32 98 / 22%);
   border-radius: 999px;
-  padding-inline: 0.8rem;
+  padding-inline: var(--cds-spacing-04);
   background: rgb(255 255 255 / 72%);
   color: #c4144c;
   font-size: var(--type-label-size);

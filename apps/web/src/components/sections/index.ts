@@ -1,1 +1,32 @@
 export { CardsGrid, CtaPanel, LegacyDerivedHero, LegacyDerivedSection, SectionIntro, StatsList } from "./section-blocks";
+
+/* T14-5 §7 جدول الأشكال: L1 لـ L20، كلهم من مكان واحد. */
+export {
+  featuredTierClassName,
+  L1ColorBlockSplitHero,
+  L2CompactPageHeader,
+  L3BentoGrid,
+  L4EqualCardGrid,
+  L5NumberedTimeline,
+  L6PricingCards,
+  L7ComparisonTable,
+  L8AccordionFaq,
+  L9SplitForm,
+  L10LogoStrip,
+  L11ScrollSnapCarousel,
+  L12FilterableGallery,
+  L13SideDrawer,
+  L14TeamCards,
+  L15StatementBlock,
+  L16ChecklistSplit,
+  L17StickyBottomBar,
+  L18FeaturedPostGrid,
+  L19OneQuestionStepper,
+  L20SplitSection,
+  SectionShell,
+  type BentoCell,
+  type ComparisonTable,
+  type SectionTone,
+  type TeamCard,
+  type TimelineStep,
+} from "./layouts";

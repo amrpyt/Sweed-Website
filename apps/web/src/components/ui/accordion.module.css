@@ -1,25 +1,61 @@
+/* T14-5 القسم 7: السؤال يمين والسهم شمال، وسطر فاصل #e6dff0. */
+
+.group {
+  display: grid;
+}
+
 .item {
   border-block-end: 1px solid var(--color-line);
-  padding-block: var(--stack-lg);
+}
+
+.heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
 }
 
 .summary {
   display: flex;
-  min-height: var(--control-height-md);
   align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding-block: var(--cds-spacing-05);
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
-  color: var(--color-ink);
-  font-weight: var(--font-weight-display);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  gap: var(--cds-spacing-05);
+  inline-size: 100%;
+  text-align: start;
+  min-block-size: 2.75rem;
 }
 
 .summary:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
-  outline-offset: 4px;
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.chevron {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--tone-accent, var(--color-accent-text));
 }
 
 .content {
-  color: var(--color-muted);
+  padding-block-end: var(--cds-spacing-05);
+  color: var(--tone-muted, var(--color-muted));
   line-height: 1.8;
-  padding-block-start: var(--stack-sm);
 }
 
+.content :first-child {
+  margin-block-start: 0;
+}
+
+.content :last-child {
+  margin-block-end: 0;
+}

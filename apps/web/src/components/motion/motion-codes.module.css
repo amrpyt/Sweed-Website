@@ -1,0 +1,301 @@
+/*
+ * T14-5 القسم 7: الحركات M1 لـ M15، مكتوبة مرة واحدة هنا.
+ *
+ * القاعدة 2: الكلام والفورم ما يستنوش الحركة أبدا. عنوان أول الصفحة
+ * والسطر والزرار ظاهرين من أول لحظة، والفورم من غير حركة ظهور.
+ *
+ * القاعدة 4: مع prefers-reduced-motion: reduce كل الحركات تتلغي، والمحتوى
+ * والحالات تظهر على طول، والشعارات واقفة.
+ */
+
+/* ——— M1: Staggered Fade Up ——— */
+.m1 {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--motion-layout),
+    transform var(--motion-layout);
+  transition-delay: calc(var(--stagger-index, 0) * 60ms);
+}
+
+.m1[data-motion-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ——— M2: Geometric Assemble ——— */
+.m2 > * {
+  opacity: 0;
+  transform: scale(0.8) rotate(12deg);
+  transition:
+    opacity var(--motion-slow),
+    transform var(--motion-slow);
+  transition-delay: calc(var(--stagger-index, 0) * 70ms);
+}
+
+.m2[data-motion-visible="true"] > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* ——— M3: Subtle Parallax ——— */
+.m3 {
+  will-change: transform;
+}
+
+/* ——— M4: SVG Line Draw ——— */
+.m4 path[data-motion-line] {
+  stroke-dasharray: var(--line-length, 1000);
+  stroke-dashoffset: var(--line-length, 1000);
+  transition: stroke-dashoffset var(--motion-slow);
+}
+
+.m4[data-motion-visible="true"] path[data-motion-line] {
+  stroke-dashoffset: 0;
+}
+
+/* ——— M5: Marker Highlight Sweep ——— */
+.m5 mark,
+.m5 [data-motion-marker] {
+  position: relative;
+  z-index: 0;
+  background: none;
+  color: inherit;
+}
+
+.m5 mark::before,
+.m5 [data-motion-marker]::before {
+  position: absolute;
+  z-index: -1;
+  inset-block: 8%;
+  inset-inline-start: -0.125rem;
+  inline-size: 0;
+  border-radius: 0.25rem;
+  background: #ffd9d3;
+  content: "";
+  transition: inline-size var(--motion-layout);
+}
+
+.m5[data-motion-visible="true"] mark::before,
+.m5[data-motion-visible="true"] [data-motion-marker]::before {
+  inline-size: calc(100% + 0.25rem);
+}
+
+/* ——— M6: Smooth Accordion ——— */
+.m6 [data-motion-panel] {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--motion-base);
+}
+
+.m6 [data-motion-panel] > * {
+  overflow: hidden;
+}
+
+.m6 [data-motion-panel][data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.m6 [data-motion-chevron] {
+  transition: transform var(--motion-base);
+}
+
+.m6 [aria-expanded="true"] [data-motion-chevron] {
+  transform: rotate(180deg);
+}
+
+/* ——— M7: FLIP Filter ——— */
+.m7 [data-motion-item] {
+  transition:
+    opacity var(--motion-fast),
+    transform var(--motion-layout);
+}
+
+/* ——— M8: Marquee with Pause on Hover ——— */
+.m8 [data-motion-track] {
+  animation: motion-marquee 40s linear infinite;
+}
+
+.m8:hover [data-motion-track],
+.m8:focus-within [data-motion-track] {
+  animation-play-state: paused;
+}
+
+@keyframes motion-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ——— M9: Slide In Drawer ——— */
+.m9 {
+  transform: translateX(100%);
+  transition: transform var(--motion-base);
+}
+
+.m9[data-open="true"] {
+  transform: none;
+}
+
+.m9Scrim {
+  opacity: 0;
+  background: rgba(38, 27, 62, 0.56);
+  transition: opacity var(--motion-base);
+}
+
+.m9Scrim[data-open="true"] {
+  opacity: 1;
+}
+
+/* ——— M10: Tint Hover with Arrow Nudge ——— */
+.m10 {
+  transition: background-color var(--motion-fast);
+}
+
+.m10 [data-motion-arrow] {
+  transition: transform var(--motion-fast);
+}
+
+.m10:hover [data-motion-arrow],
+.m10:focus-visible [data-motion-arrow] {
+  transform: translateX(-4px);
+}
+
+/* ——— M11: Press Scale ——— */
+.m11:active {
+  transform: scale(0.98);
+  transition: transform var(--motion-instant);
+}
+
+/* ——— M12: Success Check Draw ——— */
+.m12 path {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  transition: stroke-dashoffset var(--motion-layout);
+}
+
+.m12[data-motion-visible="true"] path {
+  stroke-dashoffset: 0;
+}
+
+/* ——— M13: Soft Error Shake ——— */
+.m13[data-motion-error="true"] {
+  animation: motion-shake var(--motion-base);
+}
+
+@keyframes motion-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(4px);
+  }
+
+  50% {
+    transform: translateX(-4px);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+/* ——— M14: Sliding Tab Pill ——— */
+.m14 [data-motion-pill] {
+  transition:
+    transform var(--motion-base),
+    inline-size var(--motion-base);
+}
+
+/* ——— M15: Slide Up Bar ——— */
+.m15 {
+  transform: translateY(100%);
+  transition: transform var(--motion-base);
+}
+
+.m15[data-motion-visible="true"] {
+  transform: none;
+}
+
+/* ——— الموبايل: مسافة 10 وفرق 40، والـ parallax والـ marquee مقفولين ——— */
+@media (width <= 48rem) {
+  .m1 {
+    transform: translateY(10px);
+    transition-delay: calc(var(--stagger-index, 0) * 40ms);
+  }
+
+  .m2 > * {
+    transform: scale(0.8);
+    transition-delay: calc(var(--stagger-index, 0) * 40ms);
+  }
+
+  .m3 {
+    transform: none !important; /* القسم 7: parallax مقفول على الموبايل */
+    will-change: auto;
+  }
+
+  .m8 [data-motion-track] {
+    animation: none;
+  }
+
+  .m9 {
+    transform: translateY(100%);
+  }
+
+  .m9[data-open="true"] {
+    transform: none;
+  }
+}
+
+/* ——— القاعدة 4 ——— */
+@media (prefers-reduced-motion: reduce) {
+  .m1,
+  .m2 > *,
+  .m4 path[data-motion-line],
+  .m5 mark::before,
+  .m5 [data-motion-marker]::before,
+  .m6 [data-motion-panel],
+  .m6 [data-motion-chevron],
+  .m7 [data-motion-item],
+  .m9,
+  .m9Scrim,
+  .m10,
+  .m10 [data-motion-arrow],
+  .m11:active,
+  .m12 path,
+  .m14 [data-motion-pill],
+  .m15 {
+    transform: none;
+    animation: none;
+    opacity: 1;
+    transition: none;
+  }
+
+  .m4 path[data-motion-line],
+  .m12 path {
+    stroke-dashoffset: 0;
+  }
+
+  .m5 mark::before,
+  .m5 [data-motion-marker]::before {
+    inline-size: calc(100% + 0.25rem);
+  }
+
+  .m6 [data-motion-panel][data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+
+  .m8 [data-motion-track] {
+    animation: none;
+  }
+
+  .m13[data-motion-error="true"] {
+    animation: none;
+  }
+}

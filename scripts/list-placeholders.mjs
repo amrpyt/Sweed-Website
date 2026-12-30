@@ -11,6 +11,9 @@ const SKIP_DIRS = new Set(["node_modules", ".next", "dist", "build", "coverage"]
 const EXTENSIONS = new Set([".ts", ".tsx", ".css", ".html"]);
 const SKIP_FILES = new Set([
   path.join("apps", "web", "src", "content", "placeholders.ts"),
+  /* معرض المكونات الداخلي بيعرض الكلام المؤقت نفسه كعينة، فمش محسوب.
+     الصفحة noindex وما بتظهرش للزائر ولا في sitemap. */
+  path.join("apps", "web", "src", "features", "design-system", "design-system-gallery.tsx"),
 ]);
 
 const PLACEHOLDER_ATTRIBUTE = /data-placeholder=(?:"([^"]+)"|\{?["'`]([^"'`]+)["'`]\}?)/g;

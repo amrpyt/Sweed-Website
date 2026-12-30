@@ -1,64 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
-import { saveContactLead, type ContactLeadInput } from "@/features/contact-leads/server/contact-lead-store";
+import { CONSENT_TEXT_VERSION, leadFormSchema, toStoredPhone } from "@/features/lead-form/lead-schema";
+import {
+  cairoTimestamp,
+  createRequestId,
+  isLeadDeliveryConfigured,
+  saveLead,
+  signAnswersToken,
+  type Lead,
+} from "@/features/contact-leads/server/contact-lead-store";
+import { getCatalog } from "@/content/catalog";
 import { getClientKey, readJsonBody, SlidingWindowRateLimiter } from "@/lib/request-guards";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const maxBodyBytes = 16_384;
+
+/** 8 طلبات كل 10 دقايق لكل زائر. الحد التاني لكل رقم موبايل بيتحسب جوه السكريبت. */
 const contactRateLimiter = new SlidingWindowRateLimiter({
   maxRequests: 8,
   windowMs: 10 * 60 * 1_000,
 });
-
-const limits = {
-  name: 120,
-  company: 160,
-  phone: 40,
-  interest: 160,
-  message: 2000,
-  activityType: 160,
-  activityLocation: 240,
-  requestType: 80,
-  selectedProblem: 160,
-  selectedService: 160,
-  selectedOffer: 160,
-  source: 120,
-} as const;
-
-function cleanString(value: unknown, maxLength: number) {
-  return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
-}
-
-function parseLead(body: unknown): { lead?: ContactLeadInput; errors?: Record<string, string> } {
-  if (!body || typeof body !== "object") {
-    return { errors: { form: "بيانات الطلب غير صالحة" } };
-  }
-
-  const raw = body as Record<string, unknown>;
-  const lead: ContactLeadInput = {
-    name: cleanString(raw.name, limits.name),
-    company: cleanString(raw.company, limits.company),
-    phone: cleanString(raw.phone, limits.phone),
-    interest: cleanString(raw.interest, limits.interest),
-    message: cleanString(raw.message, limits.message),
-    activityType: cleanString(raw.activityType, limits.activityType),
-    activityLocation: cleanString(raw.activityLocation, limits.activityLocation),
-    requestType: cleanString(raw.requestType, limits.requestType),
-    selectedProblem: cleanString(raw.selectedProblem, limits.selectedProblem),
-    selectedService: cleanString(raw.selectedService, limits.selectedService),
-    selectedOffer: cleanString(raw.selectedOffer, limits.selectedOffer),
-    source: cleanString(raw.source, limits.source) || "homepage-contact",
-  };
-  const errors: Record<string, string> = {};
-
-  if (lead.name.length < 2) errors.name = "الاسم مطلوب ويجب أن يكون حرفين على الأقل";
-  if (!/^[0-9+()\-\s]{8,40}$/.test(lead.phone)) errors.phone = "رقم الهاتف غير صحيح";
-  if (!lead.interest) errors.interest = "اختر الخدمة أو الباقة الأقرب لاحتياجك";
-  if (lead.message.length < 10) errors.message = "اكتب رسالة من 10 أحرف على الأقل";
-
-  return Object.keys(errors).length ? { errors } : { lead };
-}
 
 function jsonResponse(body: unknown, init?: ResponseInit) {
   const response = NextResponse.json(body, init);
@@ -66,11 +28,18 @@ function jsonResponse(body: unknown, init?: ResponseInit) {
   return response;
 }
 
+const packageIds = new Set([
+  ...getCatalog().brandPackages.map((item) => item.id),
+  ...getCatalog().monthlyPackages.map((item) => item.id),
+]);
+const serviceIds = new Set(getCatalog().services.map((item) => item.id));
+
 export async function POST(request: NextRequest) {
   const rateLimit = contactRateLimiter.check(getClientKey(request.headers));
   if (rateLimit.limited) {
+    // الزائر بيشوف رسالة الفشل ومعاها واتساب، زي أي فشل في التسليم.
     return jsonResponse(
-      { ok: false, errors: { form: "تم إرسال محاولات كثيرة. انتظر قليلًا ثم جرّب مرة أخرى." } },
+      { ok: false, errors: { form: "delivery-failed" } },
       { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } },
     );
   }
@@ -78,38 +47,72 @@ export async function POST(request: NextRequest) {
   const parsedBody = await readJsonBody(request, maxBodyBytes);
   if (!parsedBody.ok) {
     return jsonResponse(
-      {
-        ok: false,
-        errors: {
-          form: parsedBody.reason === "too-large" ? "حجم الطلب أكبر من المسموح" : "تعذر قراءة بيانات الطلب",
-        },
-      },
+      { ok: false, errors: { form: "تعذر قراءة بيانات الطلب" } },
       { status: parsedBody.reason === "too-large" ? 413 : 400 },
     );
   }
 
-  const body = parsedBody.value;
-
-  if (body && typeof body === "object" && cleanString((body as Record<string, unknown>).website, 200)) {
-    return jsonResponse({ ok: true, leadId: "accepted", forwarded: false }, { status: 201 });
+  const parsed = leadFormSchema.safeParse(parsedBody.value);
+  if (!parsed.success) {
+    const errors: Record<string, string> = {};
+    for (const issue of parsed.error.issues) {
+      const field = String(issue.path[0] ?? "form");
+      if (!errors[field]) errors[field] = issue.message;
+    }
+    return jsonResponse({ ok: false, errors }, { status: 422 });
   }
 
-  const parsed = parseLead(body);
-  if (!parsed.lead) {
-    return jsonResponse({ ok: false, errors: parsed.errors }, { status: 422 });
+  const values = parsed.data;
+
+  // الخانة المخفية: لو اتملت يرجع رد نجاح عادي وما يتحفظش حاجة.
+  if (values.website?.trim()) {
+    return jsonResponse({ ok: true, requestId: createRequestId() }, { status: 201 });
   }
 
-  try {
-    const saved = await saveContactLead(parsed.lead, {
-      userAgent: request.headers.get("user-agent")?.slice(0, 300) || undefined,
-      forwardedFor: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim().slice(0, 80) || undefined,
-    });
+  if (!isLeadDeliveryConfigured()) {
+    return jsonResponse({ ok: false, errors: { form: "delivery-not-configured" } }, { status: 503 });
+  }
 
-    return jsonResponse({ ok: true, leadId: saved.id, forwarded: saved.forwarded }, { status: 201 });
-  } catch {
+  const selected = values.service?.trim() ?? "";
+  const now = new Date();
+  const lead: Lead = {
+    requestId: createRequestId(now),
+    createdAt: cairoTimestamp(now),
+    name: values.name,
+    phone: toStoredPhone(values.phone),
+    activity: values.activity,
+    city: values.city,
+    serviceId: serviceIds.has(selected) ? selected : undefined,
+    packageId: packageIds.has(selected) ? selected : undefined,
+    note: values.note || undefined,
+    consent: values.consent === true,
+    consentAt: values.consent === true ? cairoTimestamp(now) : undefined,
+    consentTextVersion: CONSENT_TEXT_VERSION,
+    page: values.page?.split("?")[0] || "/",
+    source: values.source || "unknown",
+    referrer: values.referrer || undefined,
+    utm: values.utm,
+    qr: values.qr || undefined,
+    extras: values.extras,
+  };
+
+  const result = await saveLead(lead);
+
+  if (result.status === "delivered") {
     return jsonResponse(
-      { ok: false, errors: { form: "تعذر حفظ الطلب الآن. جرّب مرة أخرى أو استخدم واتساب." } },
-      { status: 500 },
+      {
+        ok: true,
+        requestId: result.requestId,
+        repeated: result.repeated,
+        answersToken: signAnswersToken(result.requestId),
+      },
+      { status: 201 },
     );
   }
+
+  if (result.status === "not-configured") {
+    return jsonResponse({ ok: false, errors: { form: "delivery-not-configured" } }, { status: 503 });
+  }
+
+  return jsonResponse({ ok: false, errors: { form: "delivery-failed" } }, { status: 502 });
 }

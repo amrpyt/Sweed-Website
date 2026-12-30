@@ -221,10 +221,34 @@
   --z-modal: 1400;
   --z-toast: 1500;
   --z-tooltip: 1600;
+
+  /* T14-5 §7: approved colour roles. Components must never hard-code a colour. */
+  --color-panel-hover: #ece6f6;
+  --color-line-strong: #d3c9e3;
+  --color-field-border: #8b8499;
+  --color-action-hover: #c9164f;
+  --color-accent-on-peach: #b0124a;
+  --color-accent-on-dark: #ff7aa5;
+  --color-muted-on-dark: #cfc6e2;
+  --block-lilac: #ddd3ef;
+  --block-peach: #ffd9d3;
+  --block-cream: #fff0ec;
+  --shape-purple: #5b45a0;
+  --shape-coral: #f15e58;
+  --color-error: #ab3732;
+  --color-error-soft: #fde8e6;
+  --color-success: #17694a;
+  --color-success-soft: #dff3ea;
+
+  /* T14-5 §7: field and action geometry. */
+  --shape-field: 14px;
+  --field-height: 48px;
+  --action-height: 48px;
 }
 
 @media (min-width: 48rem) {
   :root {
+    --action-height: 46px;
     --section-space-compact: var(--cds-spacing-09);
     --section-space-default: var(--cds-spacing-10);
     --section-space-feature: var(--cds-spacing-11);

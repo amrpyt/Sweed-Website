@@ -23,8 +23,8 @@ import { homeProcess } from "@/content/home-page";
 import { getPlaceholder, placeholderCounts } from "@/content/placeholders";
 import { team } from "@/content/team";
 import { LeadForm } from "@/features/lead-form/lead-form";
-import { LegacyFooter } from "@/features/legacy-site/legacy-footer";
-import { LegacyHeader } from "@/features/legacy-site/legacy-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import styles from "./about-public-page.module.css";
 
 /** T14-5 القسم 8.4: من نحن، 7 أقسام بدل 14. */
@@ -32,7 +32,7 @@ import styles from "./about-public-page.module.css";
 export function AboutPublicPage() {
   return (
     <>
-      <LegacyHeader page="about" />
+      <SiteHeader page="about" />
       <main id="main">
         {/* ——— 1 أول الصفحة، L1، M2 و M3 ——— */}
         <L1ColorBlockSplitHero
@@ -150,7 +150,7 @@ export function AboutPublicPage() {
           tone="lilac"
         />
       </main>
-      <LegacyFooter />
+      <SiteFooter />
     </>
   );
 }

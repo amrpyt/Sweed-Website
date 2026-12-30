@@ -1,7 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { decorateReferenceActionButtons } from "../../features/legacy-site/reference-html-normalizer";
 
 function readSource(path: string) {
   return readFileSync(join(import.meta.dir, path), "utf8");
@@ -74,17 +73,22 @@ describe("نظام زرار سويد الموحد", () => {
     expect(component).not.toContain("BrandActionArrowIcon");
   });
 
-  test("مفيش حقن سهم وملء في زراير الـ HTML المرجعي", () => {
-    const decorated = decorateReferenceActionButtons('<a class="btn btn-primary" href="#cta">ابدأ الآن</a>');
-
-    expect(decorated).toBe('<a class="btn btn-primary" href="#cta">ابدأ الآن</a>');
-    expect(decorated).not.toContain("sweed-action-fill");
-    expect(decorated).not.toContain("sweed-action-icon");
+  test("مفيش HTML مرجعي محقون في أي صفحة", () => {
+    /* البند B5: بعد القسم 8.6 كل الصفحات بريأكت، فالـ HTML المخزن
+       وكل اللي كان بيحقنه اتشال. */
+    for (const gone of [
+      "features/legacy-site",
+      "reference-html-normalizer.ts",
+      "legacy-page.tsx",
+      "reference-html-offers.ts",
+    ]) {
+      expect(existsSync(join(import.meta.dir, "../../", gone))).toBe(false);
+    }
   });
 
   test("الصفحات بتستخدم المكون، ومفيش تلوين زرار جوه ملف صفحة", () => {
-    const header = readSource("../../features/legacy-site/legacy-header.tsx");
-    const footer = readSource("../../features/legacy-site/legacy-footer.tsx");
+    const header = readSource("../../components/layout/site-header.tsx");
+    const footer = readSource("../../components/layout/site-footer.tsx");
     /* T14-5 القسم 8.1: سيكشن التواصل القديم اتشال، والرئيسية الجديدة
        آخرها الفورم الموحد بشكل L9. */
     const home = readSource("../../features/homepage/home-page.tsx");

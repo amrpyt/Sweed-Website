@@ -1,5 +1,5 @@
-import { LegacyFooter } from "@/features/legacy-site/legacy-footer";
-import { LegacyHeader } from "@/features/legacy-site/legacy-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import styles from "./legal-public-page.module.css";
 
 type LegalSection = {
@@ -18,7 +18,7 @@ export function LegalPublicPage({
 }) {
   return (
     <>
-      <LegacyHeader page="home" />
+      <SiteHeader page="home" />
       <main id="main-content" className={styles.page}>
         <header className={styles.hero}>
           <div className={styles.container}>
@@ -41,7 +41,7 @@ export function LegalPublicPage({
           </div>
         </section>
       </main>
-      <LegacyFooter />
+      <SiteFooter />
     </>
   );
 }

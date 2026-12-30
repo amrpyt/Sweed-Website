@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { legacyBreadcrumbs, type LegacyBreadcrumbItem, type LegacyPageKey } from "./legacy-routes";
+import { siteBreadcrumbs, type SiteBreadcrumbItem, type SitePageKey } from "./site-routes";
 import { ChevronLeft } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
 
-export function LegacyBreadcrumb({
+export function SiteBreadcrumb({
   page,
   items: itemOverride,
 }: {
-  page: LegacyPageKey;
-  items?: readonly LegacyBreadcrumbItem[];
+  page: SitePageKey;
+  items?: readonly SiteBreadcrumbItem[];
 }) {
-  const items = itemOverride ?? legacyBreadcrumbs[page];
+  const items = itemOverride ?? siteBreadcrumbs[page];
 
   if (!items?.length) {
     return null;

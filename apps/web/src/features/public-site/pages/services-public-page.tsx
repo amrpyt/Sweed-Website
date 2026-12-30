@@ -27,8 +27,8 @@ import {
   servicesProcess,
 } from "@/content/services-page";
 import { LeadForm } from "@/features/lead-form/lead-form";
-import { LegacyFooter } from "@/features/legacy-site/legacy-footer";
-import { LegacyHeader } from "@/features/legacy-site/legacy-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import styles from "./services-public-page.module.css";
 
 /**
@@ -121,7 +121,7 @@ export function ServicesPublicPage() {
 
   return (
     <>
-      <LegacyHeader page="services" />
+      <SiteHeader page="services" />
       <main id="main">
         {/* ——— 1 أول الصفحة، L2، من غير حركة ——— */}
         <L2CompactPageHeader
@@ -258,7 +258,7 @@ export function ServicesPublicPage() {
           tone="lilac"
         />
       </main>
-      <LegacyFooter />
+      <SiteFooter />
 
       {/* ——— 3 التفاصيل، L13، M9 ——— */}
       <L13SideDrawer

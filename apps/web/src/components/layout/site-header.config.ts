@@ -1,9 +1,9 @@
-import type { LegacyPageKey } from "./legacy-routes";
+import type { SitePageKey } from "./site-routes";
 
 export type NavItem = {
   href: string;
   label: string;
-  active?: LegacyPageKey;
+  active?: SitePageKey;
 };
 
 export const primaryNavigationId = "sweed-primary-navigation";
@@ -27,7 +27,7 @@ export const homeNavItems: NavItem[] = defaultNavItems;
 
 export const footerQuickLinks: NavItem[] = defaultNavItems.filter((item) => item.active !== "contact");
 
-export function isActivePage(page: LegacyPageKey, active: LegacyPageKey) {
+export function isActivePage(page: SitePageKey, active: SitePageKey) {
   if (page === "service-detail") return active === "services";
   if (page === "article-detail") return active === "articles";
   return page === active;

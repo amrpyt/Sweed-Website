@@ -8,8 +8,8 @@ function readSource(path: string) {
 
 describe("homepage control consistency", () => {
   test("keeps the shared header CTA on the SWEED control geometry", () => {
-    const header = readSource("../../features/legacy-site/legacy-header.tsx");
-    const headerCss = readSource("../../features/legacy-site/legacy-header.module.css");
+    const header = readSource("../../components/layout/site-header.tsx");
+    const headerCss = readSource("../../components/layout/site-header.module.css");
     const actionCss = readSource("../../components/ui/brand-action-button.module.css");
 
     expect(header).toContain("BrandActionButtonContent");

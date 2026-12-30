@@ -11,8 +11,8 @@ import {
 } from "@/content/portfolio-page";
 import { projects } from "@/content/projects";
 import { LeadForm } from "@/features/lead-form/lead-form";
-import { LegacyFooter } from "@/features/legacy-site/legacy-footer";
-import { LegacyHeader } from "@/features/legacy-site/legacy-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import styles from "./portfolio-public-page.module.css";
 
 /** T14-5 القسم 8.5: أعمالنا، 3 أقسام بدل 9. */
@@ -44,7 +44,7 @@ const items = projects.map((project) => ({ ...project, id: project.slug }));
 export function PortfolioPublicPage() {
   return (
     <>
-      <LegacyHeader page="portfolio" />
+      <SiteHeader page="portfolio" />
       <main id="main">
         {/* ——— 1 العنوان، L2، من غير حركة ——— */}
         <L2CompactPageHeader id="top" lead={portfolioHero.lead} title={portfolioHero.title} tone="panel" />
@@ -91,7 +91,7 @@ export function PortfolioPublicPage() {
           tone="lilac"
         />
       </main>
-      <LegacyFooter />
+      <SiteFooter />
     </>
   );
 }

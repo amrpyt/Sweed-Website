@@ -16,8 +16,8 @@ import { getPlaceholder } from "@/content/placeholders";
 import { projects } from "@/content/projects";
 import { type ServicePage, servicePageSections } from "@/content/service-pages";
 import { LeadForm } from "@/features/lead-form/lead-form";
-import { LegacyFooter } from "@/features/legacy-site/legacy-footer";
-import { LegacyHeader } from "@/features/legacy-site/legacy-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import styles from "./service-detail-public-page.module.css";
 
 /**
@@ -36,7 +36,7 @@ export function ServiceDetailPublicPage({ page }: { page: ServicePage }) {
 
   return (
     <>
-      <LegacyHeader page="services" />
+      <SiteHeader page="services" />
       <main id="main">
         {/* ——— 1 أول الصفحة، L1، M2 و M3 ——— */}
         <L1ColorBlockSplitHero
@@ -180,7 +180,7 @@ export function ServiceDetailPublicPage({ page }: { page: ServicePage }) {
           tone="lilac"
         />
       </main>
-      <LegacyFooter />
+      <SiteFooter />
     </>
   );
 }

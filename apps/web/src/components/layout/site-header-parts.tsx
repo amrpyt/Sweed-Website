@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { forwardRef } from "react";
-import type { LegacyPageKey } from "./legacy-routes";
+import type { SitePageKey } from "./site-routes";
 import { BrandActionButtonContent, getBrandActionButtonClassName } from "@/components/ui/brand-action-button";
-import { isActivePage, type NavItem, primaryNavigationId } from "./legacy-header.config";
+import { isActivePage, type NavItem, primaryNavigationId } from "./site-header.config";
 
 type MobileMenuButtonProps = {
   isOpen: boolean;
@@ -56,7 +56,7 @@ export function PrimaryNavigation({
 }: {
   isOpen: boolean;
   navItems: NavItem[];
-  page: LegacyPageKey;
+  page: SitePageKey;
   onNavigate: () => void;
 }) {
   return (

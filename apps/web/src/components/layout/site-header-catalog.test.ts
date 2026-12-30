@@ -1,11 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "bun:test";
-import { defaultNavItems, homeNavItems } from "./legacy-header.config";
+import { defaultNavItems, homeNavItems } from "./site-header.config";
 
-const headerSource = readFileSync(join(import.meta.dir, "legacy-header.tsx"), "utf8");
-const headerPartsSource = readFileSync(join(import.meta.dir, "legacy-header-parts.tsx"), "utf8");
-const headerCss = readFileSync(join(import.meta.dir, "legacy-header.module.css"), "utf8");
+const headerSource = readFileSync(join(import.meta.dir, "site-header.tsx"), "utf8");
+const headerPartsSource = readFileSync(join(import.meta.dir, "site-header-parts.tsx"), "utf8");
+const headerCss = readFileSync(join(import.meta.dir, "site-header.module.css"), "utf8");
 
 describe("header diagnosis CTA", () => {
   test("keeps compact desktop and mobile diagnosis actions without leaking the mobile CTA into desktop layout", () => {

@@ -5,15 +5,15 @@ import Link from "next/link";
 import type { MouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { BrandActionButtonContent, getBrandActionButtonClassName } from "@/components/ui/brand-action-button";
-import type { LegacyPageKey } from "./legacy-routes";
+import type { SitePageKey } from "./site-routes";
 import { siteSettings } from "@/content/local-data";
-import { defaultNavItems, homeNavItems, isActivePage, primaryNavigationId } from "./legacy-header.config";
+import { defaultNavItems, homeNavItems, isActivePage, primaryNavigationId } from "./site-header.config";
 import { useScrollHeaderVisibility } from "./use-scroll-header-visibility";
-import styles from "./legacy-header.module.css";
+import styles from "./site-header.module.css";
 import { Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { Icon } from "@/components/ui/icon";
 
-export function LegacyHeader({ page }: { page: LegacyPageKey }) {
+export function SiteHeader({ page }: { page: SitePageKey }) {
   const [isOpen, setIsOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);

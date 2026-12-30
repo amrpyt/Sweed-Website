@@ -1,7 +1,7 @@
-import { LegacyBreadcrumb } from "@/features/legacy-site/legacy-breadcrumb";
-import { LegacyFooter } from "@/features/legacy-site/legacy-footer";
-import { LegacyHeader } from "@/features/legacy-site/legacy-header";
-import type { LegacyPageKey } from "@/features/legacy-site/legacy-routes";
+import { SiteBreadcrumb } from "@/components/layout/site-breadcrumb";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import type { SitePageKey } from "@/components/layout/site-routes";
 import { SectionHashSync } from "../client/section-hash-sync";
 
 export function PublicPageShell({
@@ -10,18 +10,18 @@ export function PublicPageShell({
   showBreadcrumb = true,
   children,
 }: {
-  page: LegacyPageKey;
+  page: SitePageKey;
   sectionIds?: string[];
   showBreadcrumb?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <>
-      <LegacyHeader page={page} />
-      {showBreadcrumb ? <LegacyBreadcrumb page={page} /> : null}
+      <SiteHeader page={page} />
+      {showBreadcrumb ? <SiteBreadcrumb page={page} /> : null}
       {sectionIds?.length ? <SectionHashSync sectionIds={sectionIds} /> : null}
       {children}
-      <LegacyFooter />
+      <SiteFooter />
     </>
   );
 }

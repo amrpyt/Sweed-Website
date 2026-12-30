@@ -36,8 +36,8 @@ import { articles } from "@/content/local-data";
 import { getPlaceholder, placeholderCounts } from "@/content/placeholders";
 import { projects } from "@/content/projects";
 import { LeadForm } from "@/features/lead-form/lead-form";
-import { LegacyFooter } from "@/features/legacy-site/legacy-footer";
-import { LegacyHeader } from "@/features/legacy-site/legacy-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import styles from "./home-page.module.css";
 
 /**
@@ -69,7 +69,7 @@ export function HomePage() {
 
   return (
     <>
-      <LegacyHeader page="home" />
+      <SiteHeader page="home" />
       <main id="main-content">
         {/* ——— 1 أول الشاشة، L1، M2 و M3 ——— */}
         <L1ColorBlockSplitHero
@@ -273,7 +273,7 @@ export function HomePage() {
           {sessionOfferText ? <p>{sessionOfferText}</p> : null}
         </L9SplitForm>
       </main>
-      <LegacyFooter />
+      <SiteFooter />
     </>
   );
 }

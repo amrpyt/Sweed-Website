@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { LegacyFooter } from "./legacy-footer";
+import { SiteFooter } from "./site-footer";
 
 describe("shared public footer", () => {
   // T14-5 القسم 7 الفوتر: كلمة سويد العملاقة المقصوصة اتشالت.
   test("keeps the production shell hook without the oversized SWEED wordmark", () => {
-    const html = renderToStaticMarkup(<LegacyFooter />);
+    const html = renderToStaticMarkup(<SiteFooter />);
 
     expect(html).toContain("sweed-common-footer");
     expect(html).not.toContain(">S</span><span>WEED</span>");
@@ -13,7 +13,7 @@ describe("shared public footer", () => {
   });
 
   test("preserves contact, service, and legal routes", () => {
-    const html = renderToStaticMarkup(<LegacyFooter />);
+    const html = renderToStaticMarkup(<SiteFooter />);
 
     expect(html).toContain("info@sweed.com");
     expect(html).toContain('/services/consulting');

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { BrandActionButtonContent, getBrandActionButtonClassName } from "@/components/ui/brand-action-button";
 import { homepageContent } from "@/content/homepage";
-import { footerQuickLinks } from "./legacy-header.config";
-import styles from "./legacy-footer.module.css";
+import { footerQuickLinks } from "./site-header.config";
+import styles from "./site-footer.module.css";
 
 const serviceLinks = [
   { href: "/services/consulting", label: "الاستشارات وتطوير الأعمال" },
@@ -13,7 +13,7 @@ const serviceLinks = [
   { href: "/services/media", label: "المحتوى والفيديو" },
 ] as const;
 
-export function LegacyFooter() {
+export function SiteFooter() {
   const contact = homepageContent.contact;
 
   return (

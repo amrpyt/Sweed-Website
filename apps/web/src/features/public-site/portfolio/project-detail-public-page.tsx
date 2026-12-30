@@ -7,8 +7,8 @@ import { getPlaceholder } from "@/content/placeholders";
 import { projectPageSections } from "@/content/portfolio-page";
 import type { Project } from "@/content/projects";
 import { LeadForm } from "@/features/lead-form/lead-form";
-import { LegacyFooter } from "@/features/legacy-site/legacy-footer";
-import { LegacyHeader } from "@/features/legacy-site/legacy-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import styles from "./portfolio-public-page.module.css";
 
 /**
@@ -26,7 +26,7 @@ export function ProjectDetailPublicPage({ project }: { project: Project }) {
 
   return (
     <>
-      <LegacyHeader page="portfolio" />
+      <SiteHeader page="portfolio" />
       <main id="main">
         <L1ColorBlockSplitHero
           actions={
@@ -76,7 +76,7 @@ export function ProjectDetailPublicPage({ project }: { project: Project }) {
           tone="lilac"
         />
       </main>
-      <LegacyFooter />
+      <SiteFooter />
     </>
   );
 }

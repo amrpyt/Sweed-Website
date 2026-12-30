@@ -1,4 +1,4 @@
-export type LegacyPageKey =
+export type SitePageKey =
   | "home"
   | "about"
   | "services"
@@ -15,12 +15,12 @@ export type LegacyPageKey =
 /** الصفحات الجديدة (زي /diagnosis) مبنية بـ React، فمالهاش ملف HTML قديم. */
 /* T14-5 B5: خريطة ملفات الـ HTML اتشالت مع مجلد apps/web/site. */
 
-export type LegacyBreadcrumbItem = {
+export type SiteBreadcrumbItem = {
   label: string;
   href?: string;
 };
 
-export const legacyBreadcrumbs: Partial<Record<LegacyPageKey, LegacyBreadcrumbItem[]>> = {
+export const siteBreadcrumbs: Partial<Record<SitePageKey, SiteBreadcrumbItem[]>> = {
   about: [{ label: "من نحن" }],
   diagnosis: [{ label: "جلسة التشخيص" }],
   services: [{ label: "خدماتنا" }],

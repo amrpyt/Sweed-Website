@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { defaultNavItems, footerQuickLinks, homeNavItems } from "./legacy-header.config";
+import { defaultNavItems, footerQuickLinks, homeNavItems } from "./site-header.config";
 
 /** T14-5 §7 الهيدر بند 4: الترتيب والروابط بالحرف. */
 const pageRoutes = ["/", "/services", "/offers", "/portfolio", "/about", "/articles", "/contact"];

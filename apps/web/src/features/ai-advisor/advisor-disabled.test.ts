@@ -11,7 +11,6 @@ const visitorPages = [
   "../../features/public-site/pages/legal-public-page.tsx",
   "../../features/public-site/pages/public-page-shell.tsx",
   "../../features/homepage/home-page.tsx",
-  "../../features/legacy-site/legacy-page.tsx",
 ];
 
 describe("visitor-facing AI advisor is switched off", () => {

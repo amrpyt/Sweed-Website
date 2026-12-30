@@ -44,11 +44,7 @@ const portfolioExactRuntime = `
   window.__sweedPortfolioRefreshReady = true;
 
   const images = [
-    "/images/hero/sweed-building.webp",
-    "/images/hero/entrepreneur-laptop-office.webp",
-    "/images/hero/two-men-consultation.webp",
-    "/images/hero/businessman-laptop-standing.webp"
-  ];
+                  ];
 
   const advertisingVisuals = [
     { title: "لوحات الطرق", text: "رسالة سريعة ومقروءة حسب مكان الرؤية.", image: "/images/articles/browser/direction.webp" },
@@ -666,8 +662,7 @@ const aboutExactPresentationOverride = `
     min-height: 0;
     aspect-ratio: 16 / 10;
     background:
-      linear-gradient(135deg, rgba(38, 27, 62, .22), rgba(38, 27, 62, .64)),
-      url("/images/hero/two-men-consultation.webp") center / cover no-repeat;
+      linear-gradient(135deg, rgba(38, 27, 62, .22), rgba(38, 27, 62, .64));
     box-shadow: 0 20px 42px rgba(38, 27, 62, .2);
   }
 
@@ -751,8 +746,7 @@ const aboutExactPresentationOverride = `
     overflow: hidden;
     color: transparent;
     background:
-      linear-gradient(180deg, rgba(38, 27, 62, 0), rgba(38, 27, 62, .42)),
-      url("/images/hero/mohamed-sweed-portrait.webp") center / cover no-repeat;
+      linear-gradient(180deg, rgba(38, 27, 62, 0), rgba(38, 27, 62, .42));
     box-shadow: 0 14px 28px rgba(38, 27, 62, .18);
   }
 
@@ -916,20 +910,17 @@ const aboutExactPresentationOverride = `
     aspect-ratio: auto !important;
     color: transparent;
     background:
-      linear-gradient(180deg, rgba(38, 27, 62, 0), rgba(38, 27, 62, .32)),
-      url("/images/hero/entrepreneur-laptop-office.webp") center / cover no-repeat;
+      linear-gradient(180deg, rgba(38, 27, 62, 0), rgba(38, 27, 62, .32));
   }
 
   .sweed-exact-reference-page .swiper-slide:nth-child(even) .member .photo {
     background:
-      linear-gradient(180deg, rgba(38, 27, 62, 0), rgba(38, 27, 62, .36)),
-      url("/images/hero/businessman-laptop-standing.webp") center / cover no-repeat;
+      linear-gradient(180deg, rgba(38, 27, 62, 0), rgba(38, 27, 62, .36));
   }
 
   .sweed-exact-reference-page .swiper-slide:first-child .member .photo {
     background:
-      linear-gradient(180deg, rgba(38, 27, 62, 0), rgba(38, 27, 62, .3)),
-      url("/images/hero/mohamed-sweed-portrait.webp") center / cover no-repeat;
+      linear-gradient(180deg, rgba(38, 27, 62, 0), rgba(38, 27, 62, .3));
   }
 
   .sweed-exact-reference-page #team .swiper-slide:first-child .member .photo img {
@@ -1608,7 +1599,7 @@ const portfolioExactPresentationOverride = `
     position: absolute;
     inset: 0;
     z-index: 0;
-    background: linear-gradient(105deg, rgba(24, 11, 40, .95), rgba(38, 27, 62, .52)), url("/images/hero/two-men-consultation.webp") center / cover no-repeat;
+    background: linear-gradient(105deg, rgba(24, 11, 40, .95), rgba(38, 27, 62, .52));
   }
 
   .sweed-exact-reference-page .w-hero .inner,
@@ -1788,16 +1779,16 @@ const portfolioExactPresentationOverride = `
     overflow: hidden;
     margin-bottom: 0;
     padding: clamp(1.2rem, 2vw, 1.55rem);
-    background: linear-gradient(100deg, rgba(38,27,62,.93), rgba(38,27,62,.65)), url("/images/hero/two-men-consultation.webp") center / cover;
+    background: linear-gradient(100deg, rgba(38,27,62,.93), rgba(38,27,62,.65));
     transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
   }
 
   .sweed-exact-reference-page .dossier:nth-child(2) {
-    background-image: linear-gradient(100deg, rgba(38,27,62,.94), rgba(38,27,62,.65)), url("/images/hero/sweed-building.webp");
+    background-image: linear-gradient(100deg, rgba(38,27,62,.94), rgba(38,27,62,.65));
   }
 
   .sweed-exact-reference-page .dossier:nth-child(3) {
-    background-image: linear-gradient(100deg, rgba(38,27,62,.94), rgba(38,27,62,.66)), url("/images/hero/entrepreneur-laptop-office.webp");
+    background-image: linear-gradient(100deg, rgba(38,27,62,.94), rgba(38,27,62,.66));
   }
 
   .sweed-exact-reference-page .dossier:hover {
@@ -1829,11 +1820,11 @@ const portfolioExactPresentationOverride = `
     position: absolute;
     inset: 0 0 auto;
     height: 8rem;
-    background: linear-gradient(90deg, rgba(38,27,62,.18), rgba(38,27,62,.02)), url("/images/hero/sweed-building.webp") center / cover;
+    background: linear-gradient(90deg, rgba(38,27,62,.18), rgba(38,27,62,.02));
   }
 
   .sweed-exact-reference-page .bp-card:nth-child(2)::before {
-    background-image: linear-gradient(90deg, rgba(38,27,62,.18), rgba(38,27,62,.02)), url("/images/hero/entrepreneur-laptop-office.webp");
+    background-image: linear-gradient(90deg, rgba(38,27,62,.18), rgba(38,27,62,.02));
   }
 
   .sweed-exact-reference-page .bp-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(38,27,62,.12); }
@@ -1841,14 +1832,14 @@ const portfolioExactPresentationOverride = `
   /* التسويق والمحتوى: صور غلاف حقيقية فوق العناصر التفاعلية الموجودة */
   .sweed-exact-reference-page .mkt { background: radial-gradient(circle at 85% 15%, rgba(237,32,98,.11), transparent 17rem), var(--portfolio-soft); }
   .sweed-exact-reference-page .phone { background: #261b3e; box-shadow: 0 18px 34px rgba(38,27,62,.18); }
-  .sweed-exact-reference-page .phone .screen { background: linear-gradient(180deg, rgba(38,27,62,.12), rgba(38,27,62,.62)), url("/images/hero/entrepreneur-laptop-office.webp") center / cover; }
+  .sweed-exact-reference-page .phone .screen { background: linear-gradient(180deg, rgba(38,27,62,.12), rgba(38,27,62,.62)); }
   .sweed-exact-reference-page .feed-head { background: rgba(38,27,62,.78); }
   .sweed-exact-reference-page .post { background: rgba(255,255,255,.9); }
 
   .sweed-exact-reference-page .film { background: radial-gradient(circle at 12% 18%, rgba(237,32,98,.18), transparent 20rem), #191027; }
   .sweed-exact-reference-page .film .screen16 {
     min-height: clamp(16rem, 34vw, 25rem);
-    background: linear-gradient(90deg, rgba(20,9,31,.58), rgba(20,9,31,.13)), url("/images/hero/two-men-consultation.webp") center / cover;
+    background: linear-gradient(90deg, rgba(20,9,31,.58), rgba(20,9,31,.13));
     box-shadow: 0 22px 46px rgba(0,0,0,.25);
   }
   .sweed-exact-reference-page .film .screen16 .play { transition: transform .3s ease, box-shadow .3s ease; }
@@ -1859,9 +1850,9 @@ const portfolioExactPresentationOverride = `
 
   /* الدعاية والمواقع: خلفيات أعمال تدعم المعنى، مع بقاء النص والروابط كما هي */
   .sweed-exact-reference-page .wall-grid { gap: 1rem; margin-top: 2.3rem; }
-  .sweed-exact-reference-page .w-item { border: 1px solid rgba(38,27,62,.1); background: linear-gradient(135deg, rgba(38,27,62,.5), rgba(38,27,62,.1)), url("/images/hero/sweed-building.webp") center / cover; }
-  .sweed-exact-reference-page .w-item.big { background-image: linear-gradient(135deg, rgba(38,27,62,.66), rgba(38,27,62,.22)), url("/images/hero/two-men-consultation.webp"); }
-  .sweed-exact-reference-page .w-item:nth-child(3) { background-image: linear-gradient(135deg, rgba(38,27,62,.55), rgba(38,27,62,.16)), url("/images/hero/entrepreneur-laptop-office.webp"); }
+  .sweed-exact-reference-page .w-item { border: 1px solid rgba(38,27,62,.1); background: linear-gradient(135deg, rgba(38,27,62,.5), rgba(38,27,62,.1)); }
+  .sweed-exact-reference-page .w-item.big { background-image: linear-gradient(135deg, rgba(38,27,62,.66), rgba(38,27,62,.22)); }
+  .sweed-exact-reference-page .w-item:nth-child(3) { background-image: linear-gradient(135deg, rgba(38,27,62,.55), rgba(38,27,62,.16)); }
   .sweed-exact-reference-page .webw { background: linear-gradient(135deg, #f1edf8, #faf9fc); }
   .sweed-exact-reference-page .browser { border: 1px solid rgba(38,27,62,.1); box-shadow: 0 18px 38px rgba(38,27,62,.1); }
 
@@ -1895,8 +1886,6 @@ const portfolioExactPresentationOverride = `
     background-image: linear-gradient(90deg, rgba(38,27,62,.28), rgba(38,27,62,.03)), var(--portfolio-card-image);
   }
 
-  .sweed-exact-reference-page .portfolio-proof-card[data-portfolio-image="/images/hero/businessman-laptop-standing.webp"] { --portfolio-card-image: url("/images/hero/businessman-laptop-standing.webp"); }
-  .sweed-exact-reference-page .portfolio-proof-card[data-portfolio-image="/images/hero/sweed-building.webp"] { --portfolio-card-image: url("/images/hero/sweed-building.webp"); }
 
   @keyframes portfolio-card-drift {
     0%, 100% { transform: translateY(0); }
@@ -1933,7 +1922,7 @@ const portfolioExactPresentationOverride = `
 
   .sweed-exact-reference-page .webw { overflow: hidden; }
   .sweed-exact-reference-page .webw .browser { position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(38,27,62,.06), rgba(237,32,98,.08)); }
-  .sweed-exact-reference-page .webw .browser::before { content: ""; position: absolute; inset: auto -8% -18% auto; width: 14rem; height: 14rem; border-radius: 50%; background: url("/images/hero/businessman-laptop-standing.webp") center / cover; opacity: .16; filter: grayscale(1); pointer-events: none; }
+  .sweed-exact-reference-page .webw .browser::before { content: ""; position: absolute; inset: auto -8% -18% auto; width: 14rem; height: 14rem; border-radius: 50%; background:; opacity: .16; filter: grayscale(1); pointer-events: none; }
   .sweed-exact-reference-page .webw .ux-notes { display: grid; align-content: center; gap: .85rem; }
   .sweed-exact-reference-page .webw .note { min-height: 0; padding: 1rem 1.15rem; border-radius: .9rem; background: rgba(255,255,255,.86); box-shadow: 0 10px 22px rgba(38,27,62,.07); }
 
@@ -2043,8 +2032,7 @@ const offersExactPresentationOverride = `
   .sweed-exact-reference-page .o-hero {
     min-height: min(78vh, 49rem);
     background:
-      linear-gradient(100deg, rgba(24, 11, 40, .96), rgba(38, 27, 62, .66)),
-      url("/images/hero/two-men-consultation.webp") center / cover no-repeat;
+      linear-gradient(100deg, rgba(24, 11, 40, .96), rgba(38, 27, 62, .66));
   }
 
   .sweed-exact-reference-page .o-hero .grid {
@@ -2506,8 +2494,7 @@ const offersExactPresentationOverride = `
 
   .sweed-exact-reference-page .o-cta {
     background:
-      linear-gradient(100deg, rgba(24, 11, 40, .96), rgba(38, 27, 62, .68)),
-      url("/images/hero/sweed-building.webp") 14% 82% / min(34rem, 44%) auto no-repeat,
+      linear-gradient(100deg, rgba(24, 11, 40, .96), rgba(38, 27, 62, .68)) 14% 82% / min(34rem, 44%) auto no-repeat,
       #261b3e;
   }
 
@@ -2895,26 +2882,22 @@ const offersExactRuntime = `
       else card.prepend(video);
     };
 
-    const mainPackageImages = [
-      { src: "/images/hero/sweed-building.webp", alt: "مقر سويد - بداية واضحة" },
-      { src: "/images/hero/businessman-laptop-standing.webp", alt: "تنفيذ احترافي لمسار المشروع" },
-      { src: "/images/hero/entrepreneur-laptop-office.webp", alt: "عمل وتسويق مستمران ضمن شراكة الوصول" },
-    ];
-
-    const addPackageImage = (card, asset) => {
+    /* T14-5 B13 والقسم 9: الكروت دي كانت بتاخد صور ستوك من موقع صور جاهزة.
+       مكانها بلوك لون بأشكال هندسية، نفس اللي في media-block. صور التنفيذ
+       الحقيقية في قايمة القسم 12. */
+    const addPackageImage = (card) => {
       card.querySelectorAll(".pkg-image, .pkg-video, .frame-top, .material, .chrome").forEach((node) => node.remove());
-      const image = document.createElement("img");
-      image.className = "pkg-image";
-      image.src = asset.src;
-      image.alt = asset.alt;
-      image.loading = "lazy";
+      const slot = document.createElement("span");
+      slot.className = "pkg-image sweed-media-slot";
+      slot.dataset.placeholder = "project-media";
+      slot.setAttribute("aria-hidden", "true");
       const heading = card.querySelector("h3, h4");
-      if (heading) card.insertBefore(image, heading);
-      else card.prepend(image);
+      if (heading) card.insertBefore(slot, heading);
+      else card.prepend(slot);
     };
 
-    document.querySelectorAll("#main-packages .mcard").forEach((card, index) => {
-      addPackageImage(card, mainPackageImages[index] || mainPackageImages[0]);
+    document.querySelectorAll("#main-packages .mcard").forEach((card) => {
+      addPackageImage(card);
     });
 
     document.querySelectorAll(".svc-panel .pk-grid").forEach((grid) => {
@@ -3085,25 +3068,25 @@ const aboutLiveLayoutRuntime = `
     slider.dataset.sweedMarqueeReady = "true";
   };
 
+  /* T14-5 القسم 9: الصورة اللي كانت هنا غير رسمية، بنضارة شمس وتيشيرت
+     عليه كتابة، والوش كان بيتقص في كارت الفريق. القسم 9 بيقول: ما
+     تستخدمش، ومكانها دايرة لون وفيها الحرفين. الصورة الرسمية في قايمة
+     القسم 12. */
   const prepareFounderPortrait = () => {
-    const portrait = "/images/hero/mohamed-sweed-portrait.webp";
-
-    const applyPortrait = (node, alt) => {
+    const applyPortrait = (node, label, initials) => {
       if (!node || node.dataset.sweedPortraitReady === "true") return;
       node.dataset.sweedPortraitReady = "true";
       node.replaceChildren();
-      node.style.overflow = "hidden";
-      const image = document.createElement("img");
-      image.src = portrait;
-      image.alt = alt;
-      image.loading = "eager";
-      image.decoding = "async";
-      image.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;object-position:center;";
-      node.appendChild(image);
+      node.style.cssText += ";overflow:hidden;display:grid;place-items:center;background:#ddd3ef;color:#3b2160;font-weight:800;";
+      const mark = document.createElement("span");
+      mark.textContent = initials;
+      mark.setAttribute("aria-label", label);
+      mark.style.cssText = "font-size:clamp(1.25rem,3vw,2rem);letter-spacing:0;";
+      node.appendChild(mark);
     };
 
-    applyPortrait(document.querySelector("#founder .avatar"), "محمد سويد — المؤسس والمدير التنفيذي");
-    applyPortrait(document.querySelector("#team .swiper-slide:first-child .member .photo"), "محمد سويد — المؤسس والمدير التنفيذي");
+    applyPortrait(document.querySelector("#founder .avatar"), "محمد سويد — المؤسس والمدير التنفيذي", "م س");
+    applyPortrait(document.querySelector("#team .swiper-slide:first-child .member .photo"), "محمد سويد — المؤسس والمدير التنفيذي", "م س");
   };
 
   const prepareMethodologyProgress = () => {

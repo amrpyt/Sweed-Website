@@ -1,9 +1,9 @@
 "use client";
 
 import gsap from "gsap";
+import { MediaBlock } from "@/components/ui/media-block";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useLayoutEffect } from "react";
-import Image from "next/image";
 import { homepageContent, type HomeAction } from "@/content/homepage";
 import { HeroFadeIn } from "@/components/motion/hero-text-reveal";
 import { BackToTop, BrandActionButtonContent, getBrandActionButtonClassName, ProgressIndicator, ToastContainer } from "@/components/ui";
@@ -276,15 +276,11 @@ export function HomePublicPage() {
                   </svg>
                   {/* T14-5 §7 الحركة بند 8 و B4: border-beam اتشال. */}
                   <div className={styles.heroMediaArtwork}>
+                      {/* T14-5 B13 والقسم 9: الصورة دي مبنى مرسوم بالكمبيوتر
+                          ومعروض إنه مقر سويد. اتشالت هي وكلمة "واجهة مبنى سويد".
+                          واجهة المقر الحقيقية في قايمة القسم 12. */}
                       <div className={styles.buildingBeamFrame}>
-                        <Image
-                          src="/images/hero/sweed-building.webp"
-                          alt="واجهة مبنى SWEED"
-                          width={800}
-                          height={450}
-                          priority
-                          className={styles.buildingImg}
-                        />
+                        <MediaBlock placeholder="office-front" ratio="wide" />
                       </div>
                   </div>
                 </div>

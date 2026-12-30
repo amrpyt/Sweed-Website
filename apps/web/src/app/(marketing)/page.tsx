@@ -16,20 +16,13 @@ export const metadata: Metadata = {
     title: "سويد | استشارات إدارية وتسويقية وتنفيذ متكامل",
     description:
       "نفهم وضع مشروعك، نحدد الأولويات بالبيانات، وننفذ معاك بخطة ومؤشرات واضحة.",
-    images: [
-      {
-        url: "https://sweed.com/images/hero/sweed-building.webp",
-        width: 1200,
-        height: 675,
-        alt: "SWEED للاستشارات الإدارية والتسويقية والتنفيذ المتكامل",
-      },
-    ],
+    /* T14-5 القسم 9: صورة المشاركة بتتولد من app/opengraph-image.tsx،
+       مش من صورة المبنى المرسومة بالكمبيوتر. */
   },
   twitter: {
     card: "summary_large_image",
     title: "سويد | استشارات إدارية وتسويقية وتنفيذ متكامل",
     description: "نفهم وضع مشروعك، نحدد الأولويات بالبيانات، وننفذ معاك بخطة ومؤشرات واضحة.",
-    images: ["https://sweed.com/images/hero/sweed-building.webp"],
   },
 };
 

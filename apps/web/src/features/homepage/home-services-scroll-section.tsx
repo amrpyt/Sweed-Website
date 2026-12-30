@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { MediaBlock } from "@/components/ui/media-block";
 import Link from "next/link";
 import { BrandActionButtonContent, getBrandActionButtonClassName } from "@/components/ui/brand-action-button";
 import { homepageContent } from "@/content/homepage";
@@ -32,14 +32,10 @@ export function HomeServicesScrollSection() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
+                  {/* T14-5 B13 والقسم 9: كانت صورة ستوك واحدة بتتكرر على كل
+                      خدمة. صور التنفيذ الحقيقية في قايمة القسم 12. */}
                   <span className={styles.media}>
-                    <Image
-                      alt={`صورة توضيحية لخدمة ${service.title}`}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 720px) 92vw, (max-width: 1100px) 34vw, 220px"
-                      src={service.image ?? "/images/hero/sweed-building.webp"}
-                    />
+                    <MediaBlock placeholder="service-media" ratio="project" />
                   </span>
 
                   <span className={styles.content}>

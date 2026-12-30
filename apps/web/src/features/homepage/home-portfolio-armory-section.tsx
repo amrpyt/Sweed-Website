@@ -3,15 +3,13 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLayoutEffect, useRef } from "react";
+import { MediaBlock } from "@/components/ui/media-block";
 import { homepageContent } from "@/content/homepage";
 import styles from "./home-portfolio-armory-section.module.css";
 
-const projectImages = [
-  "/images/hero/two-men-consultation.webp",
-  "/images/hero/entrepreneur-laptop-office.webp",
-  "/images/hero/businessman-laptop-standing.webp",
-  "/images/hero/sweed-building.webp",
-];
+/* T14-5 B13 والقسم 9: الأربع صور دي من موقع صور جاهزة ومتكررة في الخدمات
+   والفريق والأعمال. اتشالت، ومكانها MediaBlock من القسم 7. صور تنفيذ من
+   شغلنا في قايمة القسم 12. */
 
 function SignalText({ as: Tag, children }: { as: "h2" | "h3"; children: string }) {
   return (
@@ -101,7 +99,9 @@ export function HomePortfolioArmorySection() {
           <div className={styles.scope} aria-hidden="true" />
           {homepageContent.portfolio.map((card, index) => (
             <div className={styles.visualCard} data-portfolio-visual key={card.title}>
-              <div className={styles.image} style={{ backgroundImage: `url(${projectImages[index % projectImages.length]})` }} />
+              <div className={styles.image}>
+                <MediaBlock placeholder="project-media" ratio="project" />
+              </div>
               <span>{String(index + 1).padStart(2, "0")}</span>
             </div>
           ))}

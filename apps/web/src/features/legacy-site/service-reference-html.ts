@@ -214,7 +214,7 @@ function getConsultingPresentationCss(slug: ServiceReferenceSlug) {
 .sweed-reference-page[data-service-reference="consulting"] .dept-note{max-width:760px;margin-inline:auto}
 
 .sweed-reference-page[data-service-reference="consulting"] .tracks{background:linear-gradient(145deg,#fff 0%,#f7f8fb 100%);position:relative;overflow:hidden}
-.sweed-reference-page[data-service-reference="consulting"] .tracks::before{content:"";position:absolute;inset:0 0 auto auto;width:290px;height:290px;background:url("/images/hero/sweed-building.webp") center/cover no-repeat;opacity:.035;pointer-events:none}
+.sweed-reference-page[data-service-reference="consulting"] .tracks::before{content:"";position:absolute;inset:0 0 auto auto;width:290px;height:290px;background:;opacity:.035;pointer-events:none}
 .sweed-reference-page[data-service-reference="consulting"] .tr-tab{background:#fff;min-height:126px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 5px 16px rgba(38,27,62,.035)}
 .sweed-reference-page[data-service-reference="consulting"] .tr-tab .ic{font-size:0;width:32px;height:32px;margin-inline:auto;margin-bottom:9px;border:2px solid currentColor;border-radius:10px;color:#261b3e;display:grid;place-items:center;filter:none}
 .sweed-reference-page[data-service-reference="consulting"] .tr-tab .ic::after{content:"✦";font-size:16px;color:#ed2062;line-height:1}
@@ -239,7 +239,7 @@ function getConsultingPresentationCss(slug: ServiceReferenceSlug) {
 .sweed-reference-page[data-service-reference="consulting"] .faq-item{text-align:right;transition:transform .22s ease,border-color .22s ease}
 .sweed-reference-page[data-service-reference="consulting"] .faq-item:hover{border-color:#ed2062;transform:translateX(-4px)}
 .sweed-reference-page[data-service-reference="consulting"] .faq-q{font-size:1rem}
-.sweed-reference-page[data-service-reference="consulting"] .d-cta{background:linear-gradient(90deg,rgba(38,27,62,.98),rgba(38,27,62,.88)),url("/images/hero/two-men-consultation.webp") center/cover no-repeat}
+.sweed-reference-page[data-service-reference="consulting"] .d-cta{background:linear-gradient(90deg,rgba(38,27,62,.98),rgba(38,27,62,.88))}
 
 @media(max-width:900px){
   .sweed-reference-page[data-service-reference="consulting"] .tr-tab{min-height:auto;flex-direction:row}

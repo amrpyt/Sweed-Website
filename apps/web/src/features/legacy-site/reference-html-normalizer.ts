@@ -163,6 +163,13 @@ ${darkSectionSelectors
 .sweed-reference-page input[type="submit"]{min-block-size:44px!important}
 .sweed-reference-page input[type="checkbox"],
 .sweed-reference-page input[type="radio"]{box-sizing:content-box;padding:12px;margin:-12px}
+
+/* T14-5 B13 والقسم 9: مكان الصورة البديل، نفس شكل media-block. */
+.sweed-reference-page .sweed-media-slot{display:block;aspect-ratio:4/3;inline-size:100%;border-radius:var(--shape-media,20px);background:
+  radial-gradient(circle at 14% 75%, #ffffff 0 13%, transparent 13%),
+  radial-gradient(circle at 14% 75%, #ed2062 0 6%, transparent 6%),
+  linear-gradient(135deg, #f15e58 0 28%, #ff8fb0 28% 56%, #5b45a0 56% 100%),
+  #ddd3ef}
 `;
 
 /**
@@ -195,7 +202,7 @@ export function enforceReferenceContrast(css: string) {
 export function enforceReferenceTypeFloor(css: string) {
   const floorPx = 13;
 
-  return css.replace(/font-size\s*:\s*([^;}]+)/gi, (declaration, value: string) =>
+  return css.replace(/font-size\s*:\s*[^;}]+/gi, (declaration) =>
     declaration.replace(/(-?\d*\.?\d+)(px|rem|em)/g, (match, rawNumber: string, unit: string) => {
       const asPx = unit === "px" ? Number(rawNumber) : Number(rawNumber) * 16;
       if (asPx <= 0 || asPx >= floorPx) return match;

@@ -237,7 +237,7 @@ export const articles: Article[] = [
     seo: {
       title: "مشروعك محتاج اتجاه أوضح",
       description: "إزاي تعرف إن مشكلة مشروعك في الاتجاه مش في المجهود، وتبدأ تصلحها منين.",
-      image: "/images/hero/two-men-consultation.webp",
+      image: "/images/articles/latest/direction.webp",
     },
     order: 10,
   },
@@ -324,7 +324,7 @@ export const articles: Article[] = [
     seo: {
       title: "كيف تختار الباقة التسويقية المناسبة؟",
       description: "دليل بسيط لاختيار باقة تسويقية حسب مرحلة شركتك.",
-      image: "/images/hero/two-men-consultation.webp",
+      image: "/images/articles/latest/package.webp",
     },
     order: 1,
   },
@@ -345,7 +345,7 @@ export const articles: Article[] = [
     seo: {
       title: "لماذا يساعد AI Demo في قرار العميل؟",
       description: "كيف يجعل AI Demo قرار العميل أسرع وأسهل.",
-      image: "/images/hero/businessman-laptop-standing.webp",
+      image: "/images/articles/latest/ai.webp",
     },
     order: 2,
   },
@@ -371,7 +371,7 @@ export const articles: Article[] = [
     seo: {
       title: "5 مؤشرات لقياس أداء التسويق",
       description: "أهم مؤشرات الأداء التي يجب مراجعتها قبل زيادة ميزانية الحملات.",
-      image: "/images/hero/entrepreneur-laptop-office.webp",
+      image: "/images/articles/latest/metrics.webp",
     },
     order: 3,
   },

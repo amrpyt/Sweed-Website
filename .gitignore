@@ -32,3 +32,5 @@ openspec/
 .vscode/
 v2/
 v3/
+t14-5-stage-1.patch
+docs/screenshots/

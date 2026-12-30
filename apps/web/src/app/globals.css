@@ -95,7 +95,8 @@ small {
 [data-sweed-tone="peach"] {
   --tone-surface: var(--block-peach);
   --tone-text: var(--color-text);
-  --tone-muted: var(--color-muted);
+  /* الرمادي العادي #6d6e70 تباينه على الخوخي 3.92 وده تحت 4.5. */
+  --tone-muted: #5a5b5d;
   --tone-accent: var(--color-accent-on-peach);
   --tone-line: var(--color-line-strong);
 }

@@ -11,8 +11,6 @@ import {
 } from "./reference-html-normalizer";
 
 const heroMarkers = {
-  about: 'id="about-hero"',
-  services: 'id="services-hero"',
   portfolio: 'class="w-hero"',
   offers: 'class="o-hero"',
 } as const satisfies Record<ReferenceHtmlPage, string>;
@@ -35,7 +33,7 @@ describe("reference page integration normalization", () => {
   }
 
   test("scopes broad reference selectors to the reference body", () => {
-    const source = getReferenceHtml("services");
+    const source = getReferenceHtml("offers");
     const head = extract(/<head[^>]*>([\s\S]*?)<\/head>/i, source);
     const scoped = scopeReferenceHeadHtml(head);
 
@@ -47,7 +45,7 @@ describe("reference page integration normalization", () => {
   });
 
   test("bridges reference typography and brand colors to the homepage identity", () => {
-    const source = getReferenceHtml("services");
+    const source = getReferenceHtml("offers");
     const head = extract(/<head[^>]*>([\s\S]*?)<\/head>/i, source);
     const scoped = scopeReferenceHeadHtml(head);
     const normalized = scoped.toLowerCase();

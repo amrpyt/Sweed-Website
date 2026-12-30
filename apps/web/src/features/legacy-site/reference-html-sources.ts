@@ -1,13 +1,11 @@
 import { gunzipSync } from "node:zlib";
 import type { LegacyPageKey } from "./legacy-routes";
-import { aboutReferenceHtmlBase64 } from "./reference-html-about";
 import { offersReferenceHtmlBase64 } from "./reference-html-offers";
 import { portfolioReferenceHtmlBase64 } from "./reference-html-portfolio";
-import { servicesReferenceHtmlBase64 } from "./reference-html-services";
 
+/* T14-5 القسم 8.2 و8.3 و8.4: الخدمات ومن نحن اتبنوا من أول بريأكت،
+   فالـ HTML المخزن بتاعهم اتشال. فاضل الباقات وأعمالنا لحد 8.5 و8.6. */
 const referenceSources = {
-  about: aboutReferenceHtmlBase64,
-  services: servicesReferenceHtmlBase64,
   portfolio: portfolioReferenceHtmlBase64,
   offers: offersReferenceHtmlBase64,
 } satisfies Partial<Record<LegacyPageKey, readonly string[]>>;

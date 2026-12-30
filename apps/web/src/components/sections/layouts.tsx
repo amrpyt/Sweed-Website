@@ -633,11 +633,19 @@ export function L15StatementBlock({
 
 export function L16ChecklistSplit({
   items,
+  children,
   id,
   tone = "light",
   actions,
   ...head
-}: HeadProps & { items: readonly string[]; id?: string; tone?: SectionTone; actions?: ReactNode }) {
+}: HeadProps & {
+  items: readonly string[];
+  /** كلام زيادة تحت النقط، زي صف الأرقام في القسم 8.4. */
+  children?: ReactNode;
+  id?: string;
+  tone?: SectionTone;
+  actions?: ReactNode;
+}) {
   return (
     <Shell id={id} tone={tone}>
       <div className={styles.l16Grid}>
@@ -656,6 +664,7 @@ export function L16ChecklistSplit({
           ))}
         </ul>
       </div>
+      {children}
     </Shell>
   );
 }

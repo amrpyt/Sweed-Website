@@ -1,9 +1,13 @@
-import { LegacyPage } from "@/features/legacy-site/legacy-page";
+import { aboutHero } from "@/content/about-page";
+import { AboutPublicPage } from "@/features/public-site/pages/about-public-page";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "من نحن | سويد — نعرف المشكلة الأول",
-};
+export const metadata = createPageMetadata({
+  title: "من نحن - سويد",
+  description: aboutHero.lead,
+  path: "/about",
+});
 
 export default function AboutPage() {
-  return <LegacyPage page="about" presentation="reference" />;
+  return <AboutPublicPage />;
 }

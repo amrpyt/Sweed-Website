@@ -18,13 +18,9 @@ export const legacyPageFiles: Partial<Record<LegacyPageKey, string>> = {
   about: "pages/about.html",
   services: "pages/services.html",
   "service-detail": "pages/service-detail.html",
-  offers: "pages/offers.html",
-  products: "pages/products.html",
   portfolio: "pages/portfolio.html",
   articles: "pages/blog.html",
   "article-detail": "pages/article.html",
-  faq: "pages/faq.html",
-  contact: "pages/contact.html",
 };
 
 export type LegacyBreadcrumbItem = {

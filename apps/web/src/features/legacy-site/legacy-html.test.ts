@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { normalizeLegacyAccessibility } from "./legacy-accessibility";
 import { join } from "node:path";
 
@@ -21,24 +21,18 @@ describe("legacy page accessibility normalization", () => {
     expect(body).toContain('<main id="main-content" tabindex="-1">');
   });
 
-  test("labels offer carousel navigation buttons", () => {
-    const body = normalizeLegacyAccessibility(readLegacyPage("offers.html"), "offers");
-
-    expect(body).toContain('aria-label="العرض السابق"');
-    expect(body).toContain('aria-label="العرض التالي"');
+  // A4: صفحة الباقات وصفحة التواصل القديمة اتشالوا بأسعارهم. /offers بتتعرض
+  // من الـ HTML المرجعي، و/contact مبنية بـ React.
+  test("no longer ships the priced legacy offers and contact pages", () => {
+    expect(existsSync(join(import.meta.dir, "../../../site/pages/offers.html"))).toBe(false);
+    expect(existsSync(join(import.meta.dir, "../../../site/pages/contact.html"))).toBe(false);
   });
 
-  test("associates product filters with their visible labels", () => {
-    const body = normalizeLegacyAccessibility(readLegacyPage("products.html"), "products");
-
-    expect(body).toContain('for="product-type-filter"');
-    expect(body).toContain('id="product-type-filter"');
-    expect(body).toContain('for="product-price-filter"');
-    expect(body).toContain('id="product-price-filter"');
-    expect(body).toContain('for="product-delivery-filter"');
-    expect(body).toContain('id="product-delivery-filter"');
-    expect(body).toContain('for="industry-select"');
-    expect(body).toContain('name="industry"');
+  // A4: صفحة المنتجات القديمة اتشالت بأسعارها وفلتر السعر، و/products بقت
+  // معرض شغل مبني بـ React من content/catalog.ts.
+  test("no longer ships the priced legacy products and FAQ pages", () => {
+    expect(existsSync(join(import.meta.dir, "../../../site/pages/products.html"))).toBe(false);
+    expect(existsSync(join(import.meta.dir, "../../../site/pages/faq.html"))).toBe(false);
   });
 
   test("adds the missing portfolio section heading level", () => {

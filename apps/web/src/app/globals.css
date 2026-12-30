@@ -1,7 +1,9 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
-@import "@heroui/styles";
+/* T14-5 البند 15-4: المكتبة دي كانت بتجيب 396 كيلوبايت ستايل لمكونات
+   مفيش حاجة منها مستعملة في الموقع (drawer و modal و calendar و
+   combo-box وغيرهم). اتشالت، والصفحات بقت أخف. */
 @import "../styles/tokens.css";
 
 /* T14-5 B2 and §12: one file, declared at weight 400 only. It used to be

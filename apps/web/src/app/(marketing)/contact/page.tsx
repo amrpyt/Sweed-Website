@@ -1,13 +1,13 @@
+import { contactHero } from "@/content/contact-page";
 import { ContactPublicPage } from "@/features/public-site/pages/contact-public-page";
-import { getContactPageModel } from "@/features/public-site";
 import { createPageMetadata } from "@/lib/seo";
 
-const contactPage = getContactPageModel();
-
 export const metadata = createPageMetadata({
-  title: contactPage.seo.title,
-  description: contactPage.seo.description,
+  title: "تواصل معنا - سويد",
+  description: contactHero.lead,
   path: "/contact",
 });
 
-export default ContactPublicPage;
+export default function ContactPage() {
+  return <ContactPublicPage />;
+}

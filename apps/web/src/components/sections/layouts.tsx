@@ -51,23 +51,26 @@ type HeadProps = {
    * الصوتي وللبنية، بس مش بيتشاف. أحسن من قسم من غير عنوان خالص.
    */
   hideTitle?: boolean;
+  /** صفحة زي التواصل شكلها كله L9، فعنوان القسم هو H1 بتاعها. */
+  headingLevel?: "h1" | "h2";
 };
 
-function Head({ eyebrow, title, lead, highlight, hideTitle }: HeadProps) {
+function Head({ eyebrow, title, lead, highlight, hideTitle, headingLevel = "h2" }: HeadProps) {
+  const Heading = headingLevel;
   const marked = highlight && title.includes(highlight);
 
   return (
     <>
       {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
       {marked ? (
-        <Motion as="h2" className={styles.title} code="M5">
+        <Motion as={headingLevel} className={styles.title} code="M5">
           {title.split(highlight).flatMap((part, index, parts) => [
             part,
             index < parts.length - 1 ? <mark key={`mark-${index}`}>{highlight}</mark> : null,
           ])}
         </Motion>
       ) : (
-        <h2 className={hideTitle ? "sweed-visually-hidden" : styles.title}>{title}</h2>
+        <Heading className={hideTitle ? "sweed-visually-hidden" : styles.title}>{title}</Heading>
       )}
       {lead ? <p className={styles.lead}>{lead}</p> : null}
     </>

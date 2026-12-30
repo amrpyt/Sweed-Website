@@ -1,288 +1,73 @@
-.page {
-  background: var(--color-surface);
+/* T14-5 القسم 8.9: استايل التواصل، بسلم مسافات القسم 7. */
+
+.quick {
+  display: flex;
+  gap: var(--cds-spacing-04);
+  box-sizing: border-box;
+  padding: var(--cds-spacing-05) var(--cds-spacing-05) 0;
+  background: var(--block-lilac);
 }
 
-.primaryMethods,
-.formHeader,
-.formFields,
-.field,
-.detailsHeader,
-.contactMethods {
+.quick > * {
+  flex: 1;
+}
+
+.card {
   display: grid;
-}
-
-.primaryMethods {
-  gap: var(--stack-sm);
-}
-
-.primaryMethods a,
-.contactMethods a,
-.contactMethodStatic {
-  display: grid;
-  gap: var(--stack-xs);
-  min-height: var(--control-height-lg);
-  text-decoration: none;
-}
-
-.primaryMethods a {
-  padding: var(--card-padding);
-  color: var(--color-accent-contrast);
-  background: color-mix(in srgb, var(--color-accent-contrast) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-accent-contrast) 24%, transparent);
-  border-radius: var(--shape-card);
-}
-
-.primaryMethods span,
-.contactMethods span {
-  color: var(--color-muted);
-  font-size: var(--type-small-size);
-  line-height: var(--type-small-leading);
-}
-
-.primaryMethods span {
-  color: color-mix(in srgb, var(--color-accent-contrast) 72%, transparent);
-}
-
-.primaryMethods strong,
-.contactMethods strong {
-  font-size: var(--type-body-size);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--type-body-leading);
-}
-
-.contactJourney {
-  display: grid;
-  gap: var(--section-content-gap);
-  width: var(--sweed-container);
-  margin-inline: auto;
-  padding-block: var(--section-space-default);
-}
-
-.formSection,
-.detailsSection {
-  scroll-margin-block-start: var(--cds-spacing-13);
-}
-
-.formCard,
-.detailsSection {
-  padding: var(--panel-padding);
-  background: var(--color-panel);
+  gap: var(--cds-spacing-05);
+  justify-items: start;
+  box-sizing: border-box;
+  padding: var(--cds-spacing-06);
   border: 1px solid var(--color-line);
-  border-radius: var(--shape-feature);
+  border-radius: 1rem;
+  background: #ffffff;
 }
 
-.formCard {
+.card h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.rows {
   display: grid;
-  gap: var(--content-gap-default);
-}
-
-.formHeader,
-.detailsHeader {
-  gap: var(--stack-md);
-}
-
-.formHeader h2,
-.formHeader p,
-.detailsHeader p,
-.detailsHeader h2,
-.detailsHeader span,
-.contextNote,
-.formStatus {
+  gap: var(--cds-spacing-04);
+  inline-size: 100%;
   margin: 0;
 }
 
-.formHeader h2,
-.detailsHeader h2 {
-  color: var(--color-ink);
-  font-size: var(--type-section-title-size);
-  font-weight: var(--font-weight-display);
-  line-height: var(--type-title-leading);
-  text-wrap: balance;
-}
-
-.formHeader p,
-.detailsHeader span {
-  max-width: var(--measure-body);
-  color: var(--color-muted);
-  font-size: var(--type-body-size);
-  line-height: var(--type-body-leading);
-  text-wrap: pretty;
-}
-
-.formFields,
-.fieldGrid {
-  gap: var(--stack-lg);
-}
-
-.fieldGrid {
+.rows > div {
   display: grid;
+  gap: var(--cds-spacing-02);
 }
 
-.field {
-  gap: var(--stack-xs);
+.rows dt {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
-.fieldLabel,
-.fieldError,
-.contextNote {
-  font-size: var(--type-small-size);
-  line-height: var(--type-small-leading);
+.rows dd {
+  margin: 0;
+  line-height: 1.7;
 }
 
-.fieldLabel {
-  color: var(--color-ink);
-  font-weight: var(--font-weight-strong);
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  min-height: var(--control-height-lg);
-  padding-block: var(--control-padding-block);
-  padding-inline: var(--control-padding-inline);
-  color: var(--color-ink);
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: var(--shape-control);
-  font: inherit;
-  font-size: var(--type-body-size);
-  line-height: var(--type-body-leading);
-}
-
-.field textarea {
-  min-block-size: var(--cds-spacing-13);
-  resize: vertical;
-}
-
-.field input::placeholder,
-.field textarea::placeholder {
-  color: color-mix(in srgb, var(--color-ink) 68%, transparent);
-}
-
-.field input[aria-invalid="true"],
-.field select[aria-invalid="true"],
-.field textarea[aria-invalid="true"] {
-  border-color: var(--color-danger);
-}
-
-.fieldError {
-  color: var(--color-danger);
-  font-weight: var(--font-weight-strong);
-}
-
-.formActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--inline-md);
+/* هدف اللمس 44 بكسل، زي باقي الموقع. */
+.rows a {
+  display: inline-flex;
+  min-block-size: 2.75rem;
   align-items: center;
+  color: inherit;
+  text-decoration: none;
 }
 
-.formActions button {
-  min-height: var(--control-height-md);
-  padding-block: var(--control-padding-block);
-  padding-inline: var(--control-padding-inline);
-  color: var(--color-accent-contrast);
-  background: var(--color-accent-strong);
-  border: 1px solid var(--color-accent-strong);
-  border-radius: var(--shape-control);
-  font: inherit;
-  font-size: var(--type-body-size);
-  font-weight: var(--font-weight-strong);
-  cursor: pointer;
-}
-
-.formActions button:disabled {
-  opacity: 0.65;
-  cursor: wait;
-}
-
-.contextNote {
-  color: var(--color-muted);
-}
-
-.formStatus {
-  min-height: var(--control-height-sm);
-  font-size: var(--type-body-size);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--type-body-leading);
-}
-
-.formStatus[data-state="success"] {
-  color: var(--color-success);
-}
-
-.formStatus[data-state="error"] {
-  color: var(--color-danger);
-}
-
-.honeypot {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  opacity: 0;
-}
-
-.detailsSection {
-  display: grid;
-  align-content: start;
-  gap: var(--content-gap-default);
-  background: var(--color-surface);
-}
-
-.detailsHeader > p {
-  color: var(--tone-accent, var(--color-accent-text));
-  font-size: var(--type-label-size);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--type-small-leading);
-}
-
-.contactMethods {
-  border-block-start: 1px solid var(--color-line);
-}
-
-.contactMethods a {
-  padding-block: var(--stack-lg);
-  color: var(--color-ink);
-  border-block-end: 1px solid var(--color-line);
-}
-
-.contactMethodStatic {
-  padding-block: var(--stack-lg);
-  color: var(--color-ink);
-  border-block-end: 1px solid var(--color-line);
-}
-
-.contactMethods strong {
-  overflow-wrap: anywhere;
-}
-
-.primaryMethods a:focus-visible,
-.contactMethods a:focus-visible,
-.formActions button:focus-visible,
-.field input:focus-visible,
-.field select:focus-visible,
-.field textarea:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+.rows a:hover {
+  text-decoration: underline;
 }
 
 @media (min-width: 48rem) {
-  .primaryMethods,
-  .fieldGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 64rem) {
-  .contactJourney {
-    grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.7fr);
-    align-items: start;
-  }
-
-  .detailsSection {
-    position: sticky;
-    inset-block-start: var(--cds-spacing-13);
+  /* الزرارين السريعين للموبايل بس، الكارت فيه كل حاجة على الشاشة الكبيرة. */
+  .quick {
+    display: none;
   }
 }

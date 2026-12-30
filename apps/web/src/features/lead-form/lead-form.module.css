@@ -121,14 +121,13 @@
   cursor: pointer;
 }
 
+/* المتصفح بيتجاهل الحشو على مربع الاختيار الأصلي، فالهدف كان 20 في 20
+   على أرض الواقع مش 44. المقاس نفسه بقى 24 في 24، وده الحد الأدنى. */
 .consent input {
   flex: none;
-  box-sizing: content-box;
-  inline-size: 20px;
-  block-size: 20px;
-  padding: 12px;
-  margin-block-start: calc(var(--cds-spacing-01) - 12px);
-  margin-inline-start: -12px;
+  inline-size: 24px;
+  block-size: 24px;
+  margin-block-start: var(--cds-spacing-01);
   accent-color: var(--color-action);
 }
 

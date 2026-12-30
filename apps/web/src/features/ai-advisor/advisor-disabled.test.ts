@@ -9,8 +9,14 @@ function read(relativePath: string) {
 const visitorPages = [
   "../../components/layout/site-shell.tsx",
   "../../features/public-site/pages/legal-public-page.tsx",
-  "../../features/public-site/pages/public-page-shell.tsx",
   "../../features/homepage/home-page.tsx",
+  "../../features/public-site/pages/contact-public-page.tsx",
+  "../../features/public-site/pages/faq-public-page.tsx",
+  "../../features/diagnosis/diagnosis-public-page.tsx",
+  "../../features/public-site/offers/offers-public-page.tsx",
+  "../../features/products/products-public-page.tsx",
+  "../../features/public-site/portfolio/portfolio-public-page.tsx",
+  "../../features/public-site/articles/articles-public-page.tsx",
 ];
 
 describe("visitor-facing AI advisor is switched off", () => {

@@ -1,11 +1,13 @@
+import { faqHero } from "@/content/faq-page";
 import { FaqPublicPage } from "@/features/public-site/pages/faq-public-page";
-import { getFaqPageModel } from "@/features/public-site";
+import { createPageMetadata } from "@/lib/seo";
 
-const faqPage = getFaqPageModel();
+export const metadata = createPageMetadata({
+  title: "الأسئلة الشائعة - سويد",
+  description: faqHero.lead,
+  path: "/faq",
+});
 
-export const metadata = {
-  title: faqPage.seo.title,
-  description: faqPage.seo.description,
-};
-
-export default FaqPublicPage;
+export default function FaqPage() {
+  return <FaqPublicPage />;
+}

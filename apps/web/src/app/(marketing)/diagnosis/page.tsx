@@ -1,11 +1,13 @@
-import { diagnosisPage } from "@/content/diagnosis";
-import { DiagnosisPage } from "@/features/diagnosis/diagnosis-page";
+import { diagnosisHero } from "@/content/diagnosis-page";
+import { DiagnosisPublicPage } from "@/features/diagnosis/diagnosis-public-page";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: diagnosisPage.seo.title,
-  description: diagnosisPage.seo.description,
+  title: "جلسة التشخيص - سويد",
+  description: diagnosisHero.lead,
   path: "/diagnosis",
 });
 
-export default DiagnosisPage;
+export default function DiagnosisPage() {
+  return <DiagnosisPublicPage />;
+}

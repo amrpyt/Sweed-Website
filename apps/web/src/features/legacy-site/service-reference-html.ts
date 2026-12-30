@@ -11,6 +11,7 @@ import {
   decorateReferenceActionButtons,
   guardReferenceScript,
   stripReferenceChrome,
+  replaceReferenceStockImages,
   stripDeadReferenceLinks,
   stripReferenceForms,
 } from "./reference-html-normalizer";
@@ -407,7 +408,8 @@ export function getServiceReferenceDocument(slug: ServiceReferenceSlug): Service
   const scripts: ServiceReferenceScript[] = [];
   const collectScript = (attributes: string, content: string) => {
     const src = extractAttribute(attributes, "src");
-    if (src) scripts.push({ src });
+    // T14-5 B6: مفيش سكربت من سيرفر برة الموقع.
+    if (src) { if (!/^https?:\/\//i.test(src)) scripts.push({ src }); }
     else if (content.trim()) scripts.push({ content: guardReferenceScript(content) });
     return "";
   };
@@ -419,7 +421,7 @@ export function getServiceReferenceDocument(slug: ServiceReferenceSlug): Service
   body = body.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, "");
   body = stripReferenceChrome(body);
   // A1: مفيش فورم في الموقع غير الفورم الموحد.
-  body = stripDeadReferenceLinks(stripReferenceForms(body));
+  body = replaceReferenceStockImages(stripDeadReferenceLinks(stripReferenceForms(body)));
   body = applySweedReferenceTheme(body);
   body = normalizePrototypeLinks(body, slug);
   body = decorateReferenceActionButtons(body);

@@ -5,6 +5,7 @@ import {
   guardReferenceScript,
   scopeReferenceHeadHtml,
   stripReferenceChrome,
+  replaceReferenceStockImages,
   stripDeadReferenceLinks,
   stripReferenceForms,
 } from "./reference-html-normalizer";
@@ -231,6 +232,12 @@ function extractScripts(html: string, page: LegacyPageKey, presentation: LegacyP
     if (src && /(?:^|\/)mobile-polish\.js$/i.test(src)) {
       return "";
     }
+
+    /* T14-5 B6: أي سكربت من سيرفر برة الموقع ما بيوصلش للصفحة أصلا.
+       gsap و ScrollTrigger بيتحملوا من حزمة المشروع في reference-scripts. */
+    if (src && /^https?:\/\//i.test(src)) {
+      return "";
+    }
     scripts.push({
       id: `legacy-${page}-${index++}`,
       src: src ? rewriteAssetUrl(src) : undefined,
@@ -257,7 +264,7 @@ export function getLegacyPage(page: LegacyPageKey, options: LegacyPageOptions = 
   const bodyWithoutChrome = presentation === "exact" ? body : stripReferenceChrome(body);
   // A1: مفيش فورم في الموقع غير الفورم الموحد، فبنشيل فورمات الـ HTML القديمة.
   // B9 و B11: اللينكات الميتة ولينكات # اللي مش بتفتح حاجة بتتشال.
-  const bodyWithoutForms = stripDeadReferenceLinks(stripReferenceForms(bodyWithoutChrome));
+  const bodyWithoutForms = replaceReferenceStockImages(stripDeadReferenceLinks(stripReferenceForms(bodyWithoutChrome)));
   const { html: bodyWithoutScripts, scripts } = extractScripts(bodyWithoutForms, page, presentation);
   const headAssets = head
     .replace(/<title>[\s\S]*?<\/title>/gi, "")

@@ -1,5 +1,7 @@
 "use client";
 
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect } from "react";
 import { wrapReferenceInlineScript } from "./reference-html-normalizer";
 
@@ -27,6 +29,16 @@ export function ReferenceScripts({ scripts }: { scripts: ReferenceScript[] }) {
     let cancelled = false;
     const inlineScripts: HTMLScriptElement[] = [];
     const browserWindow = window as ReferenceWindow;
+
+    /* T14-5 B6: الـ HTML المرجعي كان بيحمل gsap و ScrollTrigger من cdnjs.
+       بنحطهم من حزمة المشروع نفسها قبل ما سكربتات الصفحة تشتغل، فالدالة
+       referenceLibraryReady بتلاقيهم وما بتجيبش حاجة من برة. */
+    if (!browserWindow.gsap) {
+      gsap.registerPlugin(ScrollTrigger);
+      browserWindow.gsap = gsap;
+      browserWindow.ScrollTrigger = ScrollTrigger as unknown as ReferenceWindow["ScrollTrigger"];
+    }
+
     const existingTriggers = new Set(browserWindow.ScrollTrigger?.getAll?.() ?? []);
 
     const run = async () => {
@@ -34,6 +46,8 @@ export function ReferenceScripts({ scripts }: { scripts: ReferenceScript[] }) {
         if (cancelled) return;
 
         if (script.src) {
+          // B6: مفيش طلب لأي سيرفر برة الموقع.
+          if (isExternalAsset(script.src)) continue;
           await loadReferenceLibrary(script);
           continue;
         }
@@ -63,6 +77,11 @@ export function ReferenceScripts({ scripts }: { scripts: ReferenceScript[] }) {
   }, [scripts]);
 
   return null;
+}
+
+/** B6: أي ملف من سيرفر تاني ما بيتحملش. */
+function isExternalAsset(src: string) {
+  return /^https?:\/\//i.test(src);
 }
 
 async function loadReferenceLibrary(script: ReferenceScript) {

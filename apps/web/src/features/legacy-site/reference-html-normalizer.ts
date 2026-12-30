@@ -159,6 +159,33 @@ function buildFormStub(removed: string) {
  * sweed-demo.coderaai.com. بيتشال مع الزرار اللي شايله.
  * B9: ومعاه أي زرار بـ href="#" مش بيفتح حاجة.
  */
+/** T14-5 §7 و B6 و B13: بديل الصور، نفس أشكال media-block.tsx. */
+const mediaBlockSvg =
+  '<svg class="sweed-media-block" viewBox="0 0 360 200" preserveAspectRatio="xMinYMid slice" aria-hidden="true" ' +
+  'style="display:block;inline-size:100%;block-size:100%;border-radius:var(--shape-media,20px);background:var(--block-lilac,#ddd3ef)">' +
+  '<path d="M0 0h100a100 100 0 0 1-100 100z" fill="#f15e58"/>' +
+  '<path d="M100 0h100v100a100 100 0 0 1-100-100z" fill="#ff8fb0"/>' +
+  '<circle cx="50" cy="150" r="50" fill="#fff" opacity=".95"/>' +
+  '<circle cx="50" cy="150" r="22" fill="#ed2062"/>' +
+  '<path d="M100 200a100 100 0 0 1 100-100v100z" fill="#5b45a0"/>' +
+  '<path d="M200 0a100 100 0 0 0 100 100V0z" fill="#fff" opacity=".18"/>' +
+  '<path d="M200 100h100a100 100 0 0 1-100 100z" fill="#ffc7bd"/>' +
+  "</svg>";
+
+/**
+ * T14-5 B6 و B13: صور الستوك اللي كانت بتتحمل من سيرفر برة الموقع بتتشال،
+ * ومكانها بلوك لون بأشكال هندسية، نفس اللي في media-block.tsx.
+ */
+export function replaceReferenceStockImages(html: string) {
+  return html.replace(/<img\b[^>]*>/gi, (match) => {
+    const src = /src=["']([^"']*)["']/i.exec(match)?.[1] ?? "";
+    if (!/^https?:\/\//i.test(src)) return match;
+
+    const className = /class=["']([^"']*)["']/i.exec(match)?.[1] ?? "";
+    return `<span class="${className}" data-placeholder="project-media">${mediaBlockSvg}</span>`;
+  });
+}
+
 export function stripDeadReferenceLinks(html: string) {
   const withoutOldServer = html.replace(
     /<a\b[^>]*href=["']https?:\/\/[^"']*coderaai\.com[^"']*["'][^>]*>[\s\S]*?<\/a>/gi,
@@ -217,8 +244,10 @@ export function decorateReferenceActionButtons(input: string) {
 }
 
 export function scopeReferenceHeadHtml(headHtml: string) {
+  /* T14-5 B6: مفيش طلب لأي سيرفر برة الموقع. الخطوط من الموقع نفسه،
+     و Swiper و Font Awesome اتشالوا، و gsap من حزمة المشروع. */
   const withoutReferenceFonts = headHtml.replace(
-    /<link\b[^>]*href=["']https:\/\/fonts\.googleapis\.com[^>]*>\s*/gi,
+    /<link\b[^>]*href=["']https?:\/\/(?:fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com)[^>]*>\s*/gi,
     "",
   );
   const themedHead = applySweedReferenceTheme(withoutReferenceFonts);
@@ -231,8 +260,13 @@ export function scopeReferenceHeadHtml(headHtml: string) {
 }
 
 export function guardReferenceScript(content: string) {
+  /* T14-5 B6 و B13: سكربتات الصفحات كانت شايلة روابط صور ستوك جوه بياناتها
+     وبتركبها وقت التشغيل. الروابط بتتفضى، فالعنصر بيفضل فاضي والبلوك
+     بيبان مكانه. */
+  const withoutStockImages = content.replace(/https:\/\/images\.unsplash\.com\/[^'"`\s)]*/g, "");
+
   // A1: رسالة "طلبك وصل" الوهمية كانت بتظهر من غير ما يتبعت أي حاجة.
-  const withoutFakeSuccess = content.replace(
+  const withoutFakeSuccess = withoutStockImages.replace(
     /alert\(\s*(['"`])[^'"`]*\u0637\u0644\u0628[^'"`]*\1\s*\)/g,
     "void 0",
   );

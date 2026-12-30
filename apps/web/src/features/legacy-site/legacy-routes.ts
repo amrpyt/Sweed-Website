@@ -29,9 +29,9 @@ export const legacyBreadcrumbs: Partial<Record<LegacyPageKey, LegacyBreadcrumbIt
   products: [{ label: "المنتجات" }],
   portfolio: [{ label: "أعمالنا" }],
   articles: [{ label: "المدونة" }],
-  "article-detail": [{ label: "المدونة", href: "/articles" }, { label: "10 استراتيجيات مبتكرة للتسويق الرقمي" }],
+  "article-detail": [{ label: "المدونة", href: "/articles" }, { label: "10 خطط مبتكرة للتسويق الرقمي" }],
   faq: [{ label: "الأسئلة الشائعة" }],
-  contact: [{ label: "اتصل بنا" }],
+  contact: [{ label: "تواصل معنا" }],
 };
 
 export const legacyHrefMap: Record<string, string> = {

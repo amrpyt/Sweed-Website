@@ -6,7 +6,7 @@ export function HeroBlock({
   title,
   description,
   primaryHref = "/contact",
-  primaryLabel = "ابدأ مشروعك",
+  primaryLabel = "احجز جلسة التشخيص",
   secondaryHref,
   secondaryLabel,
   metrics = [],

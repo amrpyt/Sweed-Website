@@ -21,7 +21,7 @@ export function HomeContactSection() {
     <section className={styles.section} id="contact" aria-labelledby="home-contact-title">
       <div className={styles.container}>
         <div className={styles.copyColumn}>
-          <p className={styles.eyebrow}>اتصل بنا</p>
+          <p className={styles.eyebrow}>تواصل معنا</p>
           <h2 id="home-contact-title">{homepageContent.contact.title}</h2>
           <div className={styles.contactIntro}>
             {homepageContent.contact.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

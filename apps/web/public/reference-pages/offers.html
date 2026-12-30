@@ -8,7 +8,7 @@
 <!--
   نموذج مرجعي للمبرمج — صفحة "العروض والباقات"
   المنطق: صفحة بتبيع القرار مش جدول أسعار — محدد احتياج، باقات شاملة، 6 خدمات × 3 مستويات، مقارنة Overlay
-  الأسعار: "يبدأ من / بعد التشخيص / اطلب مقايسة" — مفيش أرقام نهائية قبل الاعتماد، وكلها من الـ CMS مش الكود
+  الأسعار: "يبدأ من / بعد التشخيص / اطلب الخدمة" — مفيش أرقام نهائية قبل الاعتماد، وكلها من الـ CMS مش الكود
   GSAP 3.13+ (ScrollTrigger فقط) — الحركات مرة واحدة + prefers-reduced-motion
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -311,8 +311,8 @@ section{padding-block:clamp(64px,6vw,88px)}
       <h1 class="reveal">مش كل مشروع محتاج نفس الطريق… بس كل مشروع محتاج بداية صح</h1>
       <p class="reveal">اختار هدفك أو الخدمة اللي محتاجها، وشوف الفرق بين كل مستوى بوضوح. ولو مشروعك محتاج أكتر من تخصص — جمعنالك الاتجاه والتنفيذ والمتابعة في باقات واحدة.</p>
       <div class="btns reveal">
-        <a class="btn btn-primary" id="heroCta" href="#need-quiz">اكتشف أنسب باقة</a>
-        <a class="btn btn-ghost light" href="#main-packages">قارن الباقات الشاملة</a>
+        <a class="btn btn-primary" id="heroCta" href="#need-quiz">قارن الباقات</a>
+        <a class="btn btn-ghost light" href="#main-packages">قارن الباقات</a>
       </div>
     </div>
     <div class="hero-map reveal">
@@ -395,7 +395,7 @@ section{padding-block:clamp(64px,6vw,88px)}
         <span class="compare-hint">قارن مع باقي الباقات ↓</span>
         <span class="station-dot"></span>
         <h3>تحديد الاتجاه</h3>
-        <div class="promise">نعرف أنت واقف فين… ورايح فين</div>
+        <div class="promise">نعرف شغلك وصل لحد إيه</div>
         <div class="fit">لمشروع قائم أو فكرة محتاجة قرار واضح</div>
         <div class="price">يبدأ من [سعر معتمد]<small>مشروع محدد المدة · غير شامل التنفيذ</small></div>
         <ul>
@@ -407,7 +407,7 @@ section{padding-block:clamp(64px,6vw,88px)}
         </ul>
         <button class="drawer-btn">شوف كل اللي هتستلمه +</button>
         <div class="more">تحليل منافسين موسع، سيناريوهات بدائل، وتوصيات تنفيذ لكل أولوية — التفاصيل الكاملة في عرض السعر.</div>
-        <a class="btn btn-ghost" href="#offers-cta" data-select="تحديد الاتجاه">ابدأ التشخيص</a>
+        <a class="btn btn-ghost" href="#offers-cta" data-select="تحديد الاتجاه">احجز جلسة التشخيص</a>
       </div>
       <div class="mcard mid reveal" data-pkg="بناء المسار">
         <span class="badge">الأنسب لمرحلة التأسيس والنمو</span>
@@ -444,10 +444,10 @@ section{padding-block:clamp(64px,6vw,88px)}
         </ul>
         <button class="drawer-btn" style="color:#fff">شوف كل اللي هتستلمه +</button>
         <div class="more" style="color:rgba(255,255,255,.6)">مراجعات ربع سنوية، لوحة مؤشرات، ودعم قرارات الإدارة — التفاصيل الكاملة في عرض السعر.</div>
-        <a class="btn btn-ghost light" href="#offers-cta" data-select="شراكة الوصول">ابدأ الشراكة</a>
+        <a class="btn btn-ghost light" href="#offers-cta" data-select="شراكة الوصول">اطلب الباقة</a>
       </div>
     </div>
-    <div class="compare-btn-row reveal"><button class="btn btn-ghost" id="openCompare">قارن الباقات الشاملة</button></div>
+    <div class="compare-btn-row reveal"><button class="btn btn-ghost" id="openCompare">قارن الباقات</button></div>
   </div>
 </section>
 
@@ -462,7 +462,7 @@ section{padding-block:clamp(64px,6vw,88px)}
       </div>
     </div>
     <table class="ov-table" id="ovTable"></table>
-    <div class="ov-foot"><a class="btn btn-primary btn-sm" href="#offers-cta" id="ovCta">اطلب تفاصيل الباقة المختارة</a></div>
+    <div class="ov-foot"><a class="btn btn-primary btn-sm" href="#offers-cta" id="ovCta">اطلب الباقة المختارة</a></div>
   </div>
 </div>
 
@@ -500,7 +500,7 @@ section{padding-block:clamp(64px,6vw,88px)}
         <h4>شريك القرار</h4><div class="fit">لإدارة محتاجة متابعة واستشارة مستمرة</div>
         <div class="price">[سعر معتمد] شهريًا<small>شهري أو ربع سنوي · يمكن دمج التنفيذ</small></div>
         <ul><li>اجتماعات دورية ومراجعة أداء</li><li>قرارات تصحيح مستمرة</li><li>دعم الإدارة في القرار</li></ul>
-        <a class="btn btn-ghost btn-sm" href="#offers-cta" data-select="شريك القرار">ابدأ الشراكة</a>
+        <a class="btn btn-ghost btn-sm" href="#offers-cta" data-select="شريك القرار">اطلب الباقة</a>
       </div>
     </div>
     <div class="compare-btn-row"><button class="btn btn-ghost compare-svc" data-svc="consult">قارن الباقات</button></div>
@@ -605,20 +605,20 @@ section{padding-block:clamp(64px,6vw,88px)}
 <!-- 5هـ الدعاية -->
 <section class="svc-panel" id="panel-ads">
   <div class="container">
-    <span class="eyebrow">باقات الدعاية والإعلان</span>
-    <h2 class="sec-title">يتشاف فين… ويتنفذ إزاي… ويفضل في الذاكرة ليه؟</h2>
+    <span class="eyebrow">باقات الدعاية واللوحات والمطبوعات</span>
+    <h2 class="sec-title">يتشاف إزاي، ويتنفذ إزاي، ويفضل في الذاكرة ليه؟</h2>
     <div class="pk-grid">
       <div class="pk" data-pkg="نقطة ظهور">
         <div class="material"><div class="after">صورة التنفيذ الواقعي</div><span class="before-lbl">التصميم — مرّر للتحول</span></div>
         <h4>نقطة ظهور</h4><div class="fit">لتنفيذ محدد: مطبوع أو لافتة أو واجهة</div>
-        <div class="price">اطلب مقايسة<small>التسعير بعد المقاس والخامة والموقع</small></div>
+        <div class="price">اطلب الخدمة<small>التسعير بعد المقاس والخامة والموقع</small></div>
         <ul><li>معاينة الاحتياج + تصميم وتجهيز</li><li>خامة وتنفيذ عنصر محدد</li><li>مراجعة جودة</li></ul>
-        <a class="btn btn-ghost btn-sm" href="#offers-cta" data-select="نقطة ظهور">اطلب مقايسة</a>
+        <a class="btn btn-ghost btn-sm" href="#offers-cta" data-select="نقطة ظهور">اطلب الخدمة</a>
       </div>
       <div class="pk" data-pkg="حملة انتشار">
         <div class="material"><div class="after">التنفيذ على أرض الواقع</div><span class="before-lbl">التصميم — مرّر للتحول</span></div>
         <h4>حملة انتشار</h4><div class="fit">لافتتاح أو عرض محتاج أكتر من نقطة تماس</div>
-        <div class="price">اطلب مقايسة<small>التسعير بعد حصر النقاط والمواقع</small></div>
+        <div class="price">اطلب الخدمة<small>التسعير بعد حصر النقاط والمواقع</small></div>
         <ul><li>فكرة حملة ورسالة موحدة</li><li>مجموعة مطبوعات أو لوحات</li><li>إنتاج وتركيب</li></ul>
         <a class="btn btn-primary btn-sm" href="#offers-cta" data-select="حملة انتشار">خطط الحملة</a>
       </div>
@@ -741,8 +741,8 @@ section{padding-block:clamp(64px,6vw,88px)}
       <h2 class="reveal">مش لاقي مشروعك جوه باقة جاهزة؟</h2>
       <p class="reveal">وده طبيعي — لأن كل مشروع له بوصلته الخاصة. ابعتلنا وضعك وهدفك، وإحنا نحدد لك إيه اللي تحتاجه فعلًا… وإيه اللي مش محتاج تصرف عليه.</p>
       <div class="reveal" style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-primary" href="#leadForm">خلينا نحدد الاتجاه</a>
-        <a class="btn btn-ghost light" href="#">تواصل مع مستشار</a>
+        <a class="btn btn-primary" href="#leadForm">احجز جلسة التشخيص</a>
+        <a class="btn btn-ghost light" href="#">كلمنا واتساب</a>
       </div>
     </div>
     <div class="stepper reveal" id="leadForm">
@@ -779,12 +779,12 @@ section{padding-block:clamp(64px,6vw,88px)}
 <!-- زر الموبايل الثابت -->
 <div class="sticky-cta" id="stickyCta">
   <div class="sel-name">مختار: <span id="stickyName">—</span><small>غيّر اختيارك في أي وقت</small></div>
-  <a class="btn btn-primary btn-sm" href="#offers-cta">اطلب تفاصيل الباقة</a>
+  <a class="btn btn-primary btn-sm" href="#offers-cta">اطلب الباقة</a>
 </div>
 
 <footer>
   <div class="container">
-    <div>© 2026 سويد للاستشارات الإدارية والتسويقية — كل الحقوق محفوظة.</div>
+    <div>© 2026 سويد للإستشارات وتأسيس البراندات — كل الحقوق محفوظة.</div>
     <div><a href="#">سياسة الخصوصية</a> · <a href="#">شروط الاستخدام</a></div>
   </div>
 </footer>
@@ -807,7 +807,7 @@ window.addEventListener('scroll', () => {
 const answers = [];
 const recMap = {
   'قرارات واتجاه':'الاستشارات والتطوير','براند مش واضح':'البراند والهوية','تسويق بلا نتيجة':'التسويق والحملات',
-  'محتوى ضعيف':'المحتوى المرئي','ظهور على الأرض':'الدعاية والإعلان','موقع أو حل رقمي':'المواقع والحلول الرقمية'
+  'محتوى ضعيف':'المحتوى المرئي','ظهور على الأرض':'الدعاية واللوحات والمطبوعات','موقع أو حل رقمي':'المواقع والحلول الرقمية'
 };
 const lvlMap = { 'فكرة أو تأسيس':'المستوى الأول (التأسيس)','قائم ومحتاج نمو':'المستوى الأوسط (النمو)','محتاج إعادة توجيه':'باقة "تحديد الاتجاه" الشاملة أولًا' };
 document.querySelectorAll('.q-step').forEach(step => {

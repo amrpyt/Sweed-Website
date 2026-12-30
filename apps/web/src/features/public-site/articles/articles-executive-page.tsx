@@ -214,7 +214,7 @@ function CarouselArticleCard({
           href={`/articles/${article.slug}`}
           tabIndex={duplicate ? -1 : undefined}
         >
-          اقرأ المقالة
+          اقرا المقال
         </ButtonLink>
       </div>
     </article>

@@ -147,7 +147,7 @@ const portfolioExactRuntime = `
   // Add any future consulting project here; the card and marquee are created automatically.
   const consultingProjectCatalog = [
     {
-      title: "الضامر للتطوير العقاري | استراتيجية إطلاق ومبيعات",
+      title: "الضامر للتطوير العقاري | خطة إطلاق ومبيعات",
       state: "مستمر",
       sector: "التطوير العقاري — مدينة السادات",
       challenge: "إطلاق مشروع تجاري وإداري برسالة واضحة تربط العرض بالمستثمرين وأصحاب الأنشطة.",
@@ -163,7 +163,7 @@ const portfolioExactRuntime = `
       proof: "مسار ظهور يربط التنفيذ بالمبيعات"
     },
     {
-      title: "سفنكس فاير | استراتيجية نمو ومبيعات B2B",
+      title: "سفنكس فاير | خطة نمو ومبيعات B2B",
       state: "مستمر",
       sector: "أنظمة الحماية ومكافحة الحريق — مصر",
       challenge: "تحويل خبرة فنية قوية لرسالة تفتح فرصًا مع المشروعات والشركات.",
@@ -214,7 +214,7 @@ const portfolioExactRuntime = `
     const createCard = (project) => {
       const card = document.createElement("article");
       card.className = "dossier consult-marquee-card";
-      card.innerHTML = '<div class="top"><h3>' + project.title + '</h3><span class="tag state">' + project.state + '</span></div><div class="sector">' + project.sector + '</div><div class="challenge"><b>التحدي</b>' + project.challenge + '</div><ul>' + project.points.map((point) => '<li>' + point + '</li>').join("") + '</ul><div class="proof">' + project.proof + '</div><div class="cta-line"><a class="btn consult-card-action" href="/contact">شوف المشروع كامل</a></div>';
+      card.innerHTML = '<div class="top"><h3>' + project.title + '</h3><span class="tag state">' + project.state + '</span></div><div class="sector">' + project.sector + '</div><div class="challenge"><b>التحدي</b>' + project.challenge + '</div><ul>' + project.points.map((point) => '<li>' + point + '</li>').join("") + '</ul><div class="proof">' + project.proof + '</div><div class="cta-line"><a class="btn consult-card-action" href="/contact">شوف المشروع</a></div>';
       return card;
     };
 
@@ -229,7 +229,7 @@ const portfolioExactRuntime = `
         actionRow.appendChild(action);
       }
       action.className = "btn consult-card-action";
-      action.textContent = "شوف المشروع كامل";
+      action.textContent = "شوف المشروع";
     });
 
     const cards = [...existingCards, ...consultingProjectCatalog.map(createCard)];
@@ -255,7 +255,7 @@ const portfolioExactRuntime = `
 
     projects.dataset.sweedExpanded = "true";
     projects.append(
-      makeBrandCard("دليل هوية قابل للاستخدام", "منظومة مرئية متكاملة", "نحوّل عناصر الهوية إلى قواعد بسيطة يستخدمها الفريق بثبات.", "ألوان وخطوط وتطبيقات تحافظ على نفس الانطباع.", images[3]),
+      makeBrandCard("دليل هوية قابل للاستخدام", "نظام مرئية متكاملة", "نحوّل عناصر الهوية إلى قواعد بسيطة يستخدمها الفريق بثبات.", "ألوان وخطوط وتطبيقات تحافظ على نفس الانطباع.", images[3]),
       makeBrandCard("نماذج تطبيقات حيّة", "من الشعار إلى كل نقطة تواصل", "نختبر الهوية على الواجهات والمطبوعات والمحتوى قبل اعتمادها.", "هوية واضحة في الاستخدام اليومي، وليست ملفًا نظريًا.", images[0])
     );
   };
@@ -316,7 +316,7 @@ const portfolioExactRuntime = `
     ];
 
     const captions = {
-      sphinx: "فيلم تحالف استراتيجي — التشغيل بالنقر، من غير صوت تلقائي",
+      sphinx: "فيلم تحالف أساسي — التشغيل بالنقر، من غير صوت تلقائي",
       snapv: "محتوى قصير يغيّر السلوك — ريلز 9:16",
       boubyanv: "قصة مشروع قبل ظهور المباني"
     };
@@ -377,7 +377,7 @@ const portfolioExactRuntime = `
 
     const rail = document.createElement("div");
     rail.className = "portfolio-wall-rail";
-    rail.setAttribute("aria-label", "نماذج الدعاية والإعلان");
+    rail.setAttribute("aria-label", "نماذج الدعاية واللوحات والمطبوعات");
     const track = document.createElement("div");
     track.className = "portfolio-wall-track";
     [...advertisingVisuals, ...advertisingVisuals].forEach((item, index) => {
@@ -401,7 +401,7 @@ const portfolioExactRuntime = `
     const service = document.createElement("a");
     service.className = "btn btn-primary portfolio-service-link";
     service.href = "/services/advertising";
-    service.innerHTML = '<span aria-hidden="true" class="sweed-action-fill"></span><span aria-hidden="true" class="sweed-action-icon"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" viewBox="0 0 24 24" width="18"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></span><span class="sweed-action-label">شوف خدمة الدعاية والإعلان</span>';
+    service.innerHTML = '<span aria-hidden="true" class="sweed-action-fill"></span><span aria-hidden="true" class="sweed-action-icon"><svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" viewBox="0 0 24 24" width="18"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg></span><span class="sweed-action-label">شوف خدمة الدعاية واللوحات والمطبوعات</span>';
     const next = document.createElement("button");
     next.className = "portfolio-wall-arrow";
     next.type = "button";
@@ -521,7 +521,7 @@ const portfolioExactRuntime = `
     cta.dataset.sweedContactReady = "true";
     const compact = document.createElement("section");
     compact.className = "portfolio-contact-actions";
-    compact.innerHTML = '<div class="container"><span class="eyebrow">جاهز نبدأ</span><h2>خلينا نعرف مشروعك أقرب</h2><p>اختار الطريقة المريحة لك، وفريق سويد هيتابع معك من صفحة التواصل.</p><div><a class="btn btn-primary" href="/contact">احجز استشارتك المجانية</a><a class="btn btn-ghost" href="/contact">تواصل معنا</a></div></div>';
+    compact.innerHTML = '<div class="container"><span class="eyebrow">جاهز نبدأ</span><h2>خلينا نعرف مشروعك أقرب</h2><p>اختار الطريقة المريحة لك، وفريق سويد هيتابع معك من صفحة التواصل.</p><div><a class="btn btn-primary" href="/contact">احجز جلسة التشخيص</a><a class="btn btn-ghost" href="/contact">تواصل معنا</a></div></div>';
     cta.replaceWith(compact);
     document.querySelectorAll('a[href="#work-cta"]').forEach((link) => link.setAttribute("href", "/contact"));
   };
@@ -1064,7 +1064,7 @@ const aboutExactPresentationOverride = `
     line-height: 1.65;
   }
 
-  /* المنهجية: توازن ثابت تحت كل رقم */
+  /* طريقة الشغل: توازن ثابت تحت كل رقم */
   .sweed-exact-reference-page .method {
     padding-block: clamp(3.7rem, 5vw, 4.6rem) !important;
   }
@@ -1588,7 +1588,7 @@ const portfolioExactPresentationOverride = `
     line-height: 1.82;
   }
 
-  /* الهيرو: لغة بصرية مرتبطة بأنواع المخرجات بدل بطاقات نصية عائمة */
+  /* الهيرو: لغة بصرية مرتبطة بأنواع اللي بتستلمه بدل بطاقات نصية عائمة */
   .sweed-exact-reference-page .w-hero {
     min-height: min(50rem, 86vh);
     background: linear-gradient(105deg, rgba(24, 11, 40, .94), rgba(38, 27, 62, .67)) !important;
@@ -1630,7 +1630,7 @@ const portfolioExactPresentationOverride = `
     border-radius: inherit;
   }
 
-  /* استراتيجية: أعمدة قياس، فيديو: فريم، هوية: ألوان، موقع: واجهة، دليل: شبكة، طريق: محطات */
+  /* خطة: أعمدة قياس، فيديو: فريم، هوية: ألوان، موقع: واجهة، دليل: شبكة، طريق: محطات */
   .sweed-exact-reference-page .w-hero .c1::before {
     inset: 1.2rem;
     background:

@@ -31,6 +31,7 @@
     "capture:test": "node tests/capture-core-smoke.mjs",
     "design:detect": "bun x impeccable detect apps/web/src/app apps/web/src/components apps/web/src/features/homepage apps/web/src/features/public-site apps/web/src/features/offer-funnel",
     "clean": "bun run --cwd apps/web clean",
-    "placeholders": "bun scripts/list-placeholders.mjs"
+    "placeholders": "bun scripts/list-placeholders.mjs",
+    "links": "node scripts/check-links.mjs"
   }
 }

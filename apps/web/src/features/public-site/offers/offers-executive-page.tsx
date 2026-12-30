@@ -46,7 +46,7 @@ export function OffersExecutivePage() {
                 <PackageCard packageSource={pack} key={pack.id} />
               ))}
             </div>
-            <PackageComparisonButton comparison={integratedComparison} label="قارن الباقات الشاملة" />
+            <PackageComparisonButton comparison={integratedComparison} label="قارن الباقات" />
           </div>
         </section>
 
@@ -100,7 +100,9 @@ export function OffersExecutivePage() {
 }
 
 function ServicePackageGroup({ group, index }: { group: OfferServiceGroupSource; index: number }) {
-  const comparison = offersPageSource.comparisons.find((item) => item.id === group.comparisonId)!;
+  /* T14-5 القسم 4: المجموعات اللي بقت باقة واحدة مابقاش ليها جدول
+     مقارنة، لأن مفيش حاجة تتقارن. فالزرار بيختفي معاها. */
+  const comparison = offersPageSource.comparisons.find((item) => item.id === group.comparisonId);
 
   return (
     <section className={styles.serviceSection} data-tone={index % 3} id={`offers-${group.id}`}>
@@ -111,7 +113,7 @@ function ServicePackageGroup({ group, index }: { group: OfferServiceGroupSource;
             <PackageCard packageSource={pack} key={pack.id} />
           ))}
         </div>
-        <PackageComparisonButton comparison={comparison} />
+        {comparison ? <PackageComparisonButton comparison={comparison} /> : null}
       </div>
     </section>
   );

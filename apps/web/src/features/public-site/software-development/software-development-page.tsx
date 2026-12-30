@@ -66,7 +66,7 @@ export function SoftwareDevelopmentPage() {
           <div className={styles.container}>
             <SectionHeading
               eyebrow="أقسام الخدمة"
-              title="6 وحدات داخل منظومة واحدة"
+              title="6 وحدات داخل نظام واحدة"
               summary="الأقسام بتعرّف النطاق الكامل، والمسارات اللي بعدها بتساعدك تختار بداية تناسب هدفك."
             />
             <SoftwareModuleExplorer modules={softwareDevelopmentPageSource.modules} />

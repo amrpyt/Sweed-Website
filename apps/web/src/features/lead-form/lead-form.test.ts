@@ -130,9 +130,9 @@ describe("الفورم الموحد: نص ثابت", () => {
     expect(source).not.toContain("placeholder=");
   });
 
-  test("جملة خلال يوم عمل مش موجودة", () => {
+  test("جملة وقت الرد القديمة مش موجودة", () => {
     const source = readFileSync(new URL("./lead-schema.ts", import.meta.url), "utf8");
 
-    expect(source).not.toContain("خلال يوم عمل");
+    expect(source).not.toContain("\u062E\u0644\u0627\u0644 \u064A\u0648\u0645 \u0639\u0645\u0644");
   });
 });

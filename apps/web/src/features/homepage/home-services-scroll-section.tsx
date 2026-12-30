@@ -49,7 +49,7 @@ export function HomeServicesScrollSection() {
                   </span>
 
                   <span className={styles.actionLabel}>
-                    اعرف التفاصيل
+                    التفاصيل
                     <Icon icon={ArrowLeft} />
                   </span>
                 </Link>

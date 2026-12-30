@@ -6,7 +6,7 @@ import { ImageResponse } from "next/og";
  * بصورة مبنى مرسوم بالكمبيوتر. دلوقتي 1200 في 630، خلفية #e2185b
  * وأشكال، واللوجو الأبيض، وتحته "في مستوى تاني".
  */
-export const alt = "سويد للاستشارات الإدارية والتسويقية — في مستوى تاني";
+export const alt = "سويد للإستشارات وتأسيس البراندات — في مستوى تاني";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

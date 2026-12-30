@@ -11,7 +11,7 @@ type MobileMenuButtonProps = {
 };
 
 /* T14-5 §7 الهيدر بند 7 و B6 و B9: شريط التليفون والمواعيد ولينكات السوشيال
-   اللي كلها href="#" اتشالوا. التواصل مكانه الفوتر وصفحة التواصل. */
+   اللي كلها بلينك فاضي اتشالوا. التواصل مكانه الفوتر وصفحة التواصل. */
 
 export const MobileMenuButton = forwardRef<HTMLButtonElement, MobileMenuButtonProps>(function MobileMenuButton(
   { isOpen, onToggle },

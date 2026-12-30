@@ -210,7 +210,7 @@ export function AiAdvisorWidget() {
                   onChange={(event) => setDraft(event.target.value)}
                   disabled={isLoading}
                 />
-                <button type="submit" disabled={isLoading || !draft.trim()} aria-label="إرسال الرسالة">
+                <button type="submit" disabled={isLoading || !draft.trim()} aria-label="ابعت الطلب">
                   <SendHorizonal aria-hidden size={18} />
                 </button>
               </form>

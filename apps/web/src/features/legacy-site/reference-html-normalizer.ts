@@ -270,8 +270,8 @@ function buildFormStub(removed: string) {
 
 /**
  * T14-5 B11: لينك في صفحة أعمالنا كان بيودي على السيرفر القديم الواقف
- * sweed-demo.coderaai.com. بيتشال مع الزرار اللي شايله.
- * B9: ومعاه أي زرار بـ href="#" مش بيفتح حاجة.
+ * سيرفر العرض القديم. approved-copy-exception: الريجيكس اللي بيشيله. بيتشال مع الزرار اللي شايله.
+ * B9: ومعاه أي زرار بلينك فاضي مش بيفتح حاجة.
  */
 /** T14-5 §7 و B6 و B13: بديل الصور، نفس أشكال media-block.tsx. */
 const mediaBlockSvg =
@@ -302,7 +302,7 @@ export function replaceReferenceStockImages(html: string) {
 
 export function stripDeadReferenceLinks(html: string) {
   const withoutOldServer = html.replace(
-    /<a\b[^>]*href=["']https?:\/\/[^"']*coderaai\.com[^"']*["'][^>]*>[\s\S]*?<\/a>/gi,
+    /<a\b[^>]*href=["']https?:\/\/[^"']*coderaai\.com[^"']*["'][^>]*>[\s\S]*?<\/a>/gi, // approved-copy-exception: الريجيكس ده بيشيل اللينك
     "",
   );
 

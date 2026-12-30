@@ -13,8 +13,8 @@ function buildLocalFallback(message: string): AdvisorResponse {
   if (/(?:موقع|ويب|برمجة|تطوير|landing|website)/i.test(normalizedMessage)) {
     return {
       message: "ابدأ بتحديد الخدمة الأساسية، الجمهور، والخطوة التي تريد من الزائر تنفيذها. بعدها نبني هيكل الموقع ومسار التحويل قبل التصميم.",
-      recommendation: "خدمة المواقع والأنظمة والحلول الرقمية",
-      cta: { label: "ناقش خدمة المواقع والأنظمة والحلول الرقمية", href: CONTACT_HREF },
+      recommendation: "خدمة البرمجة والتطوير",
+      cta: { label: "ناقش خدمة البرمجة والتطوير", href: CONTACT_HREF },
       references: ["/services/software-development", CONTACT_HREF],
       fallback: true,
     };
@@ -23,8 +23,8 @@ function buildLocalFallback(message: string): AdvisorResponse {
   if (/(?:تسويق|إعلان|اعلان|مبيعات|عملاء|حملة|campaign|marketing)/i.test(normalizedMessage)) {
     return {
       message: "لمشروع جديد، الأفضل نبدأ بتحديد العرض والجمهور والهدف القابل للقياس، ثم نختبر حملة صغيرة قبل زيادة الميزانية.",
-      recommendation: "باقة نمو أو الاستشارات الإدارية والتسويقية",
-      cta: { label: "احجز استشارتك المجانية", href: CONTACT_HREF },
+      recommendation: "باقة نمو أو الاستشارات وتطوير الأعمال",
+      cta: { label: "احجز جلسة التشخيص", href: CONTACT_HREF },
       references: ["/offers", "/services/consulting", CONTACT_HREF],
       fallback: true,
     };
@@ -32,9 +32,9 @@ function buildLocalFallback(message: string): AdvisorResponse {
 
   if (/(?:براند|هوية|شعار|لوجو|branding|brand)/i.test(normalizedMessage)) {
     return {
-      message: "قبل الشعار، نحدد تموضع العلامة ورسالتها وشخصيتها. ده يخلي الهوية البصرية مبنية على قرار تجاري واضح مش ذوق فقط.",
-      recommendation: "خدمة بناء البراند والهوية البصرية",
-      cta: { label: "ناقش خدمة بناء البراند والهوية البصرية", href: CONTACT_HREF },
+      message: "قبل الشعار، نحدد مكان في السوق العلامة ورسالتها وشخصيتها. ده يخلي الهوية البصرية مبنية على قرار تجاري واضح مش ذوق فقط.",
+      recommendation: "خدمة البراند والهوية البصرية",
+      cta: { label: "ناقش خدمة البراند والهوية البصرية", href: CONTACT_HREF },
       references: ["/services/branding", CONTACT_HREF],
       fallback: true,
     };

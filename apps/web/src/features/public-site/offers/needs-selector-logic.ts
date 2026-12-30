@@ -17,14 +17,14 @@ const serviceMap: Record<NeedsAnswers["challenge"], Pick<OfferRecommendation, "s
   brand: { serviceId: "branding", serviceLabel: "البراند والهوية" },
   marketing: { serviceId: "digital-marketing", serviceLabel: "التسويق والحملات" },
   media: { serviceId: "media", serviceLabel: "المحتوى المرئي" },
-  advertising: { serviceId: "advertising", serviceLabel: "الدعاية والإعلان" },
+  advertising: { serviceId: "advertising", serviceLabel: "الدعاية واللوحات والمطبوعات" },
   digital: { serviceId: "software-development", serviceLabel: "المواقع والحلول الرقمية" },
 };
 
 const packageMap: Record<NeedsAnswers["stage"], Pick<OfferRecommendation, "packageId" | "packageLabel">> = {
-  idea: { packageId: "path", packageLabel: "بناء المسار" },
-  growth: { packageId: "partnership", packageLabel: "شراكة الوصول" },
-  redirect: { packageId: "direction", packageLabel: "تحديد الاتجاه" },
+  idea: { packageId: "path", packageLabel: "المتكاملة" },
+  growth: { packageId: "partnership", packageLabel: "الشاملة" },
+  redirect: { packageId: "direction", packageLabel: "الأساس" },
 };
 
 const timingNote: Record<NeedsAnswers["timing"], string> = {

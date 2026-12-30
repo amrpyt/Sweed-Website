@@ -51,7 +51,8 @@ describe("public-page shared primitives", () => {
     );
 
     expect(proof).toContain('data-proof-state="pending"');
-    expect(proof).toContain("قيد التوثيق");
+    // T14-5 القسم 10: الجملة القديمة ممنوعة. البديل كلام عادي.
+    expect(proof).toContain("لسه بنجهزه");
     expect(hero).toContain("<h1");
     expect(hero).toContain('href="/contact"');
   });

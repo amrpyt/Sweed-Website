@@ -7,9 +7,9 @@ describe("service reference model", () => {
     const models = serviceReferenceSlugs.map(getServiceReferenceModel);
 
     expect(models.map((model) => model.slug)).toEqual([...serviceReferenceSlugs]);
-    expect(models.find((model) => model.slug === "consulting")?.title).toBe("الاستشارات الإدارية والتسويقية");
-    expect(models.find((model) => model.slug === "software-development")?.title).toBe("المواقع والأنظمة والحلول الرقمية");
-    expect(models.find((model) => model.slug === "advertising")?.title).toBe("الدعاية والإعلان");
+    expect(models.find((model) => model.slug === "consulting")?.title).toBe("الاستشارات وتطوير الأعمال");
+    expect(models.find((model) => model.slug === "software-development")?.title).toBe("البرمجة والتطوير");
+    expect(models.find((model) => model.slug === "advertising")?.title).toBe("الدعاية واللوحات والمطبوعات");
   });
 
   test("creates Service JSON-LD for every public service route", () => {

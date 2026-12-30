@@ -13,6 +13,6 @@ export const primaryNavigation: NavigationItem[] = [
 ];
 
 export const contactAction: LinkTarget = {
-  label: "ابدأ مشروعك",
+  label: "احجز جلسة التشخيص",
   href: "/contact",
 };

@@ -12,6 +12,9 @@ describe("offers executive source", () => {
   });
 
   test("keeps all six service package groups", () => {
+    // T14-5 القسم 4 جدول الباقات: أسماء الباقات المخترعة اتشالت ورجعت
+    // لأسماء الخدمات الحقيقية من القسم 5، واللي اتجمع في اسم واحد بقى
+    // كارت واحد. فعدد الكروت في كل مجموعة مابقاش تلاتة دايما.
     expect(offersPageSource.serviceGroups.map((group) => group.id)).toEqual([
       "consulting",
       "branding",
@@ -20,7 +23,8 @@ describe("offers executive source", () => {
       "advertising",
       "software-development",
     ]);
-    expect(offersPageSource.serviceGroups.every((group) => group.packages.length === 3)).toBe(true);
+    expect(offersPageSource.serviceGroups.map((group) => group.packages.length)).toEqual([2, 1, 3, 2, 1, 1]);
+    expect(offersPageSource.serviceGroups.every((group) => group.packages.length >= 1)).toBe(true);
   });
 
   test("does not publish unverified final prices or timed promotions", () => {

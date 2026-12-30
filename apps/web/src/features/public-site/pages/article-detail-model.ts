@@ -11,7 +11,7 @@ const categoryServiceMap: Array<{ match: RegExp; service: RelatedService }> = [
   {
     match: /إدارة|نمو/,
     service: {
-      title: "الاستشارات الإدارية والتسويقية",
+      title: "الاستشارات وتطوير الأعمال",
       summary: "لو المقال كشف مشكلة اتجاه أو أولويات، مسار الاستشارات يساعدك تحولها لخطة وقرار قابلين للتنفيذ.",
       href: "/services/consulting",
     },
@@ -19,8 +19,8 @@ const categoryServiceMap: Array<{ match: RegExp; service: RelatedService }> = [
   {
     match: /هوية|براند/,
     service: {
-      title: "التصميم والهوية البصرية",
-      summary: "لو القرار متعلق بالتموضع أو الرسالة أو الهوية، ابدأ من نظام البراند قبل التطبيقات المنفصلة.",
+      title: "البراند والهوية البصرية",
+      summary: "لو القرار متعلق بمكانك في السوق أو الرسالة أو الهوية، ابدأ من نظام البراند قبل التطبيقات المنفصلة.",
       href: "/services/branding",
     },
   },
@@ -28,7 +28,7 @@ const categoryServiceMap: Array<{ match: RegExp; service: RelatedService }> = [
     match: /AI|ذكاء|تقنية|موقع|رقمنة/,
     service: {
       title: "البرمجة والتطوير",
-      summary: "لو المقال قادك لمشكلة في المنتج أو الرحلة الرقمية، راجع نظام البرمجة والتطوير كمنظومة تشغيل لا كشاشة فقط.",
+      summary: "لو المقال قادك لمشكلة في المنتج أو الرحلة الرقمية، راجع نظام البرمجة والتطوير كنظام تشغيل لا كشاشة فقط.",
       href: "/services/software-development",
     },
   },

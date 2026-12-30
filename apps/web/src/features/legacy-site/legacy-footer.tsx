@@ -5,12 +5,12 @@ import { footerQuickLinks } from "./legacy-header.config";
 import styles from "./legacy-footer.module.css";
 
 const serviceLinks = [
-  { href: "/services/consulting", label: "الاستشارات الإدارية والتسويقية" },
-  { href: "/services/branding", label: "بناء البراند والهوية البصرية" },
-  { href: "/services/digital-marketing", label: "التسويق الرقمي وإدارة الحملات" },
-  { href: "/services/software-development", label: "المواقع والأنظمة والحلول الرقمية" },
-  { href: "/services/advertising", label: "الدعاية والإعلان" },
-  { href: "/services/media", label: "إنتاج المحتوى والميديا" },
+  { href: "/services/consulting", label: "الاستشارات وتطوير الأعمال" },
+  { href: "/services/branding", label: "البراند والهوية البصرية" },
+  { href: "/services/digital-marketing", label: "التسويق الشهري" },
+  { href: "/services/software-development", label: "البرمجة والتطوير" },
+  { href: "/services/advertising", label: "الدعاية واللوحات والمطبوعات" },
+  { href: "/services/media", label: "المحتوى والفيديو" },
 ] as const;
 
 export function LegacyFooter() {
@@ -31,7 +31,7 @@ export function LegacyFooter() {
               target="_blank"
               rel="noreferrer"
             >
-              <BrandActionButtonContent>تواصل عبر واتساب</BrandActionButtonContent>
+              <BrandActionButtonContent>كلمنا واتساب</BrandActionButtonContent>
             </a>
           </div>
 
@@ -55,7 +55,7 @@ export function LegacyFooter() {
             </nav>
 
             <address className={styles.contactGroup}>
-              <p className={styles.groupTitle}>تواصل معانا</p>
+              <p className={styles.groupTitle}>تواصل معنا</p>
               <Link prefetch={false} href="/contact">صفحة التواصل</Link>
               <a href={`tel:${contact.phone.replace(/\s/g, "")}`} dir="ltr">
                 {contact.phone}

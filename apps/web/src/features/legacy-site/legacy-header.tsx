@@ -159,7 +159,7 @@ export function LegacyHeader({ page }: { page: LegacyPageKey }) {
           <div className={styles.mobileMenuIntro}>
             <div>
               <strong>استكشف سويد</strong>
-              <span>اختار وجهتك، أو تواصل معانا مباشرة.</span>
+              <span>اختار وجهتك، أو تواصل معنا مباشرة.</span>
             </div>
             <span className={styles.sheetStatus}>SWEED</span>
           </div>
@@ -190,7 +190,7 @@ export function LegacyHeader({ page }: { page: LegacyPageKey }) {
           <div className={styles.contactBlock} aria-label="وسائل التواصل السريع">
             <span className={styles.contactTitle}>السوشيال والتواصل</span>
             <div className={styles.contactActions}>
-              <a href={siteSettings.whatsappUrl} target="_blank" rel="noreferrer" aria-label="تواصل عبر واتساب">
+              <a href={siteSettings.whatsappUrl} target="_blank" rel="noreferrer" aria-label="كلمنا واتساب">
                 <Icon icon={MessageCircle} />
                 <span>واتساب</span>
               </a>

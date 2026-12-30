@@ -3,7 +3,7 @@ import styles from "./proof-state-label.module.css";
 
 const defaultLabels: Record<ProofState, string> = {
   verified: "موثق",
-  pending: "قيد التوثيق",
+  pending: "لسه بنجهزه",
 };
 
 export function ProofStateLabel({ state, label }: { state: ProofState; label?: string }) {

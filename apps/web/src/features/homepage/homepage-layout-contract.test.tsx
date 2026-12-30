@@ -14,7 +14,7 @@ describe("homepage layout contract", () => {
   });
 
   test("moves the direction promise into the hero subtitle", () => {
-    expect(homepageContent.hero.subtitle).toBe("نحدد لك الاتجاه، ونلتزم معك بالوصول — معًا ستصل.");
+    expect(homepageContent.hero.subtitle).toBe("نعرف المشكلة الأول، وبعدها نشتغل — في مستوى تاني.");
   });
 
   test("renders Services copy compactly and leaves the all-services CTA until the end", () => {

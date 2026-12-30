@@ -28,7 +28,7 @@ export function ServiceDetailPublicPage({ service }: { service: Service }) {
               <p className={styles.summary}>{service.description}</p>
               <div className={styles.meta} aria-label="نقطتا ثقة">
                 <span>تشخيص قبل التنفيذ</span>
-                <span>مخرجات ومؤشرات واضحة</span>
+                <span>اللي بتستلمه من ومؤشرات واضحة</span>
               </div>
               <ButtonLink href={`#service-contact-${service.slug}`}>
                 ناقش خدمة {service.title}
@@ -94,7 +94,7 @@ export function ServiceDetailPublicPage({ service }: { service: Service }) {
         <section className={styles.section} aria-labelledby={`${service.slug}-process`}>
           <div className={styles.container}>
             <div className={styles.sectionHeader}>
-              <h2 id={`${service.slug}-process`}>منهجية الشغل</h2>
+              <h2 id={`${service.slug}-process`}>إزاي بنشتغل</h2>
               <p>كل خطوة ليها مخرج واضح قبل الانتقال للي بعدها.</p>
             </div>
             <ol className={styles.processList}>
@@ -115,7 +115,7 @@ export function ServiceDetailPublicPage({ service }: { service: Service }) {
           <div className={`${styles.container} ${styles.scopeGrid}`}>
             <div>
               <div className={styles.sectionHeader}>
-                <h2 id={`${service.slug}-scope`}>المخرجات والنطاق</h2>
+                <h2 id={`${service.slug}-scope`}>اللي بتستلمه والنطاق</h2>
                 <p>ده شكل التسليم المتوقع، والتفاصيل النهائية بتتثبت في العرض قبل البداية.</p>
               </div>
               <ul className={styles.checkList}>
@@ -137,7 +137,7 @@ export function ServiceDetailPublicPage({ service }: { service: Service }) {
               <h2 id={`${service.slug}-proof`}>{experience.proof.title}</h2>
               <p>{experience.proof.summary}</p>
             </div>
-            <ButtonLink href={experience.proof.href} variant="secondary">شاهد أعمالنا</ButtonLink>
+            <ButtonLink href={experience.proof.href} variant="secondary">شوف الشغل</ButtonLink>
           </div>
         </section>
 

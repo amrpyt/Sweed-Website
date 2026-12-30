@@ -12,7 +12,7 @@ describe("final v4 P0 public-site contract", () => {
   test("service detail uses real deliverables and the contact route", () => {
     const source = read("src/features/public-site/pages/service-detail-public-page.tsx");
 
-    expect(source).not.toContain("بنحدد مخرجات الخطوة ومؤشرها قبل الانتقال للخطوة اللي بعدها");
+    expect(source).not.toContain("بنحدد اللي بتستلمه من الخطوة ومؤشرها قبل الانتقال للخطوة اللي بعدها");
     expect(source).not.toContain('href="/#contact"');
     expect(source).toContain("ناقش خدمة");
   });

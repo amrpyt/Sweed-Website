@@ -169,7 +169,7 @@ function FeaturedArticle({ article, image }: { article: KnowledgeArticle; image?
           <span>{formatDate(article.publishedAt)}</span>
           <span>{article.readingTime}</span>
         </div>
-        <ButtonLink href={`/articles/${article.slug}`}>اقرأ المقال</ButtonLink>
+        <ButtonLink href={`/articles/${article.slug}`}>اقرا المقال</ButtonLink>
       </div>
     </article>
   );

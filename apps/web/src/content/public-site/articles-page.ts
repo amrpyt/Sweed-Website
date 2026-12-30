@@ -95,9 +95,9 @@ export const articlesPageSource = {
   finalCta: {
     id: "articles-cta",
     title: "فهمت المشكلة… وعايز تحدد الخطوة؟",
-    summary: "المقالات بتساعدك تشوف الصورة أوضح — لكن كل مشروع له أرقامه وظروفه. لو عايز نحدد معاك نقطة البداية، احجز جلسة تشخيص.",
+    summary: "المقالات بتساعدك تشوف الصورة أوضح — لكن كل مشروع له أرقامه وظروفه. لو عايز نحدد معاك نقطة البداية، احجز جلسة التشخيص.",
     actions: [
-      { label: "احجز جلسة تشخيص", href: "/contact?source=articles", variant: "primary" as const },
+      { label: "احجز جلسة التشخيص", href: "/contact?source=articles", variant: "primary" as const },
       { label: "استكشف خدمات سويد", href: "/services", variant: "secondary" as const },
     ] satisfies readonly LinkTarget[],
   },

@@ -20,17 +20,17 @@ export function buildSweedKnowledge(): SweedKnowledge {
       "SWEED شركة استشارات إدارية وتسويقية وتنفيذ متكامل تساعد الشركات على التشخيص وتحديد الأولويات ثم التنفيذ والقياس.",
     services: [
       {
-        title: "التسويق الرقمي وإدارة الحملات",
+        title: "التسويق الشهري",
         details: "إدارة حملات وإعلانات ومحتوى لزيادة الظهور وجذب العملاء.",
         url: "/services/digital-marketing",
       },
       {
-        title: "المواقع والأنظمة والحلول الرقمية",
+        title: "البرمجة والتطوير",
         details: "مواقع تعريفية وتجارية وتجارب رقمية مناسبة لهوية النشاط.",
         url: "/services/software-development",
       },
       {
-        title: "بناء البراند والهوية البصرية",
+        title: "البراند والهوية البصرية",
         details: "شعارات، مواد إعلانية، وتصميمات سوشيال ميديا متناسقة.",
         url: "/services/branding",
       },
@@ -42,17 +42,17 @@ export function buildSweedKnowledge(): SweedKnowledge {
     ],
     packages: [
       {
-        title: "انطلاقة",
+        title: "الأساس",
         details: "مناسبة لمن يريد حضور رقمي واضح وبداية منظمة.",
         url: "/offers#offers",
       },
       {
-        title: "نمو",
+        title: "المتكاملة",
         details: "مناسبة لمن يريد حملات ومحتوى ومتابعة لتحويل الزيارات إلى فرص.",
         url: "/offers#offers",
       },
       {
-        title: "تحول رقمي",
+        title: "الشاملة",
         details: "مناسبة للشركات التي تحتاج موقع، تسويق، أتمتة، ومتابعة أعمق.",
         url: "/offers#offers",
       },

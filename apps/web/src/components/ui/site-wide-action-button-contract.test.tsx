@@ -49,7 +49,7 @@ describe("site-wide SWEED CTA contract", () => {
     expectCanonicalAction(services, "التفاصيل", 6);
     expectCanonicalAction(services, "احجز جلسة التشخيص");
     expectCanonicalAction(portfolio, "شوف المشروع");
-    expectCanonicalAction(articleBrowser, "اقرأ المقال");
+    expectCanonicalAction(articleBrowser, "اقرا المقال");
   });
 
   test("the advisor widget keeps the canonical action mechanism behind its flag", () => {

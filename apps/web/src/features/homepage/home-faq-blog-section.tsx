@@ -90,7 +90,7 @@ export function HomeFaqBlogSection() {
         <div className={styles.container}>
           <div className={styles.blogHeading}>
             <div>
-              <p className={styles.eyebrow}>من دفتر البوصلة</p>
+              <p className={styles.eyebrow}>من دفتر سويد</p>
               <h2 id="home-blog-title">مقالات بتفيدك فعلًا</h2>
               <p>خلاصة خبرتنا في السوق — مكتوبة ببساطة عشان تاخد منها قرار، مش معلومة وخلاص.</p>
             </div>
@@ -158,7 +158,7 @@ export function HomeFaqBlogSection() {
                       </h3>
                       <p>{article.summary}</p>
                       <Link className={styles.readMore} href={article.href ?? "/articles"}>
-                        اقرأ المقال
+                        اقرا المقال
                         <Icon icon={ArrowLeft} />
                       </Link>
                     </div>

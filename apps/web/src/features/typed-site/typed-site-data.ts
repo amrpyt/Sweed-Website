@@ -29,7 +29,7 @@ export const typedPages: Record<TypedPageKey, TypedPageContent> = {
   home: {
     key: "home",
     seo: {
-      title: "سويد | شريكك الاستراتيجي للنجاح",
+      title: "سويد | شريكك الأساسي للنجاح",
       description: "نحول أحلامك إلى إنجازات حقيقية عبر التسويق والإعلان والحلول الرقمية.",
     },
     hero: {
@@ -38,7 +38,7 @@ export const typedPages: Record<TypedPageKey, TypedPageContent> = {
       subtitle: "شريكك الموثوق في رحلة النمو والتميز",
       summary: "سويد تجمع التسويق والإعلان والتقنية في تجربة واحدة تساعد عملك يظهر، يقنع، ويكبر.",
       actions: [
-        { label: "ابدأ مشروعك", href: "/contact" },
+        { label: "احجز جلسة التشخيص", href: "/contact" },
         { label: "شاهد خدماتنا", href: "/services", variant: "secondary" },
       ],
       stats: [
@@ -112,7 +112,7 @@ export const typedPages: Record<TypedPageKey, TypedPageContent> = {
     breadcrumb: "من نحن",
     hero: {
       title: "من نحن",
-      summary: "شريكك الاستراتيجي لتحقيق النجاح والتفوق في السوق.",
+      summary: "شريكك الأساسي لتحقيق النجاح والتفوق في السوق.",
       stats: [
         { value: "15", label: "سنة خبرة" },
         { value: "+640", label: "عميل وشريك" },
@@ -133,7 +133,7 @@ export const typedPages: Record<TypedPageKey, TypedPageContent> = {
         tone: "alt",
         header: { title: "فريق العمل", summary: "عقول مبدعة وقلوب متحمسة." },
         items: [
-          { title: "القيادة", summary: "توجيه استراتيجي وخبرة عملية." },
+          { title: "القيادة", summary: "توجيه أساسي وخبرة عملية." },
           { title: "الأقسام", summary: "تسويق، تصميم، محتوى، وتطوير." },
           { title: "المستشارون", summary: "خبرات متخصصة حسب طبيعة المشروع." },
         ],
@@ -162,7 +162,7 @@ export const typedPages: Record<TypedPageKey, TypedPageContent> = {
           { title: "البراند والهوية", summary: "نصنع شخصية واضحة ومميزة لعلامتك." },
           { title: "التسويق الرقمي", summary: "حملات ومحتوى وقياس مستمر." },
           { title: "البرمجة والمواقع", summary: "مواقع وتجارب رقمية حديثة." },
-          { title: "الدعاية والإعلان", summary: "مواد ورسائل تصل للعميل المناسب." },
+          { title: "الدعاية واللوحات والمطبوعات", summary: "مواد ورسائل تصل للعميل المناسب." },
           { title: "صناعة المحتوى", summary: "محتوى يشرح ويقنع ويبيع." },
         ],
       },
@@ -284,7 +284,7 @@ export const typedPages: Record<TypedPageKey, TypedPageContent> = {
         id: "articles",
         header: { title: "المقالات الحديثة" },
         items: [
-          { title: "10 استراتيجيات مبتكرة للتسويق الرقمي", summary: "أفكار عملية لتحسين حضورك." },
+          { title: "10 خطط مبتكرة للتسويق الرقمي", summary: "أفكار عملية لتحسين حضورك." },
           { title: "كيف تختار الباقة التسويقية المناسبة؟", summary: "قرار أبسط حسب المرحلة والهدف." },
           { title: "لماذا يساعد AI Demo في قرار العميل؟", summary: "الديمو يقنع أسرع من الكلام." },
         ],
@@ -294,10 +294,10 @@ export const typedPages: Record<TypedPageKey, TypedPageContent> = {
   },
   "article-detail": {
     key: "article-detail",
-    seo: { title: "10 استراتيجيات مبتكرة للتسويق الرقمي", description: "مقال تفصيلي من مدونة سويد." },
-    breadcrumb: "10 استراتيجيات مبتكرة للتسويق الرقمي",
+    seo: { title: "10 خطط مبتكرة للتسويق الرقمي", description: "مقال تفصيلي من مدونة سويد." },
+    breadcrumb: "10 خطط مبتكرة للتسويق الرقمي",
     hero: {
-      title: "10 استراتيجيات مبتكرة للتسويق الرقمي",
+      title: "10 خطط مبتكرة للتسويق الرقمي",
       summary: "تابع القراءة لتعزيز معرفتك واتخاذ قرارات تسويقية أوضح.",
     },
     sections: [
@@ -306,7 +306,7 @@ export const typedPages: Record<TypedPageKey, TypedPageContent> = {
         header: { title: "ابدأ من الهدف" },
         items: [
           { title: "حدد الجمهور", summary: "كل رسالة تبدأ من فهم العميل." },
-          { title: "قس النتائج", summary: "الاستراتيجية القوية تتحسن بالأرقام." },
+          { title: "قس النتائج", summary: "الخطة القوية تتحسن بالأرقام." },
           { title: "اختبر باستمرار", summary: "لا تعتمد على تخمين واحد." },
         ],
       },
@@ -334,7 +334,7 @@ export const typedPages: Record<TypedPageKey, TypedPageContent> = {
   contact: {
     key: "contact",
     seo: { title: "تواصل معنا", description: "طرق التواصل مع سويد وطلب استشارة." },
-    breadcrumb: "اتصل بنا",
+    breadcrumb: "تواصل معنا",
     hero: {
       title: "تواصل معنا",
       summary: "نحن هنا لنستمع إليك ونساعدك في تحقيق أهدافك. تواصل معنا بأي طريقة تناسبك.",
@@ -362,7 +362,7 @@ export const typedPages: Record<TypedPageKey, TypedPageContent> = {
         header: { title: "أسئلة سريعة" },
         items: [
           { title: "متى يتم الرد؟", summary: "غالباً خلال أقل من ساعة في مواعيد العمل." },
-          { title: "هل الاستشارة مجانية؟", summary: "نعم، أول استشارة مجانية لتحديد الاتجاه." },
+          { title: "هل الاستشارة مجانية؟", summary: "نعم، أول استشارة مجانية." },
           { title: "هل يمكن بدء مشروع صغير؟", summary: "نعم، نرشح باقة مناسبة حسب المرحلة." },
         ],
       },

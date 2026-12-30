@@ -25,15 +25,15 @@ export type SoftwareUseCase = {
 
 export const softwareDevelopmentPageSource = {
   seo: {
-    title: "البرمجة والتطوير التقني | SWEED",
+    title: "البرمجة والتطوير | SWEED",
     description: "حلول برمجية تربط تجربة المستخدم بالتشغيل والبيانات: مواقع، تطبيقات، CRM، ERP، تجارة إلكترونية، أتمتة وتكاملات.",
   },
   hero: {
-    eyebrow: "البرمجة والتطوير التقني",
+    eyebrow: "البرمجة والتطوير",
     title: "محتاج موقع شكله حلو… ولا نظام يشيل شغلك ويكبر معاك؟",
     summary: "نبني مواقع ومنصات وأنظمة وتطبيقات تربط تجربة المستخدم بالتشغيل والبيانات، وتتحول من تكلفة تقنية إلى أصل يخدم نمو مشروعك.",
     actions: [
-      { label: "احجز جلسة اكتشاف تقني", href: "/contact?source=software-development", variant: "primary" as const },
+      { label: "احجز جلسة التشخيص", href: "/contact?source=software-development", variant: "primary" as const },
       { label: "شوف مسارات الحل", href: "#solution-paths", variant: "secondary" as const },
     ],
   },
@@ -77,7 +77,7 @@ export const softwareDevelopmentPageSource = {
       id: "sales",
       label: "البيع",
       question: "الطلبات والدفع والمخزون منفصلون؟",
-      recommendation: "منظومة تجارة إلكترونية مترابطة — الكتالوج والسلة والدفع والطلبات والمخزون في مسار واحد.",
+      recommendation: "نظام تجارة إلكترونية مترابطة — الكتالوج والسلة والدفع والطلبات والمخزون في مسار واحد.",
       moduleId: "commerce-mobile",
     },
     {
@@ -205,8 +205,8 @@ export const softwareDevelopmentPageSource = {
     summary: "في جلسة اكتشاف أولية بنراجع الهدف والمستخدمين والعملية الحالية والتكاملات، وبعدها بنحدد الخطوة الصحيحة: دراسة متطلبات، Prototype، مراجعة نظام قائم، أو عرض فني.",
     checklist: ["وصف مختصر للعملية الحالية", "الأنظمة أو الأدوات اللي بتستخدموها", "أهم مشكلة عايز تحلها الأول", "مين هيستخدم النظام ومين هيديره"],
     actions: [
-      { label: "احجز جلسة اكتشاف تقني", href: "/contact?source=software-development", variant: "primary" as const },
-      { label: "ابعت ملخص مشروعك", href: "/contact?source=software-development&mode=brief", variant: "secondary" as const },
+      { label: "احجز جلسة التشخيص", href: "/contact?source=software-development", variant: "primary" as const },
+      { label: "ابعت الطلب", href: "/contact?source=software-development&mode=brief", variant: "secondary" as const },
     ],
     note: "بنستخدم بيانات مشروعك لتقييم الطلب فقط. بعد الإرسال: رسالة تأكيد + المطلوب تحضيره للجلسة + زمن رد واقعي.",
   },

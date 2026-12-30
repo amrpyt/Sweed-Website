@@ -168,7 +168,7 @@ function DirectionHub({
       </div>
 
       <div className={styles.resultPanel} aria-live="polite" data-active={hasSelection ? "true" : "false"}>
-        <span className={styles.resultEyebrow}>{hasSelection ? "الاتجاه الأنسب ليك" : "بوصلة سويد"}</span>
+        <span className={styles.resultEyebrow}>{hasSelection ? "الاتجاه الأنسب ليك" : "ابدأ من هنا"}</span>
         <strong data-testid="home-direction-service">
           {selectedProblem?.serviceKey ?? "اختار المشكلة الأقرب لوضعك"}
         </strong>

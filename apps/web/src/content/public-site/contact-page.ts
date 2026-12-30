@@ -8,7 +8,7 @@ export const contactPageSource: ContactPageSource = {
   },
   breadcrumb: "تواصل معنا",
   hero: {
-    eyebrow: "اتصل بنا",
+    eyebrow: "تواصل معنا",
     title: "تواصل معنا",
     summary: "نحن هنا لنستمع إليك ونساعدك في تحقيق أهدافك. تواصل معنا بالطريقة التي تناسبك، أو اكتب تفاصيل مشروعك في النموذج.",
   },
@@ -16,7 +16,7 @@ export const contactPageSource: ContactPageSource = {
     id: "contact-form",
     title: "أرسل لنا رسالة",
     summary: "اكتب بياناتك والخدمة المطلوبة ورسالتك، وسيقوم فريقنا بمراجعة الطلب وترتيب الخطوة التالية.",
-    submitLabel: "إرسال الرسالة",
+    submitLabel: "ابعت الطلب",
     notesLabel: "رسالتك",
   },
   sections: [

@@ -149,7 +149,7 @@ export function ArticleDetailPublicPage({ article, allArticles }: { article: Art
   const schema = createArticleJsonLd(article);
   const sectionIds = [...article.body.map((section) => section.id), "related-service", "related-articles", "most-viewed", "article-cta"];
   const authorName = article.author?.name ?? "فريق سويد";
-  const authorRole = article.author?.role ?? "من دفتر البوصلة";
+  const authorRole = article.author?.role ?? "من دفتر سويد";
   const hasInlineVisual = article.body.length > 1;
   const hasExplicitRichVisuals = article.body.some((section) => section.blocks?.some((block) => block.type === "image" || block.type === "video"));
 
@@ -204,7 +204,7 @@ export function ArticleDetailPublicPage({ article, allArticles }: { article: Art
             {getArticleVisual(article, "latest") ? (
               <figure className={styles.heroMedia}>
                 <Image src={getArticleVisual(article, "latest")!} alt={article.title} fill priority sizes="(min-width: 64rem) 46vw, 100vw" />
-                <figcaption>من دفتر البوصلة</figcaption>
+                <figcaption>من دفتر سويد</figcaption>
               </figure>
             ) : null}
           </div>
@@ -250,7 +250,7 @@ export function ArticleDetailPublicPage({ article, allArticles }: { article: Art
               <div className={styles.articleFooterMeta}>
                 <div>
                   <span>{article.category}</span>
-                  {(article.tags ?? ["قرارات عملية", "من دفتر البوصلة"]).map((tag) => <span key={tag}>{tag}</span>)}
+                  {(article.tags ?? ["قرارات عملية", "من دفتر سويد"]).map((tag) => <span key={tag}>{tag}</span>)}
                 </div>
                 <div className={styles.authorBio}>
                   {article.author?.avatar?.src ? (
@@ -325,7 +325,7 @@ export function ArticleDetailPublicPage({ article, allArticles }: { article: Art
                     <h3><Link href={`/articles/${related.slug}`}>{related.title}</Link></h3>
                     <p>{related.summary}</p>
                     <small>{related.readingTime} قراءة</small>
-                    <ButtonLink className={styles.cardAction} href={`/articles/${related.slug}`}>اقرأ المقال</ButtonLink>
+                    <ButtonLink className={styles.cardAction} href={`/articles/${related.slug}`}>اقرا المقال</ButtonLink>
                   </div>
                 </article>
               ))}
@@ -352,7 +352,7 @@ export function ArticleDetailPublicPage({ article, allArticles }: { article: Art
                     <h3><Link href={`/articles/${popular.slug}`}>{popular.title}</Link></h3>
                     <p>{popular.summary}</p>
                     <small>{popular.readingTime} قراءة</small>
-                    <ButtonLink className={styles.cardAction} href={`/articles/${popular.slug}`}>اقرأ المقال</ButtonLink>
+                    <ButtonLink className={styles.cardAction} href={`/articles/${popular.slug}`}>اقرا المقال</ButtonLink>
                   </div>
                 </article>
               ))}

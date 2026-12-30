@@ -21,7 +21,7 @@ describe("homepage portfolio carousel", () => {
     const html = renderToStaticMarkup(<HomeArchigreenProjectsSection />);
 
     expect(html).not.toContain("نتيجة موثقة");
-    expect(html).not.toContain("قيد التوثيق");
+    expect(html).not.toContain("\u0642\u064A\u062F \u0627\u0644\u062A\u0648\u062B\u064A\u0642");
     expect(html).toContain('data-placeholder="project-name"');
     expect(html).toContain('data-placeholder="project-media"');
   });

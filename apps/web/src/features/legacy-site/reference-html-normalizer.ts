@@ -101,7 +101,98 @@ export function applySweedReferenceTheme(input: string) {
       `font-family:${sweedReferenceInlineFontStack}`,
     );
 
+  // B1: التباين وأصغر حجم خط، على كل مسارات الاستايل المرجعي.
+  output = enforceReferenceTypeFloor(enforceReferenceContrast(output));
+
   return output;
+}
+
+/**
+ * T14-5 B7: الصفحات المرجعية كانت بتخبي محتوى الأقسام (وحتى نص الهيرو في
+ * صفحة الميديا) بـ opacity:0 لحد ما السكربت يشغّل السكرول. لو السكربت
+ * ما اشتغلش، أو الزائر مفتح الصفحة ومستني، القسم بيفضل فاضي.
+ * المحتوى بقى ظاهر من أول لحظة، والحركة لو اشتغلت بتبدأ من حالة ظاهرة.
+ */
+/*
+ * T14-5 B1: الأقسام الغامقة في الصفحات المرجعية. الوردي الغامق عليها
+ * تباينه 2.8، فجوه الأقسام دي بس الوردي بيبقى فاتح #ff6fa3 (6.15)
+ * والنص الخافت رمادي فاتح #b6b1c4 (7.7). القايمة دي كل قسم خلفيته
+ * غامقة فعلا في الصفحات التسعة، متجمعة من الصفحات وهي شغالة.
+ */
+const darkSectionSelectors = [
+  ".cta",
+  ".o-cta",
+  ".film",
+  ".numbers",
+  ".partners",
+  ".dark-band",
+  ".dark",
+  ".core-word",
+  ".id-layer",
+  '[data-sweed-tone="dark"]',
+];
+
+const darkAccentChildren = ["b", "strong", "em", "i", "td", "th", "h5", ".eyebrow", ".kicker", ".badge", ".tag", ".gn", ".exp", ".proof", ".promise", ".projects"];
+
+const darkMutedChildren = [".note-line", ".muted", "figcaption"];
+
+export const referenceRevealOverrideCss = `
+.sweed-reference-page .reveal,
+.sweed-reference-page [class*="reveal"],
+.sweed-reference-page .fade-in,
+.sweed-reference-page .fade-up,
+.sweed-reference-page .kicker,
+.sweed-reference-page .eyebrow,
+.sweed-reference-page .sec-title,
+.sweed-reference-page .sec-lead{opacity:1!important;transform:none!important;animation:none!important;visibility:visible!important}
+
+${darkSectionSelectors
+  .flatMap((selector) =>
+    darkAccentChildren.map((child) => `.sweed-reference-page ${selector} ${child}`),
+  )
+  .join(",\n")}{color:#ff6fa3}
+${darkSectionSelectors
+  .flatMap((selector) => darkMutedChildren.map((child) => `.sweed-reference-page ${selector} ${child}`))
+  .join(",\n")}{color:#b6b1c4}
+`;
+
+/**
+ * T14-5 B1 و القسم 15 بند 32: تباين النص 4.5 على الأقل.
+ *
+ * القسم 7 جدول الألوان بيقول بالحرف: بينك الهوية #ed2062 للمساحات والأشكال
+ * بس، والنص الأبيض يتحط على #e2185b أو أغمق. بس الـ HTML المرجعي كان
+ * مستخدم #ed2062 نص صغير على خلفيات فاتحة (تباين 4.21) وخلفية زرار تحت
+ * نص أبيض (4.21 كمان)، والاتنين تحت 4.5.
+ *
+ * - نص وردي على فاتح بقى #c9164f (4.67 لحد 5.66 على كل درجات الفاتح)
+ * - خلفية وردية تحت نص أبيض بقت #e2185b (4.65)، زي ما القسم 7 بيقول
+ * - الشكل والمساحة المزخرفة بتفضل #ed2062 زي ما الجدول بيقول
+ */
+export function enforceReferenceContrast(css: string) {
+  return (
+    css
+      .replace(/(\bcolor\s*:\s*)#ed2062\b/gi, "$1#c9164f")
+      .replace(/(-webkit-text-fill-color\s*:\s*)#ed2062\b/gi, "$1#c9164f")
+      .replace(/(\bbackground(?:-color)?\s*:\s*)#ed2062\b/gi, "$1#e2185b")
+      .replace(/(\bbackground(?:-color)?\s*:[^;}]*?)#ed2062\b/gi, "$1#e2185b")
+      /* الوردي اللي بيوصل للنص عن طريق متغير (--fuchsia و --primary-pink
+         و --sweed-button-accent) بقى الوردي الغامق: بيعدي 4.5 نص على فاتح،
+         وبيعدي 5.66 نص أبيض عليه لو اتحط خلفية. */
+      .replace(/(--[\w-]*(?:pink|fuchsia|accent|primary)[\w-]*\s*:\s*)#ed2062\b/gi, "$1#c9164f")
+  );
+}
+
+/** B1 و القسم 7 جدول الخطوط: أصغر حجم نص في الموقع 13 بكسل. */
+export function enforceReferenceTypeFloor(css: string) {
+  const floorPx = 13;
+
+  return css.replace(/font-size\s*:\s*([^;}]+)/gi, (declaration, value: string) =>
+    declaration.replace(/(-?\d*\.?\d+)(px|rem|em)/g, (match, rawNumber: string, unit: string) => {
+      const asPx = unit === "px" ? Number(rawNumber) : Number(rawNumber) * 16;
+      if (asPx <= 0 || asPx >= floorPx) return match;
+      return unit === "px" ? `${floorPx}px` : `${floorPx / 16}rem`;
+    }),
+  );
 }
 
 export function stripReferenceChrome(html: string) {

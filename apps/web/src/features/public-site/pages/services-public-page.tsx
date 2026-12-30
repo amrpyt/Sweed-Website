@@ -184,7 +184,6 @@ const servicesPageRefinementCss = `
   .sweed-services-refine .sweed-services-cta h2 {
     max-width: 100%;
     margin-block: .7rem 1rem;
-    letter-spacing: -.015em;
     text-wrap: balance;
   }
 
@@ -198,7 +197,7 @@ const servicesPageRefinementCss = `
   .sweed-services-refine .sweed-services-integrated > div > p,
   .sweed-services-refine .sweed-services-paths small,
   .sweed-services-refine .sweed-services-cta-inner > p {
-    text-align: justify;
+    text-align: start;
     text-justify: inter-word;
     text-align-last: auto;
     line-height: 1.95;
@@ -712,7 +711,6 @@ const servicesPageRefinementCss = `
     font-family: var(--font-display);
     font-size: 1.05rem;
     font-weight: 900;
-    letter-spacing: .06em;
   }
 
   .sweed-services-refine .sweed-services-partner-logo::before {
@@ -1070,7 +1068,6 @@ const servicesPageRefinementCss = `
     color: rgba(255,255,255,.82);
     font-size: 1.06rem;
     font-weight: 800;
-    letter-spacing: 0;
   }
 
   .sweed-services-refine .sweed-services-hero-crumb b { color: #fff; }

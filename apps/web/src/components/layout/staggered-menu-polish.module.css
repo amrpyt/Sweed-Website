@@ -67,7 +67,6 @@
 
 .itemLabel {
   font-size: clamp(2.25rem, 3.75vw, 3.45rem);
-  letter-spacing: normal;
   line-height: 1.2;
   white-space: nowrap;
 }

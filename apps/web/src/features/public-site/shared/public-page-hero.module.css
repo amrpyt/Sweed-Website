@@ -30,7 +30,7 @@
 }
 
 .eyebrow {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: var(--type-label-size);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-small-leading);
@@ -46,7 +46,6 @@
   font-size: var(--type-page-title-size);
   font-weight: var(--font-weight-display);
   line-height: var(--type-title-leading);
-  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 

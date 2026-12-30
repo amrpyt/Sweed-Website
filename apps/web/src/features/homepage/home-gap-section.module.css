@@ -28,7 +28,6 @@
   color: #261b3e;
   font-size: var(--type-page-title-size);
   font-weight: var(--font-weight-display);
-  letter-spacing: -0.02em;
   line-height: var(--type-title-leading);
   text-align: center;
   text-wrap: balance;

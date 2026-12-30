@@ -33,7 +33,7 @@
 }
 
 .kicker {
-  color: #ed2062;
+  color: #c9164f;
   font-size: 0.85rem;
   font-weight: 800;
 }
@@ -42,7 +42,6 @@
   margin: 4px 0 8px;
   font-size: 2.35rem;
   line-height: 1.15;
-  letter-spacing: 0;
 }
 
 .actions {
@@ -118,7 +117,7 @@
 .field input:focus,
 .fieldWide textarea:focus,
 .numberWrap:focus-within {
-  border-color: #ed2062;
+  border-color: #c9164f;
   box-shadow: 0 0 0 3px rgba(237, 32, 98, 0.12);
   outline: 0;
 }
@@ -190,7 +189,7 @@
 }
 
 .toggle input:checked + span {
-  background: #ed2062;
+  background: #e2185b;
 }
 
 .toggle input:checked + span::after {
@@ -216,7 +215,7 @@
 }
 
 .primary {
-  background: #ed2062;
+  background: #e2185b;
   color: #fff;
 }
 

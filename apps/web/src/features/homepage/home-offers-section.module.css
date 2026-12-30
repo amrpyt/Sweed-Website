@@ -34,7 +34,6 @@
   color: #261b3e;
   font-size: var(--type-section-title-size);
   font-weight: var(--font-weight-display);
-  letter-spacing: -0.02em;
   line-height: var(--type-title-leading);
   text-wrap: balance;
 }
@@ -136,7 +135,7 @@
 }
 
 .offerCard[data-featured="true"] .offerIcon {
-  background: #ed2062;
+  background: #e2185b;
 }
 
 .offerHeader > div {
@@ -200,7 +199,7 @@
 
 .items i {
   margin-top: var(--stack-2xs);
-  color: #ed2062;
+  color: #c9164f;
 }
 
 .offerAction {

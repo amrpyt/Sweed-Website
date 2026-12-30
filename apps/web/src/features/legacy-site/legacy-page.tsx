@@ -598,7 +598,6 @@ const aboutExactPresentationOverride = `
     margin-inline: auto;
     text-align: center !important;
     white-space: nowrap;
-    letter-spacing: -.02em;
   }
 
   .sweed-exact-reference-page .sec-title::after,
@@ -636,7 +635,7 @@ const aboutExactPresentationOverride = `
     .t-card p,
     .cta p
   ) {
-    text-align: justify !important;
+    text-align: start !important;
     text-justify: inter-word;
     text-align-last: auto;
     line-height: 1.9;
@@ -1409,7 +1408,6 @@ const aboutExactPresentationOverride = `
     color: #ff82ab;
     font-size: .64rem;
     font-style: normal;
-    letter-spacing: .06em;
   }
 
   .sweed-exact-reference-page #partners .plogo:hover {
@@ -1557,7 +1555,6 @@ const portfolioExactPresentationOverride = `
     max-width: 100%;
     margin-inline: auto;
     text-align: center !important;
-    letter-spacing: -.02em;
   }
 
   .sweed-exact-reference-page .sec-title::after,
@@ -1595,7 +1592,7 @@ const portfolioExactPresentationOverride = `
   }
 
   .sweed-exact-reference-page :is(.challenge, .dossier li, .bp-card p, .mkt-proj li, .film-info .challenge, .w-item .meta small, .ux-notes .note, .sector-panel small) {
-    text-align: justify;
+    text-align: start;
     text-justify: inter-word;
     line-height: 1.82;
   }
@@ -1713,7 +1710,6 @@ const portfolioExactPresentationOverride = `
     color: rgba(255,255,255,.74);
     font-size: clamp(.95rem, 1.35vw, 1.05rem) !important;
     font-weight: 700;
-    letter-spacing: 0;
   }
 
   .sweed-exact-reference-page .w-hero .inner { max-width: 60rem; }
@@ -2039,7 +2035,7 @@ const offersExactPresentationOverride = `
   }
 
   .sweed-exact-reference-page :is(.mcard .fit, .mcard li, .pk .fit, .pk li, .offer-card p, .faq-a, .o-cta p) {
-    text-align: justify;
+    text-align: start;
     text-justify: inter-word;
     line-height: 1.82;
   }
@@ -2067,7 +2063,7 @@ const offersExactPresentationOverride = `
     max-width: 39rem;
     color: rgba(255, 255, 255, .92) !important;
     text-shadow: 0 .18rem .85rem rgba(0, 0, 0, .28);
-    text-align: justify;
+    text-align: start;
     text-justify: inter-word;
   }
 
@@ -2189,7 +2185,6 @@ const offersExactPresentationOverride = `
     color: #fff !important;
     font-size: clamp(.9rem, 1.2vw, 1.08rem);
     font-weight: 800;
-    letter-spacing: 0;
   }
 
   .sweed-exact-reference-page .o-hero .eyebrow::before {
@@ -2571,7 +2566,6 @@ const offersExactPresentationOverride = `
     font-family: var(--font-display, "SWEED Helvetica Arabic", "SF Arabic", Arial, sans-serif) !important;
     font-style: normal !important;
     font-weight: 700 !important;
-    letter-spacing: 0 !important;
   }
   .sweed-exact-reference-page :is(p, li, small, .fit, .price) {
     font-family: var(--font-body, "SWEED Helvetica Arabic", "SF Arabic", Arial, sans-serif) !important;
@@ -3524,7 +3518,6 @@ export function LegacyPage({
             color: #261b3e !important;
             font-family: "SWEED Helvetica Arabic", "SF Arabic", sans-serif !important;
             font-size: clamp(1.7rem, 2.2vw, 2.05rem) !important;
-            letter-spacing: -.045em;
           }
           .sweed-exact-reference-page > .nav ul { gap: clamp(1.1rem, 2.1vw, 2.5rem) !important; }
           .sweed-exact-reference-page > .nav ul a { color: #261b3e !important; font-size: clamp(.96rem, 1.1vw, 1.08rem) !important; font-weight: 700; }

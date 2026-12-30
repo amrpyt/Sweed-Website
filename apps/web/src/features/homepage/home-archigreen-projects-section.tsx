@@ -194,8 +194,10 @@ export function HomeArchigreenProjectsSection() {
         </div>
 
         <div className={styles.headingActions}>
-          <Link className={getBrandActionButtonClassName({ variant: "secondary" })} href="/portfolio">
-            <BrandActionButtonContent>شاهد كل الأعمال</BrandActionButtonContent>
+          {/* T14-5 B1 و B4: القسم غامق، فالزرار لازم ياخد onDark عشان
+              ما يطلعش نص أبيض على خلفية بيضا. واللافتة من القايمة المسموحة. */}
+          <Link className={getBrandActionButtonClassName({ onDark: true, variant: "secondary" })} href="/portfolio">
+            <BrandActionButtonContent>شوف الشغل</BrandActionButtonContent>
           </Link>
         </div>
       </div>

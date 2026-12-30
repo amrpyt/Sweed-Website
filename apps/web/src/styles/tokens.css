@@ -16,6 +16,10 @@
   --color-muted: var(--sweed-dark-silver);
   --color-line: #d9dee8;
   --color-accent: var(--sweed-primary-pink);
+  /* T14-5 القسم 7 جدول الألوان: بينك الهوية #ed2062 للمساحات والأشكال بس،
+     تباينه على الأبيض 4.21 وده تحت 4.5. النص الوردي بياخد اللون ده،
+     تباينه 5.66 على الأبيض و4.67 على أفتح درجات الوردي. */
+  --color-accent-text: #c9164f;
   --color-accent-strong: var(--sweed-primary-purple);
   --color-accent-contrast: #ffffff;
   --color-action: var(--sweed-action-pink);

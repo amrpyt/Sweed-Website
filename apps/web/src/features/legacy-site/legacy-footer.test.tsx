@@ -3,12 +3,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { LegacyFooter } from "./legacy-footer";
 
 describe("shared public footer", () => {
-  test("keeps the production shell hook and ends with the oversized SWEED wordmark", () => {
+  // T14-5 القسم 7 الفوتر: كلمة SWEED العملاقة المقصوصة اتشالت.
+  test("keeps the production shell hook without the oversized SWEED wordmark", () => {
     const html = renderToStaticMarkup(<LegacyFooter />);
 
     expect(html).toContain("sweed-common-footer");
-    expect(html).toContain('aria-label="SWEED - الرئيسية"');
-    expect(html).toContain(">S</span><span>WEED</span>");
+    expect(html).not.toContain(">S</span><span>WEED</span>");
+    expect(html).not.toContain("wordmark");
   });
 
   test("preserves contact, service, and legal routes", () => {

@@ -8,6 +8,7 @@ import { advertisingReferenceHtmlBase64 } from "./reference-html-service-adverti
 import { software_developmentReferenceHtmlBase64 } from "./reference-html-service-software-development";
 import {
   applySweedReferenceTheme,
+  referenceRevealOverrideCss,
   decorateReferenceActionButtons,
   guardReferenceScript,
   stripReferenceChrome,
@@ -158,7 +159,8 @@ function scopeCss(css: string) {
 }
 
 function normalizePrototypeCss(css: string) {
-  return scopeCss(applySweedReferenceTheme(css));
+  // B7: المحتوى ظاهر من أول لحظة، مش مستني سكرول.
+  return `${scopeCss(applySweedReferenceTheme(css))}\n${referenceRevealOverrideCss}`;
 }
 
 function getConsultingPresentationCss(slug: ServiceReferenceSlug) {
@@ -203,7 +205,7 @@ function getConsultingPresentationCss(slug: ServiceReferenceSlug) {
 .sweed-reference-page[data-service-reference="consulting"] .folder .brief,
 .sweed-reference-page[data-service-reference="consulting"] .tcard p,
 .sweed-reference-page[data-service-reference="consulting"] .fit-col li,
-.sweed-reference-page[data-service-reference="consulting"] .faq-a{text-align:justify;text-align-last:start}
+.sweed-reference-page[data-service-reference="consulting"] .faq-a{text-align: start}
 
 .sweed-reference-page[data-service-reference="consulting"] .dept-band{box-shadow:0 14px 28px rgba(38,27,62,.15)}
 .sweed-reference-page[data-service-reference="consulting"] .dept-grid{gap:16px}
@@ -294,7 +296,7 @@ function getBrandingPresentationCss(slug: ServiceReferenceSlug) {
 .sweed-reference-page[data-service-reference="branding"] .lv:nth-child(4)::before{background-image:var(--block-cream)}
 .sweed-reference-page[data-service-reference="branding"] .lv:hover{transform:translateY(-7px);border-color:#ed2062;box-shadow:0 18px 34px rgba(38,27,62,.12)}
 .sweed-reference-page[data-service-reference="branding"] .lv .stack{display:none}
-.sweed-reference-page[data-service-reference="branding"] .lv p{text-align:justify;text-align-last:center}
+.sweed-reference-page[data-service-reference="branding"] .lv p{text-align: start}
 
 .sweed-reference-page[data-service-reference="branding"] .bdepts{background:linear-gradient(160deg,#fff 0%,#f7f8fb 100%)}
 .sweed-reference-page[data-service-reference="branding"] .sec-photos{max-width:1040px;margin:0 auto 34px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -310,7 +312,7 @@ function getBrandingPresentationCss(slug: ServiceReferenceSlug) {
 .sweed-reference-page[data-service-reference="branding"] .bd:nth-child(5)::before{background-image:var(--block-lilac)}
 .sweed-reference-page[data-service-reference="branding"] .bd:nth-child(6)::before{background-image:var(--block-lilac)}
 .sweed-reference-page[data-service-reference="branding"] .bd:hover{transform:translateY(-7px);border-top-color:#ed2062;box-shadow:0 18px 34px rgba(38,27,62,.13)}
-.sweed-reference-page[data-service-reference="branding"] .bd .what,.sweed-reference-page[data-service-reference="branding"] .bd .inc{text-align:justify;text-align-last:start}
+.sweed-reference-page[data-service-reference="branding"] .bd .what,.sweed-reference-page[data-service-reference="branding"] .bd .inc{text-align: start}
 .sweed-reference-page[data-service-reference="branding"] .bd .go{color:#ed2062;font-weight:700}
 
 .sweed-reference-page[data-service-reference="branding"] .btracks{position:relative;overflow:hidden;background:linear-gradient(135deg,#f5f5fa,#fff)}
@@ -358,17 +360,17 @@ function getBrandingPresentationCss(slug: ServiceReferenceSlug) {
 .sweed-reference-page[data-service-reference="branding"] .dcard:nth-child(5)::before{background-image:var(--block-cream)}
 .sweed-reference-page[data-service-reference="branding"] .dcard:nth-child(6)::before{background-image:var(--block-lilac)}
 .sweed-reference-page[data-service-reference="branding"] .dcard:hover{transform:translateY(-6px);border-top-color:#ed2062;box-shadow:0 18px 34px rgba(38,27,62,.12)}
-.sweed-reference-page[data-service-reference="branding"] .dcard p{text-align:justify;text-align-last:center}
+.sweed-reference-page[data-service-reference="branding"] .dcard p{text-align: start}
 
 .sweed-reference-page[data-service-reference="branding"] .btrust{position:relative;overflow:hidden;background:linear-gradient(135deg,#f4f2fa,#fff)!important}
 .sweed-reference-page[data-service-reference="branding"] .principles{gap:18px}
 .sweed-reference-page[data-service-reference="branding"] .pr{min-height:155px;border-top:3px solid transparent;background:#fff;box-shadow:0 6px 18px rgba(38,27,62,.05);transition:transform .24s ease,border-color .24s ease}
 .sweed-reference-page[data-service-reference="branding"] .pr:hover{transform:translateY(-5px);border-top-color:#ed2062}
-.sweed-reference-page[data-service-reference="branding"] .pr p{text-align:justify;text-align-last:center}
+.sweed-reference-page[data-service-reference="branding"] .pr p{text-align: start}
 .sweed-reference-page[data-service-reference="branding"] .tr-counters{padding-top:28px}
 .sweed-reference-page[data-service-reference="branding"] .faq-item{text-align:right;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
 .sweed-reference-page[data-service-reference="branding"] .faq-item:hover{transform:translateX(-4px);border-color:#ed2062;box-shadow:0 12px 24px rgba(38,27,62,.08)}
-.sweed-reference-page[data-service-reference="branding"] .faq-a{text-align:justify;text-align-last:start}
+.sweed-reference-page[data-service-reference="branding"] .faq-a{text-align: start}
 .sweed-reference-page[data-service-reference="branding"] .b-cta{background:linear-gradient(90deg,rgba(38,27,62,.98),rgba(38,27,62,.89)),var(--block-lilac) center/cover}
 .sweed-reference-page[data-service-reference="branding"] .b-cta .reveal{opacity:1!important;transform:none!important}
 @media(max-width:900px){.sweed-reference-page[data-service-reference="branding"] .lv{min-height:280px}.sweed-reference-page[data-service-reference="branding"] .bd{min-height:290px}.sweed-reference-page[data-service-reference="branding"] .tr-tab{min-height:auto}}

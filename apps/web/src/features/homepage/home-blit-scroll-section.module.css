@@ -51,7 +51,7 @@
   width: 0.46rem;
   height: 0.46rem;
   border-radius: 50%;
-  background: #ed2062;
+  background: #e2185b;
   box-shadow: 0 0 0 0.26rem rgb(237 32 98 / 13%);
   content: "";
   animation: about-label-pulse 2.5s ease-in-out infinite;
@@ -67,7 +67,6 @@
   color: #261b3e;
   font-size: var(--type-section-title-size);
   font-weight: var(--font-weight-display);
-  letter-spacing: 0;
   line-height: var(--type-title-leading);
   text-wrap: balance;
 }
@@ -246,7 +245,7 @@
 
 .pointIndex {
   padding-block-start: var(--stack-xs);
-  color: rgba(38, 27, 62, 0.48);
+  color: rgba(38, 27, 62, 0.72);
   font-size: var(--type-small-size);
   font-weight: var(--font-weight-display);
   font-variant-numeric: tabular-nums;

@@ -46,7 +46,6 @@
   color: #ffffff;
   font-size: var(--type-card-title-size);
   font-weight: var(--font-weight-display);
-  letter-spacing: -0.04em;
   text-decoration: none;
 }
 
@@ -156,40 +155,6 @@
   color: #ffffff;
 }
 
-.wordmark {
-  display: flex;
-  width: 100%;
-  align-items: baseline;
-  justify-content: center;
-  margin-block-start: var(--stack-lg);
-  color: rgb(255 255 255 / 94%);
-  direction: ltr;
-  font-size: clamp(5rem, 18vw, 17rem);
-  font-weight: var(--font-weight-display);
-  letter-spacing: -0.09em;
-  line-height: 0.72;
-  text-align: center;
-  text-decoration: none;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transform: translateY(8%);
-  transform-origin: bottom center;
-  unicode-bidi: isolate;
-  transition:
-    color 320ms cubic-bezier(0.22, 1, 0.36, 1),
-    letter-spacing 480ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.wordmarkAccent {
-  color: #ed2062;
-}
-
-.wordmark:hover,
-.wordmark:focus-visible {
-  color: #ffffff;
-  letter-spacing: -0.075em;
-}
-
 @media (min-width: 40rem) {
   .linkGroups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -224,8 +189,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .linkGroup a,
-  .contactGroup a,
-  .wordmark {
+  .contactGroup a {
     transition: none;
   }
 }

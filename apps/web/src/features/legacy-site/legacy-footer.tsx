@@ -74,10 +74,6 @@ export function LegacyFooter() {
           </nav>
         </div>
 
-        <Link className={styles.wordmark} href="/" aria-label="SWEED - الرئيسية">
-          <span className={styles.wordmarkAccent}>S</span>
-          <span>WEED</span>
-        </Link>
       </div>
     </footer>
   );

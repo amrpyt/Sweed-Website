@@ -46,7 +46,7 @@
   padding: var(--cds-spacing-02) var(--cds-spacing-04);
   border-radius: var(--radius-full);
   background: color-mix(in srgb, var(--color-accent) 9%, transparent);
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: var(--type-label-size);
   font-weight: var(--font-weight-strong);
   line-height: 1.5;
@@ -97,7 +97,7 @@
   font-size: var(--type-lead-size);
   font-weight: var(--font-weight-body);
   line-height: var(--type-body-leading);
-  text-align: justify;
+  text-align: start;
   text-wrap: pretty;
   animation: section-heading-enter var(--motion-layout) 80ms both;
 }

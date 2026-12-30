@@ -48,7 +48,7 @@
 .eyebrow::after {
   width: 1.25rem;
   height: 1px;
-  background: #ed2062;
+  background: #e2185b;
   content: "";
 }
 
@@ -66,7 +66,7 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 50%;
-  background: #ed2062;
+  background: #e2185b;
   box-shadow: 0 0 0 0.28rem rgb(237 32 98 / 12%);
 }
 
@@ -76,7 +76,6 @@
   color: #261b3e;
   font-size: var(--type-section-title-size);
   font-weight: var(--font-weight-display);
-  letter-spacing: -0.02em;
   line-height: var(--type-title-leading);
   text-wrap: balance;
 }
@@ -164,7 +163,7 @@
 }
 
 .faqItem[data-open="true"] button i {
-  background: #ed2062;
+  background: #e2185b;
   transform: rotate(45deg);
 }
 
@@ -319,8 +318,8 @@
 
 .articlesNavButton:hover,
 .articlesNavButton:focus-visible {
-  border-color: #ed2062;
-  background: #ed2062;
+  border-color: #c9164f;
+  background: #e2185b;
   color: #ffffff;
   transform: scale(1.04);
 }
@@ -347,12 +346,12 @@
 }
 
 .articleCard:hover {
-  border-color: var(--article-accent, #ed2062);
+  border-color: var(--article-accent, #c9164f);
   transform: translateY(-3px);
 }
 
 .articleCard[data-card-tone="1"] {
-  --article-accent: #ed2062;
+  --article-accent: #c9164f;
   --article-surface: #fffafd;
   --article-radius: 24px 10px 24px 10px;
 }
@@ -364,7 +363,7 @@
 }
 
 .articleCard[data-card-tone="3"] {
-  --article-accent: #c98719;
+  --article-accent: #8f5e11;
   --article-surface: #fffdf7;
   --article-radius: 24px;
 }
@@ -461,7 +460,7 @@
   align-items: center;
   gap: var(--inline-sm);
   margin-top: auto;
-  color: var(--article-accent, #d81958);
+  color: var(--article-accent, #c9164f);
   font-size: var(--type-small-size);
   font-weight: var(--font-weight-strong);
   text-decoration: none;

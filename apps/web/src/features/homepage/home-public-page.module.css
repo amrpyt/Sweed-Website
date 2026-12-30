@@ -182,7 +182,6 @@
   color: #d81958;
   font-size: var(--type-label-size);
   font-weight: var(--font-weight-strong);
-  letter-spacing: 0;
   line-height: var(--type-small-leading);
 }
 
@@ -192,7 +191,6 @@
   color: var(--ink);
   font-size: var(--type-display-size);
   font-weight: var(--font-weight-medium);
-  letter-spacing: 0;
   line-height: var(--type-display-leading);
   text-align: center;
 }

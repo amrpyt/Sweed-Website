@@ -40,7 +40,7 @@
   width: fit-content;
   align-items: center;
   gap: var(--inline-sm);
-  color: #ed2062;
+  color: #c9164f;
   font-size: 0.9rem;
   font-weight: 800;
 }
@@ -48,7 +48,7 @@
 .label::before {
   width: 2.8rem;
   height: 2px;
-  background: #ed2062;
+  background: #e2185b;
   content: "";
 }
 
@@ -58,7 +58,6 @@
   color: #261b3e;
   font-size: clamp(2.4rem, 5vw, 4.8rem);
   font-weight: 850;
-  letter-spacing: -0.035em;
   line-height: 1.03;
   text-wrap: balance;
 }
@@ -98,7 +97,6 @@
   color: rgba(237, 32, 98, 0.22);
   font-size: clamp(2.5rem, 5vw, 4.25rem);
   font-weight: 900;
-  letter-spacing: -0.045em;
   line-height: 0.9;
   font-variant-numeric: tabular-nums;
 }
@@ -131,7 +129,7 @@
   place-items: center;
   border-radius: 50%;
   background: rgba(237, 32, 98, 0.1);
-  color: #ed2062;
+  color: #c9164f;
   font-size: 0.95rem;
 }
 

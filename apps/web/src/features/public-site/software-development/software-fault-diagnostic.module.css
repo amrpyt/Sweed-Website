@@ -64,7 +64,7 @@
 }
 
 .result span {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: var(--type-label-size);
   font-weight: var(--font-weight-strong);
 }

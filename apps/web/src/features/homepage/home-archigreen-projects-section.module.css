@@ -1,4 +1,9 @@
 .section {
+  /* T14-5 B1: القسم ده خلفيته غامقة. الصفحة الرئيسية بتدي كل عنوان
+     var(--ink) وكل فقرة var(--muted)، وهما لونين غامقين، فكان أول سطر
+     في القسم ده مش مقروء. القسم بيعيد تعريف المتغيرين لنفسه. */
+  --ink: #ffffff;
+  --muted: #b6b1c4;
   position: relative;
   overflow: hidden;
   background: #261b3e;
@@ -60,7 +65,6 @@
   color: #ffffff;
   font-size: var(--type-section-title-size);
   font-weight: var(--font-weight-display);
-  letter-spacing: -0.02em;
   line-height: var(--type-title-leading);
   text-wrap: balance;
 }
@@ -164,8 +168,8 @@
 
 .carouselNavButton:hover,
 .carouselNavButton:focus-visible {
-  border-color: #ed2062;
-  background: #ed2062;
+  border-color: #c9164f;
+  background: #e2185b;
   transform: scale(1.04);
 }
 
@@ -300,7 +304,7 @@
 }
 
 .result[data-pending="true"] {
-  border-block-end-color: #ed2062;
+  border-block-end-color: #c9164f;
   color: #261b3e;
   font-size: clamp(1rem, 1.8vw, 1.25rem);
   font-weight: var(--font-weight-display);

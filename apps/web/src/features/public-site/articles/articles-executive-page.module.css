@@ -56,7 +56,6 @@
   font-size: var(--type-section-title-size);
   font-weight: var(--font-weight-display);
   line-height: var(--type-title-leading);
-  letter-spacing: -0.02em;
 }
 
 .carouselHeader h2::after {
@@ -214,7 +213,7 @@
   width: fit-content;
   padding: var(--cds-spacing-02) 0.75rem;
   border-radius: var(--radius-full);
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   background: color-mix(in srgb, var(--color-accent) 8%, var(--color-panel));
   font-size: var(--type-label-size);
   font-weight: var(--font-weight-strong);
@@ -234,7 +233,7 @@
   font-size: var(--type-body-size);
   font-weight: var(--font-weight-body);
   line-height: var(--type-body-leading);
-  text-align: justify;
+  text-align: start;
   text-wrap: pretty;
 }
 
@@ -355,7 +354,6 @@
   font-size: var(--type-section-title-size);
   font-weight: var(--font-weight-display);
   line-height: var(--type-title-leading);
-  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -438,7 +436,7 @@
 }
 
 .problemPaths h3 {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: var(--type-card-title-size);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-title-leading);
@@ -481,7 +479,7 @@
 }
 
 .problemPaths a:hover span {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
 }
 
 .problemPaths a:focus-visible,
@@ -504,7 +502,7 @@
 
 .lessons article > span {
   width: fit-content;
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: var(--type-label-size);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-small-leading);
@@ -525,7 +523,7 @@
 }
 
 .lessons h3 a:hover {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
 }
 
 .lessons p {

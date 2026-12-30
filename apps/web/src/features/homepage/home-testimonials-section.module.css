@@ -32,7 +32,7 @@
 
 .heading > span::before {
   content: "“";
-  color: #ed2062;
+  color: #c9164f;
   font-family: Georgia, serif;
   font-size: 1.45rem;
   font-weight: 900;
@@ -103,7 +103,7 @@
   width: 2.85rem;
   height: 0.22rem;
   border-radius: 999px;
-  background: #ed2062;
+  background: #e2185b;
   content: "";
 }
 

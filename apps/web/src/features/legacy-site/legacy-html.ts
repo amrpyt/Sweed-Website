@@ -1,6 +1,7 @@
 import "server-only";
 import {
   applySweedReferenceTheme,
+  referenceRevealOverrideCss,
   decorateReferenceActionButtons,
   guardReferenceScript,
   scopeReferenceHeadHtml,
@@ -283,7 +284,8 @@ export function getLegacyPage(page: LegacyPageKey, options: LegacyPageOptions = 
   if (presentation === "reference" || presentation === "branded") {
     return {
       title,
-      headHtml: scopeReferenceHeadHtml(normalizeReferenceHtml(headAssets)),
+      // B7: المحتوى ظاهر من أول لحظة، مش مستني سكرول.
+      headHtml: `${scopeReferenceHeadHtml(normalizeReferenceHtml(headAssets))}<style>${referenceRevealOverrideCss}</style>`,
       bodyHtml: decorateReferenceActionButtons(applySweedReferenceTheme(normalizeReferenceHtml(bodyWithoutScripts))),
       scripts,
     };

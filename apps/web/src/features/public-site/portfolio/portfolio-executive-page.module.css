@@ -60,7 +60,7 @@
 }
 
 .trustInner > span {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: var(--type-lead-size);
   font-weight: var(--font-weight-display);
   line-height: var(--type-lead-leading);
@@ -109,7 +109,7 @@
 }
 
 .sectionIntro p {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: var(--type-label-size);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-small-leading);
@@ -121,7 +121,6 @@
   font-size: var(--type-section-title-size);
   font-weight: var(--font-weight-display);
   line-height: var(--type-title-leading);
-  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -185,7 +184,7 @@
 }
 
 .projectStory span {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: var(--type-small-size);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-small-leading);
@@ -239,7 +238,7 @@
 }
 
 .metric {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: var(--type-card-title-size);
   font-weight: var(--font-weight-display);
   line-height: var(--type-title-leading);
@@ -315,7 +314,7 @@
 }
 
 .sectorGrid strong {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: var(--type-body-size);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-body-leading);

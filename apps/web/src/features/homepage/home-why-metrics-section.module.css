@@ -42,7 +42,7 @@
   border: 1px solid rgb(237 32 98 / 26%);
   border-radius: 0.8rem 0.8rem 0.2rem;
   background: #ffffff;
-  color: #ed2062;
+  color: #c9164f;
   box-shadow: 0 0.75rem 1.5rem rgb(38 27 62 / 7%);
   content: "✦";
   font-size: 1rem;
@@ -54,7 +54,6 @@
   color: #261b3e;
   font-size: var(--type-section-title-size);
   font-weight: var(--font-weight-display);
-  letter-spacing: -0.02em;
   line-height: var(--type-title-leading);
   text-wrap: balance;
 }
@@ -108,7 +107,7 @@
 }
 
 .point:hover .pointIcon {
-  background: #ed2062;
+  background: #e2185b;
   transform: translateY(-2px);
 }
 
@@ -156,7 +155,6 @@
   font-size: clamp(2.2rem, 4.4vw, 4rem);
   font-weight: var(--font-weight-display);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.035em;
   line-height: 1;
 }
 

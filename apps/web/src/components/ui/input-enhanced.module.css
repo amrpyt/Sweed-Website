@@ -49,7 +49,7 @@
 }
 
 .input:focus {
-  border-color: var(--color-accent);
+  border-color: var(--tone-accent, var(--color-accent-text));
   outline: none;
   box-shadow: var(--focus-ring);
 }

@@ -33,6 +33,6 @@ describe("homepage layout contract", () => {
     expect(html).toContain('aria-label="المشروع التالي"');
     expect(html).not.toContain("إيقاف الحركة التلقائية");
     expect(homepageContent.portfolio.every((project) => html.includes(project.title))).toBe(true);
-    expect(html.indexOf("شاهد كل الأعمال")).toBeGreaterThan(html.lastIndexOf('data-testid="home-portfolio-card"'));
+    expect(html.indexOf("شوف الشغل")).toBeGreaterThan(html.lastIndexOf('data-testid="home-portfolio-card"'));
   });
 });

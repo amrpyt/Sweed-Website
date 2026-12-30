@@ -59,7 +59,7 @@
   transition: color 180ms ease;
 }
 
-.breadcrumb a:hover { color: var(--color-accent); }
+.breadcrumb a:hover { color: var(--tone-accent, var(--color-accent-text)); }
 
 .heroCopy {
   display: grid;
@@ -87,7 +87,7 @@
   padding: var(--cds-spacing-03) var(--cds-spacing-04);
   border: 1px solid color-mix(in srgb, var(--color-accent) 52%, transparent);
   border-radius: 999px;
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   background: color-mix(in srgb, var(--color-accent) 9%, transparent);
   font-size: var(--type-label-size);
   font-weight: var(--font-weight-strong);
@@ -106,7 +106,6 @@
   font-size: clamp(2.5rem, 4.4vw, 4.6rem);
   font-weight: var(--font-weight-display);
   line-height: 1.18;
-  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -317,7 +316,7 @@
 }
 
 .authorBio small {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: var(--type-small-size);
 }
 
@@ -330,7 +329,7 @@
 
 .articleIntro span,
 .articleTakeaway span {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: var(--type-label-size);
   font-weight: var(--font-weight-strong);
 }
@@ -341,8 +340,7 @@
   color: var(--color-ink);
   font-size: var(--type-lead-size);
   line-height: var(--type-lead-leading);
-  text-align: justify;
-  text-align-last: start;
+  text-align: start;
 }
 
 .articleTakeaway {
@@ -369,7 +367,7 @@
   height: 2.35rem;
   place-items: center;
   border-radius: 0.75rem;
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   background: color-mix(in srgb, var(--color-accent) 10%, var(--color-panel));
   font-size: 0.78rem;
   font-weight: var(--font-weight-strong);
@@ -391,8 +389,7 @@
   color: var(--color-muted);
   font-size: 1.06rem;
   line-height: 2;
-  text-align: justify;
-  text-align-last: start;
+  text-align: start;
 }
 
 .bodySection ul {
@@ -448,7 +445,7 @@
 }
 
 .richContent ol li::before { display: none; }
-.richContent ol li::marker { color: var(--color-accent); font-weight: var(--font-weight-strong); }
+.richContent ol li::marker { color: var(--tone-accent, var(--color-accent-text)); font-weight: var(--font-weight-strong); }
 
 .richContent blockquote {
   display: grid;
@@ -469,7 +466,7 @@
 }
 
 .richContent blockquote cite {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: var(--type-small-size);
   font-style: normal;
   font-weight: var(--font-weight-strong);
@@ -485,7 +482,7 @@
 }
 
 .highlightBox strong {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: 1.02rem;
 }
 
@@ -646,8 +643,8 @@
   transition: color 180ms ease;
 }
 
-.resourceLinks a span { color: var(--color-accent); }
-.resourceLinks a:hover { color: var(--color-accent); }
+.resourceLinks a span { color: var(--tone-accent, var(--color-accent-text)); }
+.resourceLinks a:hover { color: var(--tone-accent, var(--color-accent-text)); }
 .resourceLinks p { color: var(--color-muted); font-size: 0.88rem; line-height: 1.65; }
 
 .inlineVisual {
@@ -689,7 +686,7 @@
 .tocBlock > p,
 .shareBlock > p,
 .serviceBlock > p {
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   font-size: var(--type-label-size);
   font-weight: var(--font-weight-strong);
 }
@@ -714,7 +711,7 @@
   transition: color 180ms ease, padding 180ms ease;
 }
 
-.tocBlock a span { color: var(--color-accent); font-size: 0.72rem; }
+.tocBlock a span { color: var(--tone-accent, var(--color-accent-text)); font-size: 0.72rem; }
 .tocBlock a:hover { padding-inline-start: var(--cds-spacing-02); color: var(--color-ink); }
 
 .shareLinks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -735,7 +732,7 @@
 }
 
 .shareLinks a:hover {
-  border-color: var(--color-accent);
+  border-color: var(--tone-accent, var(--color-accent-text));
   color: var(--color-accent-contrast);
   background: var(--color-accent);
 }
@@ -782,7 +779,6 @@
   color: var(--color-ink);
   font-size: clamp(2rem, 3.6vw, 3.1rem);
   line-height: 1.15;
-  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -835,7 +831,7 @@
   width: fit-content;
   padding: 0.25rem var(--cds-spacing-03);
   border-radius: 999px;
-  color: var(--color-accent);
+  color: var(--tone-accent, var(--color-accent-text));
   background: var(--color-accent-soft);
   font-size: 0.75rem;
   font-weight: var(--font-weight-strong);
@@ -849,9 +845,9 @@
 }
 
 .relatedGrid h3 a { color: inherit; text-decoration: none; transition: color 180ms ease; }
-.relatedGrid h3 a:hover { color: var(--color-accent); }
+.relatedGrid h3 a:hover { color: var(--tone-accent, var(--color-accent-text)); }
 .relatedGrid p { color: var(--color-muted); font-size: 0.93rem; line-height: 1.8; }
-.relatedGrid small { color: var(--color-accent); font-size: 0.78rem; font-weight: var(--font-weight-strong); }
+.relatedGrid small { color: var(--tone-accent, var(--color-accent-text)); font-size: 0.78rem; font-weight: var(--font-weight-strong); }
 
 .cardAction {
   width: 100%;

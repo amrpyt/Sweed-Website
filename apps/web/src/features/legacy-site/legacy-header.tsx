@@ -10,6 +10,8 @@ import { siteSettings } from "@/content/local-data";
 import { defaultNavItems, homeNavItems, isActivePage, primaryNavigationId } from "./legacy-header.config";
 import { useScrollHeaderVisibility } from "./use-scroll-header-visibility";
 import styles from "./legacy-header.module.css";
+import { Mail, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 
 export function LegacyHeader({ page }: { page: LegacyPageKey }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -189,15 +191,15 @@ export function LegacyHeader({ page }: { page: LegacyPageKey }) {
             <span className={styles.contactTitle}>السوشيال والتواصل</span>
             <div className={styles.contactActions}>
               <a href={siteSettings.whatsappUrl} target="_blank" rel="noreferrer" aria-label="تواصل عبر واتساب">
-                <i className="fab fa-whatsapp" aria-hidden="true" />
+                <Icon icon={MessageCircle} />
                 <span>واتساب</span>
               </a>
               <a href={`tel:${siteSettings.primaryPhone.replace(/\s+/g, "")}`} aria-label="اتصل بسويد">
-                <i className="fas fa-phone" aria-hidden="true" />
+                <Icon icon={Phone} />
                 <span>اتصال</span>
               </a>
               <a href={`mailto:${siteSettings.primaryEmail}`} aria-label="راسل سويد بالبريد الإلكتروني">
-                <i className="fas fa-envelope" aria-hidden="true" />
+                <Icon icon={Mail} />
                 <span>بريد</span>
               </a>
             </div>
@@ -247,8 +249,8 @@ export function LegacyHeader({ page }: { page: LegacyPageKey }) {
           onClick={() => setIsOpen((current) => !current)}
         >
           <span className={styles.menuGlyphs} aria-hidden="true">
-            <i className={`fas fa-bars ${styles.menuGlyph} ${isOpen ? styles.menuGlyphHidden : ""}`} />
-            <i className={`fas fa-xmark ${styles.menuGlyph} ${styles.menuGlyphClose} ${isOpen ? styles.menuGlyphVisible : ""}`} />
+            <Icon className={`${styles.menuGlyph} ${isOpen ? styles.menuGlyphHidden : ""}`} icon={Menu} />
+            <Icon className={`${styles.menuGlyph} ${styles.menuGlyphClose} ${isOpen ? styles.menuGlyphVisible : ""}`} icon={X} />
           </span>
         </button>
         </nav>

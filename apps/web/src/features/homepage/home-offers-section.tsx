@@ -6,6 +6,8 @@ import { BrandActionButtonContent, getBrandActionButtonClassName } from "@/compo
 import { homepageContent } from "@/content/homepage";
 import { useHomeConversion } from "./home-conversion-context";
 import styles from "./home-offers-section.module.css";
+import { Check } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 
 export function HomeOffersSection() {
   const { selection, selectAndFocusContact } = useHomeConversion();
@@ -50,7 +52,7 @@ export function HomeOffersSection() {
                   <ul className={styles.items}>
                     {offer.items?.map((item) => (
                       <li key={item}>
-                        <i className="fas fa-check" aria-hidden="true" />
+                        <Icon icon={Check} />
                         <span>{item}</span>
                       </li>
                     ))}

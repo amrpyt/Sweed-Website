@@ -8,6 +8,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BrandActionButtonContent, getBrandActionButtonClassName } from "@/components/ui/brand-action-button";
 import { homepageContent } from "@/content/homepage";
 import styles from "./home-faq-blog-section.module.css";
+import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 
 export function HomeFaqBlogSection() {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -157,7 +159,7 @@ export function HomeFaqBlogSection() {
                       <p>{article.summary}</p>
                       <Link className={styles.readMore} href={article.href ?? "/articles"}>
                         اقرأ المقال
-                        <i className="fas fa-arrow-left" aria-hidden="true" />
+                        <Icon icon={ArrowLeft} />
                       </Link>
                     </div>
                   </article>
@@ -171,7 +173,7 @@ export function HomeFaqBlogSection() {
               aria-label="المقال السابق"
               onClick={() => moveArticles("previous")}
             >
-              <i className="fas fa-arrow-right" aria-hidden="true" />
+              <Icon icon={ArrowRight} />
             </button>
             <button
               type="button"
@@ -179,7 +181,7 @@ export function HomeFaqBlogSection() {
               aria-label="المقال التالي"
               onClick={() => moveArticles("next")}
             >
-              <i className="fas fa-arrow-left" aria-hidden="true" />
+              <Icon icon={ArrowLeft} />
             </button>
           </div>
 
@@ -221,7 +223,7 @@ export function HomeFaqBlogSection() {
                         onClick={() => setOpenFaqIndex(isOpen ? null : index)}
                       >
                         <span>{item.title}</span>
-                        <i className="fas fa-plus" aria-hidden="true" />
+                        <Icon icon={Plus} />
                       </button>
                     </h3>
                     <div

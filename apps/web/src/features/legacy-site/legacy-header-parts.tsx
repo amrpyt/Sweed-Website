@@ -10,36 +10,8 @@ type MobileMenuButtonProps = {
   onToggle: () => void;
 };
 
-export function HeaderTopBar({ isHeaderHidden }: { isHeaderHidden: boolean }) {
-  return (
-    <div className={`top-bar sweed-common-top-bar compact ${isHeaderHidden ? "is-scroll-hidden" : ""}`}>
-      <div className="top-bar-content">
-        <div className="top-bar-left">
-          <div className="top-bar-item">
-            <i className="fas fa-phone" />
-            <span>01068274662</span>
-          </div>
-          <div className="top-bar-item">
-            <i className="fas fa-envelope" />
-            <span>info@sweed.com</span>
-          </div>
-          <div className="top-bar-item">
-            <i className="fas fa-clock" />
-            <span>السبت - الخميس: 9:00 ص - 6:00 م</span>
-          </div>
-        </div>
-        <div className="social-media">
-          <a href="#" aria-label="فيسبوك"><i className="fab fa-facebook-f" /></a>
-          <a href="#" aria-label="إنستجرام"><i className="fab fa-instagram" /></a>
-          <a href="#" aria-label="لينكد إن"><i className="fab fa-linkedin-in" /></a>
-          <a href="#" aria-label="يوتيوب"><i className="fab fa-youtube" /></a>
-          <a href="#" aria-label="واتساب"><i className="fab fa-whatsapp" /></a>
-          <a href="#" aria-label="تيك توك"><i className="fab fa-tiktok" /></a>
-        </div>
-      </div>
-    </div>
-  );
-}
+/* T14-5 §7 الهيدر بند 7 و B6 و B9: شريط التليفون والمواعيد ولينكات السوشيال
+   اللي كلها href="#" اتشالوا. التواصل مكانه الفوتر وصفحة التواصل. */
 
 export const MobileMenuButton = forwardRef<HTMLButtonElement, MobileMenuButtonProps>(function MobileMenuButton(
   { isOpen, onToggle },
@@ -99,7 +71,7 @@ export function PrimaryNavigation({
   );
 }
 
-export function HeaderCta({ page: _page }: { page: LegacyPageKey }) {
+export function HeaderCta() {
   return (
     <div className="nav-buttons">
       <Link

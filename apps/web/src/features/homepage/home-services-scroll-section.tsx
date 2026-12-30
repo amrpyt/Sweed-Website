@@ -3,6 +3,8 @@ import Link from "next/link";
 import { BrandActionButtonContent, getBrandActionButtonClassName } from "@/components/ui/brand-action-button";
 import { homepageContent } from "@/content/homepage";
 import styles from "./home-services-section.module.css";
+import { ArrowLeft } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 
 export function HomeServicesScrollSection() {
   return (
@@ -52,7 +54,7 @@ export function HomeServicesScrollSection() {
 
                   <span className={styles.actionLabel}>
                     اعرف التفاصيل
-                    <i className="fas fa-arrow-left" aria-hidden="true" />
+                    <Icon icon={ArrowLeft} />
                   </span>
                 </Link>
               </li>

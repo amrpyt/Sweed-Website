@@ -4,7 +4,11 @@ export { BrandActionArrowIcon, BrandActionButtonContent, getBrandActionButtonCla
 export type { BrandActionButtonSize, BrandActionButtonVariant } from "./brand-action-button";
 export { Button, ButtonLink } from "./button";
 export { Card } from "./card";
+export { Icon } from "./icon";
+export { MediaBlock } from "./media-block";
+export type { MediaBlockProps, MediaRatio } from "./media-block";
 export { Section, SectionHeader } from "./section";
+export type { SectionTone } from "./section";
 export { TextAreaField, TextField } from "./field";
 export { Skeleton, SkeletonCard } from "./skeleton";
 export { BackToTop } from "./back-to-top";

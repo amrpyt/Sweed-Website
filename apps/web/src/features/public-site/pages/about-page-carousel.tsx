@@ -4,6 +4,8 @@ import EmblaCarousel, { type EmblaCarouselType } from "embla-carousel";
 import type { ReactNode } from "react";
 import { Children, useEffect, useRef, useState } from "react";
 import styles from "./about-public-page.module.css";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 
 type AboutPageCarouselProps = {
   ariaLabel: string;
@@ -85,10 +87,10 @@ export function AboutPageCarousel({
       <div className={styles.carouselControls}>
         <div className={styles.carouselArrows}>
           <button type="button" onClick={() => apiRef.current?.scrollPrev()} aria-label="العنصر السابق">
-            <i className="fas fa-arrow-right" aria-hidden="true" />
+            <Icon icon={ArrowRight} />
           </button>
           <button type="button" onClick={() => apiRef.current?.scrollNext()} aria-label="العنصر التالي">
-            <i className="fas fa-arrow-left" aria-hidden="true" />
+            <Icon icon={ArrowLeft} />
           </button>
         </div>
 

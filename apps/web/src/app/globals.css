@@ -4,25 +4,20 @@
 @import "@heroui/styles";
 @import "../styles/tokens.css";
 
+/* T14-5 B2 and §12: one file, declared at weight 400 only. It used to be
+   declared "400 900", so the browser treated it as already bold at every
+   weight and never synthesised a bold — headings came out looking regular.
+   The real bold cut (woff2, weight 700) is on Mohamed Sweed's list; until it
+   lands the browser synthesises bold from this one, and no second typeface is
+   brought in. The overrides keep the Arabic line box from jumping when the
+   fallback swaps out. */
 @font-face {
   font-family: "SWEED Helvetica Arabic";
   src: url("/fonts/helvetica-arabic.ttf") format("truetype");
   font-display: swap;
-  font-weight: 400 900;
-}
-
-@font-face {
-  font-family: "SF Arabic";
-  src: url("/fonts/sf-arabic-regular.ttf") format("truetype");
-  font-display: swap;
   font-weight: 400;
-}
-
-@font-face {
-  font-family: "SF Arabic";
-  src: url("/fonts/sf-arabic-heavy.ttf") format("truetype");
-  font-display: swap;
-  font-weight: 700;
+  ascent-override: 118%;
+  descent-override: 32%;
 }
 
 * {
@@ -48,19 +43,83 @@ body {
   overflow-x: hidden;
 }
 
+/* T14-5 B1: headings and paragraphs take the colour of the section they sit
+   in. Before this they were pinned to #261b3e and #6d6e70, so the first line
+   of every dark section came out unreadable. */
 h1,
 h2,
 h3,
 h4,
 h5,
-h6 {
-  color: #261b3e;
-}
-
+h6,
 p,
 figcaption,
 small {
-  color: #6d6e70;
+  color: inherit;
+}
+
+/* T14-5 §7 SectionTone: the section decides its own colours, and everything
+   inside inherits them. Secondary text reads --tone-muted, pink text reads
+   --tone-accent. */
+[data-sweed-tone] {
+  background: var(--tone-surface);
+  color: var(--tone-text);
+}
+
+[data-sweed-tone="light"] {
+  --tone-surface: var(--color-surface);
+  --tone-text: var(--color-text);
+  --tone-muted: var(--color-muted);
+  --tone-accent: var(--color-action-hover);
+  --tone-line: var(--color-line);
+}
+
+[data-sweed-tone="panel"] {
+  --tone-surface: var(--color-panel);
+  --tone-text: var(--color-text);
+  --tone-muted: var(--color-muted);
+  --tone-accent: var(--color-action-hover);
+  --tone-line: var(--color-line-strong);
+}
+
+[data-sweed-tone="lilac"] {
+  --tone-surface: var(--block-lilac);
+  --tone-text: var(--color-text);
+  --tone-muted: var(--color-muted);
+  --tone-accent: var(--color-action-hover);
+  --tone-line: var(--color-line-strong);
+}
+
+[data-sweed-tone="peach"] {
+  --tone-surface: var(--block-peach);
+  --tone-text: var(--color-text);
+  --tone-muted: var(--color-muted);
+  --tone-accent: var(--color-accent-on-peach);
+  --tone-line: var(--color-line-strong);
+}
+
+[data-sweed-tone="cream"] {
+  --tone-surface: var(--block-cream);
+  --tone-text: var(--color-text);
+  --tone-muted: var(--color-muted);
+  --tone-accent: var(--color-accent-on-peach);
+  --tone-line: var(--color-line);
+}
+
+[data-sweed-tone="dark"] {
+  --tone-surface: var(--color-text);
+  --tone-text: #ffffff;
+  --tone-muted: var(--color-muted-on-dark);
+  --tone-accent: var(--color-accent-on-dark);
+  --tone-line: rgb(255 255 255 / 18%);
+}
+
+[data-sweed-tone="pink"] {
+  --tone-surface: var(--sweed-primary-pink);
+  --tone-text: #ffffff;
+  --tone-muted: #ffffff;
+  --tone-accent: #ffffff;
+  --tone-line: rgb(255 255 255 / 24%);
 }
 
 a {

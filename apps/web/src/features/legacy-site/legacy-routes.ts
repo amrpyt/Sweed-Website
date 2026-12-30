@@ -13,15 +13,7 @@ export type LegacyPageKey =
   | "diagnosis";
 
 /** الصفحات الجديدة (زي /diagnosis) مبنية بـ React، فمالهاش ملف HTML قديم. */
-export const legacyPageFiles: Partial<Record<LegacyPageKey, string>> = {
-  home: "index.html",
-  about: "pages/about.html",
-  services: "pages/services.html",
-  "service-detail": "pages/service-detail.html",
-  portfolio: "pages/portfolio.html",
-  articles: "pages/blog.html",
-  "article-detail": "pages/article.html",
-};
+/* T14-5 B5: خريطة ملفات الـ HTML اتشالت مع مجلد apps/web/site. */
 
 export type LegacyBreadcrumbItem = {
   label: string;

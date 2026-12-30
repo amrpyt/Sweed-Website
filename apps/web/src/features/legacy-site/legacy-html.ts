@@ -1,8 +1,4 @@
 import "server-only";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import type { Metadata } from "next";
-import { normalizeLegacyAccessibility } from "./legacy-accessibility";
 import {
   applySweedReferenceTheme,
   decorateReferenceActionButtons,
@@ -15,9 +11,8 @@ import { getReferenceHtml, hasReferenceHtml } from "./reference-html-sources";
 import {
   decorateLegacyProductActionButtons,
   getLegacyProductActionThemeCss,
-  guardLegacyProductRuntimeScript,
 } from "./legacy-product-action-theme";
-import { legacyHrefMap, legacyPageFiles, type LegacyPageKey } from "./legacy-routes";
+import { legacyHrefMap, type LegacyPageKey } from "./legacy-routes";
 
 type LegacyScript = {
   id: string;
@@ -39,24 +34,15 @@ type LegacyPageOptions = {
   presentation?: LegacyPresentation;
 };
 
-const siteRoot = join(process.cwd(), "site");
 
-function readLegacyFile(page: LegacyPageKey) {
-  const file = legacyPageFiles[page];
-  if (!file) throw new Error(`الصفحة ${page} مالهاش ملف HTML قديم`);
-
-  return readFileSync(join(siteRoot, file), "utf8");
-}
-
-function readPageSource(page: LegacyPageKey, presentation: LegacyPresentation) {
-  if (presentation !== "legacy") {
-    if (!hasReferenceHtml(page)) {
-      throw new Error(`No approved reference HTML exists for legacy page: ${page}`);
-    }
-    return getReferenceHtml(page);
+/* T14-5 B5: ملفات apps/web/site اتشالت خالص. الصفحات اللي لسه على الـ HTML
+   المرجعي بتقرا من reference-html-*.ts، والباقي React. */
+function readPageSource(page: LegacyPageKey) {
+  if (!hasReferenceHtml(page)) {
+    throw new Error(`No approved reference HTML exists for legacy page: ${page}`);
   }
 
-  return readLegacyFile(page);
+  return getReferenceHtml(page);
 }
 
 function extractFirst(pattern: RegExp, html: string) {
@@ -125,12 +111,12 @@ function applyHomepageBriefAdjustments(html: string, page: LegacyPageKey) {
       /<div class="packages-cta">[\s\S]*?<\/div>\s*<\/div>\s*<\/section>/,
       `<div class="packages-cta">
                 <button class="btn btn-secondary" onclick="openPopup()">
-                    <i class="fas fa-phone"></i> احصل على استشارة مخصصة
+                    احصل على استشارة مخصصة
                 </button>
             </div>
             <div class="products-more" data-packages-more="true">
                 <a href="/offers" class="btn btn-primary">
-                    <i class="fas fa-eye"></i> مشاهدة المزيد
+                    مشاهدة المزيد
                 </a>
             </div>
         </div>
@@ -146,7 +132,7 @@ function normalizeHtml(html: string, page: LegacyPageKey) {
     page,
   );
 
-  return addSectionAnchors(normalizeLegacyAccessibility(normalized, page));
+  return addSectionAnchors(normalized);
 }
 
 function normalizeReferenceHtml(html: string) {
@@ -238,19 +224,6 @@ function addSectionAnchors(html: string) {
   });
 }
 
-function removeLegacyChrome(html: string) {
-  return html
-    .replace(/\s*<!-- TOP BAR -->[\s\S]*?<div class="mobile-menu-overlay"[^>]*><\/div>/i, "")
-    .replace(/\s*<!-- HEADER -->[\s\S]*?<div class="mobile-menu-overlay"[^>]*><\/div>/i, "")
-    .replace(/\s*<!-- BREADCRUMB -->[\s\S]*?(?=\s*<!--)/i, "")
-    .replace(/\s*<(?:section|nav)\b[^>]*class=["'][^"']*\bbreadcrumb\b[^"']*["'][\s\S]*?<\/(?:section|nav)>/i, "")
-    .replace(/\s*<div\b[^>]*class=["'][^"']*\bbreadcrumb\b[^"']*["'][\s\S]*?<\/div>/i, "")
-    .replace(/^\s*<\/div>\s*/i, "")
-    .replace(/\s*<!-- FOOTER -->[\s\S]*?<footer class="footer"[\s\S]*?<\/footer>/i, "")
-    .replace(/\s*<footer class="footer"[\s\S]*?<\/footer>/i, "")
-    .replace(/\s*<!-- WHATSAPP(?: FLOAT(?:ING)? BUTTON| FLOAT BUTTON| BUTTON)? -->[\s\S]*?(?=<!--|<script\b|$)/gi, "")
-    .replace(/\s*<!-- MOBILE STICKY CTA -->[\s\S]*?(?=<!--|<script\b|$)/gi, "");
-}
 
 function extractScripts(html: string, page: LegacyPageKey, presentation: LegacyPresentation = "legacy") {
   const scripts: LegacyScript[] = [];
@@ -270,11 +243,7 @@ function extractScripts(html: string, page: LegacyPageKey, presentation: LegacyP
           ? undefined
           : presentation === "reference"
             ? guardReferenceScript(applySweedReferenceTheme(content))
-            : presentation === "exact" || presentation === "branded"
-              ? guardReferenceScript(content)
-              : page === "products"
-                ? guardLegacyProductRuntimeScript(content)
-                : content,
+            : guardReferenceScript(content),
     });
     return "";
   });
@@ -283,17 +252,12 @@ function extractScripts(html: string, page: LegacyPageKey, presentation: LegacyP
 }
 
 export function getLegacyPage(page: LegacyPageKey, options: LegacyPageOptions = {}): LegacyPageDocument {
-  const presentation = options.presentation ?? "legacy";
-  const raw = readPageSource(page, presentation);
+  const presentation = options.presentation ?? "reference";
+  const raw = readPageSource(page);
   const title = extractFirst(/<title>([\s\S]*?)<\/title>/i, raw).trim() || "SWEED";
   const head = extractFirst(/<head[^>]*>([\s\S]*?)<\/head>/i, raw);
   const body = extractFirst(/<body[^>]*>([\s\S]*?)<\/body>/i, raw);
-  const bodyWithoutChrome =
-    presentation === "exact"
-      ? body
-      : presentation === "reference" || presentation === "branded"
-        ? stripReferenceChrome(body)
-        : removeLegacyChrome(body);
+  const bodyWithoutChrome = presentation === "exact" ? body : stripReferenceChrome(body);
   // A1: مفيش فورم في الموقع غير الفورم الموحد، فبنشيل فورمات الـ HTML القديمة.
   const bodyWithoutForms = stripReferenceForms(bodyWithoutChrome);
   const { html: bodyWithoutScripts, scripts } = extractScripts(bodyWithoutForms, page, presentation);
@@ -331,13 +295,5 @@ export function getLegacyPage(page: LegacyPageKey, options: LegacyPageOptions = 
   };
 }
 
-export function getLegacyMetadata(page: LegacyPageKey): Metadata {
-  const raw = readLegacyFile(page);
-  const title = extractFirst(/<title>([\s\S]*?)<\/title>/i, raw).trim() || "SWEED";
-  const description = extractFirst(/<meta\s+name=["']description["']\s+content=["']([^"']*)["'][^>]*>/i, raw).trim();
-
-  return {
-    title,
-    description: description || undefined,
-  };
-}
+/* T14-5 B5: getLegacyMetadata كان بيقرا <title> من ملف HTML على الديسك.
+   الملفات اتشالت، وكل صفحة بقى عندها metadata مكتوبة في ملف الراوت بتاعها. */

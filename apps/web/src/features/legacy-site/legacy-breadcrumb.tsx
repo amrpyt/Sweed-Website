@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { legacyBreadcrumbs, type LegacyBreadcrumbItem, type LegacyPageKey } from "./legacy-routes";
+import { ChevronLeft } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 
 export function LegacyBreadcrumb({
   page,
@@ -21,7 +23,7 @@ export function LegacyBreadcrumb({
         <Link href="/">الرئيسية</Link>
         {items.map((item) => (
           <span key={`${item.href ?? "current"}-${item.label}`}>
-            <i className="fas fa-chevron-left" aria-hidden="true" />
+            <Icon icon={ChevronLeft} />
             {item.href ? <Link href={item.href}>{item.label}</Link> : <span>{item.label}</span>}
           </span>
         ))}

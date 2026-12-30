@@ -3,6 +3,8 @@
 import type { ReactNode } from "react";
 import { useId, useRef, useState } from "react";
 import styles from "./home-video-dialog.module.css";
+import { Play, X } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 
 type HomeVideoDialogProps = {
   title: string;
@@ -53,7 +55,7 @@ export function HomeVideoDialog({
       >
         {children}
         <span className={styles.playBadge} aria-hidden="true">
-          <i className="fas fa-play" />
+          <Icon icon={Play} />
         </span>
         <span className={styles.playLabel}>شاهد الفيديو التعريفي</span>
       </button>
@@ -75,7 +77,7 @@ export function HomeVideoDialog({
           <div className={styles.dialogHeader}>
             <h2 id={titleId}>{title}</h2>
             <button className={styles.closeButton} type="button" onClick={closeDialog} aria-label="إغلاق الفيديو">
-              <i className="fas fa-xmark" aria-hidden="true" />
+              <Icon icon={X} />
             </button>
           </div>
           <div className={styles.videoFrame}>

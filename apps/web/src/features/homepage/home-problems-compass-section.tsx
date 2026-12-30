@@ -8,6 +8,8 @@ import { BrandActionButtonContent, getBrandActionButtonClassName } from "@/compo
 import { homepageContent } from "@/content/homepage";
 import { useHomeConversion } from "./home-conversion-context";
 import styles from "./home-problems-compass-section.module.css";
+import { Check } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 
 const dialAngles = [54, 90, 126, -54, -90, -126] as const;
 const dialNodes = [
@@ -216,7 +218,7 @@ function ProblemButton({
       <strong>{problem.title}</strong>
       {selected ? (
         <span className={styles.selectionBadge} aria-hidden="true">
-          <i className="fas fa-check" />
+          <Icon icon={Check} />
           <span>اختيارك</span>
         </span>
       ) : null}

@@ -7,6 +7,8 @@ import { HomeVideoDialog } from "@/features/homepage/home-video-dialog";
 import { AboutPageMotion } from "./about-page-motion";
 import { PublicPageShell } from "./public-page-shell";
 import styles from "./about-public-page.module.css";
+import { ChevronLeft } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 
 function SectionHeader({ title, summary }: { title: string; summary?: string }) {
   return (
@@ -29,7 +31,7 @@ export function AboutPublicPage() {
             <div className={styles.container}>
               <nav className={styles.heroBreadcrumb} aria-label="مسار الصفحة">
                 <Link href="/">{content.hero.breadcrumb[0]}</Link>
-                <i className="fas fa-chevron-left" aria-hidden="true" />
+                <Icon icon={ChevronLeft} />
                 <span>{content.hero.breadcrumb[1]}</span>
               </nav>
               <h1 id="about-page-title" className={styles.heroTitle}>

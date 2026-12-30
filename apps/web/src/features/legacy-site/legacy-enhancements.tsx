@@ -277,7 +277,7 @@ function tuneHomepageBrief() {
       const link = document.createElement("a");
       link.href = "/offers";
       link.className = "btn btn-primary";
-      link.innerHTML = '<i class="fas fa-eye"></i> مشاهدة المزيد';
+      link.textContent = "مشاهدة المزيد";
       actions.append(link);
       packagesSection.querySelector(".container")?.append(actions);
     }

@@ -8,6 +8,8 @@ import { useEffect, useRef } from "react";
 import { BrandActionButtonContent, getBrandActionButtonClassName } from "@/components/ui/brand-action-button";
 import { homepageContent } from "@/content/homepage";
 import styles from "./home-archigreen-projects-section.module.css";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 
 export function HomeArchigreenProjectsSection() {
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -178,7 +180,7 @@ export function HomeArchigreenProjectsSection() {
             aria-label="المشروع السابق"
             onClick={() => moveCarousel("previous")}
           >
-            <i className="fas fa-arrow-right" aria-hidden="true" />
+            <Icon icon={ArrowRight} />
           </button>
           <button
             type="button"
@@ -187,7 +189,7 @@ export function HomeArchigreenProjectsSection() {
             aria-label="المشروع التالي"
             onClick={() => moveCarousel("next")}
           >
-            <i className="fas fa-arrow-left" aria-hidden="true" />
+            <Icon icon={ArrowLeft} />
           </button>
         </div>
 

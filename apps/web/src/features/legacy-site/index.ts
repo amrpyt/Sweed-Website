@@ -1,4 +1,4 @@
-export { getLegacyMetadata, getLegacyPage } from "./legacy-html";
+export { getLegacyPage } from "./legacy-html";
 export { LegacyEnhancements } from "./legacy-enhancements";
 export { LegacyBreadcrumb } from "./legacy-breadcrumb";
 export { LegacyFooter } from "./legacy-footer";

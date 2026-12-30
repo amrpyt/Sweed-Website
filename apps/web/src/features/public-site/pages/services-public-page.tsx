@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { PublicPageShell } from "./public-page-shell";
 import styles from "./services-public-page.module.css";
+import { MediaBlock } from "@/components/ui/media-block";
 
 const serviceMap = [
   ["consulting", "01", "الاستشارات"],
@@ -22,30 +23,21 @@ const methodologySteps = [
   ["05", "قياس وتحسين", "نراجع الأداء ونعدّل المسار بناءً على اللي بيحصل."],
 ] as const;
 
-const galleryImages = [
-  "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=82",
-  "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=82",
-  "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=82",
-  "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=82",
-  "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=900&q=82",
-  "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=82",
-  "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=82",
-  "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=82",
-  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=82",
-  "https://images.unsplash.com/photo-1531497865144-0464ef8fb9a9?auto=format&fit=crop&w=900&q=82",
-] as const;
+// T14-5 B6 و B13: عشر صور ستوك من unsplash كانت بتتحمل من برة الموقع،
+// واتشالت. مكانها بلوكات لون من القسم 7، من غير أي طلب لسيرفر تاني.
+const galleryBlocks = ["lilac", "peach", "cream", "lilac", "peach", "cream", "lilac", "peach"] as const;
 
 // A7 و§10 بند 2: الأسماء المخترعة اتشالت. 6 أماكن محجوزة للشركاء الحقيقيين،
 // كل واحد شعار الشريك وتحته تخصص الشريك، وبتتملى قبل الإطلاق.
 const partnerPlaceholderCount = 6;
 
 const integratedProjects = [
-  ["فكرة أو بداية مش واضحة", "استشارات ← هوية", "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=82"],
-  ["رسالتك مش واضحة", "هوية ← محتوى", "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=82"],
-  ["محتاج عملاء أكثر", "تسويق رقمي ← صفحة هبوط", "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=82"],
-  ["مبيعات أو تشغيل محتاجين نظام", "استشارات ← برمجة وتطوير", "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=82"],
-  ["ظهورك أقل من جودة خدمتك", "هوية ← دعاية أو ميديا", "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=82"],
-  ["محتاج ثقة أسرع", "محتوى ← ميديا", "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=82"],
+  ["فكرة أو بداية مش واضحة", "استشارات ← هوية"],
+  ["رسالتك مش واضحة", "هوية ← محتوى"],
+  ["محتاج عملاء أكثر", "تسويق رقمي ← صفحة هبوط"],
+  ["مبيعات أو تشغيل محتاجين نظام", "استشارات ← برمجة وتطوير"],
+  ["ظهورك أقل من جودة خدمتك", "هوية ← دعاية أو ميديا"],
+  ["محتاج ثقة أسرع", "محتوى ← ميديا"],
 ] as const;
 
 
@@ -591,7 +583,7 @@ const servicesPageRefinementCss = `
     min-height: 15rem;
     background:
       linear-gradient(150deg, rgba(38,27,62,.2), rgba(38,27,62,.7)),
-      url("https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?auto=format&fit=crop&w=900&q=82") center / cover no-repeat;
+      var(--block-lilac);
   }
 
   .sweed-services-refine .sweed-brand-identity-photo::after {
@@ -1218,12 +1210,12 @@ const servicesPageRefinementCss = `
   .sweed-services-refine .sweed-brand-finished-logo:nth-child(2)::before { background: linear-gradient(135deg, #f5d0df, #ed2062); }
   .sweed-services-refine .sweed-brand-finished-logo:nth-child(3)::before { background: linear-gradient(135deg, #fff, #ad9ccc); }
 
-  .sweed-services-refine .sweed-services-digital-photo-one { background-image: url("https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=82"); }
-  .sweed-services-refine .sweed-services-digital-photo-two { background-image: url("https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=82"); }
-  .sweed-services-refine .sweed-services-digital-photo-three { background-image: url("https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=700&q=82"); }
-  .sweed-services-refine .sweed-services-digital-photo-four { background-image: url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=82"); }
-  .sweed-services-refine .sweed-services-digital-photo-five { background-image: url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=82"); }
-  .sweed-services-refine .sweed-services-digital-photo-six { background-image: url("https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=700&q=82"); }
+  .sweed-services-refine .sweed-services-digital-photo-one { background-image: var(--block-cream); }
+  .sweed-services-refine .sweed-services-digital-photo-two { background-image: var(--block-lilac); }
+  .sweed-services-refine .sweed-services-digital-photo-three { background-image: var(--block-lilac); }
+  .sweed-services-refine .sweed-services-digital-photo-four { background-image: var(--block-peach); }
+  .sweed-services-refine .sweed-services-digital-photo-five { background-image: var(--block-cream); }
+  .sweed-services-refine .sweed-services-digital-photo-six { background-image: var(--block-lilac); }
 
   .sweed-services-refine .sweed-services-system-photo {
     width: 100%;
@@ -1234,16 +1226,16 @@ const servicesPageRefinementCss = `
     background-size: cover;
   }
 
-  .sweed-services-refine .sweed-services-system-photo-client { background-image: url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=82"); }
-  .sweed-services-refine .sweed-services-system-photo-team { background-image: url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=82"); }
-  .sweed-services-refine .sweed-services-system-photo-admin { background-image: url("https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=700&q=82"); }
+  .sweed-services-refine .sweed-services-system-photo-client { background-image: var(--block-lilac); }
+  .sweed-services-refine .sweed-services-system-photo-team { background-image: var(--block-peach); }
+  .sweed-services-refine .sweed-services-system-photo-admin { background-image: var(--block-cream); }
 
   .sweed-services-refine .sweed-services-advertising::after {
     content: "";
     position: absolute;
     z-index: 0;
     inset: 0;
-    background: url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=82") center / cover no-repeat;
+    background: var(--block-peach);
     opacity: .075;
     mix-blend-mode: screen;
     pointer-events: none;
@@ -1546,7 +1538,7 @@ export function ServicesPublicPage() {
           </div>
           <div className="sweed-services-gallery-rail" aria-label="معرض صور متحرك">
             <div className="sweed-services-gallery-track">
-              {[...galleryImages, ...galleryImages].map((image, index) => <span className="sweed-services-gallery-card" aria-hidden={index >= galleryImages.length} key={`${image}-${index}`} style={{ backgroundImage: `url(${image})` }} />)}
+              {[...galleryBlocks, ...galleryBlocks].map((block, index) => <span className="sweed-services-gallery-card" aria-hidden={index >= galleryBlocks.length} data-sweed-tone={block} key={`${block}-${index}`} />)}
             </div>
           </div>
         </section>
@@ -1556,7 +1548,7 @@ export function ServicesPublicPage() {
             <span className={`${styles.eyebrow} sweed-services-eyebrow`}>المسار المتكامل</span>
             <h2>الخدمة الصح في الوقت الصح… مش كل الخدمات مرة واحدة</h2>
             <p>بنرتب البداية حسب وضع مشروعك الحقيقي، مش حسب قائمة ثابتة.</p>
-            <div className="sweed-services-projects">{integratedProjects.map(([title, route, image]) => <article className="sweed-services-project-card" key={title}><div className="sweed-services-project-photo" style={{ backgroundImage: `url(${image})` }} /><div><b>{title}</b><strong>{route}</strong></div></article>)}</div>
+            <div className="sweed-services-projects">{integratedProjects.map(([title, route]) => <article className="sweed-services-project-card" key={title}><MediaBlock className="sweed-services-project-photo" ratio="project" /><div><b>{title}</b><strong>{route}</strong></div></article>)}</div>
           </div>
         </section>
 

@@ -7,6 +7,8 @@ import { LeadForm } from "@/features/lead-form";
 import { PublicPageShell } from "./public-page-shell";
 import { ServicePathTabs } from "./service-path-tabs";
 import styles from "./content-detail-public-page.module.css";
+import { ArrowLeft, Check, Plus } from "lucide-react";
+import { Icon } from "@/components/ui/icon";
 
 export function ServiceDetailPublicPage({ service }: { service: Service }) {
   const experience = getServiceDetailExperience(service.slug);
@@ -51,7 +53,7 @@ export function ServiceDetailPublicPage({ service }: { service: Service }) {
               {experience.diagnosis.map((item) => (
                 <a href={`#track-${item.trackId}`} key={item.trackId}>
                   <span>{item.label}</span>
-                  <i className="fas fa-arrow-left" aria-hidden="true" />
+                  <Icon icon={ArrowLeft} />
                 </a>
               ))}
             </div>
@@ -82,7 +84,7 @@ export function ServiceDetailPublicPage({ service }: { service: Service }) {
                 <div className={styles.signalCluster}>
                   {experience.signature.inputs.map((input) => <span key={input}>{input}</span>)}
                 </div>
-                <i className="fas fa-arrow-left-long" aria-hidden="true" />
+                <Icon icon={ArrowLeft} />
                 <strong>{experience.signature.output}</strong>
               </div>
             </Reveal>
@@ -117,7 +119,7 @@ export function ServiceDetailPublicPage({ service }: { service: Service }) {
                 <p>ده شكل التسليم المتوقع، والتفاصيل النهائية بتتثبت في العرض قبل البداية.</p>
               </div>
               <ul className={styles.checkList}>
-                {experience.outputs.map((output) => <li key={output}><i className="fas fa-check" aria-hidden="true" />{output}</li>)}
+                {experience.outputs.map((output) => <li key={output}><Icon icon={Check} />{output}</li>)}
               </ul>
             </div>
             <aside className={styles.exclusions}>
@@ -148,7 +150,7 @@ export function ServiceDetailPublicPage({ service }: { service: Service }) {
             <div className={styles.faqList}>
               {experience.faq.map((item) => (
                 <details key={item.question}>
-                  <summary>{item.question}<i className="fas fa-plus" aria-hidden="true" /></summary>
+                  <summary>{item.question}<Icon icon={Plus} /></summary>
                   <p>{item.answer}</p>
                 </details>
               ))}

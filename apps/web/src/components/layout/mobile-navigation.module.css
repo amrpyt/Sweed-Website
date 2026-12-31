@@ -21,7 +21,7 @@
 
 .panel {
   position: fixed;
-  inset-block-start: 76px;
+  inset-block-start: 57px;
   inset-inline: var(--page-gutter);
   display: grid;
   gap: var(--stack-md);

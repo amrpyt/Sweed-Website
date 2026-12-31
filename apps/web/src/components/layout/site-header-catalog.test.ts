@@ -33,9 +33,12 @@ describe("header diagnosis CTA", () => {
     expect(existsSync(join(import.meta.dir, "../../../public/sweed-company-catalog.pdf"))).toBe(false);
   });
 
+  /* T14-5 §7 الهيدر بند 3: الارتفاع بقى 64 على الكمبيوتر و56 على
+     الموبايل، وكان 76. الاختبار اتعدل على الجديد زي ما القسم 13
+     بيقول، وما اتمسحش. */
   test("keeps the approved compact navbar geometry instead of the oversized pill variant", () => {
-    expect(headerCss).toContain("height: 77px;");
-    expect(headerCss).toContain("min-height: 76px;");
+    expect(headerCss).toContain("height: 65px;");
+    expect(headerCss).toContain("min-height: 64px;");
     expect(headerCss).toContain("width: min(100% - 3rem, 1360px);");
     expect(headerCss).toContain("width: clamp(98px, 9vw, 118px);");
     expect(headerCss).not.toContain("height: 118px;");

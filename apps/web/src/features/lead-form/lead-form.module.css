@@ -84,11 +84,14 @@
   resize: vertical;
 }
 
+/* القسم 15 بند 32: الحلقة لازم تبان بالكيبورد. كانت الحدود بس
+   بتغمق وتتخن، وده بيحرك الخانة بيكسل وبيعتمد على اللون لوحده.
+   دلوقتي فيه حلقة برة الخانة، ولون الحدود بيفضل يتغير معاها. */
 .input:focus-visible,
 .textarea:focus-visible {
   border-color: var(--color-action);
-  border-width: 2px;
-  outline: none;
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
 }
 
 .inputInvalid {

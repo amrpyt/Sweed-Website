@@ -14,6 +14,10 @@ const SKIP_FILES = new Set([
   /* معرض المكونات الداخلي بيعرض الكلام المؤقت نفسه كعينة، فمش محسوب.
      الصفحة noindex وما بتظهرش للزائر ولا في sitemap. */
   path.join("apps", "web", "src", "features", "design-system", "design-system-gallery.tsx"),
+  /* N10: لوحة إدارة المحتوى. "اسم المشروع" هنا اسم خانة في فورم
+     بيتملا، مش كلام مؤقت معروض على زائر. واللوحة مقفولة عن جوجل
+     وما بتفتحش من غير حساب. */
+  path.join("apps", "web", "src", "features", "cms", "cms-admin.tsx"),
 ]);
 
 const PLACEHOLDER_ATTRIBUTE = /data-placeholder=(?:"([^"]+)"|\{?["'`]([^"'`]+)["'`]\}?)/g;

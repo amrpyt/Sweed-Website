@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "bun install",
-  "buildCommand": "bun run check && bun run --cwd apps/web build",
+  "buildCommand": "bun run design:spacing && bun run design:mobile-first && bun run placeholders && bun run --cwd apps/web build",
   "outputDirectory": "apps/web/.next",
   "bunVersion": "1.x"
 }

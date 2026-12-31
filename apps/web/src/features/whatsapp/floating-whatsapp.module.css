@@ -5,7 +5,9 @@
   z-index: 55;
   /* 16 من الحواف ومن أمان أسفل الشاشة. */
   inset-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
-  inset-inline-start: 1rem;
+  /* N6 بيقول أسفل الشمال. الصفحة من اليمين للشمال، يعني
+     inset-inline-start هي اليمين، فالمطلوب end. */
+  inset-inline-end: 1rem;
   display: flex;
   inline-size: 3.25rem;
   block-size: 3.25rem;

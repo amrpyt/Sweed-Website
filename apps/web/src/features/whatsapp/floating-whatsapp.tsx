@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getWhatsappUrl } from "@/content/company";
 import styles from "./floating-whatsapp.module.css";
@@ -10,9 +10,14 @@ import styles from "./floating-whatsapp.module.css";
  *
  * دايرة 52، أسفل الشمال، على 16 من الحواف ومن
  * env(safe-area-inset-bottom)، خلفية #17694a وأيقونة بيضا، واسمه
- * لقارئ الشاشة "كلمنا واتساب". بيظهر بـ M15، وبيختفي لما الفورم يبان
- * عشان ما يغطيش ولا زرار ولا خانة، ومش موجود في صفحات /go على
- * الموبايل. والرسالة فيها اسم الصفحة.
+ * لقارئ الشاشة "كلمنا واتساب". بيظهر بـ M15، ومش موجود في صفحات /go
+ * على الموبايل. والرسالة فيها اسم الصفحة.
+ *
+ * شرط القبول: ما يغطيش أي زرار ولا خانة على 360. فبيختفي في حالتين:
+ * لما أي فورم يبان على الشاشة، ولما يبقى فيه زرار أو لينك أو خانة
+ * تحته بالظبط. التانية دي اتكشفت بالقياس على 360: الفورم لوحده
+ * مكانش كفاية، كان لسه بيغطي زراير في الباقات والمنتجات والشركات
+ * الكبيرة والاستشارات.
  */
 
 const label = "كلمنا واتساب";
@@ -20,6 +25,7 @@ const label = "كلمنا واتساب";
 export function FloatingWhatsapp({ context }: { context?: string }) {
   const pathname = usePathname() ?? "/";
   const [shown, setShown] = useState(false);
+  const updateRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     /* بيختفي لما أي فورم في الصفحة يبان على الشاشة. */
@@ -29,19 +35,53 @@ export function FloatingWhatsapp({ context }: { context?: string }) {
     const observer = new IntersectionObserver(
       (entries) => {
         formVisible = entries.some((entry) => entry.isIntersecting);
-        setShown(window.scrollY > window.innerHeight * 0.5 && !formVisible);
+        updateRef.current?.();
       },
       { threshold: 0.05 },
     );
     for (const form of forms) observer.observe(form);
 
-    const onScroll = () => setShown(window.scrollY > window.innerHeight * 0.5 && !formVisible);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    /* فيه زرار أو خانة تحت الدايرة؟ بنقارن المستطيلات نفسها، مش
+       نقط عينة: زرار ممكن يلمس الدايرة من غير ما يعدي على أي نقطة
+       بنختارها. وده اللي حصل فعلا مع "اطلب الباقة" في الباقات. */
+    const coversAControl = () => {
+      const size = 52;
+      const edge = 16;
+      const left = edge;
+      const right = edge + size;
+      const bottom = window.innerHeight - edge;
+      const top = bottom - size;
+
+      const controls = document.querySelectorAll(
+        "main a, main button, main input, main select, main textarea, main [role='button'], main [role='tab']",
+      );
+
+      for (const control of controls) {
+        const box = control.getBoundingClientRect();
+        if (box.width === 0 || box.height === 0) continue;
+        /* بره الشريط السفلي خالص؟ ما يهمناش. */
+        if (box.bottom < top || box.top > bottom) continue;
+        if (box.right < left || box.left > right) continue;
+        return true;
+      }
+
+      return false;
+    };
+
+    const update = () => {
+      const scrolled = window.scrollY > window.innerHeight * 0.5;
+      setShown(scrolled && !formVisible && !coversAControl());
+    };
+
+    updateRef.current = update;
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
   }, []);
 
@@ -55,6 +95,7 @@ export function FloatingWhatsapp({ context }: { context?: string }) {
       aria-label={label}
       className={styles.button}
       data-shown={shown ? "true" : "false"}
+      data-sweed-whatsapp=""
       href={getWhatsappUrl(message)}
       rel="noreferrer"
       target="_blank"

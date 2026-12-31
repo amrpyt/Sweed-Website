@@ -1,70 +1,47 @@
 import { expect, test } from "@playwright/test";
 
-test("admin offer funnel page renders the control surface", async ({ page }) => {
-  await page.goto("/admin/offer-funnel");
-  await expect(page.locator("main", { hasText: "SWEED Admin" })).toBeVisible();
-  await expect(page.locator("input").filter({ hasText: "" }).first()).toBeVisible();
+/**
+ * T14-5 القسم 8.6 والقسم 13: الاختبار ده كان بيثبت نافذة العرض
+ * المنبثقة وصفحة إدارتها، واتعدل على الوضع الجديد وما اتمسحش.
+ * النافذة اتشالت من صفحات الزوار، وصفحة الإدارة بقت ورا قفل،
+ * وصفحة الباقات هي اللي بتعرض العروض دلوقتي.
+ */
+
+test("no visitor page throws a popup in the visitor's face", async ({ page }) => {
+  for (const path of ["/", "/offers", "/services"]) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    await page.waitForTimeout(1200);
+    await expect(page.locator('[role="dialog"]'), path).toHaveCount(0);
+    const markup = await page.content();
+    expect(markup, path).not.toContain("offer-funnel-popup");
+  }
 });
 
-test("public page shows the offer popup centered with a blurred backdrop", async ({ page, isMobile }) => {
-  test.skip(true, "offer popups are disabled by the production kill switch");
-  test.skip(isMobile, "one runtime popup proof is enough on desktop here");
+test("the admin page is closed, and says nothing about itself when closed", async ({ request }) => {
+  for (const path of ["/admin/offer-funnel", "/admin/content"]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    /* 404 لما مفيش قفل متظبط، و401 لما فيه. الاتنين مش فتح. */
+    expect([401, 404], path).toContain(response.status());
+  }
+});
 
-  await page.route("**/api/offer-funnel", async (route) => {
-    await route.fulfill({
-      json: {
-        settings: {
-          enabled: true,
-          sectionOffer: {
-            enabled: true,
-            dwellSeconds: 1,
-            discountPercent: 10,
-            offerHours: 48,
-            cooldownHours: 0,
-            title: "عرض لحظي",
-            bodyTemplate: "مهتم بـ {{section}}؟ عندك خصم {{discount}}% لمدة {{hours}} ساعة.",
-            ctaLabel: "راسلنا واتساب",
-          },
-          siteOffer: {
-            enabled: false,
-            dwellSeconds: 90,
-            discountPercent: 10,
-            offerHours: 48,
-            cooldownHours: 24,
-            title: "عرض عام",
-            bodyTemplate: "عرض عام",
-            ctaLabel: "ابدأ",
-          },
-          whatsapp: {
-            enabled: true,
-            phone: "201068274662",
-            ctaLabel: "راسلنا واتساب",
-            messageTemplate: "أنا مهتم بقسم {{section}}",
-            pulseCta: true,
-          },
-          sectionLabelOverrides: {
-            hero: "بداية الصفحة",
-          },
-        },
-      },
-    });
-  });
+test("the packages page carries the three brand packages and the three monthly levels", async ({ page }) => {
+  await page.goto("/offers", { waitUntil: "networkidle" });
 
-  await page.goto("/");
-  const shell = page.getByTestId("offer-funnel-popup-shell");
-  const dialog = page.getByRole("dialog", { name: "Offer popup" });
-  await expect(dialog).toBeVisible();
-  await expect(page.getByText("عرض لحظي")).toBeVisible();
-  await expect(shell).toHaveCSS("position", "fixed");
-  await expect(shell).toHaveCSS("place-items", "center");
-  await expect(shell).toHaveCSS("background-color", /rgba\(22, 16, 36, 0\.48\)/);
+  await expect(page.locator("h1")).toContainText("اختار اللي على قد مشروعك");
+  const cards = page.locator("main [data-sweed-event='view_package']");
+  await expect(cards).toHaveCount(6);
+});
 
-  const box = await dialog.boundingBox();
-  const viewport = page.viewportSize();
-  expect(box).not.toBeNull();
-  expect(viewport).not.toBeNull();
-  expect(Math.abs(box!.x + box!.width / 2 - viewport!.width / 2)).toBeLessThan(80);
-  expect(Math.abs(box!.y + box!.height / 2 - viewport!.height / 2)).toBeLessThan(80);
+test("the packages page has no price, discount, or percentage", async ({ page }) => {
+  await page.goto("/offers", { waitUntil: "networkidle" });
+  const text = (await page.locator("main").textContent()) ?? "";
+  expect(text).not.toMatch(/\d[\d,.\s]*\s*(?:جنيه|EGP|ج\.?\s?م)/u);
+  expect(text).not.toMatch(/\d+\s*%/u);
+  expect(text).not.toContain("خصم");
+});
 
-  await expect(page.getByRole("link", { name: "راسلنا واتساب" })).toHaveAttribute("href", /wa\.me\/201068274662/);
+test("the enterprise page is reachable from the packages page", async ({ page }) => {
+  await page.goto("/offers", { waitUntil: "networkidle" });
+  await expect(page.locator('main a[href="/enterprise"]').first()).toHaveCount(1);
 });

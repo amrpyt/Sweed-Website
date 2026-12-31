@@ -1,37 +1,24 @@
 import { expect, type Page } from "@playwright/test";
 
-export type MigratedRouteExpectation = {
-  route: string;
-  requiredText: string[];
-  links?: Array<{
-    name: string;
-    href: string | RegExp;
-  }>;
+/**
+ * T14-5 القسم 13: الملف ده كان بيساعد اختبارات الموقع القديم، واتعدل
+ * على الجديد وما اتمسحش. بقى الفحص المشترك اللي كل صفحة زائر لازم
+ * تعدي منه: قشرة واحدة، عنوان واحد، واتجاه من اليمين.
+ */
+
+export type VisitorPageExpectation = {
+  readonly path: string;
+  readonly h1: string;
 };
 
-export async function expectMigratedRoute(page: Page, expectation: MigratedRouteExpectation) {
-  await page.goto(expectation.route);
-  await expect(page.locator("body")).toBeVisible();
+export async function expectVisitorShell(page: Page, expectation: VisitorPageExpectation) {
+  const { path, h1 } = expectation;
 
-  for (const text of expectation.requiredText) {
-    await expect(page.locator("body")).toContainText(text);
-  }
-
-  for (const link of expectation.links ?? []) {
-    await expect(page.getByRole("link", { name: link.name }).first()).toHaveAttribute("href", link.href);
-  }
-}
-
-export async function expectNoKnownConsoleIssues(page: Page, route: string) {
-  const messages: string[] = [];
-  page.on("console", (message) => {
-    if (["error", "warning"].includes(message.type())) {
-      messages.push(message.text());
-    }
-  });
-
-  await page.goto(route, { waitUntil: "networkidle" });
-  await page.waitForTimeout(500);
-
-  expect(messages.filter((message) => /Content Security Policy|mobile-polish|preload/i.test(message))).toEqual([]);
+  await expect(page.getByTestId("sweed-standard-header"), path).toHaveCount(1);
+  await expect(page.locator(".sweed-common-footer"), path).toHaveCount(1);
+  await expect(page.locator("main"), path).toHaveCount(1);
+  await expect(page.locator("h1"), path).toHaveCount(1);
+  await expect(page.locator("h1"), path).toContainText(h1);
+  await expect(page.locator("html"), path).toHaveAttribute("dir", "rtl");
+  await expect(page.locator("html"), path).toHaveAttribute("lang", "ar");
 }

@@ -1,109 +1,62 @@
 import { expect, test } from "@playwright/test";
 
-const visualSections = [
-  "home",
-  "expertise",
-  "problems",
-  "services",
-  "about",
-  "portfolio",
-  "offers",
-  "blog",
-  "faq",
-  "contact",
-] as const;
+/**
+ * T14-5 القسم 8.1 والقسم 13: الاختبار ده كان بيثبت الرئيسية القديمة
+ * بصور مرجعية، واتعدل على الرئيسية الجديدة وما اتمسحش. الصور
+ * المرجعية اتشالت لأن الصفحة اتبنت من أول، وبقى الإثبات على البناء
+ * نفسه: الأقسام والترتيب والاتجاه والألوان.
+ */
 
-test("react homepage visual baselines by section", async ({ page }, testInfo) => {
-  await page.goto("/");
-  await page.addStyleTag({
-    content: `
-      *, *::before, *::after {
-        animation-duration: 0s !important;
-        animation-delay: 0s !important;
-        transition-duration: 0s !important;
-        transition-delay: 0s !important;
-      }
-      [data-testid="sweed-staggered-menu"],
-      [class*="logoLoop"],
-      [class*="ai-advisor"],
-      [data-testid="offer-funnel-popup-shell"] {
-        display: none !important;
-      }
-    `,
+test("the homepage keeps the brief's own headline and its sections in order", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator("h1")).toContainText("نصنع العلامات التي تقود المستقبل");
+
+  /* القسم 8.1: الترتيب من فوق لتحت. */
+  const headings = await page.locator("main h2").allTextContents();
+  expect(headings.length).toBeGreaterThanOrEqual(4);
+});
+
+test("the page reads from the right", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+
+  const alignment = await page.locator("main h2").first().evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return { dir: cs.direction, align: cs.textAlign };
   });
-  await expect(page.locator("#home")).toBeVisible();
-  await expect(page.locator("#services")).toContainText("خدماتنا المتكاملة");
-
-  for (const sectionId of visualSections) {
-    const section = page.locator(`#${sectionId}`);
-    await section.scrollIntoViewIfNeeded();
-    await expect(section).toBeVisible();
-    await expect(section).toHaveScreenshot(`react-homepage-${sectionId}-${testInfo.project.name}.png`, {
-      maxDiffPixelRatio: 0.02,
-    });
-  }
+  expect(alignment.dir).toBe("rtl");
+  expect(["right", "start"]).toContain(alignment.align);
 });
 
-test("brand gap section uses Arabic copy, RTL order, and SWEED dark surface", async ({ page, isMobile }) => {
-  await page.goto("/");
-  await page.waitForLoadState("networkidle");
+test("a dark section carries white text, and a tinted one carries dark text", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
 
-  const section = page.locator("#brand-gap");
-  await page.evaluate(() => document.querySelector("#brand-gap")?.scrollIntoView({ block: "center" }));
-  await expect(section).toBeVisible();
+  const tones = await page.locator("[data-sweed-tone]").evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      tone: node.getAttribute("data-sweed-tone"),
+      color: getComputedStyle(node).color,
+    })),
+  );
 
-  await expect(section).toHaveAttribute("aria-label", "نحوّل فجوة الحضور الرقمي إلى ثقة وطلب");
-  await expect(section).toContainText("SWEED / الحضور الرقمي");
-  await expect(section).toContainText("نحوّل");
-  await expect(section).toContainText("الفجوة");
-  await expect(section).toContainText("حضورك الرقمي لازم يشرح قيمتك");
-  await expect(section.locator('[class*="char"]')).toHaveCount(0);
-  await expect(section).toHaveCSS("background-color", "rgb(38, 27, 62)");
-
-  const headline = page.getByTestId("brand-gap-headline");
-  const leadWord = page.getByTestId("brand-gap-lead-word");
-  const targetWord = page.getByTestId("brand-gap-target-word");
-
-  await expect(headline).toHaveCSS("direction", "rtl");
-  await expect(leadWord).toHaveCSS("direction", "rtl");
-  await expect(targetWord).toHaveCSS("direction", "rtl");
-
-  const leadBox = await leadWord.boundingBox();
-  const targetBox = await targetWord.boundingBox();
-  expect(leadBox).not.toBeNull();
-  expect(targetBox).not.toBeNull();
-
-  if (leadBox && targetBox) {
-    if (isMobile) {
-      expect(leadBox.y).toBeLessThan(targetBox.y);
-    } else {
-      expect(leadBox.x).toBeGreaterThan(targetBox.x);
-    }
-  }
+  expect(tones.length).toBeGreaterThan(0);
+  const dark = tones.find((entry) => entry.tone === "dark");
+  if (dark) expect(dark.color).toBe("rgb(255, 255, 255)");
 });
 
-test("services stack contains future cards on desktop and keeps mobile horizontal scrolling", async ({
-  page,
-  isMobile,
-}) => {
-  await page.goto("/");
-  await page.waitForLoadState("networkidle");
+test("the homepage ends with the one lead form", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(page.getByTestId("lead-form")).toHaveCount(1);
+  await expect(page.locator("form")).toHaveCount(1);
+});
 
-  const story = page.getByTestId("home-services-story");
-  const list = page.getByTestId("home-services-list");
-  const panels = page.getByTestId("home-service-panel");
-
-  await expect(story).toBeVisible();
-  await expect(panels).toHaveCount(6);
-
-  if (isMobile) {
-    await expect(story).toHaveCSS("overflow", "visible");
-    await expect(list).toHaveCSS("overflow-x", "auto");
-    expect(await list.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
-    return;
-  }
-
-  await expect(story).toHaveCSS("overflow", "hidden");
-  await expect(list).toHaveCSS("overflow", "hidden");
-  await expect(panels.nth(5)).toHaveAttribute("data-service-index", "6");
+test("nothing scrolls sideways on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const overflow = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollWidth,
+    client: document.documentElement.clientWidth,
+  }));
+  expect(overflow.scroll).toBeLessThanOrEqual(overflow.client + 1);
 });

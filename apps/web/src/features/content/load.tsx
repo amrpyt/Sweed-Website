@@ -1,4 +1,5 @@
 import "server-only";
+import { JsonLd } from "@/features/site/json-ld";
 import { fetchQuery } from "convex/nextjs";
 import { unstable_cache } from "next/cache";
 import { draftMode } from "next/headers";
@@ -53,8 +54,17 @@ async function read(): Promise<AllEdits> {
 /** أول سطر في أي صفحة أو قالب بيقرا محتوى. بيتنفذ مرة واحدة في الطلب. */
 export const loadContent = cache(async () => applyEdits(await read()));
 
-export const withContent = <P extends object>(Page: ComponentType<P>) =>
+/** صفحة بآخر محتوى منشور، ومعاها البيانات المنظمة لجوجل لو ليها. */
+export const withContent = <P extends object>(
+  Page: ComponentType<P>,
+  structured?: () => object[],
+) =>
   async function ContentPage(props: P) {
     await loadContent();
-    return <Page {...props} />;
+    return (
+      <>
+        <Page {...props} />
+        {structured ? <JsonLd items={structured()} /> : null}
+      </>
+    );
   };

@@ -1,13 +1,11 @@
-# تحديثات الثغرات بس. تحديث النسخ العادي مقفول بالحد صفر، عشان ما يبعتش طلبات كل شوية.
 version: 2
 updates:
   - package-ecosystem: bun
-    directory: /
+    directory: "/"
     schedule:
       interval: weekly
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 5
   - package-ecosystem: github-actions
-    directory: /
+    directory: "/"
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 0
+      interval: monthly

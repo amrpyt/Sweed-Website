@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import { seo, type SeoRoute } from "@content/seo";
 import { loadContent } from "@/features/content/load";
 import { siteConfig } from "@/content/site";
+import { shareImage } from "./share-image";
 
 /** المشترك بين كل الصفحات: عنوان الموقع الأساسي والأيقونة. */
 export const siteMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   icons: {
     icon: [
-      { url: "/sweed-logo-official.svg", type: "image/svg+xml" },
-      { url: "/sweed-logo.png", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-96.png", type: "image/png", sizes: "96x96" },
     ],
-    apple: "/sweed-logo.png",
+    apple: { url: "/apple-icon.png", sizes: "180x180" },
   },
 };
 
@@ -29,6 +30,13 @@ export const draftMetadata = ({ title, ...page }: Described): Metadata => ({
 type Described = { title: string; description: string; route: string };
 
 function describe({ title, description, route }: Described): Metadata {
+  /* الصفحات اللي مش في seo.ts مالهاش صورة لوحدها، فبتاخد صورة الرئيسية. */
+  const image = {
+    url: shareImage(route in seo ? route : "/"),
+    width: 1200,
+    height: 630,
+    alt: title,
+  };
   return {
     title,
     description,
@@ -40,7 +48,13 @@ function describe({ title, description, route }: Described): Metadata {
       url: route,
       title,
       description,
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
   };
 }

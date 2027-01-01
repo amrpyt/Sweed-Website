@@ -62,14 +62,17 @@ export function ListSection({
               aria-labelledby={`t-${key}`}
             >
               <div className="vx-t">
-                <span className="vx-n">
-                  <Icon name={icon} />
-                  {item.label}
-                </span>
-                <h2 id={`t-${key}`}>
+                <h2 className="vx-h" id={`t-${key}`}>
+                  <i>
+                    <Icon name={icon} />
+                  </i>
+                  <span>{item.label}</span>
+                  <b aria-hidden="true">{i + 1}</b>
+                </h2>
+                <h3>
                   {`${item.title} `}
                   <span className="hl">{item.highlight}</span>
-                </h2>
+                </h3>
                 <p>{item.text}</p>
                 <ul aria-label={c.ariaLabel2}>
                   {item.items.map((sub, j) => (

@@ -22,14 +22,17 @@ export function NewCards({
         aria-labelledby={`t-${slug}`}
       >
         <div className="vx-t">
-          <span className="vx-n">
-            <Icon name={icon} />
-            {name}
-          </span>
-          <h2 id={`t-${slug}`}>
+          <h2 className="vx-h" id={`t-${slug}`}>
+            <i>
+              <Icon name={icon} />
+            </i>
+            <span>{name}</span>
+            <b aria-hidden="true">{c.cards.length + i + 1}</b>
+          </h2>
+          <h3>
             {`${title[0]} `}
             <span className="hl">{title[1]}</span>
-          </h2>
+          </h3>
           <p>{text}</p>
           <ul aria-label={c.ariaLabel2}>
             {parts.slice(0, 4).map((part) => (

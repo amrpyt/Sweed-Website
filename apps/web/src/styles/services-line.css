@@ -1,0 +1,16 @@
+/*
+ * خط أيقونات الخدمات في الرئيسية: في التصميم الإطار كان أعرض من شاشة الموبايل وما بيتسحبش.
+ * هنا الإطار بعرض الشاشة والخط بيتسحب جواه. من 736 بكسل وفوق الثمانية باينين، ومفيش تغيير.
+ */
+@media (max-width: 735px) {
+  html[data-v][data-page][lang]:not([data-v="0"]) .h2k {
+    justify-self: stretch;
+    min-width: 0;
+    overscroll-behavior-x: contain;
+  }
+
+  /* النجمة بتتحسب من أول الخط، مش من أول الجزء الظاهر منه. */
+  html[data-v][data-page][lang]:not([data-v="0"]) .h2k .h2t {
+    left: calc(100% - 46rem);
+  }
+}

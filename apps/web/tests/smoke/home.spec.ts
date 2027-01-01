@@ -119,21 +119,35 @@ test("الأسئلة: واحد بس مفتوح", async ({ page }) => {
   }
 });
 
-test("خط الخدمات بينور كارت الخدمة", async ({ page }) => {
+test("خط الخدمات: الثمانية بيوصلهم الزائر، وكل واحدة بتنور كارت الخدمة", async ({
+  page,
+}) => {
   await open(page);
-  const buttons = page.locator(".h2k button");
-  const width = page.viewportSize()!.width;
-  let tried = 0;
-  for (let i = 0; i < (await buttons.count()); i++) {
-    const box = (await buttons.nth(i).boundingBox())!;
-    /* على الموبايل أول أيقونتين وآخر اتنين برة الشاشة في التصميم المعتمد، ومكتوبة في قايمة القرارات. */
-    if (box.x < 0 || box.x + box.width > width) continue;
-    tried++;
+  const line = page.locator(".h2k");
+  const buttons = line.locator("button");
+  await expect(buttons).toHaveCount(8);
+  await line.scrollIntoViewIfNeeded();
+  await expect(buttons.first()).toBeInViewport({ ratio: 0.9 });
+  for (let i = 0; i < 8; i++) {
+    await buttons.nth(i).scrollIntoViewIfNeeded();
+    await expect(buttons.nth(i)).toBeInViewport({ ratio: 0.9 });
     await press(buttons.nth(i));
     await expect(buttons.nth(i)).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("[class*=serviceItem].lit")).toHaveCount(1);
+    /* النجمة واقفة على الأيقونة المختارة حتى والخط متسحوب. */
+    await expect
+      .poll(() =>
+        line.evaluate((el, at) => {
+          const centre = (item: Element) => {
+            const box = item.getBoundingClientRect();
+            return box.left + box.width / 2;
+          };
+          const icon = el.querySelectorAll("button .bic")[at]!;
+          return Math.abs(centre(el.querySelector(".h2t")!) - centre(icon));
+        }, i),
+      )
+      .toBeLessThan(4);
   }
-  expect(tried).toBeGreaterThanOrEqual(width > 720 ? 8 : 4);
 });
 
 test("الفيديو بيفتح ويتقفل", async ({ page }) => {

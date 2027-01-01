@@ -3,6 +3,7 @@ import { SiteDocument } from "@/features/site/shell/site-document";
 import { siteMetadata } from "@/features/site/seo";
 import "@/styles/approved/home.css";
 import "@/styles/approved/home-motion.css";
+import "@/styles/services-line.css";
 
 export const metadata: Metadata = siteMetadata;
 

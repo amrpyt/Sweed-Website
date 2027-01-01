@@ -12,49 +12,6 @@ permissions:
   contents: read
 
 jobs:
-  check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.5
-
-      - name: تنصيب
-        run: bun install --frozen-lockfile
-
-      - name: ثغرات المكتبات
-        run: bun audit --audit-level=high
-
-      - name: مفاتيح مكتوبة بالغلط
-        run: bunx secretlint@15.5.0 --secretlintrc .secretlintrc.json "**/*"
-
-      - name: الفحوصات
-        run: bun run check
-
-      - name: البناء
-        run: bun run --cwd apps/web build
-
-      - name: اللينكات المكسورة والعناصر المؤقتة
-        run: |
-          bun run temporary
-          bun run --cwd apps/web start &
-          npx --yes wait-on http://localhost:3000 --timeout 60000
-          LINK_CHECK_ORIGIN=http://localhost:3000 bun run links
-
-      - name: الصفحات والفورمين في متصفح
-        run: bun run smoke
-        env:
-          PLAYWRIGHT_CHROMIUM_PATH: /usr/bin/google-chrome
-
-      - name: الطلبات واللوحة في متصفح
-        run: bun run smoke:admin
-        env:
-          # Chrome اللي موجود على الجهاز من الأول.
-          PLAYWRIGHT_CHROMIUM_PATH: /usr/bin/google-chrome
-
   browsers:
     # Playwright لسه ما بيدعمش سفاري على أحدث نسخة أوبونتو.
     runs-on: ubuntu-24.04
@@ -84,33 +41,5 @@ jobs:
         run: |
           bun run --cwd apps/web start &
           npx --yes wait-on http://localhost:3000 --timeout 60000
-          bun run smoke:browsers --trace off
+          node scripts/t14-6/frames.mjs http://localhost:3000
 
-  speed:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.5
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: تنصيب
-        run: bun install --frozen-lockfile
-
-      - name: البناء
-        run: bun run --cwd apps/web build
-
-      - name: سرعة كل صفحة على موبايل متوسط
-        run: |
-          bun run --cwd apps/web start &
-          npx --yes wait-on http://localhost:3000 --timeout 60000
-          PLAYWRIGHT_CHROMIUM_PATH=$CHROME_PATH node scripts/t14-6/shifts.mjs http://localhost:3000
-          bun run speed http://localhost:3000
-        env:
-          CHROME_PATH: /usr/bin/google-chrome

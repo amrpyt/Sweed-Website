@@ -118,7 +118,6 @@ export const shell = editable("shell", {
   dock: {
     label: "اسأل سويد وواتساب",
     ask: "اسأل سويد",
-    whatsapp: "واتساب",
     whatsappLabel: "كلمنا على واتساب",
     about: "مساعد آلي بيجاوب من معلومات سويد",
     close: "اقفل",

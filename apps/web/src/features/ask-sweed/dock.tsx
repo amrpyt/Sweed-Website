@@ -84,21 +84,10 @@ export function ChatDock({
       );
   };
 
-  /* الزراير بتصغر وإنت نازل، وبتختفي على الموبايل وإنت بتكتب في فورم. */
+  /* الزراير بتختفي على الموبايل وإنت بتكتب في فورم. */
   useEffect(() => {
     const control = new AbortController();
     const { signal } = control;
-    let last = scrollY;
-    addEventListener(
-      "scroll",
-      () => {
-        const moved = scrollY - last;
-        if (Math.abs(moved) < 12) return;
-        dock.current?.classList.toggle("min", moved > 0 && scrollY > 240);
-        last = scrollY;
-      },
-      { passive: true, signal },
-    );
     const field = (event: FocusEvent) => {
       const target = event.target as Element;
       return (
@@ -171,7 +160,7 @@ export function ChatDock({
     });
   }, [log, waiting, open]);
 
-  /* min وtyping وon كلهم على نفس العنصر من برة React، عشان ما يمسحوش بعض. */
+  /* typing وon الاتنين على نفس العنصر من برة React، عشان ما يمسحوش بعض. */
   useEffect(() => {
     dock.current?.classList.toggle("on", open);
     if (!open) return;
@@ -219,7 +208,7 @@ export function ChatDock({
             onClick={() => (open ? hide(true) : void show(true))}
           >
             <AskStar className="sal-s" />
-            <span>{text.ask}</span>
+            <span className="sal-t">{text.ask}</span>
           </button>
         ) : null}
         <a
@@ -230,7 +219,6 @@ export function ChatDock({
           aria-label={text.whatsappLabel}
         >
           <i className="fab fa-whatsapp" aria-hidden="true" />
-          <span>{text.whatsapp}</span>
         </a>
       </div>
       {ask ? (

@@ -25,7 +25,14 @@ export function fitTitles(selector: string) {
   }
 }
 
-const early = `(()=>{const f=${fitTitles.toString()};f("h1[data-fit]");document.fonts.ready.then(()=>f("h1[data-fit]"))})()`;
+/*
+ * أول سطر في الصفحة، وده مقصود: أي سكريبت بيستنى ملفات الشكل، فباقي الصفحة ما بيترسمش قبلها.
+ * وبعدها العنوان بياخد مقاسه أول ما يوصل من النت، مش بعد الصفحة كلها.
+ */
+const early = `(()=>{const f=${fitTitles.toString()};const s="h1[data-fit]";let seen=0;
+const check=()=>{const n=document.querySelector(s)?.textContent.length??0;if(n!==seen){seen=n;f(s)}};
+const watch=new MutationObserver(check);watch.observe(document.documentElement,{childList:true,subtree:true});
+addEventListener("DOMContentLoaded",()=>{watch.disconnect();f(s);document.fonts.ready.then(()=>f(s))})})()`;
 
 export const FitScript = () => (
   <script dangerouslySetInnerHTML={{ __html: early }} />

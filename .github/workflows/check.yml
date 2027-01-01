@@ -110,6 +110,7 @@ jobs:
         run: |
           bun run --cwd apps/web start &
           npx --yes wait-on http://localhost:3000 --timeout 60000
+          PLAYWRIGHT_CHROMIUM_PATH=$CHROME_PATH node scripts/t14-6/shifts.mjs http://localhost:3000
           bun run speed http://localhost:3000
         env:
           CHROME_PATH: /usr/bin/google-chrome

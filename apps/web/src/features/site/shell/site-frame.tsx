@@ -55,6 +55,7 @@ export function SiteFrame({
         className={isHome ? "sweed-header-home" : undefined}
         suppressHydrationWarning
       >
+        <FitScript />
         {isHome ? (
           <>
             <a className="home-public-page__skipLink" href="#home">
@@ -78,7 +79,6 @@ export function SiteFrame({
         )}
         <SiteHeader active={active} />
         {children}
-        <FitScript />
         <SiteFooter measured={ids !== null} />
         <ChatDock text={shell.dock} ask={isAskSweedVisible()} pageName={name} />
         {ids ? <Consent ids={ids} text={shell.consent} /> : null}

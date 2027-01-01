@@ -55,6 +55,8 @@ const texts = (root) => {
 const DEMO = {
   "الفيديو التعريفي بيشتغل هنا في الموقع نفسه": "الفيديو لسه بيتجهز",
 };
+/* سطر العرض في جواب الحجز اتشال، ومكانه رقم الطلب بعد الحفظ. */
+const GONE = "نموذج للعرض، مفيش حاجة اتبعتت فعلا";
 const allowed = ({ approved, site }) =>
   DEMO[approved] === site ||
   (/^\+?0%?$/.test(approved ?? "") && /^\+?\d+%?$/.test(site ?? ""));
@@ -140,7 +142,7 @@ const lines = (f) =>
   readFileSync(`${REF}/texts/${f}.txt`, "utf8")
     .split("\n")
     .map((l) => l.trim())
-    .filter(Boolean);
+    .filter((l) => l && l !== GONE);
 const uncloned = async (browser, url) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const p = await ctx.newPage();

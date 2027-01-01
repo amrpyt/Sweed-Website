@@ -12,7 +12,9 @@ type Landing = {
 
 const read = (): Landing | null => {
   try {
-    return JSON.parse(sessionStorage.getItem(STORE) ?? "null") as Landing | null;
+    return JSON.parse(
+      sessionStorage.getItem(STORE) ?? "null",
+    ) as Landing | null;
   } catch {
     return null;
   }
@@ -39,11 +41,17 @@ export function rememberOrigin(): Landing {
   return landing;
 }
 
-/** مصدر الطلب: الصفحة، والمكان اللي جه منه جوه الموقع، وأول دخول. */
+/** الزرار اللي جابه للفورم، ومعاه الباقة أو المشكلة اللي كان واقف عندها. */
+const cameFrom = () => {
+  const query = new URLSearchParams(location.search);
+  return ["source", "package", "problem"]
+    .flatMap((name) => query.get(name) || [])
+    .join("، ")
+    .slice(0, 100);
+};
+
 export const requestOrigin = () => ({
   page: location.pathname.replace(/(.)\/$/, "$1"),
-  source:
-    new URLSearchParams(location.search).get("source")?.slice(0, 100) ||
-    undefined,
+  source: cameFrom() || undefined,
   ...rememberOrigin(),
 });

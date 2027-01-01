@@ -22,6 +22,63 @@ const CONTROLS =
 const SKIP =
   "[aria-hidden=true] *, [data-vid], [data-vid2], [data-video], .play, [type=submit], [data-send], [name=website]";
 
+/* فورم الحجز خطوات ورا بعض، فبيتجرب بالترتيب زي الزائر: غلط الأول وبعده صح. */
+const option = (step, n) => `[data-k=${step}] .kq-o:nth-of-type(${n})`;
+const day = (kind, n) => `[data-pickt=${kind}] button:nth-of-type(${n})`;
+const FLOWS = {
+  "/contact": [
+    ["#kNext"],
+    [option("need", 1)],
+    ["#kNext"],
+    ["[data-k=need] .kq-k:nth-of-type(2)"],
+    ["#kBack"],
+    [option("need", 3)],
+    ["#kNext"],
+    [option("pain", 5)],
+    ["#kNext"],
+    ["[name=pain_t]", "الوقت"],
+    ["#kNext"],
+    [option("sec", 2)],
+    [option("stg", 1)],
+    [option("goal", 3)],
+    ["#kBack"],
+    ["#kNext"],
+    [option("who", 2)],
+    ["#kNext"],
+    ["[name=n]", "تجربة"],
+    ["[name=m]", "0123"],
+    ["#kNext"],
+    ["[name=m]", "01012345678"],
+    ["#kNext"],
+    ["[name=a]", "محل في السادات"],
+    ["[name=msg]", "ملاحظة"],
+    ["#kNext"],
+    ["#kNext"],
+    [day("day", 2)],
+    ["#kNext"],
+    [day("hour", 3)],
+    ["#kNext"],
+    [day("place", 2)],
+    ["#kNext"],
+    ["[name=agree]"],
+    ["#kBack"],
+    ["#kNext"],
+  ],
+};
+const follow = async ([selector, text]) => {
+  const node = document.querySelector(selector);
+  if (!node) throw new Error(`مش موجود: ${selector}`);
+  if (text !== undefined) {
+    /* زي الكتابة بالإيد، عشان React يحس بيها. */
+    Object.getOwnPropertyDescriptor(
+      Object.getPrototypeOf(node),
+      "value",
+    ).set.call(node, text);
+    node.dispatchEvent(new Event("input", { bubbles: true }));
+  } else node.click();
+  await new Promise((r) => setTimeout(r, 650));
+};
+
 const collect = ([controls, skip]) => {
   window.__controls = [...document.querySelectorAll(controls)].filter(
     (node) => !node.matches(skip),
@@ -61,8 +118,13 @@ const state = async () => {
   const rows = [];
   for (const node of document.querySelectorAll("main *")) {
     if (node.closest("svg") && node.tagName !== "svg") continue;
-    if (node.matches(":has(> [name=website]), [name=website]")) continue;
-    const counting = node.matches("[data-count], .demo-video, .cd b");
+    if (
+      node.matches(
+        ":has(> [name=website]), [name=website], .kf-ok .tmp, .kf-ok p:has(> .tmp)",
+      )
+    )
+      continue;
+    const counting = node.matches("[data-count], .demo-video, .cd b, textarea");
     const own = [...node.childNodes]
       .filter((n) => n.nodeType === 3)
       .map((n) => n.data.replace(/\s+/g, " ").trim())
@@ -137,11 +199,14 @@ const run = async (p, [width, height]) => {
       counts: [ref.names.length, site.names.length],
     });
   await ref.page.waitForTimeout(1500);
+  const flow = FLOWS[p.route];
+  if (flow) ref.names = site.names = flow.map((step) => step.join(" "));
   const total = Math.min(ref.names.length, site.names.length);
   for (let i = 0; i < total; i++) {
     const [a, b] = await Promise.all(
       [ref, site].map(async ({ page }) => {
-        await page.evaluate(use, i);
+        if (flow) await page.evaluate(follow, flow[i]);
+        else await page.evaluate(use, i);
         return page.evaluate(state);
       }),
     );

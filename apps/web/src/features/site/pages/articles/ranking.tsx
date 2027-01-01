@@ -1,6 +1,9 @@
+import { isHidden } from "@content/temporary";
+import { TemporaryLabel } from "@/features/site/temporary";
 import {
   articleHref,
   articles,
+  dateText,
   findArticle,
   fullTitle,
   minutesText,
@@ -23,27 +26,33 @@ export function RankingSection({ c }: { c: ArticlesContent["ranking"] }) {
               <span className="hl">{newest.highlight}</span>
             </h2>
             {articles.slice(0, 3).map((article) => (
-              <Row key={article.slug} article={article} small={article.date} />
+              <Row
+                key={article.slug}
+                article={article}
+                small={dateText(article)}
+              />
             ))}
           </div>
-          <div className="ar-c dk">
-            <h2 data-fit="">
-              {`${most.title} `}
-              <span className="hl">{most.highlight}</span>
-            </h2>
-            <span className="tmp">{most.temporary}</span>
-            {mostRead
-              .slice(0, 3)
-              .map(findArticle)
-              .map((article, i) => (
-                <Row
-                  key={article.slug}
-                  article={article}
-                  small={minutesText(article)}
-                  rank={i + 1}
-                />
-              ))}
-          </div>
+          {isHidden("mostRead") ? null : (
+            <div className="ar-c dk">
+              <h2 data-fit="">
+                {`${most.title} `}
+                <span className="hl">{most.highlight}</span>
+              </h2>
+              <TemporaryLabel>{most.temporary}</TemporaryLabel>
+              {mostRead
+                .slice(0, 3)
+                .map(findArticle)
+                .map((article, i) => (
+                  <Row
+                    key={article.slug}
+                    article={article}
+                    small={minutesText(article)}
+                    rank={i + 1}
+                  />
+                ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

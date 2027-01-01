@@ -1,3 +1,4 @@
+import { TemporaryLabel } from "@/features/site/temporary";
 import type { ServicesContent } from "@content/pages/services";
 import { publicOnly } from "@content/approval";
 import { logos } from "@content/logos";
@@ -26,7 +27,7 @@ export function TrustedSection({ c }: { c: ServicesContent["trusted"] }) {
         </div>
       </div>
       <p className="vg-t">
-        <span className="tmp">{c.label2}</span>
+        <TemporaryLabel>{c.label2}</TemporaryLabel>
       </p>
     </section>
   );

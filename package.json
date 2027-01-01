@@ -10,7 +10,7 @@
   ],
   "scripts": {
     "dev": "bun run --cwd apps/web dev",
-    "build": "bun run placeholders && bun run --cwd apps/web build",
+    "build": "bun run --cwd apps/web build",
     "start": "bun run --cwd apps/web start",
     "unit": "bun run --cwd apps/web unit",
     "typecheck": "bun run --cwd apps/web typecheck",
@@ -20,13 +20,12 @@
     "design:mobile-first": "bun scripts/check-mobile-first.mjs",
     "check": "bun run design:spacing && bun run design:mobile-first && bun run typecheck:packages && bun run typecheck && bun run lint && bun run unit && bun run unit:backend",
     "smoke": "bun run --cwd apps/web smoke",
-    "smoke:prod": "bun run --cwd apps/web smoke:prod",
     "capture:framer": "node scripts/capture-framer-site.mjs",
     "capture:studio": "bun run --cwd apps/capture-studio build && bun run --cwd apps/capture-studio dev",
     "capture:test": "node tests/capture-core-smoke.mjs",
     "design:detect": "bun x impeccable detect apps/web/src/app apps/web/src/components apps/web/src/features/public-site",
     "clean": "bun run --cwd apps/web clean",
-    "placeholders": "bun scripts/list-placeholders.mjs",
+    "temporary": "bun run --cwd apps/web temporary",
     "links": "node scripts/check-links.mjs",
     "unit:backend": "bun run --cwd apps/web unit:backend",
     "smoke:admin": "bun run --cwd apps/web smoke:admin"

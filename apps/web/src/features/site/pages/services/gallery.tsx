@@ -1,7 +1,10 @@
+import { isHidden } from "@content/temporary";
+import { TemporaryLabel } from "@/features/site/temporary";
 import type { ServicesContent } from "@content/pages/services";
 import { Pic } from "@/features/site/pic";
 
 export function GallerySection({ c }: { c: ServicesContent["gallery"] }) {
+  if (isHidden("servicesGallery")) return null;
   return (
     <section className="vg" id="gallery">
       <div className="container">
@@ -21,7 +24,7 @@ export function GallerySection({ c }: { c: ServicesContent["gallery"] }) {
         </div>
       </div>
       <p className="vg-t">
-        <span className="tmp">{c.label2}</span>
+        <TemporaryLabel>{c.label2}</TemporaryLabel>
       </p>
     </section>
   );

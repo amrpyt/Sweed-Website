@@ -1,3 +1,4 @@
+import { TemporaryLabel } from "@/features/site/temporary";
 import type { CSSProperties } from "react";
 import { endOf, liveOffers, type LiveOffer } from "@content/offers";
 import type { OffersContent } from "@content/pages/offers";
@@ -103,7 +104,7 @@ export function LiveSection({ c }: { c: Content }) {
 }
 
 const Temporary = ({ offer, c }: { offer: LiveOffer; c: Content }) =>
-  offer.ends ? null : <span className="tmp">{c.temporary}</span>;
+  offer.ends ? null : <TemporaryLabel>{c.temporary}</TemporaryLabel>;
 
 /** الأرقام بتتحسب في المتصفح من تاريخ نهاية العرض. */
 const Countdown = ({ offer, units }: { offer: LiveOffer; units: string[] }) => (

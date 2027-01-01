@@ -68,6 +68,8 @@ const small: SmallOffer[] = [
   },
 ];
 
+export const allOffers: LiveOffer[] = [...big, ...small];
+
 /** آخر لحظة في اليوم بتوقيت القاهرة. */
 export const endOf = (offer: LiveOffer) =>
   offer.ends ? Date.parse(`${offer.ends}T23:59:59+02:00`) : undefined;

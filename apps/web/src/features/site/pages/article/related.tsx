@@ -1,3 +1,5 @@
+import { isHidden } from "@content/temporary";
+import { TemporaryLabel } from "@/features/site/temporary";
 import {
   articleHref,
   findArticle,
@@ -50,19 +52,21 @@ export function RelatedSection({ article }: { article: Article }) {
         <div className="rx-3" id="most-viewed">
           <Cards title={c.similar} slugs={article.similar} />
           <Cards title={c.interest} slugs={article.interest} />
-          <div className="dk">
-            <h3>{c.most}</h3>
-            <span className="tmp">{c.temporary}</span>
-            {most.map((item, i) => (
-              <a key={item.slug} href={articleHref(item)}>
-                <i>
-                  <RouteStar className="st4" />
-                  <u>{i + 1}</u>
-                </i>
-                <b>{fullTitle(item)}</b>
-              </a>
-            ))}
-          </div>
+          {isHidden("mostRead") ? null : (
+            <div className="dk">
+              <h3>{c.most}</h3>
+              <TemporaryLabel>{c.temporary}</TemporaryLabel>
+              {most.map((item, i) => (
+                <a key={item.slug} href={articleHref(item)}>
+                  <i>
+                    <RouteStar className="st4" />
+                    <u>{i + 1}</u>
+                  </i>
+                  <b>{fullTitle(item)}</b>
+                </a>
+              ))}
+            </div>
+          )}
         </div>
         <div className="rx-b">
           <a href="/articles" className="btn btn-ghost">

@@ -1,3 +1,4 @@
+import { TemporaryLabel } from "@/features/site/temporary";
 import { type CSSProperties } from "react";
 import type { AboutContent } from "@content/pages/about";
 import { team } from "@content/team";
@@ -39,7 +40,7 @@ export function TeamSection({ c }: { c: AboutContent["team"] }) {
                         style={i === 0 ? PORTRAIT : undefined}
                       />
                       {item.pending ? (
-                        <span className="tmp">{item.pending}</span>
+                        <TemporaryLabel>{item.pending}</TemporaryLabel>
                       ) : null}
                     </div>
                     <div className="info">

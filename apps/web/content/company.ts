@@ -12,8 +12,9 @@ export const company = {
   phoneDisplay: "+20 106 827 4662",
   phoneUrl: "tel:+201068274662",
   whatsappUrl: `https://wa.me/${whatsappNumber}`,
-  /* مؤقت لحد ما الإيميل الرسمي يتأكد. */
   email: "info@sweed.com",
+  /** يبقى true لما صاحب المشروع يأكد إن الإيميل ده شغال. */
+  emailConfirmed: false,
   emailUrl: "mailto:info@sweed.com",
   address: "مدينة السادات، المنطقة التالتة قدام مول بيراميدز",
   hours: "من السبت للخميس، 10 الصبح لـ 7 بالليل",

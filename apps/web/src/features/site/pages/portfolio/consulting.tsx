@@ -1,3 +1,5 @@
+import { isHidden } from "@content/temporary";
+import { TemporaryLabel } from "@/features/site/temporary";
 import type { PortfolioContent } from "@content/pages/portfolio";
 import { BackArrow, ForwardArrow } from "@/features/site/art";
 import { PlainActionParts } from "@/features/site/action-parts";
@@ -8,6 +10,7 @@ export function ConsultingSection({
 }: {
   c: PortfolioContent["consulting"];
 }) {
+  if (isHidden("portfolioConsulting")) return null;
   return (
     <section className="consult" id="consulting-work">
       <div className="container">
@@ -26,7 +29,7 @@ export function ConsultingSection({
                 <article key={i} className="cs">
                   <Pic image={item.image} loading="lazy" />
                   <span className="stt">{item.label}</span>
-                  <span className="tmp">{c.label2}</span>
+                  <TemporaryLabel>{c.label2}</TemporaryLabel>
                   <div className="cs-b">
                     <h3>{item.title}</h3>
                     <i>{item.mark}</i>

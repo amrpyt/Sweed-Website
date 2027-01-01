@@ -755,7 +755,7 @@ export function DigitalMarketingArt2({ uid = "", ...rest }: ArtProps) {
       <circle className="hl0" r="170" />
       <g clipPath={`url(#${uid}a)`}>
         <image
-          href="../images/service-digital-marketing-01.webp"
+          href="/approved/images/service-digital-marketing-01.webp"
           x="-164"
           y="-164"
           width="328"
@@ -764,7 +764,7 @@ export function DigitalMarketingArt2({ uid = "", ...rest }: ArtProps) {
         />
         <g clipPath={`url(#${uid}b)`}>
           <image
-            href="../images/service-digital-marketing-01.webp"
+            href="/approved/images/service-digital-marketing-01.webp"
             x="-164"
             y="-164"
             width="328"

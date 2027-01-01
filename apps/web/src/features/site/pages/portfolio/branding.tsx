@@ -1,3 +1,5 @@
+import { isHidden } from "@content/temporary";
+import { TemporaryLabel } from "@/features/site/temporary";
 import type { PortfolioContent } from "@content/pages/portfolio";
 import { BackArrow, ForwardArrow } from "@/features/site/art";
 import { PlainActionParts } from "@/features/site/action-parts";
@@ -14,6 +16,7 @@ const cardsLook = [
 ];
 
 export function BrandingSection({ c }: { c: PortfolioContent["branding"] }) {
+  if (isHidden("portfolioBranding")) return null;
   return (
     <section className="brandw" id="branding-work">
       <div className="container">
@@ -46,7 +49,7 @@ export function BrandingSection({ c }: { c: PortfolioContent["branding"] }) {
                       <figure>
                         <Pic image={item.image} loading="lazy" />
                         {item.label ? (
-                          <span className="tmp">{item.label}</span>
+                          <TemporaryLabel>{item.label}</TemporaryLabel>
                         ) : null}
                       </figure>
                       <div className="bc-b">

@@ -1,3 +1,5 @@
+import { isHidden } from "@content/temporary";
+import { TemporaryLabel } from "@/features/site/temporary";
 import type { PortfolioContent } from "@content/pages/portfolio";
 import { RouteStar } from "@/features/site/art";
 import {
@@ -26,6 +28,7 @@ const blocksLook = [
 ];
 
 export function MarketingSection({ c }: { c: PortfolioContent["marketing"] }) {
+  if (isHidden("portfolioMarketing")) return null;
   return (
     <section className="mkt" id="marketing-work">
       <div className="container">
@@ -98,7 +101,7 @@ export function MarketingSection({ c }: { c: PortfolioContent["marketing"] }) {
                   <i key={i} />
                 ))}
               </div>
-              <span className="tmp">{c.label2}</span>
+              <TemporaryLabel>{c.label2}</TemporaryLabel>
               <div className="mk-act">
                 <span>
                   <HeartIcon width="22" height="22" />

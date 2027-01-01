@@ -1,3 +1,5 @@
+import { isHidden } from "@content/temporary";
+import { TemporaryLabel } from "@/features/site/temporary";
 import type { PortfolioContent } from "@content/pages/portfolio";
 import { videos } from "@content/videos";
 import { PlayIcon } from "@/features/site/art";
@@ -5,6 +7,7 @@ import { PlainActionParts } from "@/features/site/action-parts";
 import { Pic } from "@/features/site/pic";
 
 export function MediaSection({ c }: { c: PortfolioContent["media"] }) {
+  if (isHidden("portfolioMedia")) return null;
   return (
     <section className="film" id="media-work">
       <div className="container">
@@ -27,7 +30,7 @@ export function MediaSection({ c }: { c: PortfolioContent["media"] }) {
               </figcaption>
             </figure>
           ))}
-          <span className="tmp">{c.label3}</span>
+          <TemporaryLabel>{c.label3}</TemporaryLabel>
           <button
             type="button"
             className="play"

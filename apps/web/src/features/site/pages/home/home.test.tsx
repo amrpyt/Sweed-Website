@@ -44,8 +44,15 @@ afterEach(() => {
 describe("الرئيسية المعتمدة", () => {
   const markup = renderToStaticMarkup(<HomePage />);
 
+  /* الفرق الوحيد: رسالة الفيديو بقت بتقول الحقيقة، إنه لسه بيتجهز. */
   test("كلامها هو المعتمد سطر سطر وبنفس الترتيب", () => {
-    expect(visibleText(markup)).toEqual(approved("home"));
+    expect(visibleText(markup)).toEqual(
+      approved("home").map((line) =>
+        line === "الفيديو التعريفي بيشتغل هنا في الموقع نفسه"
+          ? shell.videoPending
+          : line,
+      ),
+    );
   });
 
   test("الهيدر والفوتر كلامهم هو المعتمد", () => {

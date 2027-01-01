@@ -1,3 +1,4 @@
+import { TemporaryLabel } from "@/features/site/temporary";
 import type { HomeContent } from "@content/pages/home";
 import { publicOnly } from "@content/approval";
 import { homeProjects } from "@content/projects";
@@ -62,7 +63,7 @@ export function PortfolioSection({ c }: { c: HomeContent["portfolio"] }) {
                     <div className="home-archigreen-projects-section__projectMeta">
                       <span>{item.field}</span>
                       {item.approval ? null : (
-                        <span className="tmp">{c.label}</span>
+                        <TemporaryLabel>{c.label}</TemporaryLabel>
                       )}
                     </div>
                     <h3>{item.title}</h3>

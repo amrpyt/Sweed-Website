@@ -33,10 +33,15 @@ jobs:
 
       - name: اللينكات المكسورة والعناصر المؤقتة
         run: |
-          bun run placeholders
+          bun run temporary
           bun run --cwd apps/web start &
           npx --yes wait-on http://localhost:3000 --timeout 60000
-          bun run links
+          LINK_CHECK_ORIGIN=http://localhost:3000 bun run links
+
+      - name: الصفحات والفورمين في متصفح
+        run: bun run smoke
+        env:
+          PLAYWRIGHT_CHROMIUM_PATH: /usr/bin/google-chrome
 
       - name: الطلبات واللوحة في متصفح
         run: bun run smoke:admin

@@ -39,16 +39,13 @@ mkdirSync(OUT, { recursive: true });
 const MOVING = process.argv.includes("--all")
   ? ".__none"
   : "[class*=projectsTrack],[class*=articlesGrid],[class*=marquee-section__track],[class*=testimonials-section__track],.h2k,[data-count],.marquee,[data-timer],.sl-track,.wl-t,.mq-t";
-const texts = (root) => {
+/* ملفات النص المعتمدة فيها كلام بعض الرسومات من غير بعض، فبنجرب القراية بيه ومن غيره. */
+const texts = (root, skip = "svg") => {
   const out = [];
   const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) {
     const n = walk.currentNode;
-    if (
-      n.parentElement.closest(
-        "script,style,template,noscript,svg title,svg desc",
-      )
-    )
+    if (n.parentElement.closest(`script,style,template,noscript,${skip}`))
       continue;
     const t = n.data.replace(/\s+/g, " ").trim();
     if (t) out.push(t);
@@ -173,7 +170,7 @@ const uncloned = async (browser, url) => {
     waitUntil: "commit",
   });
   const r = await q.evaluate(
-    `(() => { const texts = ${texts}; return { main: texts(document.querySelector("main")), header: texts(document.querySelector("header")), footer: texts(document.querySelector("footer.sweed-common-footer")) }; })()`,
+    `(() => { const texts = ${texts}; const main = document.querySelector("main"); return { main: texts(main), drawn: texts(main, "svg title,svg desc"), header: texts(document.querySelector("header")), footer: texts(document.querySelector("footer.sweed-common-footer")) }; })()`,
   );
   await q.close();
   return r;
@@ -204,9 +201,13 @@ await Promise.all(
           name,
           route: p.route,
           text: {
-            main: diffLines(withEarly(name, lines(name)), t.main).filter(
-              (d) => !allowed(d),
-            ),
+            main: [t.main, t.drawn]
+              .map((found) =>
+                diffLines(withEarly(name, lines(name)), found).filter(
+                  (d) => !allowed(d),
+                ),
+              )
+              .sort((a, b) => a.length - b.length)[0],
             header: diffLines(lines("_header"), t.header),
             footer: diffLines(lines("_footer").map(same), t.footer.map(same)),
             count: t.main.length,

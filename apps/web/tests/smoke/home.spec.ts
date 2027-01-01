@@ -16,7 +16,13 @@ const approved = readFileSync(
 )
   .split("\n")
   .map((line) => line.trim())
-  .filter(Boolean);
+  .filter(Boolean)
+  /* الفرق الوحيد: رسالة الفيديو بقت بتقول الحقيقة، إنه لسه بيتجهز. */
+  .map((line) =>
+    line === "الفيديو التعريفي بيشتغل هنا في الموقع نفسه"
+      ? "الفيديو لسه بيتجهز"
+      : line,
+  );
 
 const open = async (page: Page) => {
   const errors: string[] = [];

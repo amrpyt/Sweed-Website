@@ -17,16 +17,12 @@ const startServer = !process.env.LINK_CHECK_ORIGIN;
 /** الصفحات اللي بنبدأ منها. باقي اللينكات بتتجمع منها. */
 const seeds = [
   "/",
-  "/services",
-  "/offers",
-  "/portfolio",
-  "/about",
-  "/articles",
-  "/contact",
-  "/products",
-  "/diagnosis",
   "/privacy",
-  "/terms",
+  "/faq",
+  "/enterprise",
+  "/products",
+  "/go/diagnosis",
+  "/portfolio/factory-management",
 ];
 
 const skipPrefixes = ["/admin", "/api", "/_next"];

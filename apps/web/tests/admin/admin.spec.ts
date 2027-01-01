@@ -1,0 +1,184 @@
+import { expect, test, type Browser, type Page } from "@playwright/test";
+import { createHmac, randomUUID } from "node:crypto";
+
+test.describe.configure({ mode: "serial" });
+
+const BACKEND = "http://localhost:3210";
+const PASSWORD = "correct-horse-battery";
+const shots = process.env.ADMIN_SHOTS;
+
+function totp(secret: string) {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  const bits = [...secret].map((c) => alphabet.indexOf(c).toString(2).padStart(5, "0")).join("");
+  const key = Buffer.from(bits.match(/.{8}/g)!.map((byte) => parseInt(byte, 2)));
+  const counter = Buffer.alloc(8);
+  counter.writeUInt32BE(Math.floor(Date.now() / 30_000), 4);
+  const mac = createHmac("sha1", key).update(counter).digest();
+  return String((mac.readUInt32BE(mac[19]! & 15) & 0x7fffffff) % 1_000_000).padStart(6, "0");
+}
+
+async function shot(page: Page, name: string) {
+  if (!shots) return;
+  await page.screenshot({ path: `${shots}/${name}-1280.png`, fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth), name).toBeLessThanOrEqual(390);
+  await page.screenshot({ path: `${shots}/${name}-390.png`, fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 720 });
+}
+
+const signIn = async (page: Page, email: string, password = PASSWORD) => {
+  await page.goto("/admin/login");
+  await page.getByLabel("البريد").fill(email);
+  await page.getByLabel("كلمة السر").fill(password);
+  await page.getByRole("button", { name: "دخول" }).click();
+};
+
+/** من لينك الدعوة لحد الدخول، وبيرجع مفتاح تطبيق الأكواد. */
+async function openAccount(page: Page, link: string, email: string) {
+  await page.goto(link);
+  await shot(page, "invite");
+  await page.getByLabel("كلمة سر جديدة").fill(PASSWORD);
+  await page.getByLabel("اكتبها تاني").fill(PASSWORD);
+  await page.getByRole("button", { name: "افتح الحساب" }).click();
+  await page.waitForURL("**/admin/login");
+  await shot(page, "login");
+  await signIn(page, email);
+  await page.waitForURL("**/admin/setup");
+  await page.goto("/admin/requests");
+  await page.waitForURL("**/admin/setup");
+  await page.getByLabel("كلمة السر").fill(PASSWORD);
+  await page.getByRole("button", { name: "ابدأ" }).click();
+  const secret = await page.locator(".ad-steps code").innerText();
+  await expect(page.locator(".ad-qr")).toHaveJSProperty("complete", true);
+  await shot(page, "setup");
+  await page.getByLabel("الكود من تطبيق الأكواد").fill(totp(secret));
+  await page.getByRole("button", { name: "فعل الحساب" }).click();
+  await page.waitForURL(/\/admin(\/requests)?$/);
+  return secret;
+}
+
+const send = (page: Page, request: object = {}, outer: object = {}, headers: Record<string, string> = {}) =>
+  page.request.post("/api/requests", {
+    headers: { origin: "http://localhost:3120", ...headers },
+    data: {
+      request: { form: "offer", o: "باقة الأساس", n: "عميل تجربة", t: "01000000000", page: "/offers", key: randomUUID(), ...request },
+      website: "",
+      elapsed: 9_000,
+      ...outer,
+    },
+  });
+
+let ownerPage: Page;
+let secret: string;
+let number: string;
+
+let visitors = 0;
+const freshPage = async (browser: Browser) =>
+  (
+    await browser.newContext({
+      baseURL: "http://localhost:3120",
+      extraHTTPHeaders: { "x-forwarded-for": `198.51.100.${++visitors}` },
+    })
+  ).newPage();
+
+test("الطلب بيتسجل، والمكرر بيرجع نفس الرقم، والغلط بيترفض", async ({ page }) => {
+  const key = randomUUID();
+  const first = await send(page, { key, n: "=HYPERLINK(1)<b>عميل</b>", t: "٠١٠ ٠٠٠٠ ٠٠٠٠" });
+  expect(first.status()).toBe(201);
+  ({ number } = (await first.json()) as { number: string });
+  expect(await (await send(page, { key })).json()).toEqual({ ok: true, number });
+  expect((await send(page, { t: "123" })).status()).toBe(422);
+  expect((await send(page, {}, { website: "x" })).status()).toBe(400);
+  expect((await send(page, {}, { elapsed: 100 })).status()).toBe(400);
+  expect((await send(page, {}, {}, { origin: "https://evil.test" })).status()).toBe(403);
+  expect((await send(page, { n: "س".repeat(20_000) })).status()).toBe(413);
+});
+
+test("المالك بيفتح حسابه بالدعوة والخطوتين، ومفيش خطأ من سياسة الأمان", async ({ browser }) => {
+  ownerPage = await freshPage(browser);
+  const problems: string[] = [];
+  ownerPage.on("console", (message) => message.type() === "error" && problems.push(`${message.text()} ${message.location().url}`));
+  await ownerPage.goto("/admin/requests");
+  await ownerPage.waitForURL("**/admin/login");
+  const made = await ownerPage.request.post(`${BACKEND}/api/action`, {
+    data: { path: "test:staff:firstOwner", args: { email: "owner@sweed.test", name: "مالك تجربة" } },
+  });
+  secret = await openAccount(ownerPage, ((await made.json()) as { value: string }).value, "owner@sweed.test");
+  await expect(ownerPage.getByRole("heading", { name: "حالة الموقع" })).toBeVisible();
+  await shot(ownerPage, "home");
+  expect(problems).toEqual([]);
+  const policy = (await ownerPage.request.get("/admin")).headers()["content-security-policy"]!;
+  expect(policy).toMatch(/script-src 'nonce-[^']+' 'strict-dynamic'/);
+});
+
+test("البحث والحالة والملاحظة والملف", async () => {
+  await ownerPage.goto("/admin/requests");
+  await shot(ownerPage, "requests");
+  await ownerPage.getByLabel("بحث").fill("01000000000");
+  await ownerPage.getByRole("button", { name: "اعرض" }).click();
+  await ownerPage.getByRole("link", { name: number }).click();
+  await expect(ownerPage.getByRole("heading", { level: 1 })).toHaveText("=HYPERLINK(1)<b>عميل</b>");
+  await ownerPage.getByLabel("الحالة").selectOption("contacted");
+  await ownerPage.getByLabel("ملاحظة للفريق").fill("اتكلمنا معاه");
+  await ownerPage.getByRole("button", { name: "احفظ" }).click();
+  await expect(ownerPage.getByText("اتحفظ")).toBeVisible();
+  await ownerPage.reload();
+  await expect(ownerPage.getByLabel("الحالة")).toHaveValue("contacted");
+  await expect(ownerPage.getByLabel("ملاحظة للفريق")).toHaveValue("اتكلمنا معاه");
+  await shot(ownerPage, "request");
+
+  await ownerPage.goto("/admin/requests?status=new");
+  await expect(ownerPage.getByText("مفيش طلبات بالبحث ده.")).toBeVisible();
+  await ownerPage.goto("/admin/requests");
+  const download = ownerPage.waitForEvent("download");
+  await ownerPage.getByRole("link", { name: "نزل ملف Excel" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("sweed-requests.xlsx");
+  if (shots) await file.saveAs(`${shots}/requests.xlsx`);
+});
+
+test("المحرر ما بيشوفش الطلبات حتى لو كتب العنوان بإيده", async ({ browser }) => {
+  await ownerPage.goto("/admin/staff");
+  await ownerPage.getByLabel("الاسم").fill("محرر تجربة");
+  await ownerPage.getByLabel("البريد").fill("editor@sweed.test");
+  const invite = ownerPage.locator(".ad-card", { has: ownerPage.getByRole("heading", { name: "ادعي شخص" }) });
+  await invite.getByLabel("الدور").selectOption("editor");
+  await invite.getByRole("button").click();
+  await expect(invite.getByText("اكتب كود جديد")).toBeVisible();
+  await invite.getByLabel("الاسم").fill("محرر تجربة");
+  await invite.getByLabel("البريد").fill("editor@sweed.test");
+  await invite.getByLabel("الدور").selectOption("editor");
+  await invite.getByLabel("كود من تطبيق الأكواد").fill(totp(secret));
+  await invite.getByRole("button").click();
+  const link = await invite.getByLabel("لينك الدعوة").inputValue();
+  await ownerPage.reload();
+  await shot(ownerPage, "staff");
+
+  const editor = await freshPage(browser);
+  await openAccount(editor, link, "editor@sweed.test");
+  await editor.goto("/admin/requests");
+  await expect(editor.getByRole("heading", { level: 1 })).toHaveText("المحتوى");
+  await editor.goto(`/admin/requests/${number}`);
+  await expect(editor.getByRole("heading", { level: 1 })).toHaveText("المحتوى");
+  expect((await editor.request.get("/api/admin/requests")).status()).toBe(403);
+});
+
+test("الدخول مرة تانية محتاج الكود، والخروج من كل الأجهزة بيقفل الكل", async ({ browser }) => {
+  const other = await freshPage(browser);
+  await signIn(other, "owner@sweed.test", "wrong-wrong-wrong");
+  await expect(other.getByText("البريد أو كلمة السر مش مظبوطين.")).toBeVisible();
+  await signIn(other, "owner@sweed.test");
+  await other.getByLabel("الكود من تطبيق الأكواد").fill("000000");
+  await other.getByRole("button", { name: "تأكيد" }).click();
+  await expect(other.getByText("الكود مش مظبوط أو خلص وقته.")).toBeVisible();
+  await other.getByLabel("الكود من تطبيق الأكواد").fill(totp(secret));
+  await other.getByRole("button", { name: "تأكيد" }).click();
+  await other.waitForURL("**/admin");
+  await other.goto("/admin/log");
+  await expect(other.getByRole("cell", { name: "دعا شخص" })).toBeVisible();
+  await shot(other, "log");
+  await other.getByRole("button", { name: "خروج من كل الأجهزة" }).click();
+  await other.waitForURL("**/admin/login");
+  await ownerPage.goto("/admin/requests");
+  await ownerPage.waitForURL("**/admin/login");
+});

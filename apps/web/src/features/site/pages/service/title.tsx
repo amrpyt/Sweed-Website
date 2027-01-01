@@ -1,5 +1,6 @@
 import { ChevronIcon } from "@/features/site/art";
 import { PlainActionParts } from "@/features/site/action-parts";
+import { articlePage } from "@content/pages/article";
 import type { Title, Top } from "./types";
 
 /** عنوان السكشن في صفحات الخدمات. */
@@ -16,24 +17,54 @@ export function SectionTitle({ c }: { c: Title }) {
   );
 }
 
+type Link = { href: string; label: string };
+
 /** أول الصفحة: مكانك في الموقع، والعنوان، والزرارين. */
 export function ServiceTop({ c }: { c: Top }) {
   return (
+    <PlainTop
+      name={c.strong}
+      parent={{ href: "/services", label: c.link2 }}
+      title={[c.title, c.highlight]}
+      text={c.text}
+      links={c.links}
+    />
+  );
+}
+
+export function PlainTop({
+  name,
+  parent,
+  title,
+  text,
+  links,
+}: {
+  name: string;
+  parent?: Link;
+  title: readonly [string, string];
+  text: string;
+  links: Link[];
+}) {
+  return (
     <div className="xh-t">
-      <nav className="crumb" aria-label={c.ariaLabel}>
-        <a href="/">{c.link}</a>
+      <nav className="crumb" aria-label={articlePage.place}>
+        <a href="/">{articlePage.home}</a>
         <ChevronIcon width="15" height="15" />
-        <a href="/services">{c.link2}</a>
-        <ChevronIcon width="15" height="15" />
-        <b>{c.strong}</b>
+        {parent ? (
+          <>
+            <a href={parent.href}>{parent.label}</a>
+            <ChevronIcon width="15" height="15" />
+          </>
+        ) : null}
+        <b>{name}</b>
       </nav>
       <h1 data-fit="">
-        {`${c.title} `}
-        <span className="hl">{c.highlight}</span>
+        {`${title[0]} `}
+        <span className="hl">{title[1]}</span>
       </h1>
-      <p>{c.text}</p>
+      <p>{text}</p>
       <div className="btns">
-        {c.links.map((item, i) => (
+        {links.map((item, i) => (
           <a
             key={i}
             href={item.href}

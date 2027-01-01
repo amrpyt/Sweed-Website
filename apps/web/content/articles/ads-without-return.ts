@@ -4,7 +4,7 @@ export const adsWithoutReturn: Article = {
   slug: "ads-without-return",
   title: ["إعلاناتك مش بتبيع؟", "راجع دول الأول"],
   text: "الهدف والجمهور والقياس، واحدة واحدة وبأمثلة من السوق.",
-  date: "18 يوليو 2026",
+  date: "2026-07-18",
   minutes: 5,
   readTime: "4 دقايق للمختصر",
   topics: ["mkt"],

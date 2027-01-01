@@ -18,26 +18,32 @@ describe("public sitemap", () => {
     expect(urls).not.toContain(`${siteConfig.url}/services/development`);
   });
 
-  test("publishes every public route the brief lists, diagnosis and enterprise included", () => {
+  test("publishes every public route the brief lists", () => {
     for (const path of [
       "/",
       "/services",
       "/portfolio",
       "/offers",
-      "/products",
       "/articles",
-      "/diagnosis",
-      "/enterprise",
-      "/faq",
+      "/services/diagnosis",
       "/contact",
+      "/privacy",
+      "/terms",
       "/articles/project-needs-direction",
     ]) {
       expect(urls).toContain(path === "/" ? `${siteConfig.url}/` : `${siteConfig.url}${path}`);
     }
   });
 
-  test("keeps landing pages out and dates every entry from the build, not a typed date", () => {
-    expect(urls.some((url) => url.includes("/go/"))).toBe(false);
+  test("keeps pages the owner has not seen out, and redirected addresses too", () => {
+    const closed = /\/(go|faq|enterprise|products|diagnosis|work)(\/|$)|\/portfolio\/./;
+    const paths = urls.map((url) => new URL(url).pathname);
+    expect(paths.filter((path) => closed.test(path))).toEqual(["/services/diagnosis"].filter((path) => closed.test(path)));
+  });
+
+  test("dates every entry, and articles carry their own publishing date", () => {
+    const article = sitemap().find((entry) => entry.url.endsWith("/articles/ads-without-return"));
+    expect(article?.lastModified).toBe("2026-07-18");
     for (const entry of sitemap()) {
       const at = new Date(entry.lastModified as Date);
       expect(Number.isNaN(at.getTime())).toBe(false);

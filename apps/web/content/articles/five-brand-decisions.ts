@@ -4,7 +4,7 @@ export const fiveBrandDecisions: Article = {
   slug: "five-brand-decisions",
   title: ["5 قرارات", "قبل ما تعمل اللوجو"],
   text: "اللوجو آخر خطوة مش أولها. القرارات دي بتوفر عليك تغييره بعدين.",
-  date: "16 يوليو 2026",
+  date: "2026-07-16",
   minutes: 7,
   readTime: "1 دقايق",
   topics: ["brand", "ident"],

@@ -1,4 +1,5 @@
-import { launched } from "@content/approval";
+import { TemporaryLabel } from "@/features/site/temporary";
+import { isHidden } from "@content/temporary";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "./title";
@@ -21,6 +22,7 @@ export function WorkSection({
   c: Work;
   layout: keyof typeof LAYOUTS;
 }) {
+  if (isHidden("serviceWork")) return null;
   const moving = layout === "strip" || layout === "film";
   const figures = (copy = false) =>
     c.figures.map((item, i) => (
@@ -47,7 +49,7 @@ export function WorkSection({
         )}
       </div>
       <div className="xk-b">
-        {launched() ? null : <span className="tmp">{c.pending}</span>}
+        <TemporaryLabel>{c.pending}</TemporaryLabel>
         <a href="/portfolio" className="btn btn-ghost">
           <PlainActionParts>{c.more}</PlainActionParts>
         </a>

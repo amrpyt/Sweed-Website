@@ -4,7 +4,7 @@ export const marketingMetricsThatMatter: Article = {
   slug: "marketing-metrics-that-matter",
   title: ["5 أرقام", "قبل ما تزود الميزانية"],
   text: "أرقام سهلة تعرف منها الحملة بتتحسن ولا فلوسك بتضيع.",
-  date: "18 يونيو 2026",
+  date: "2026-06-18",
   minutes: 5,
   readTime: "1 دقايق",
   topics: ["mkt"],

@@ -4,7 +4,7 @@ export const whyAiDemoHelpsSales: Article = {
   slug: "why-ai-demo-helps-sales",
   title: ["ليه العميل بيقرر", "أسرع لما يجرب؟"],
   text: "تجربة صغيرة قدامه أحسن من وصف طويل يحاول يتخيله.",
-  date: "4 مايو 2026",
+  date: "2026-05-04",
   minutes: 3,
   readTime: "1 دقايق",
   topics: ["code"],

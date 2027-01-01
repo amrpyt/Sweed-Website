@@ -40,6 +40,12 @@ export const searchText = (article: Article) =>
     ...article.topics.map((topic) => topics[topic]),
     ...article.goals,
   ].join(" ");
+const arabicDate = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+export const dateText = ({ date }: Article) =>
+  arabicDate.format(new Date(date));
 export const minutesWord = "دقايق";
 export const minutesText = ({ minutes }: Article) =>
   `${minutes} ${minutesWord}`;

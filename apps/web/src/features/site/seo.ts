@@ -14,8 +14,18 @@ export const siteMetadata: Metadata = {
   },
 };
 
-export function pageMetadata(route: SeoRoute): Metadata {
-  const { title, description } = seo[route];
+export const pageMetadata = (route: SeoRoute): Metadata =>
+  describe({ ...seo[route], route });
+
+/** صفحة لسه ما اتعرضتش على صاحب المشروع، أو صفحة حملة: مقفولة عن جوجل دايما. */
+export const draftMetadata = ({ title, ...page }: Described): Metadata => ({
+  ...describe({ ...page, title: `${title}، سويد` }),
+  robots: { index: false, follow: false },
+});
+
+type Described = { title: string; description: string; route: string };
+
+function describe({ title, description, route }: Described): Metadata {
   return {
     title,
     description,

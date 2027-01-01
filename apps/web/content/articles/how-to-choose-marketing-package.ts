@@ -4,7 +4,7 @@ export const howToChooseMarketingPackage: Article = {
   slug: "how-to-choose-marketing-package",
   title: ["إزاي تختار", "باقة التسويق الصح؟"],
   text: "اختار على حسب مشروعك وميزانيتك، مش على حسب العرض الأرخص.",
-  date: "4 مايو 2026",
+  date: "2026-05-04",
   minutes: 4,
   readTime: "1 دقايق",
   topics: ["mkt", "consult"],

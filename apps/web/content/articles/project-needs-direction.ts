@@ -4,7 +4,7 @@ export const projectNeedsDirection: Article = {
   slug: "project-needs-direction",
   title: ["ليه بتتعب كتير", "والنتيجة قليلة؟"],
   text: "إزاي تعرف إن المشكلة في الخطة مش في المجهود، وتبدأ تصلحها بإيه.",
-  date: "20 يوليو 2026",
+  date: "2026-07-20",
   minutes: 6,
   readTime: "1 دقايق",
   topics: ["consult"],

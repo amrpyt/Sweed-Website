@@ -5,6 +5,7 @@ export const articlePage = {
   all: "المقالات",
   author: "فريق سويد",
   inside: "جوه المقال",
+  insidePage: "في الصفحة دي",
   ways: {
     label: "طريقة القراية",
     short: "المختصر",

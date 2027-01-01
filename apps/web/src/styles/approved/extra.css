@@ -1,0 +1,57 @@
+/*
+ * إضافات صغيرة للصفحات اللي مالهاش تصميم معتمد. الألوان والمقاسات من الصفحات
+ * المعتمدة، والملف ده بيظبط الأماكن اللي الصورة أو التاريخ مش موجودين فيها بس.
+ */
+html[data-v][data-page][lang]:not([data-v="0"]) main .rdh.plain {
+  padding-bottom: 46px !important;
+  background: linear-gradient(180deg, #261b3e, #33264f);
+}
+html[data-v][data-page][lang]:not([data-v="0"]) .rdh.plain .btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) .rb:empty {
+  display: none;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) .landing-act {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) .rdh figure {
+  margin-top: 26px;
+}
+html[data-v][data-page][lang]:not([data-v="0"])
+  :is(.rdh.plain, .landing-act)
+  .btn-primary {
+  --sweed-action-bg: #ed2062;
+  --sweed-action-border: #ed2062;
+  --sweed-action-color: #fff;
+  background: #ed2062 !important;
+  border-color: #ed2062 !important;
+  color: #fff !important;
+}
+html[data-v][data-page][lang]:not([data-v="0"])
+  :is(.rdh.plain, .landing-act)
+  .btn-primary
+  .sweed-action-icon {
+  background: #fff !important;
+  color: #c4144c !important;
+}
+html[data-v][data-page][lang]:not([data-v="0"])
+  :is(.rdh.plain, .landing-act)
+  .btn-primary:hover
+  .sweed-action-label {
+  color: #261b3e;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) #x-steps
+  :is(.sec-title, .eyebrow, .sec-lead) {
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) #x-steps .xw-s {
+  text-align: start;
+}

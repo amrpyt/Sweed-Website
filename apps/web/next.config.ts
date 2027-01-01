@@ -1,5 +1,7 @@
 import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
+import { analyticsIds } from "./src/features/analytics/settings";
+import { areDraftPagesOpen, draftRoutes } from "./src/lib/draft-pages";
 import { publicPolicy } from "./src/lib/security-headers";
 
 const workspaceRoot = fileURLToPath(new URL("../..", import.meta.url));
@@ -14,7 +16,7 @@ const isSiteLaunched =
 const securityHeaders = [
   {
     key: "Content-Security-Policy",
-    value: publicPolicy(Boolean(process.env.NEXT_PUBLIC_ANALYTICS_ID?.trim())),
+    value: publicPolicy(analyticsIds()),
   },
   {
     key: "Referrer-Policy",
@@ -66,6 +68,16 @@ const nextConfig: NextConfig = {
     /* كل مجموعة صفحات ليها قالب html لوحدها، فصفحة الرابط الغلط ليها ملف مستقل. */
     globalNotFound: true,
   },
+  /* الصفحة المقفولة بتروح لرابط مش موجود، فبتظهر صفحة الرابط الغلط بحالة 404. */
+  async rewrites() {
+    return {
+      beforeFiles: areDraftPagesOpen()
+        ? []
+        : draftRoutes.map((source) => ({ source, destination: "/_closed" })),
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     return [
       {
@@ -78,31 +90,8 @@ const nextConfig: NextConfig = {
         destination: "/services/software-development",
         permanent: true,
       },
-      // T14-5 B10: 17 لينك مشروع كانوا بيدوا 404. بيتحولوا 301 على /portfolio،
-      // وصفحات المشاريع الجديدة على /portfolio/[slug].
-      ...[
-        "boubyan",
-        "damer",
-        "damer-boubyan",
-        "damer-boubyan-brand",
-        "elmaher-group",
-        "elmaher-ooh",
-        "elmaher-brand",
-        "snap-shop",
-        "snap-shop-brand",
-        "snap-shop-marketing",
-        "sweed-brand",
-        "sweed-method",
-        "crm-system",
-        "ecommerce",
-        "lead-automation",
-        "ops-platform",
-        "sweed-website",
-      ].map((slug) => ({
-        source: `/work/${slug}`,
-        destination: "/portfolio",
-        statusCode: 301 as const,
-      })),
+      { source: "/work", destination: "/portfolio", permanent: true },
+      { source: "/work/:path*", destination: "/portfolio", permanent: true },
     ];
   },
   async headers() {

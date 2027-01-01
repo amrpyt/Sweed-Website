@@ -1,5 +1,5 @@
 import type { Article } from "@content/articles";
-import { topics } from "@content/articles";
+import { dateText, topics } from "@content/articles";
 import { articlePage as c } from "@content/pages/article";
 import { ChevronIcon, SkNorth } from "@/features/site/art";
 import { Icon } from "@/features/site/icon";
@@ -31,7 +31,7 @@ export function HeroSection({ article }: { article: Article }) {
           </span>
           <span>
             <Icon name="calendar" />
-            {article.date}
+            {dateText(article)}
           </span>
           <span>
             <Icon name="clock" />

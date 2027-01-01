@@ -1,3 +1,5 @@
+import { launched } from "@content/approval";
+import type { ReactNode } from "react";
 import {
   fullTitle,
   type Article,
@@ -13,7 +15,59 @@ import { ArticleBlock } from "./block";
 
 export function BodySection({ article }: { article: Article }) {
   return (
-    <div className="rd short" data-long={article.full ? "1" : "0"}>
+    <ReadingBody
+      sections={article.sections}
+      closed
+      long={article.full !== null}
+      top={
+        article.full ? (
+          <Ways time={article.full} />
+        ) : (
+          <Unfinished {...c.unfinished} />
+        )
+      }
+      conclusion={article.conclusion}
+    >
+      <Share article={article} />
+    </ReadingBody>
+  );
+}
+
+/** سطر صغير فوق الكلام بيقول إن فيه حاجة لسه ما خلصتش. */
+export function Unfinished({ label, text }: { label: string; text: string }) {
+  if (launched()) return null;
+  return (
+    <p className="rtmp">
+      <span className="tmp">{label}</span>
+      {text}
+    </p>
+  );
+}
+
+type ReadingBodyProps = {
+  sections: ArticleSection[];
+  /** التفاصيل مقفولة وبتفتح بزرار. */
+  closed?: boolean;
+  long?: boolean;
+  top?: ReactNode;
+  conclusion: string;
+  /** عنوان الفهرس. */
+  inside?: string;
+  children?: ReactNode;
+};
+
+/** جسم القراية: الفهرس والبوصلة والأجزاء بالترقيم والخلاصة. */
+export function ReadingBody({
+  sections,
+  closed = false,
+  long = false,
+  top,
+  conclusion,
+  inside = c.inside,
+  children,
+}: ReadingBodyProps) {
+  return (
+    <div className={closed ? "rd short" : "rd"} data-long={long ? "1" : "0"}>
       <div className="rbar" aria-hidden="true">
         <i>
           <RouteStar className="st4" />
@@ -21,27 +75,20 @@ export function BodySection({ article }: { article: Article }) {
       </div>
       <div className="container">
         <div className="rgr">
-          <Inside sections={article.sections} />
+          <Inside sections={sections} label={inside} />
           <article className="ra">
-            {article.full ? (
-              <Ways time={article.full} />
-            ) : (
-              <p className="rtmp">
-                <span className="tmp">{c.unfinished.label}</span>
-                {c.unfinished.text}
-              </p>
-            )}
-            {article.sections.map((section, i) => (
+            {top}
+            {sections.map((section, i) => (
               <Section key={section.id} section={section} number={i + 1} />
             ))}
             <div className="rz">
               <SkNorth uid="article-end" className="sk-north rzd" />
               <div>
                 <span className="eyebrow">{c.conclusion}</span>
-                <p>{article.conclusion}</p>
+                <p>{conclusion}</p>
               </div>
             </div>
-            <Share article={article} />
+            {children}
           </article>
         </div>
       </div>
@@ -49,7 +96,13 @@ export function BodySection({ article }: { article: Article }) {
   );
 }
 
-function Inside({ sections }: { sections: ArticleSection[] }) {
+function Inside({
+  sections,
+  label,
+}: {
+  sections: ArticleSection[];
+  label: string;
+}) {
   return (
     <aside className="rs1">
       <div className="rs2">
@@ -60,8 +113,8 @@ function Inside({ sections }: { sections: ArticleSection[] }) {
             {"%"}
           </b>
         </div>
-        <nav aria-label={c.inside}>
-          <b>{c.inside}</b>
+        <nav aria-label={label}>
+          <b>{label}</b>
           <ol>
             {sections.map((section) => (
               <li key={section.id}>

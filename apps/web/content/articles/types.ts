@@ -44,6 +44,7 @@ export type Article = {
   /** أول العنوان، والجزء الملون منه. */
   title: readonly [string, string];
   text: string;
+  /** تاريخ النشر، سنة ثم شهر ثم يوم. */
   date: string;
   /** وقت القراية اللي بيظهر في القوايم. */
   minutes: number;

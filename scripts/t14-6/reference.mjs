@@ -55,7 +55,7 @@ export const holdAuto = (page) =>
     const every = window.setInterval,
       after = window.setTimeout;
     window.setInterval = (fn, ms, ...a) =>
-      ms >= 2000 ? 0 : every(fn, ms, ...a);
+      ms >= 2000 || ms === 100 ? 0 : every(fn, ms, ...a);
     window.setTimeout = (fn, ms, ...a) =>
       ms >= 4000 && ms < 8000 ? 0 : after(fn, ms, ...a);
   });

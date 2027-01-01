@@ -44,7 +44,12 @@ const texts = (root) => {
   const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) {
     const n = walk.currentNode;
-    if (n.parentElement.closest("script,style,template,noscript,svg")) continue;
+    if (
+      n.parentElement.closest(
+        "script,style,template,noscript,svg title,svg desc",
+      )
+    )
+      continue;
     const t = n.data.replace(/\s+/g, " ").trim();
     if (t) out.push(t);
   }

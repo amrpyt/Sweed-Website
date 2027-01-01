@@ -107,6 +107,8 @@ const use = (i) => {
 };
 /* حالة الصفحة: كل عنصر ظاهر ولا لأ، وكلاساته، وكلامه. الحركة نفسها مش داخلة. */
 const state = async () => {
+  /* وقت يكفي النزول يبدأ والرد المؤجل يوصل. */
+  await new Promise((r) => setTimeout(r, 850));
   let last = -1;
   for (let i = 0; i < 25 && last !== scrollY; i++) {
     last = scrollY;
@@ -124,7 +126,10 @@ const state = async () => {
       )
     )
       continue;
-    const counting = node.matches("[data-count], .demo-video, .cd b, textarea");
+    /* العدادات والساعات اللي ماشية لوحدها، رقمها بيختلف بجزء من الثانية. */
+    const counting = node.matches(
+      "[data-count], .demo-video, .cd b, textarea, .dg-m b, .dg-m span, .mk-h b, .mk-h p span, .fl-m b, .fl-m p",
+    );
     const own = [...node.childNodes]
       .filter((n) => n.nodeType === 3)
       .map((n) => n.data.replace(/\s+/g, " ").trim())

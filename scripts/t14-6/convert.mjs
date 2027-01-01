@@ -116,13 +116,6 @@ export const loadPage = (name) => {
   }
   return doc;
 };
-/* صفحات الخدمات كلها مجموعة واحدة، وصفحات المقال كمان */
-const unitOf = (page) =>
-  page.startsWith("service-")
-    ? "service"
-    : page.startsWith("article-")
-      ? "article"
-      : page;
 export const find = (n, fn) => {
   if (n.attrs && fn(n)) return n;
   for (const k of n.childNodes ?? []) {
@@ -331,15 +324,21 @@ const countArt = () => {
       find(loadPage(f), (x) => x.nodeName === "body"),
       (x) => isSvg(x) && !hasArabic(x) && !isIcon(x),
     )) {
-      const { name } = artFor(n, unitOf(f));
+      const { name } = artFor(n, f.replace(/^(service|article)-/, ""));
       if (!artUnits.has(name)) artUnits.set(name, new Set());
-      artUnits.get(name).add(unitOf(f));
+      artUnits.get(name).add(f);
     }
 };
 const artHome = (name) => {
   if (!artUnits.size) countArt();
-  const units = [...(artUnits.get(name) ?? [])];
-  return units.length === 1 && units[0] !== "home" ? units[0] : null;
+  const users = [...(artUnits.get(name) ?? [])];
+  if (users.length === 1) return users[0] === "home" ? null : users[0];
+  /* المشترك بين صفحات الخدمات بس، أو المقالات بس */
+  return (
+    ["service", "article"].find((kind) =>
+      users.every((user) => user.startsWith(`${kind}-`)),
+    ) ?? null
+  );
 };
 
 /* ---------- شجرة مبسطة ---------- */
@@ -1093,9 +1092,9 @@ const build = (sc, tpl, name, contentKey, pageKey, slugs) => {
     own = arts.filter(artHome);
   if (shared.length)
     lines.push(`import { ${shared.join(", ")} } from "@/features/site/art";`);
-  if (own.length)
+  for (const home of new Set(own.map(artHome)))
     lines.push(
-      `import { ${own.join(", ")} } from "@/features/site/pages/${artHome(own[0])}/art";`,
+      `import { ${own.filter((a) => artHome(a) === home).join(", ")} } from "@/features/site/pages/${home}/art";`,
     );
   const acts = [
     em.im.has("Action") && "ActionParts",

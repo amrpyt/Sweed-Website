@@ -28,6 +28,8 @@
     "temporary": "bun run --cwd apps/web temporary",
     "links": "node scripts/check-links.mjs",
     "unit:backend": "bun run --cwd apps/web unit:backend",
+    "smoke:browsers": "bun run --cwd apps/web smoke:browsers",
+    "speed": "node scripts/t14-6/speed.mjs",
     "smoke:admin": "bun run --cwd apps/web smoke:admin"
   },
   "devDependencies": {

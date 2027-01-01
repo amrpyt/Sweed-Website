@@ -1,6 +1,7 @@
 import type { AboutContent } from "@content/pages/about";
 import { publicOnly } from "@content/approval";
 import { reviews } from "@content/reviews";
+import { swipe } from "@/features/site/swipe";
 
 export function ReviewsSection({ c }: { c: AboutContent["reviews"] }) {
   const shown = publicOnly(reviews);
@@ -13,7 +14,7 @@ export function ReviewsSection({ c }: { c: AboutContent["reviews"] }) {
           {`${c.title} `}
           <span className="hl">{c.highlight}</span>
         </h2>
-        <div className="mq mq-say">
+        <div className="mq mq-say" {...swipe}>
           <div className="mq-t">
             {Array.from({ length: 2 }, (_, i) => (
               <div

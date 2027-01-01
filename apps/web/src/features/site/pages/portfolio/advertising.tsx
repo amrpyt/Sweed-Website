@@ -1,5 +1,4 @@
 import type { PortfolioContent } from "@content/pages/portfolio";
-import { ArrowDown, ArrowUp } from "@/features/site/pages/portfolio/art";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Pic } from "@/features/site/pic";
 import { swipe } from "@/features/site/swipe";
@@ -45,15 +44,9 @@ export function AdvertisingSection({
           </div>
         </div>
         <div className="car-row" data-car="wall">
-          <button type="button" aria-label={c.ariaLabel}>
-            <ArrowUp width="22" height="22" />
-          </button>
           <a className="btn btn-primary" href="/contact">
             <PlainActionParts>{c.label3}</PlainActionParts>
           </a>
-          <button type="button" aria-label={c.ariaLabel2}>
-            <ArrowDown width="22" height="22" />
-          </button>
         </div>
       </div>
     </section>

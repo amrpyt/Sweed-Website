@@ -30,7 +30,8 @@ export function PortfolioSection({ c }: { c: HomeContent["portfolio"] }) {
         </div>
         <div className="home-archigreen-projects-section__carouselStage">
           <div
-            className="home-archigreen-projects-section__projectsViewport" {...swipe}
+            className="home-archigreen-projects-section__projectsViewport"
+            {...swipe}
             data-testid="home-portfolio-viewport"
             role="region"
             aria-roledescription="carousel"
@@ -79,28 +80,12 @@ export function PortfolioSection({ c }: { c: HomeContent["portfolio"] }) {
           className="home-archigreen-projects-section__headingActions car-row"
           data-car="pf"
         >
-          <button
-            type="button"
-            className="home-archigreen-projects-section__carouselNavButton home-archigreen-projects-section__carouselPrevious"
-            data-testid="home-portfolio-prev"
-            aria-label={c.ariaLabel2}
-          >
-            <i className="fas fa-arrow-right" aria-hidden="true" />
-          </button>
           <a
             href="/portfolio"
             className="brand-action-button__actionButton brand-action-button__secondary brand-action-button__compact"
           >
             <ActionParts>{c.label2}</ActionParts>
           </a>
-          <button
-            type="button"
-            className="home-archigreen-projects-section__carouselNavButton home-archigreen-projects-section__carouselNext"
-            data-testid="home-portfolio-next"
-            aria-label={c.ariaLabel3}
-          >
-            <i className="fas fa-arrow-left" aria-hidden="true" />
-          </button>
         </div>
       </div>
     </section>

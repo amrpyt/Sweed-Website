@@ -1,7 +1,6 @@
 import { isHidden } from "@content/temporary";
 import { TemporaryLabel } from "@/features/site/temporary";
 import type { PortfolioContent } from "@content/pages/portfolio";
-import { BackArrow, ForwardArrow } from "@/features/site/art";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Pic } from "@/features/site/pic";
 import { swipe } from "@/features/site/swipe";
@@ -49,15 +48,9 @@ export function ConsultingSection({
           </div>
         </div>
         <div className="car-row" data-car="sl">
-          <button type="button" aria-label={c.ariaLabel}>
-            <BackArrow width="22" height="22" />
-          </button>
           <a className="btn btn-primary" href="/contact">
             <PlainActionParts>{c.label3}</PlainActionParts>
           </a>
-          <button type="button" aria-label={c.ariaLabel2}>
-            <ForwardArrow width="22" height="22" />
-          </button>
         </div>
       </div>
     </section>

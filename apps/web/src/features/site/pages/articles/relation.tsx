@@ -6,7 +6,6 @@ import {
   topics,
 } from "@content/articles";
 import type { ArticlesContent } from "@content/pages/articles";
-import { BackArrow, ForwardArrow } from "@/features/site/art";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Pic } from "@/features/site/pic";
 
@@ -49,15 +48,9 @@ export function RelationSection({ c }: { c: ArticlesContent["relation"] }) {
           </div>
         </div>
         <div className="car-row">
-          <button type="button" aria-label={c.previous}>
-            <BackArrow width="22" height="22" />
-          </button>
           <a href="#latest" className="btn btn-primary">
             <PlainActionParts>{c.all}</PlainActionParts>
           </a>
-          <button type="button" aria-label={c.next}>
-            <ForwardArrow width="22" height="22" />
-          </button>
         </div>
       </div>
     </section>

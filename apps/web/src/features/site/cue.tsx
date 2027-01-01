@@ -1,5 +1,4 @@
 import { cues, type CueWords } from "@content/cues";
-import { ForwardArrow } from "./art";
 
 /*
  * علامة واحدة في الموقع كله بتقول للزائر: المكان ده بيتضغط أو بيتحرك. بتتحط قبل الزراير
@@ -41,47 +40,5 @@ export function Cue({
       <Hand />
       {cues[say]}
     </div>
-  );
-}
-
-/** تحت أي صف بيتسحب: فيه كام حاجة، وإنت واقف عند أنهي واحدة. */
-export function SwipeCue({
-  total,
-  until,
-}: {
-  /** عدد الكروت. من غيره الصف زراير صغيرة، فمفيش عداد. */
-  total?: number;
-  /** أكبر عرض شاشة الصف لسه بيتسحب فيه. */
-  until: 735 | 860 | 991 | 1199;
-}) {
-  return (
-    <div className="cue cue-swipe" data-cue="swipe" data-until={until}>
-      <Hand />
-      <span aria-hidden="true">{cues.swipe}</span>
-      {total ? (
-        <span className="cue-count" aria-hidden="true">
-          <b>1</b> {cues.of} {total}
-        </span>
-      ) : null}
-      <button type="button" aria-label={cues.next}>
-        <ForwardArrow width="18" height="18" />
-      </button>
-    </div>
-  );
-}
-
-/** على طرف شريط ثابت فوق الصفحة: سهم بيختفي لما توصل لآخره. */
-export function SwipeEdge() {
-  return (
-    <button
-      type="button"
-      className="cue-edge"
-      data-cue="edge"
-      data-until="1199"
-      tabIndex={-1}
-      aria-hidden="true"
-    >
-      <ForwardArrow width="18" height="18" />
-    </button>
   );
 }

@@ -87,26 +87,12 @@ export function ArticlesSection({ c }: { c: HomeContent["articles"] }) {
           className="home-faq-blog-section__articlesActions car-row"
           data-car="fb"
         >
-          <button
-            type="button"
-            className="home-faq-blog-section__articlesNavButton home-faq-blog-section__articlesPrevious"
-            aria-label={c.ariaLabel2}
-          >
-            <i className="fas fa-arrow-right" aria-hidden="true" />
-          </button>
           <a
             href="/articles"
             className="brand-action-button__actionButton brand-action-button__primary brand-action-button__compact"
           >
             <ActionParts>{c.label}</ActionParts>
           </a>
-          <button
-            type="button"
-            className="home-faq-blog-section__articlesNavButton home-faq-blog-section__articlesNext"
-            aria-label={c.ariaLabel3}
-          >
-            <i className="fas fa-arrow-left" aria-hidden="true" />
-          </button>
         </div>
       </div>
     </section>

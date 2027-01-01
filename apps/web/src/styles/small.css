@@ -32,7 +32,7 @@
       font-size: 1.05rem;
       line-height: 1.7;
     }
-    .cue.cue.cue:not(.cue-swipe) {
+    .cue.cue.cue {
       margin-block: 12px;
     }
     main :is(.xa-g, .bz-c, .xq-l, .vs-g, .xk-fan, .xk-tilt) {
@@ -189,7 +189,7 @@
       margin-top: 8px !important;
       font-size: 1rem;
     }
-    .cue.cue.cue:not(.cue-swipe) {
+    .cue.cue.cue {
       margin-block: 8px;
     }
     main .xh .btns {

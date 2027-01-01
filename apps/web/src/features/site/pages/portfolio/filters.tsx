@@ -1,6 +1,5 @@
 import type { PortfolioContent } from "@content/pages/portfolio";
 import { Icon } from "@/features/site/icon";
-import { SwipeEdge } from "@/features/site/cue";
 
 const buttonsLook = [
   { target: "top", icon: "star" },
@@ -32,7 +31,6 @@ export function FiltersSection({ c }: { c: PortfolioContent["filters"] }) {
           );
         })}
       </div>
-      <SwipeEdge />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { isHidden } from "@content/temporary";
 import { TemporaryLabel } from "@/features/site/temporary";
 import type { ServicesContent } from "@content/pages/services";
 import { Pic } from "@/features/site/pic";
+import { swipe } from "@/features/site/swipe";
 
 export function GallerySection({ c }: { c: ServicesContent["gallery"] }) {
   if (isHidden("servicesGallery")) return null;
@@ -14,7 +15,7 @@ export function GallerySection({ c }: { c: ServicesContent["gallery"] }) {
           <span className="hl">{c.highlight}</span>
         </h2>
       </div>
-      <div className="vg-m">
+      <div className="vg-m" {...swipe}>
         <div>
           {[...c.figures, ...c.figures].map((item, i) => (
             <figure key={i}>

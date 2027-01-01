@@ -93,9 +93,7 @@ export const portfolio = editable("pages/portfolio", {
         text2: "مجالات نبدأ بيها ورسايل ثقة",
       },
     ],
-    ariaLabel: "السابق",
     label3: "عايز خطة لمشروعي",
-    ariaLabel2: "التالي",
   },
   foundation: {
     label: "تأسيس البراندات",
@@ -172,9 +170,7 @@ export const portfolio = editable("pages/portfolio", {
         text: "الناس تعرفك من أول جملة.",
       },
     ],
-    ariaLabel: "السابق",
     label2: "شوف تأسيس البراندات",
-    ariaLabel2: "التالي",
   },
   marketing: {
     label: "التسويق",
@@ -323,9 +319,7 @@ export const portfolio = editable("pages/portfolio", {
         ],
       },
     ],
-    ariaLabel: "اللي بعده",
     label3: "عايز لوحة لمشروعي",
-    ariaLabel2: "اللي قبله",
   },
   web: {
     label: "البرمجة",

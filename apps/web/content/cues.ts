@@ -11,9 +11,6 @@ export const cues = editable("cues", {
   color: "اضغط وغير الألوان",
   drag: "حرك الدايرة وشوف الفرق",
   away: "حرك الدايرة وابعد عن اللافتة",
-  swipe: "اسحب وشوف الباقي",
-  of: "من",
-  next: "شوف اللي بعده",
 });
 
-export type CueWords = Exclude<keyof typeof cues, "swipe" | "of" | "next">;
+export type CueWords = keyof typeof cues;

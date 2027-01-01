@@ -4,7 +4,7 @@ import { ActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { pad2 } from "@/features/site/format";
-import { Cue, SwipeCue } from "@/features/site/cue";
+import { Cue } from "@/features/site/cue";
 
 const itemsLook = [
   {
@@ -105,7 +105,6 @@ export function ServicesSection({ c }: { c: HomeContent["services"] }) {
                 <RouteStar className="st4" />
               </i>
             </div>
-            <SwipeCue until={735} />
           </div>
         </div>
         <div className="home-services-section__servicesContent">

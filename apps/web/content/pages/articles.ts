@@ -94,9 +94,7 @@ export const articlesPage = editable("pages/articles", {
     title: "معاك",
     highlight: "كام دقيقة؟",
     text: "كل مقال مكتوب عليه وقته، اختار اللي يكفي فنجان قهوتك.",
-    previous: "السابق",
     all: "شوف كل المقالات",
-    next: "التالي",
   },
   cta: {
     image: { file: "home-05", alt: "" },

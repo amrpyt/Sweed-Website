@@ -1,4 +1,4 @@
-import { $, $$, EASE, type Behavior } from "./core";
+import { $, $$, type Behavior } from "./core";
 
 const CONTROLS =
   "button, a, [tabindex], [role=tab], summary, .web-solution-card";
@@ -31,8 +31,7 @@ export const cues: Behavior = (live) => {
   const play = (cue: HTMLElement) => {
     const target = targetOf(cue);
     if (!target) return;
-    const moves =
-      cue.dataset.cue === "swipe" ? nudge(target) : pulse(cue, target);
+    const moves = pulse(cue, target);
     playing.set(cue, moves);
     cue.setAttribute("data-moving", "");
     void Promise.allSettled(moves.map(({ finished }) => finished)).then(() =>
@@ -47,23 +46,18 @@ export const cues: Behavior = (live) => {
   for (const cue of $$("[data-cue]")) {
     const target = targetOf(cue);
     if (!target) continue;
-    if (cue.dataset.cue === "swipe" || cue.dataset.cue === "edge")
-      follow(live, cue, target);
-    if (calm || cue.dataset.cue === "edge") continue;
+    if (calm) continue;
     for (const type of ["pointerdown", "keydown", "focusin", "input"])
       on(target, type, () => stop(cue), { passive: true });
     io.observe(cue);
   }
 };
 
-/** الزراير اللي العلامة بتشاور عليها، أو الصف اللي بيتسحب. */
+/** الزراير اللي العلامة بتشاور عليها، أو الحاجة اللي بتتسحب. */
 function targetOf(cue: HTMLElement) {
   const { of } = cue.dataset;
   if (of) return $(of, cue.closest("section") ?? document);
-  const before = cue.dataset.cue === "swipe" || cue.dataset.cue === "edge";
-  return (
-    before ? cue.previousElementSibling : cue.nextElementSibling
-  ) as HTMLElement | null;
+  return cue.nextElementSibling as HTMLElement | null;
 }
 
 /** حلقة وردي حوالين أول اختيار لسه ما اتضغطش. */
@@ -97,67 +91,4 @@ function pulse(cue: HTMLElement, target: HTMLElement) {
       { duration: 1300, iterations: TIMES, easing: "ease-out" },
     ),
   ];
-}
-
-/** الصف بيتزق ناحية اللي مستخبي ويرجع، مرة واحدة. */
-function nudge(row: HTMLElement) {
-  if (fits(row)) return [];
-  return [...row.children].map((item) =>
-    item.animate(
-      [{ translate: "0" }, { translate: "54px" }, { translate: "0" }],
-      {
-        duration: 1400,
-        delay: 300,
-        easing: EASE,
-      },
-    ),
-  );
-}
-
-const fits = (row: HTMLElement) => row.scrollWidth - row.clientWidth <= 4;
-
-/** العداد والسهم بيمشوا مع مكان الصف. السهم في الآخر بيرجع للأول. */
-function follow(
-  { on, calm, cleanup }: Parameters<Behavior>[0],
-  cue: HTMLElement,
-  row: HTMLElement,
-) {
-  const count = $(".cue-count b", cue);
-  const update = () => {
-    const hidden = row.scrollWidth - row.clientWidth;
-    const gone = Math.abs(row.scrollLeft);
-    cue.toggleAttribute("data-fits", fits(row));
-    cue.toggleAttribute("data-end", gone >= hidden - 4);
-    if (!count) return;
-    const { children } = row;
-    const middle = row.getBoundingClientRect().right - row.clientWidth / 2;
-    const at = [...children].findIndex(
-      (card) => card.getBoundingClientRect().left <= middle,
-    );
-    const last = gone >= hidden - 4 && hidden > 4;
-    count.textContent = String(
-      last ? children.length : gone < 4 ? 1 : Math.max(0, at) + 1,
-    );
-  };
-  on(row, "scroll", update, { passive: true });
-  const size = new ResizeObserver(update);
-  size.observe(row);
-  cleanup(() => size.disconnect());
-
-  on(cue.matches("button") ? cue : $("button", cue)!, "click", () => {
-    const behavior = calm ? "auto" : "smooth";
-    if (cue.hasAttribute("data-end")) {
-      row.scrollTo({ left: 0, behavior });
-      return;
-    }
-    const [first, second] = row.children;
-    const card =
-      count && first && second
-        ? Math.abs(
-            first.getBoundingClientRect().left -
-              second.getBoundingClientRect().left,
-          )
-        : row.clientWidth * 0.7;
-    row.scrollBy({ left: -card, behavior });
-  });
 }

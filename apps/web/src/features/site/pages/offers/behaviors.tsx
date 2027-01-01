@@ -1,6 +1,5 @@
 "use client";
 
-import { carousels } from "@/features/site/behaviors/carousel";
 import {
   countdowns,
   offerPick,
@@ -23,7 +22,6 @@ const OFFERS = [
   offerQuiz,
   packageCompare,
   offerTabs,
-  carousels,
   countdowns,
 ];
 

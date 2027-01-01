@@ -1,5 +1,6 @@
 import { $, $$, goTo, type Behavior } from "./core";
 import { press, replay, words } from "./service-parts";
+import { centerIn } from "./strips";
 
 const SHOWN = 3;
 
@@ -92,16 +93,8 @@ export const finder: Behavior = ({ on, calm, cleanup }) => {
       query = field.value = "";
       pick(button.dataset.t!);
       show();
-      const strip = button.closest(".cs")!;
-      strip.scrollTo({
-        left: -(
-          strip.scrollWidth -
-          button.offsetLeft -
-          button.offsetWidth / 2 -
-          strip.clientWidth / 2
-        ),
-        behavior: calm ? "auto" : "smooth",
-      });
+      const strip = button.closest<HTMLElement>(".cs")!;
+      centerIn(strip, button, calm);
     });
   sorts.forEach((button, i) =>
     on(button, "click", () => {

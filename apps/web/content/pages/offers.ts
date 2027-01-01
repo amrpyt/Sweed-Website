@@ -370,9 +370,7 @@ export const offers = editable("pages/offers", {
         dataPick: "البرمجة، تطبيق موبايل",
       },
     ],
-    ariaLabel2: "السابق",
     label2: "كلمنا نظبطلك عرض",
-    ariaLabel3: "التالي",
   },
   live: {
     label: "عروض بوقت محدد",

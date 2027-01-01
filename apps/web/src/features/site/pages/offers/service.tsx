@@ -1,5 +1,5 @@
 import type { OffersContent } from "@content/pages/offers";
-import { BackArrow, CheckIcon, ForwardArrow } from "@/features/site/art";
+import { CheckIcon, ForwardArrow } from "@/features/site/art";
 import {
   OffersArt,
   OffersArt10,
@@ -27,7 +27,6 @@ import {
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
-import { SwipeCue } from "@/features/site/cue";
 
 const SERVICES = [
   { key: "consult", icon: "growth" },
@@ -104,7 +103,6 @@ export function ServiceSection({ c }: { c: OffersContent["service"] }) {
             );
           })}
         </div>
-        <SwipeCue until={1199} />
       </div>
       <div className="sl" id="ofAll">
         <div className="sl-stage">
@@ -161,15 +159,9 @@ export function ServiceSection({ c }: { c: OffersContent["service"] }) {
           </div>
         </div>
         <div className="car-row" data-car="sl">
-          <button type="button" aria-label={c.ariaLabel2}>
-            <BackArrow width="22" height="22" />
-          </button>
           <a href="#offers-cta" className="btn btn-primary">
             <PlainActionParts>{c.label2}</PlainActionParts>
           </a>
-          <button type="button" aria-label={c.ariaLabel3}>
-            <ForwardArrow width="22" height="22" />
-          </button>
         </div>
       </div>
       <div className="container">

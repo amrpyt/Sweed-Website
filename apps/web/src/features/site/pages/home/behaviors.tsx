@@ -1,6 +1,5 @@
 "use client";
 
-import { carousels } from "@/features/site/behaviors/carousel";
 import {
   compass,
   faq,
@@ -27,7 +26,6 @@ const HOME = [
   problemsIntro,
   compass,
   offers,
-  carousels,
   faq,
   video,
   servicesLine,

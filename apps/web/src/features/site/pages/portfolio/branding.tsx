@@ -1,7 +1,6 @@
 import { isHidden } from "@content/temporary";
 import { TemporaryLabel } from "@/features/site/temporary";
 import type { PortfolioContent } from "@content/pages/portfolio";
-import { BackArrow, ForwardArrow } from "@/features/site/art";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
@@ -68,15 +67,9 @@ export function BrandingSection({ c }: { c: PortfolioContent["branding"] }) {
             </div>
           </div>
           <div className="car-row" data-car="sl">
-            <button type="button" aria-label={c.ariaLabel}>
-              <BackArrow width="22" height="22" />
-            </button>
             <a className="btn btn-primary" href="/services">
               <PlainActionParts>{c.label2}</PlainActionParts>
             </a>
-            <button type="button" aria-label={c.ariaLabel2}>
-              <ForwardArrow width="22" height="22" />
-            </button>
           </div>
         </div>
       </div>

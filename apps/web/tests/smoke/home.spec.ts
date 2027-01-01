@@ -164,23 +164,6 @@ test("الفيديو بيفتح ويتقفل", async ({ page }) => {
   await expect(dialog).toBeHidden();
 });
 
-test("أسهم السلايدر بتحرك الكروت", async ({ page }) => {
-  await open(page);
-  const row = page.locator(".car-row").first();
-  await row.scrollIntoViewIfNeeded();
-  const track = page.locator("[class*=projectsViewport] > *").first();
-  const place = () =>
-    track.evaluate(
-      (node) => new DOMMatrix(getComputedStyle(node).transform).m41,
-    );
-  await page.waitForTimeout(300);
-  const before = await place();
-  await row.locator("button").last().click();
-  await expect
-    .poll(async () => Math.abs((await place()) - before))
-    .toBeGreaterThan(100);
-});
-
 test("الباقات بتفتح الحجز ومعاها اسم الباقة", async ({ page }) => {
   await open(page);
   await page.locator(".home-offers-section__offerAction").first().click();

@@ -1,6 +1,5 @@
 "use client";
 
-import { carousels } from "@/features/site/behaviors/carousel";
 import { counters } from "@/features/site/behaviors/counters";
 import { inlineVideo } from "@/features/site/behaviors/inline-video";
 import {
@@ -9,7 +8,6 @@ import {
   foundationSteps,
   phoneStories,
   sectionFilters,
-  sectorStrips,
   systemSlider,
 } from "@/features/site/behaviors/portfolio";
 import {
@@ -26,8 +24,6 @@ const PORTFOLIO = [
   counters,
   foundationSteps,
   sectionFilters,
-  sectorStrips,
-  carousels,
   phoneStories,
   filmStrip,
   advertWall,

@@ -1,4 +1,5 @@
 import { $, $$, type Behavior, type Live } from "./core";
+import { centerIn } from "./strips";
 
 const press = (buttons: HTMLElement[], active: number) =>
   buttons.forEach((button, i) => {
@@ -26,10 +27,7 @@ export const sectionFilters: Behavior = ({ on, calm }) => {
       button.setAttribute("aria-pressed", String(button === active));
     }
     const row = active.parentElement!;
-    row.scrollTo({
-      left: active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2,
-      behavior: calm ? "auto" : "smooth",
-    });
+    centerIn(row, active, calm);
   };
   let quietUntil = 0;
   for (const button of buttons)
@@ -60,19 +58,6 @@ export const sectionFilters: Behavior = ({ on, calm }) => {
     },
     { passive: true },
   );
-};
-
-/** شريط المجالات: نسخة تانية من نفس الكروت عشان يلف من غير قطع. */
-export const sectorStrips: Behavior = ({ calm, cleanup }) => {
-  if (calm) return;
-  for (const track of $$(".mq-t")) {
-    const first = track.firstElementChild;
-    if (!first) continue;
-    const copy = first.cloneNode(true) as HTMLElement;
-    copy.setAttribute("aria-hidden", "true");
-    track.append(copy);
-    cleanup(() => copy.remove());
-  }
 };
 
 /** خطوات التأسيس الأربعة: واحدة مفتوحة، وبتتنقل لوحدها. */
@@ -197,16 +182,12 @@ export const filmStrip: Behavior = (live) => {
   cleanup(() => clearTimeout(timer));
 };
 
-/** صور الدعاية: عمودين بيمشوا لفوق بسرعتين، والأسهم بتقدم وترجع. */
+/** صور الدعاية: عمودين بيمشوا لفوق بسرعتين، وأسهم الكيبورد والسحب بالماوس بيقدموا ويرجعوا. */
 export const advertWall: Behavior = (live) => {
   const { on, calm, frame, cleanup } = live;
   const wall = $(".wl-r");
   if (!wall) return;
-  const buttons = $$('.car-row[data-car="wall"] button');
-  if (calm) {
-    for (const button of buttons) button.hidden = true;
-    return;
-  }
+  if (calm) return;
   const columns = $$(".wl-t", wall).map((track, i) => {
     const originals = [...track.children] as HTMLElement[];
     const copies = originals.map((item) => {
@@ -239,8 +220,27 @@ export const advertWall: Behavior = (live) => {
   const push = (direction: 1 | -1) => {
     for (const column of columns) column.pending += direction * column.step();
   };
-  if (buttons[0]) on(buttons[0], "click", () => push(1));
-  if (buttons[1]) on(buttons[1], "click", () => push(-1));
+  on(wall, "focusin", () => (held = true));
+  on(wall, "focusout", () => (held = false));
+  on(wall, "keydown", (event: KeyboardEvent) => {
+    const way = ({ ArrowDown: 1, ArrowUp: -1 } as const)[
+      event.key as "ArrowDown" | "ArrowUp"
+    ];
+    if (!way) return;
+    event.preventDefault();
+    push(way);
+  });
+  let from: number | null = null;
+  on(wall, "pointerdown", (event: PointerEvent) => {
+    if (event.pointerType === "mouse") from = event.clientY;
+  });
+  on(window, "pointermove", (event: PointerEvent) => {
+    if (from === null) return;
+    for (const column of columns) column.y += from - event.clientY;
+    from = event.clientY;
+  });
+  on(window, "pointerup", () => (from = null));
+  on(wall, "dragstart", (event: DragEvent) => event.preventDefault());
   frame(() => {
     if (!seen) return;
     for (const column of columns) {

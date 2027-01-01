@@ -1,5 +1,6 @@
 import { $, $$, goTo, type Behavior } from "./core";
 import { toast } from "./toast";
+import { centerIn } from "./strips";
 
 const field = () => $<HTMLInputElement>('.cf [name="o"]');
 
@@ -111,10 +112,7 @@ export const offerTabs: Behavior = ({ on, calm, cleanup }) => {
         other.setAttribute("aria-pressed", String(other === tab));
       }
       const row = tab.parentElement!;
-      row.scrollTo({
-        left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2,
-        behavior: calm ? "auto" : "smooth",
-      });
+      centerIn(row, tab, calm);
       const key = tab.dataset.t;
       all.hidden = key !== "all";
       three.hidden = key === "all";

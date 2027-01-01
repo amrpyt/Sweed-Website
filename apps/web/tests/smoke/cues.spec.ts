@@ -3,74 +3,11 @@ import { draftPages, publicPages } from "./pages";
 
 const pages = [...publicPages, ...draftPages];
 
-/**
- * طلب صاحب الموقع: أي حاجة مستخبية بالعرض على الموبايل يبان إن في بعدها، وأي مكان
- * بيتضغط أو بيتسحب يبان إنه تفاعلي.
- */
-
-const phone = { width: 390, height: 844 };
-
-test.describe("علامات السحب على الموبايل", () => {
-  test.use({ viewport: phone });
-
-  for (const path of pages)
-    test(`مفيش صف مستخبي من غير علامة: ${path}`, async ({ page }) => {
-      await page.goto(path);
-      await page.evaluate(() => document.fonts.ready);
-      const missing = await page.evaluate(() =>
-        [...document.querySelectorAll<HTMLElement>("main *")]
-          .filter((row) => {
-            const { overflowX } = getComputedStyle(row);
-            return (
-              /auto|scroll/.test(overflowX) &&
-              row.offsetHeight > 0 &&
-              row.scrollWidth - row.clientWidth > 4
-            );
-          })
-          .filter((row) => {
-            const cue = row.nextElementSibling as HTMLElement | null;
-            const marked =
-              cue?.matches('[data-cue="swipe"], [data-cue="edge"]') &&
-              cue.offsetWidth > 0;
-            /* شريط الفريق ليه سهمين في التصميم المعتمد. */
-            return !marked && !cue?.matches(".swiper-nav");
-          })
-          .map((row) => row.className || row.tagName),
-      );
-      expect(missing).toEqual([]);
-    });
-
-  test("عداد الباقات بيمشي مع السهم وفي الآخر بيرجع للأول", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    const cue = page.locator("#offers [data-cue=swipe]");
-    const count = cue.locator(".cue-count b");
-    const arrow = cue.getByRole("button");
-    await expect(count).toHaveText("1");
-    for (const now of ["2", "3", "1"]) {
-      await arrow.click();
-      await expect(count).toHaveText(now);
-      await page.waitForTimeout(700);
-    }
-  });
-
-  test("سهم الشريط الثابت بيختفي لما توصل لآخره", async ({ page }) => {
-    await page.goto("/services");
-    const edge = page.locator("nav.vt [data-cue=edge]");
-    await expect(edge).toBeVisible();
-    await page
-      .locator("nav.vt > div")
-      .evaluate((row) => row.scrollTo({ left: -row.scrollWidth }));
-    await expect(edge).toBeHidden();
-  });
-});
-
 for (const path of pages)
   test(`كل علامة بتشاور على حاجة بتتضغط: ${path}`, async ({ page }) => {
     await page.goto(path);
     const lost = await page.evaluate(() =>
-      [...document.querySelectorAll<HTMLElement>(".cue:not(.cue-swipe)")]
+      [...document.querySelectorAll<HTMLElement>(".cue")]
         .filter((cue) => {
           const target = cue.dataset.of
             ? cue.closest("section")?.querySelector(cue.dataset.of)

@@ -2,7 +2,6 @@ import type { ServicesContent } from "@content/pages/services";
 import { RouteStar } from "@/features/site/art";
 import { ServicesStars3 } from "@/features/site/pages/services/art";
 import { Pic } from "@/features/site/pic";
-import { SwipeCue } from "@/features/site/cue";
 
 export function SituationsSection({ c }: { c: ServicesContent["situations"] }) {
   return (
@@ -38,7 +37,6 @@ export function SituationsSection({ c }: { c: ServicesContent["situations"] }) {
             </article>
           ))}
         </div>
-        <SwipeCue total={c.cards.length} until={860} />
       </div>
     </section>
   );

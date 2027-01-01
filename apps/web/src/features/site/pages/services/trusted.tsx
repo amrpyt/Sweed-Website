@@ -3,6 +3,7 @@ import type { ServicesContent } from "@content/pages/services";
 import { publicOnly } from "@content/approval";
 import { logos } from "@content/logos";
 import { RouteStar } from "@/features/site/art";
+import { swipe } from "@/features/site/swipe";
 
 export function TrustedSection({ c }: { c: ServicesContent["trusted"] }) {
   const shown = publicOnly(logos).slice(0, 8);
@@ -16,7 +17,7 @@ export function TrustedSection({ c }: { c: ServicesContent["trusted"] }) {
           <span className="hl">{c.highlight}</span>
         </h2>
       </div>
-      <div className="vr-m" aria-label={c.ariaLabel}>
+      <div className="vr-m" {...swipe} aria-label={c.ariaLabel}>
         <div>
           {[...shown, ...shown].map((logo, i) => (
             <span key={i}>

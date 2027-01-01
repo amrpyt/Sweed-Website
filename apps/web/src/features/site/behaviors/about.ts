@@ -1,10 +1,4 @@
-import { arrows } from "./arrows";
 import { $, $$, type Behavior } from "./core";
-
-export const team = arrows(".team-swiper", ["#teamPrev", "#teamNext"], {
-  card: ".swiper-slide",
-  gap: 20,
-});
 
 /** خط المراحل بيتملي مع النزول، أو لما تقف على مرحلة. */
 export const method: Behavior = ({ on }) => {

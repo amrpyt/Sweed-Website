@@ -1,4 +1,5 @@
 import { $, $$, goTo, type Behavior, type Live } from "./core";
+import { centerIn } from "./strips";
 
 const press = (buttons: HTMLElement[], active: number) =>
   buttons.forEach((button, i) => {
@@ -129,10 +130,7 @@ export const serviceRoute: Behavior = ({ on, calm, fontsReady }) => {
     mark(active);
     const link = links[active];
     const row = link?.parentElement;
-    row?.scrollTo({
-      left: link!.offsetLeft - (row.clientWidth - link!.offsetWidth) / 2,
-      behavior: calm ? "auto" : "smooth",
-    });
+    if (row) centerIn(row, link!, calm);
   };
 
   const layout = () => {

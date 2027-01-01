@@ -265,9 +265,7 @@ export const home = editable("pages/home", {
     ariaLabel: "أعمال SWEED المختارة",
     label: "مثال مؤقت",
 
-    ariaLabel2: "المشروع السابق",
     label2: "شوف كل الأعمال",
-    ariaLabel3: "المشروع التالي",
   },
   reviews: {
     label: "آراء العملاء",
@@ -408,9 +406,7 @@ export const home = editable("pages/home", {
         text: "أرقام سهلة تعرف منها الحملة بتتحسن ولا فلوسك بتضيع.",
       },
     ],
-    ariaLabel2: "المقال السابق",
     label: "كل المقالات",
-    ariaLabel3: "المقال التالي",
   },
   faq: {
     eyebrow: "الأسئلة",

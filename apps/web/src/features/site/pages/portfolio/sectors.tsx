@@ -2,6 +2,7 @@ import type { PortfolioContent } from "@content/pages/portfolio";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
+import { swipe } from "@/features/site/swipe";
 
 const blocksLook = [
   {
@@ -42,7 +43,7 @@ export function SectorsSection({ c }: { c: PortfolioContent["sectors"] }) {
       {c.blocks.map((item, i) => {
         const look = blocksLook[i % blocksLook.length];
         return (
-          <div key={i} className={`mq m${i + 1}`}>
+          <div key={i} className={`mq m${i + 1}`} {...swipe}>
             <div className="mq-t">
               <div className="mq-g">
                 {item.figures.map((sub, j) => {

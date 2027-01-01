@@ -128,8 +128,6 @@ export const about = editable("pages/about", {
     title: "الناس اللي",
     highlight: "هتشتغل معاك",
     text: "أقل واحد في فريقنا شغال من 10 سنين.",
-    ariaLabel: "السابق",
-    ariaLabel2: "التالي",
   },
   why: {
     label: "ليه إحنا",

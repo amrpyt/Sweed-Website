@@ -5,7 +5,6 @@ import {
   finder,
   topicLine,
 } from "@/features/site/behaviors/articles";
-import { carousels } from "@/features/site/behaviors/carousel";
 import {
   fitTitles,
   header,
@@ -13,15 +12,7 @@ import {
 } from "@/features/site/behaviors/shell";
 import { useBehaviors } from "@/features/site/behaviors/use-behaviors";
 
-const RUN = [
-  fitTitles,
-  header,
-  scrollTools,
-  finder,
-  topicLine,
-  envelope,
-  carousels,
-];
+const RUN = [fitTitles, header, scrollTools, finder, topicLine, envelope];
 
 export function ArticlesBehaviors() {
   useBehaviors(RUN);

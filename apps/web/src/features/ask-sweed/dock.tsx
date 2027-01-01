@@ -41,10 +41,12 @@ function readSaved(): { log: Message[]; open: boolean } {
 export function ChatDock({
   text,
   pageName,
+  catalog,
   ask,
 }: {
   text: typeof shell.dock;
   pageName?: string;
+  catalog: string;
   ask: boolean;
 }) {
   const [engine, setEngine] = useState<Engine | null>(null);
@@ -303,8 +305,12 @@ export function ChatDock({
                   ) : (
                     <a
                       key={option.label}
-                      href={pageFor(option.to)}
-                      onClick={() => isPhone() && hide(false)}
+                      {...(option.to === "catalog"
+                        ? { href: catalog, target: "_blank", rel: "noreferrer" }
+                        : {
+                            href: pageFor(option.to),
+                            onClick: () => isPhone() && hide(false),
+                          })}
                     >
                       <OpenIcon />
                       <span>{option.label}</span>

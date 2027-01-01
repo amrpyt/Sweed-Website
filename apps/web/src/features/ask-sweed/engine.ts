@@ -1,4 +1,4 @@
-import bank from "@content/ask-sweed.json";
+import bank from "../../../content/ask-sweed.json";
 
 /*
  * اسأل سويد: بنك أسئلة محفوظ ومطابقة لكلام الزائر. مفيش ذكاء اصطناعي ومفيش
@@ -104,9 +104,22 @@ const triggers = handoffs.flatMap((handoff) =>
     })),
 );
 
+/** الكلام المكتوب في البنك بالحرف بيروح لصاحبه على طول، من غير مقارنة. */
+const exact = new Map([
+  ...patterns.map(({ id, text }) => [text, id] as const),
+  ...handoffs.flatMap(({ i, k }) =>
+    k
+      .split("|")
+      .filter(Boolean)
+      .map((key) => [normalize(key), i] as const),
+  ),
+]);
+
 /** رقم أقرب إجابة في البنك، أو رقم التحويل لشخص. */
 export function findAnswer(text: string): string {
   const clean = normalize(text);
+  const known = exact.get(clean);
+  if (known) return known;
   const asked = tokens(text);
   const words = clean.split(" ").map(stem);
   if (!asked.length) return UNKNOWN;

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { company } from "@content/company";
 import { shell } from "@content/shell";
 import { Consent } from "@/features/analytics/consent";
 import { analyticsIds } from "@/features/analytics/settings";
@@ -81,7 +82,7 @@ export function SiteFrame({
         <SiteHeader active={active} />
         {children}
         <SiteFooter measured={ids !== null} />
-        <ChatDock text={shell.dock} ask={isAskSweedVisible()} pageName={name} />
+        <ChatDock text={shell.dock} ask={isAskSweedVisible()} pageName={name} catalog={company.profileUrl} />
         {ids ? <Consent ids={ids} text={shell.consent} /> : null}
         <button
           className="back-to-top__backToTop"

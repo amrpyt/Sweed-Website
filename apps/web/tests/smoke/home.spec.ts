@@ -8,6 +8,13 @@ import { press } from "./press";
  * الشكل نفسه بيتقارن بالصور في scripts/t14-6/compare.mjs.
  */
 
+const bank = JSON.parse(
+  readFileSync(
+    new URL("../../content/ask-sweed.json", import.meta.url),
+    "utf8",
+  ),
+) as { q: { q: string; a: string; n: [string, string][] }[] };
+
 const approved = readFileSync(
   new URL(
     "../../../../references/approved-t14-6/texts/home.txt",
@@ -216,6 +223,41 @@ test("اسأل سويد بيرد، ومحادثته بتكمل بعد التنق
   await page.reload();
   await page.locator(".sal-b").click();
   await expect(panel.locator(".sal-r")).toHaveCount(5);
+});
+
+test("كل اختيار في اسأل سويد بيفتح وجهته", async ({ page, request }) => {
+  test.slow();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await open(page);
+  const catalog = await page
+    .locator("header a[aria-label*=الكتالوج]")
+    .first()
+    .getAttribute("href");
+  await page.locator(".sal-b").click();
+  const panel = page.locator("#sal-p");
+  const ask = async (question: string) => {
+    const before = await panel.locator(".sal-r:not(.wait)").count();
+    await panel.locator("input").fill(question);
+    await panel.locator("form button").click();
+    await expect(panel.locator(".sal-r:not(.wait)")).toHaveCount(before + 2);
+  };
+  const pages = new Set<string>();
+  for (const { q, a, n } of bank.q) {
+    await ask(q);
+    await expect(panel.locator(".sal-r").last()).toHaveText(a);
+    const options = panel.locator(".sal-o > *");
+    await expect(options).toHaveText(n.map(([label]) => label));
+    for (const [i, [label, to]] of n.entries()) {
+      const href = await options.nth(i).getAttribute("href");
+      if (to.startsWith("AQ")) expect(href, label).toBeNull();
+      else if (to === "wa") expect(href, label).toMatch(/^https:\/\/wa\.me\//);
+      else if (to === "catalog") expect(href, label).toBe(catalog);
+      else pages.add(href!);
+    }
+  }
+  expect(pages.size).toBe(11);
+  for (const path of pages)
+    expect((await request.get(path)).status(), path).toBe(200);
 });
 
 test("زرار واتساب على رقم الشركة وبرسالة جاهزة", async ({ page }) => {

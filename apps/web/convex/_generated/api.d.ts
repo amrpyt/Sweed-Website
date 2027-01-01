@@ -8,7 +8,21 @@
  * @module
  */
 
+import type * as access from "../access.js";
+import type * as alerts from "../alerts.js";
+import type * as alertsList from "../alertsList.js";
+import type * as auth from "../auth.js";
 import type * as cms from "../cms.js";
+import type * as crons from "../crons.js";
+import type * as delivery from "../delivery.js";
+import type * as emails from "../emails.js";
+import type * as http from "../http.js";
+import type * as limits from "../limits.js";
+import type * as outbox from "../outbox.js";
+import type * as requests from "../requests.js";
+import type * as serverKey from "../serverKey.js";
+import type * as staff from "../staff.js";
+import type * as status from "../status.js";
 
 import type {
   ApiFromModules,
@@ -17,7 +31,21 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  access: typeof access;
+  alerts: typeof alerts;
+  alertsList: typeof alertsList;
+  auth: typeof auth;
   cms: typeof cms;
+  crons: typeof crons;
+  delivery: typeof delivery;
+  emails: typeof emails;
+  http: typeof http;
+  limits: typeof limits;
+  outbox: typeof outbox;
+  requests: typeof requests;
+  serverKey: typeof serverKey;
+  staff: typeof staff;
+  status: typeof status;
 }>;
 
 /**
@@ -46,4 +74,6 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  betterAuth: import("@convex-dev/better-auth/_generated/component.js").ComponentApi<"betterAuth">;
+};

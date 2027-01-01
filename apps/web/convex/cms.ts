@@ -1,6 +1,7 @@
 import { v } from "convex/values";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { mutation, query } from "./_generated/server";
+import { requireStaff } from "./access";
 
 /**
  * T14-5 N10: إدارة المحتوى.
@@ -12,12 +13,8 @@ import { mutation, query } from "./_generated/server";
  * الميوتيشن بترفض، فمستحيل ينشروا من غير إذن.
  */
 
-async function requireEditor(ctx: QueryCtx | MutationCtx) {
-  const identity = await ctx.auth.getUserIdentity();
-  if (!identity) throw new Error("لازم تكون داخل بحسابك");
-
-  return identity.tokenIdentifier;
-}
+/** المالك والمحرر بس. مسؤول الطلبات مالوش دعوة بالمحتوى. */
+const requireEditor = async (ctx: QueryCtx | MutationCtx) => (await requireStaff(ctx, ["editor"])).authId;
 
 function requirePermission(published: boolean, permissionGranted: boolean) {
   if (published && !permissionGranted) {

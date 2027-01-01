@@ -7,9 +7,11 @@
     "build": "next build",
     "start": "next start --hostname 0.0.0.0 --port 3000",
     "unit": "bun test src",
-    "typecheck": "tsc --noEmit",
-    "lint": "eslint src next.config.ts eslint.config.mjs",
+    "unit:backend": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p convex",
+    "lint": "eslint src convex next.config.ts eslint.config.mjs",
     "smoke": "playwright test",
+    "smoke:admin": "playwright test -c playwright.admin.config.ts",
     "smoke:prod": "playwright test -c playwright.production.config.ts",
     "clean": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Remove-Item -Recurse -Force .next,dist -ErrorAction SilentlyContinue\""
   },
@@ -29,6 +31,8 @@
     "server-only": "^0.0.1",
     "simple-icons": "^16.23.0",
     "tailwindcss": "^4.3.0",
+    "uqr": "^0.1.3",
+    "write-excel-file": "^4.1.24",
     "zod": "^4.6.7"
   },
   "devDependencies": {

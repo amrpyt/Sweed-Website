@@ -509,3 +509,46 @@ details summary {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* واتساب */
+.ad-chat {
+  display: grid;
+  gap: 8px;
+  max-height: 60vh;
+  margin: 0 0 16px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.ad-chat li {
+  justify-self: start;
+  max-width: 85%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--ad-soft);
+}
+
+.ad-chat li[data-from="client"] {
+  justify-self: end;
+  background: #e5f5ec;
+}
+
+.ad-chat .ad-chat-end {
+  padding: 0;
+}
+
+.ad-chat p,
+.ad-summary {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.ad-button small {
+  display: block;
+  color: var(--ad-muted);
+}
+
+.ad-card > .ad-buttons {
+  margin-bottom: 16px;
+}

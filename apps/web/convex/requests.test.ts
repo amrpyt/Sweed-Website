@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { api, internal } from "./_generated/api";
 import { plainCell } from "./delivery";
+import { hmac } from "./crm";
 import { requestEmail } from "./emails";
-import { request, SERVER_KEY, setup, type T } from "./testing.setup";
+import { owner, request, SERVER_KEY, setup, type T } from "./testing.setup";
 
 beforeEach(() => void vi.useFakeTimers());
 afterEach(() => {
@@ -60,7 +61,7 @@ test("من غير مفاتيح: الإيميل تجربة والشيت مقفو�
   vi.stubGlobal("fetch", fetcher);
   await submit(t, "a");
   await settle(t);
-  expect((await rows(t)).map((row) => [row.channel, row.status])).toEqual([["email", "sandbox"], ["sheet", "off"]]);
+  expect((await rows(t)).map((row) => [row.channel, row.status])).toEqual([["email", "sandbox"], ["sheet", "off"], ["crm", "off"]]);
   expect(fetcher).not.toHaveBeenCalled();
 });
 
@@ -126,4 +127,82 @@ test("لما التقويم يتوصل، الميعاد الواحد ما بيت
   expect(await book("2")).toEqual({ ok: false, reason: "taken" });
   expect((await book("3", { hour: "4:00 م" })).ok).toBe(true);
   expect(await t.query(api.requests.busyHours, { serverKey: SERVER_KEY, date: slot.date })).toEqual(["2:00 م", "4:00 م"]);
+});
+
+const CRM = { CRM_BASE_URL: "https://crm.test/api/", CRM_SIGNING_SECRET: "crm-secret-0123456789-0123456789-abc" };
+
+/** سي ار ام تجربة: بيراجع التوقيع والوقت ورقم التكرار زي ما العقد بيقول. */
+function testCrm(secret = CRM.CRM_SIGNING_SECRET) {
+  const events = new Map<string, Record<string, unknown>>();
+  vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+    const headers = new Headers(init.headers);
+    const time = headers.get("x-sweed-timestamp")!;
+    const body = String(init.body);
+    if (url !== "https://crm.test/api/events/requests") return new Response(null, { status: 404 });
+    if (Math.abs(Date.now() / 1000 - Number(time)) > 300) return new Response(null, { status: 401 });
+    if (headers.get("x-sweed-signature") !== `v1=${await hmac(secret, `${time}.${body}`)}`) return new Response(null, { status: 401 });
+    events.set(headers.get("idempotency-key")!, JSON.parse(body));
+    return new Response(null, { status: 204 });
+  });
+  return events;
+}
+
+test("الطلبات اللي اتسجلت قبل السي ار ام بتتبعت كلها أول ما يتوصل، وبعدها كل طلب وكل تحديث", async () => {
+  const t = setup();
+  await submit(t, "before");
+  await settle(t);
+  const events = testCrm();
+  Object.assign(process.env, CRM);
+  await t.mutation(internal.outbox.sendMissed, {});
+  await settle(t);
+  expect(events.size).toBe(1);
+
+  const { as } = await owner(t);
+  const first = (await t.run((ctx) => ctx.db.query("requests").first()))!;
+  await as.mutation(api.requests.update, { id: first._id, staffNote: "سر الفريق" });
+  await as.mutation(api.requests.update, { id: first._id, status: "contacted" });
+  await settle(t);
+  const all = [...events.values()];
+  expect(all.map(({ type }) => type)).toEqual(["request.created", "request.updated"]);
+  expect(all[1]).toMatchObject({
+    customer: { phone: "+201000000000", name: "عميل تجربة" },
+    request: { number: first.number, status: "contacted", offer: "باقة الأساس" },
+    origin: { page: "/offers" },
+    test: true,
+  });
+  expect(JSON.stringify(all)).not.toContain("سر الفريق");
+});
+
+test("السي ار ام اللي بيرفض التوقيع: الطلب محفوظ، وبيظهر في اللي فشل، وبيتبعت تاني بعد الإصلاح", async () => {
+  const t = setup();
+  Object.assign(process.env, CRM);
+  testCrm("another-secret");
+  await submit(t, "a");
+  await settle(t);
+  for (let i = 0; i < 6; i++) {
+    vi.setSystemTime(Date.now() + 25 * 60 * 60_000);
+    await t.action(internal.delivery.run, {});
+  }
+  const fresh = await t.run((ctx) => ctx.db.query("outbox").withIndex("by_channel_and_status", (q) => q.eq("channel", "crm")).first());
+  expect(fresh).toMatchObject({ status: "failed", lastError: "http-401" });
+
+  const { as } = await owner(t);
+  expect(await as.query(api.outbox.failed, {})).toMatchObject([{ channel: "crm", error: "http-401", number: expect.stringMatching(/^SW-/) }]);
+  const events = testCrm();
+  await as.mutation(api.outbox.retry, { id: fresh!._id });
+  await settle(t);
+  expect(events.size).toBe(1);
+});
+
+test("السي ار ام بيقرا الحالة والميعاد بس، وبيحدث الحالة من غير ما ترجعله", async () => {
+  const t = setup();
+  const sent = await submit(t, "a", { form: "booking", date: "2027-01-03", hour: "2:00 م", place: "زووم" });
+  const number = (sent as { number: string }).number;
+  const read = () => t.mutation(api.requests.crmRead, { serverKey: SERVER_KEY, number });
+  expect(Object.keys((await read())!).sort()).toEqual(["date", "hour", "isTest", "number", "place", "status", "updatedAt"]);
+  expect(await t.mutation(api.requests.crmSetStatus, { serverKey: SERVER_KEY, number, status: "scheduled" })).toBe(true);
+  expect(await read()).toMatchObject({ status: "scheduled" });
+  expect((await rows(t)).filter(({ channel }) => channel === "crm")).toHaveLength(1);
+  await expect(t.mutation(api.requests.crmRead, { serverKey: "guess", number })).rejects.toThrow("denied");
+  expect(await t.mutation(api.requests.crmRead, { serverKey: SERVER_KEY, number: "SW-270101-AAAA" })).toBeNull();
 });

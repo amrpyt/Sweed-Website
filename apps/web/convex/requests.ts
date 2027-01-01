@@ -1,5 +1,6 @@
 import { paginationOptsValidator } from "convex/server";
 import { ConvexError, v } from "convex/values";
+import type { Id } from "./_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { internalQuery, mutation, query } from "./_generated/server";
 import { audit, requireConfirmed, requireStaff } from "./access";
@@ -7,13 +8,14 @@ import { raiseAlert } from "./alerts";
 import { hit } from "./limits";
 import { enqueue } from "./outbox";
 import { requireServer } from "./serverKey";
+import { chatLines, eraseChat } from "./whatsapp";
 import { requestFields, requestStatus } from "./schema";
 
 const MINUTE = 60_000;
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
 /** SW-YYMMDD-XXXX بتاريخ القاهرة. */
-async function newNumber(ctx: MutationCtx, now: number) {
+export async function newNumber(ctx: MutationCtx, now: number) {
   const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", dateStyle: "short" })
     .format(now)
     .replaceAll("-", "")
@@ -29,8 +31,15 @@ async function newNumber(ctx: MutationCtx, now: number) {
   }
 }
 
+/** كل طلب جديد بيروح للإيميل والشيت والسي ار ام. */
+export async function announce(ctx: MutationCtx, requestId: Id<"requests">) {
+  await enqueue(ctx, { channel: "email", template: "request", requestId });
+  await enqueue(ctx, { channel: "sheet", template: "request", requestId });
+  await enqueue(ctx, { channel: "crm", template: "request", event: "request.created", requestId });
+}
+
 /** الساعات المحجوزة في يوم. الطلب المقفول وطلب التجربة ما بيحجزوش ميعاد. */
-async function takenHours(ctx: QueryCtx, date: string) {
+export async function takenHours(ctx: QueryCtx, date: string) {
   const booked = await ctx.db
     .query("requests")
     .withIndex("by_date_and_hour", (q) => q.eq("date", date))
@@ -89,8 +98,7 @@ export const submit = mutation({
         .filter(Boolean)
         .join(" "),
     });
-    await enqueue(ctx, { channel: "email", template: "request", requestId });
-    await enqueue(ctx, { channel: "sheet", template: "request", requestId });
+    await announce(ctx, requestId);
     return { ok: true as const, number };
   },
 });
@@ -134,8 +142,11 @@ export const get = query({
     const deliveries = await ctx.db
       .query("outbox")
       .withIndex("by_requestId", (q) => q.eq("requestId", request._id))
-      .take(10);
-    return { request, deliveries: deliveries.map(({ channel, status }) => ({ channel, status })) };
+      .order("desc")
+      .take(50);
+    /* آخر حالة لكل خدمة. */
+    const latest = new Map(deliveries.toReversed().map(({ channel, status }) => [channel, status]));
+    return { request, deliveries: [...latest].map(([channel, status]) => ({ channel, status })) };
   },
 });
 
@@ -152,6 +163,9 @@ export const update = mutation({
     if (!request) throw new ConvexError("missing");
     if (change.staffNote && change.staffNote.length > 2000) throw new ConvexError("too-long");
     await ctx.db.patch("requests", id, { ...change, updatedAt: Date.now() });
+    /* الملاحظة للفريق بس، فما بتتبعتش. */
+    if ((change.status ?? request.status) !== request.status || (change.isTest ?? request.isTest) !== request.isTest)
+      await enqueue(ctx, { channel: "crm", template: "request", event: "request.updated", requestId: id });
     await audit(ctx, staff, `request:${Object.keys(change).join("+")}`, request.number);
     return null;
   },
@@ -176,7 +190,7 @@ export const exportCustomer = mutation({
       .withIndex("by_phone", (q) => q.eq("phone", phone))
       .take(200);
     await audit(ctx, staff, "customer:export", `${requests.length}`);
-    return requests;
+    return { requests, messages: await chatLines(ctx, phone) };
   },
 });
 
@@ -194,10 +208,11 @@ export const eraseCustomer = mutation({
       const deliveries = await ctx.db
         .query("outbox")
         .withIndex("by_requestId", (q) => q.eq("requestId", request._id))
-        .take(50);
+        .take(500);
       for (const row of deliveries) await ctx.db.delete("outbox", row._id);
       await ctx.db.delete("requests", request._id);
     }
+    await eraseChat(ctx, phone);
     await audit(ctx, staff, "customer:erase", requests.map((request) => request.number).join(" "));
     return requests.length;
   },
@@ -206,4 +221,52 @@ export const eraseCustomer = mutation({
 export const forDelivery = internalQuery({
   args: { id: v.id("requests") },
   handler: async (ctx, { id }) => await ctx.db.get("requests", id),
+});
+
+/* السي ار ام بيدخل من سيرفر الموقع برمز خاص بيه. بيشوف حالة الطلب وميعاده بس، من غير اسم ولا رقم. */
+
+const limitCrm = async (ctx: MutationCtx) => {
+  if (!(await hit(ctx, "crm:in", 300, 5 * MINUTE))) throw new ConvexError("slow-down");
+};
+
+export const crmRead = mutation({
+  args: { serverKey: v.string(), number: v.string() },
+  handler: async (ctx, { serverKey, number }) => {
+    requireServer(serverKey);
+    await limitCrm(ctx);
+    const request = await ctx.db
+      .query("requests")
+      .withIndex("by_number", (q) => q.eq("number", number))
+      .unique();
+    if (!request) return null;
+    const { status, updatedAt, date, hour, place, isTest } = request;
+    return { number, status, updatedAt, date, hour, place, isTest };
+  },
+});
+
+export const crmSetStatus = mutation({
+  args: { serverKey: v.string(), number: v.string(), status: requestStatus },
+  handler: async (ctx, { serverKey, number, status }) => {
+    requireServer(serverKey);
+    await limitCrm(ctx);
+    const request = await ctx.db
+      .query("requests")
+      .withIndex("by_number", (q) => q.eq("number", number))
+      .unique();
+    if (!request) return false;
+    /* جاية من السي ار ام نفسه، فما بتترجعلوش تاني. */
+    if (request.status !== status) await ctx.db.patch("requests", request._id, { status, updatedAt: Date.now() });
+    return true;
+  },
+});
+
+export const crmBusy = mutation({
+  args: { serverKey: v.string(), dates: v.array(v.string()) },
+  handler: async (ctx, { serverKey, dates }) => {
+    requireServer(serverKey);
+    await limitCrm(ctx);
+    const days: Record<string, string[]> = {};
+    for (const date of dates.slice(0, 14)) days[date] = await takenHours(ctx, date);
+    return days;
+  },
 });

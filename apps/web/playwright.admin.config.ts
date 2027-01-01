@@ -28,7 +28,7 @@ export default defineConfig({
     {
       command: "npx next start -p 3120",
       url: site,
-      env: { NEXT_PUBLIC_CONVEX_URL: backend, NEXT_PUBLIC_CONVEX_SITE_URL: backend, SITE_SERVER_KEY: key },
+      env: { NEXT_PUBLIC_CONVEX_URL: backend, NEXT_PUBLIC_CONVEX_SITE_URL: backend, SITE_SERVER_KEY: key, CRM_INBOUND_TOKEN: "crm-token-0123456789-0123456789-01" },
     },
   ],
 });

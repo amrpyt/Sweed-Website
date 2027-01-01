@@ -1,0 +1,261 @@
+openapi: 3.1.0
+info:
+  title: ربط موقع سويد بالسي ار ام
+  version: 1.0.0
+  description: |
+    اتجاهين. الموقع بيبعت كل طلب جديد وكل تحديث للسي ار ام، والسي ار ام بيقرا من الموقع برمز خاص.
+
+    التوقيع: HMAC-SHA256 بالمفتاح CRM_SIGNING_SECRET على النص `X-Sweed-Timestamp + "." + جسم الطلب زي ما وصل`،
+    والناتج hex بعد `v1=`. ارفض أي طلب وقته أقدم أو أحدث من 5 دقايق، وقارن التوقيع بمقارنة ثابتة الوقت.
+
+    التكرار: Idempotency-Key ثابت لكل حدث في كل المحاولات. لو وصل مرتين رد بنفس النجاح من غير ما تسجله تاني.
+
+    المحاولات: فورا، وبعد دقيقة، و5 دقايق، ونص ساعة، وساعتين، و6 ساعات، ويوم. الأكواد 400 و413 و422 معناها
+    إن الطلب نفسه مرفوض، فبيروح لقايمة اللي فشل على طول. كل المحاولات بتيجي بالحالة الحالية للطلب، فخد
+    updatedAt الأحدث لو الترتيب اتلخبط.
+servers:
+  - url: "{site}"
+    description: الموقع، للطلبات اللي السي ار ام بيبعتها
+    variables:
+      site: { default: https://sweed-website.vercel.app }
+paths:
+  /api/crm/services:
+    get:
+      summary: كتالوج الخدمات والعروض بالأسماء اللي بتوصل في الطلبات
+      security: [{ inboundToken: [] }]
+      responses:
+        "200":
+          description: القايمة. من غير أسعار.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [services, offers]
+                properties:
+                  services:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name, url]
+                      properties:
+                        id: { type: string, example: consulting }
+                        name: { type: string }
+                        url: { type: string, format: uri }
+                  offers:
+                    type: array
+                    items:
+                      type: object
+                      required: [name]
+                      properties: { name: { type: string, example: باقة الأساس } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotConnected" }
+  /api/crm/slots:
+    get:
+      summary: المواعيد الفاضية، من بكرة ولأسبوعين من غير الجمعة
+      security: [{ inboundToken: [] }]
+      responses:
+        "200":
+          description: الأيام والساعات
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [confirmed, days]
+                properties:
+                  confirmed:
+                    type: boolean
+                    description: false معناها إن التقويم الحقيقي مش موصول، وأي ميعاد محتاج تأكيد من شخص.
+                  days:
+                    type: array
+                    items:
+                      type: object
+                      required: [date, hours]
+                      properties:
+                        date: { type: string, format: date }
+                        hours: { type: array, items: { $ref: "#/components/schemas/Hour" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotConnected" }
+        "503": { $ref: "#/components/responses/Unavailable" }
+  /api/crm/requests/{number}:
+    parameters:
+      - name: number
+        in: path
+        required: true
+        schema: { $ref: "#/components/schemas/Number" }
+    get:
+      summary: حالة طلب وميعاده. من غير اسم العميل ولا رقمه.
+      security: [{ inboundToken: [] }]
+      responses:
+        "200":
+          description: الحالة
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [number, status, test, updatedAt, appointment]
+                properties:
+                  number: { $ref: "#/components/schemas/Number" }
+                  status: { $ref: "#/components/schemas/Status" }
+                  test: { type: boolean }
+                  updatedAt: { type: string, format: date-time }
+                  appointment:
+                    oneOf:
+                      - type: "null"
+                      - type: object
+                        required: [date]
+                        properties:
+                          date: { type: string, format: date }
+                          hour: { $ref: "#/components/schemas/Hour" }
+                          place: { $ref: "#/components/schemas/Place" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { description: الرقم مش موجود، أو الربط مش متظبط }
+        "503": { $ref: "#/components/responses/Unavailable" }
+    patch:
+      summary: تحديث حالة الطلب من السي ار ام. ما بيرجعش للسي ار ام كحدث جديد.
+      security: [{ inboundToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [status]
+              properties: { status: { $ref: "#/components/schemas/Status" } }
+      responses:
+        "200": { description: اتحدثت }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { description: الرقم مش موجود، أو الربط مش متظبط }
+        "422": { description: القيمة مش من القايمة }
+        "503": { $ref: "#/components/responses/Unavailable" }
+webhooks:
+  requestEvent:
+    post:
+      summary: الموقع بيبعت لـ CRM_BASE_URL + /events/requests
+      security: [{ signature: [] }]
+      parameters:
+        - name: X-Sweed-Timestamp
+          in: header
+          required: true
+          description: الوقت بالثواني
+          schema: { type: string, pattern: "^\\d+$" }
+        - name: X-Sweed-Signature
+          in: header
+          required: true
+          schema: { type: string, pattern: "^v1=[0-9a-f]{64}$" }
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RequestEvent" }
+            example:
+              id: k57abc
+              type: request.created
+              occurredAt: "2027-01-05T10:00:00.000Z"
+              test: true
+              customer: { phone: "+201000000000", name: عميل تجربة, activity: مطعم في مدينة السادات }
+              request:
+                number: SW-270105-AB2C
+                form: booking
+                status: new
+                createdAt: "2027-01-05T10:00:00.000Z"
+                updatedAt: "2027-01-05T10:00:00.000Z"
+                answers:
+                  sec: { value: محل أو مطعم أو خدمة, shown: محل أو مطعم أو خدمة }
+                  stg: { value: لسه بيجهز أو فكرة, shown: لسه فكرة }
+              appointment: { date: "2027-01-09", hour: 2:00 م, place: زووم, confirmed: false }
+              consent: { at: "2027-01-05T10:00:00.000Z", version: booking-1 }
+              origin: { page: /contact, utm: { source: facebook } }
+      responses:
+        "2XX": { description: وصل واتسجل }
+        "401": { description: التوقيع أو الوقت غلط. الموقع هيعيد المحاولة. }
+        "422": { description: الطلب مرفوض. مفيش إعادة، وبيظهر في اللي فشل في اللوحة. }
+components:
+  securitySchemes:
+    inboundToken:
+      type: http
+      scheme: bearer
+      description: قيمة CRM_INBOUND_TOKEN. بتفتح المسارات اللي تحت /api/crm بس.
+    signature:
+      type: apiKey
+      in: header
+      name: X-Sweed-Signature
+  responses:
+    Unauthorized: { description: الرمز غلط أو ناقص }
+    NotConnected: { description: الربط مش متظبط على الموقع }
+    Unavailable: { description: القاعدة مش بترد، جرب تاني بعد شوية }
+  schemas:
+    Number: { type: string, pattern: "^SW-\\d{6}-[A-Z2-9]{4}$" }
+    Status: { type: string, enum: [new, contacted, scheduled, done, closed] }
+    Hour: { type: string, enum: ["11:00 ص", "12:30 م", "2:00 م", "4:00 م"] }
+    Place: { type: string, enum: [المقر, زووم, زيارة] }
+    Answer:
+      type: object
+      required: [value, shown]
+      properties:
+        value: { type: string, description: القيمة المعتمدة للسي ار ام }
+        shown: { type: string, description: الكلام اللي العميل شافه }
+        text: { type: string, description: اللي كتبه بإيده لو اختار حاجة تانية }
+    RequestEvent:
+      type: object
+      required: [id, type, occurredAt, test, customer, request, origin]
+      properties:
+        id: { type: string, description: نفس Idempotency-Key }
+        type: { type: string, enum: [request.created, request.updated] }
+        occurredAt: { type: string, format: date-time }
+        test: { type: boolean, description: طلب تجربة، ما يدخلش في الأرقام }
+        customer:
+          type: object
+          required: [phone, name]
+          properties:
+            phone: { type: string, description: مفتاح العميل. لو موجود ضيف الطلب لملفه من غير عميل مكرر. }
+            name: { type: string }
+            activity: { type: string, description: تفصيلة النشاط ومكانه }
+        request:
+          type: object
+          required: [number, form, status, createdAt, updatedAt, answers]
+          properties:
+            number: { $ref: "#/components/schemas/Number" }
+            form: { type: string, enum: [booking, offer, whatsapp] }
+            status: { $ref: "#/components/schemas/Status" }
+            createdAt: { type: string, format: date-time }
+            updatedAt: { type: string, format: date-time }
+            offer: { type: string, description: الباقة أو العرض المطلوب }
+            message: { type: string, description: ملاحظة على الفرصة }
+            answers:
+              type: object
+              properties:
+                need: { $ref: "#/components/schemas/Answer" }
+                pain: { $ref: "#/components/schemas/Answer" }
+                sec: { $ref: "#/components/schemas/Answer" }
+                stg: { $ref: "#/components/schemas/Answer" }
+                goal: { $ref: "#/components/schemas/Answer" }
+                who: { $ref: "#/components/schemas/Answer" }
+        appointment:
+          type: object
+          description: طلب ميعاد محتاج تأكيد
+          required: [date, confirmed]
+          properties:
+            date: { type: string, format: date }
+            hour: { $ref: "#/components/schemas/Hour" }
+            place: { $ref: "#/components/schemas/Place" }
+            confirmed: { type: boolean, const: false }
+        consent:
+          type: object
+          required: [at, version]
+          properties:
+            at: { type: string, format: date-time }
+            version: { type: string, description: نسخة كلام الموافقة }
+        origin:
+          type: object
+          required: [page]
+          description: بيفضل مع العميل
+          properties:
+            page: { type: string }
+            source: { type: string }
+            qr: { type: string }
+            utm: { type: object, additionalProperties: { type: string } }

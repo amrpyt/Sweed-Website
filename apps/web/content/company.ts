@@ -1,3 +1,4 @@
+import { address } from "./address";
 import { editable } from "./editable";
 
 /*
@@ -18,7 +19,7 @@ export const company = editable("company", {
   /** يبقى true لما صاحب المشروع يأكد إن الإيميل ده شغال. */
   emailConfirmed: false,
   emailUrl: "mailto:info@sweed.com",
-  address: "مدينة السادات، المنطقة التالتة قدام مول بيراميدز",
+  address,
   hours: "من السبت للخميس، 10 الصبح لـ 7 بالليل",
   profileUrl:
     "https://drive.google.com/file/d/1fPhkyPNzVbFqCoLyghcdLHIfaJFz8Xb4/view",

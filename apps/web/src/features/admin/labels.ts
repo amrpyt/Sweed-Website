@@ -11,7 +11,7 @@ export const statuses = {
 export type Status = keyof typeof statuses;
 export const isStatus = (value?: string): value is Status => Boolean(value && value in statuses);
 
-export const forms = { booking: "حجز", offer: "عرض" } as const;
+export const forms = { booking: "حجز", offer: "عرض", whatsapp: "واتساب" } as const;
 
 export const deliveries: Record<string, string> = {
   waiting: "في الطابور",
@@ -22,11 +22,12 @@ export const deliveries: Record<string, string> = {
   failed: "ما وصلش",
 };
 
-export const channels = { email: "الإيميل", sheet: "الشيت" } as const;
+export const channels = { email: "الإيميل", sheet: "الشيت", crm: "السي ار ام", whatsapp: "واتساب" } as const;
 
 export const alerts: Record<string, string> = {
   "delivery-failed": "إيميل أو نسخة طلب ما وصلتش بعد كل المحاولات",
   "login-locked": "حساب اتقفل 15 دقيقة بعد محاولات دخول غلط",
+  "whatsapp-waiting": "عميل على واتساب مستني حد من الفريق",
   "many-requests": "عدد طلبات أعلى من الطبيعي في ساعة",
 };
 
@@ -40,6 +41,9 @@ const actions: Record<string, string> = {
   "customer:export": "نزل بيانات عميل",
   "customer:erase": "مسح بيانات عميل",
   "requests:export": "نزل ملف الطلبات",
+  "outbox:retry": "أعاد إرسال",
+  "whatsapp:reply": "رد على واتساب",
+  "whatsapp:done": "رجع محادثة للمساعد",
   "content:draft": "حفظ مسودة",
   "content:discard": "لغى مسودة",
   "content:publish": "نشر تعديل",
@@ -81,6 +85,8 @@ type RequestRow = {
   utm?: Record<string, string | undefined>;
   consent?: { at: number; version: string };
 };
+
+export const senders = { client: "العميل", bot: "المساعد", team: "الفريق" } as const;
 
 /** خانات الطلب بالاسم والقيمة. نفس القايمة في صفحة الطلب وفي الملف. */
 export const requestRows = (request: RequestRow): [string, string][] => [

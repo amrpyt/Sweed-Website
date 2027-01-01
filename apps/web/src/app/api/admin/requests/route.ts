@@ -1,14 +1,16 @@
 import writeExcelFile from "write-excel-file/node";
 import { api } from "../../../../../convex/_generated/api";
 import type { Doc } from "../../../../../convex/_generated/dataModel";
-import { forms, isStatus, requestRows, statuses, when } from "@/features/admin/labels";
+import { forms, isStatus, requestRows, senders, statuses, when } from "@/features/admin/labels";
 import { backend } from "@/features/admin/session";
 import { isSameOrigin } from "@/lib/server-request";
 
 const MAX_ROWS = 5_000;
 
+type Message = { at: number; from: keyof typeof senders; text: string };
+
 /** ملف Excel من اليمين للشمال. كل خلية نوعها نص، فمفيش قيمة بتتنفذ كمعادلة. */
-async function file(requests: Doc<"requests">[], name: string) {
+async function file(requests: Doc<"requests">[], name: string, messages: Message[] = []) {
   const columns = (request: Doc<"requests">): [string, string][] => [
     ["رقم الطلب", request.number],
     ["تجربة", request.isTest ? "تجربة" : ""],
@@ -23,12 +25,20 @@ async function file(requests: Doc<"requests">[], name: string) {
   const first = requests[0];
   const head = first ? columns(first).map(([label]) => ({ value: label, type: String, fontWeight: "bold" as const })) : [];
   const rows = requests.map((request) => columns(request).map(([, value]) => ({ value, type: String })));
-  const buffer = await writeExcelFile([head, ...rows], {
-    sheet: "الطلبات",
-    rightToLeft: true,
-    stickyRowsCount: 1,
-    columns: head.map(() => ({ width: 24 })),
-  }).toBuffer();
+  const options = { rightToLeft: true, stickyRowsCount: 1 };
+  const text = (value: string) => ({ value, type: String });
+  const sheets = [{ data: [head, ...rows], sheet: "الطلبات", columns: head.map(() => ({ width: 24 })), ...options }];
+  if (messages.length)
+    sheets.push({
+      data: [
+        ["الوقت", "من", "الكلام"].map((label) => ({ ...text(label), fontWeight: "bold" as const })),
+        ...messages.map((message) => [when(message.at), senders[message.from], message.text].map(text)),
+      ],
+      sheet: "محادثة واتساب",
+      columns: [{ width: 24 }, { width: 14 }, { width: 80 }],
+      ...options,
+    });
+  const buffer = await writeExcelFile(sheets).toBuffer();
   return new Response(new Uint8Array(buffer), {
     headers: {
       "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -69,7 +79,8 @@ export async function POST(request: Request) {
   if (!isSameOrigin(request)) return refused();
   try {
     const phone = String((await request.formData()).get("phone") ?? "");
-    return await file(await backend().fetchAuthMutation(api.requests.exportCustomer, { phone }), "sweed-customer");
+    const { requests, messages } = await backend().fetchAuthMutation(api.requests.exportCustomer, { phone });
+    return await file(requests, "sweed-customer", messages);
   } catch {
     return refused();
   }

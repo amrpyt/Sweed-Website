@@ -1,19 +1,20 @@
 import { internal } from "./_generated/api";
 import type { Doc } from "./_generated/dataModel";
 import { internalAction } from "./_generated/server";
+import { crmEvent, crmHeaders } from "./crm";
 import { alertEmail, requestEmail } from "./emails";
+import { env, isCrmConnected, isSheetConnected, isWhatsappLive } from "./services";
 
 const TIMEOUT = 15_000;
 
-const env = (name: string) => process.env[name]?.trim() ?? "";
-
 class DeliveryError extends Error {}
 
-async function post(url: string, body: unknown, headers: Record<string, string> = {}) {
+async function post(url: string, body: string, headers: Record<string, string> = {}) {
   const response = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json", ...headers },
-    body: JSON.stringify(body),
+    body,
+    redirect: "error",
     signal: AbortSignal.timeout(TIMEOUT),
   });
   if (!response.ok) throw new DeliveryError(`http-${response.status}`);
@@ -30,7 +31,7 @@ export async function sendEmail(
   if (!apiKey || !from || !message.to) return "sandbox";
   await post(
     "https://api.resend.com/emails",
-    { from, to: [message.to], subject: message.subject, html: message.html, text: message.text },
+    JSON.stringify({ from, to: [message.to], subject: message.subject, html: message.html, text: message.text }),
     { Authorization: `Bearer ${apiKey}`, "Idempotency-Key": key },
   );
   return "sent";
@@ -39,22 +40,52 @@ export async function sendEmail(
 /** أي خلية بتبدأ بعلامة معادلة بتتكتب كنص، عشان الشيت ما ينفذهاش. */
 export const plainCell = (value: string) => (/^[\s]*[=+\-@\t\r]/.test(value) ? `'${value}` : value);
 
+/** سكريبت جوجل بيرد بتحويل لعنوان تاني عنده، فهو الوحيد اللي التحويل مسموح له. */
+async function postSheet(body: object) {
+  const response = await fetch(env("SWEED_LEADS_ENDPOINT"), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(TIMEOUT),
+  });
+  if (!response.ok) throw new DeliveryError(`http-${response.status}`);
+  return response;
+}
+
 async function sendToSheet(request: Doc<"requests">): Promise<"sent" | "off"> {
-  const endpoint = env("SWEED_LEADS_ENDPOINT");
-  const secret = env("SWEED_LEADS_SECRET");
-  if (!endpoint || !secret) return "off";
+  if (!isSheetConnected()) return "off";
   const { _id, _creationTime, idempotencyKey, searchText, staffNote, updatedAt, ...fields } = request;
   void [_id, idempotencyKey, searchText, staffNote, updatedAt];
   const lead = JSON.parse(JSON.stringify(fields), (_, value: unknown) =>
     typeof value === "string" ? plainCell(value) : value,
   ) as object;
-  const response = await post(endpoint, {
-    secret,
+  const response = await postSheet({
+    secret: env("SWEED_LEADS_SECRET"),
     type: "request",
     lead: { ...lead, requestId: request.number, createdAt: new Date(_creationTime).toISOString() },
   });
   const answer = (await response.json().catch(() => null)) as { ok?: boolean } | null;
   if (answer?.ok !== true) throw new DeliveryError("refused");
+  return "sent";
+}
+
+async function sendToCrm(row: Doc<"outbox">, request: Doc<"requests">): Promise<"sent" | "off"> {
+  if (!isCrmConnected()) return "off";
+  const body = crmEvent(row, request);
+  const url = `${env("CRM_BASE_URL").replace(/\/+$/, "")}/events/requests`;
+  await post(url, body, await crmHeaders(env("CRM_SIGNING_SECRET"), body, row._id));
+  return "sent";
+}
+
+/** رد واتساب الحر مسموح لمدة 24 ساعة من آخر رسالة للعميل بس. */
+const WINDOW = 24 * 60 * 60_000;
+
+async function sendWhatsapp({ payload, lastInboundAt }: { payload: string; lastInboundAt: number }): Promise<"sent" | "off"> {
+  if (!isWhatsappLive()) return "off";
+  if (Date.now() - lastInboundAt >= WINDOW) throw new DeliveryError("window");
+  await post(`https://graph.facebook.com/v23.0/${encodeURIComponent(env("WHATSAPP_PHONE_ID"))}/messages`, payload, {
+    Authorization: `Bearer ${env("WHATSAPP_TOKEN")}`,
+  });
   return "sent";
 }
 
@@ -73,7 +104,11 @@ export const run = internalAction({
           if (alert) result = await sendEmail({ to: env("LEADS_NOTIFY_EMAIL"), ...alertEmail(alert.kind) }, row._id);
         } else if (request && row.channel === "email") {
           result = await sendEmail({ to: env("LEADS_NOTIFY_EMAIL"), ...requestEmail(request) }, row._id);
-        } else if (request) result = await sendToSheet(request);
+        } else if (row.messageId) {
+          const message = await ctx.runQuery(internal.whatsapp.forDelivery, { id: row.messageId });
+          if (message) result = await sendWhatsapp(message);
+        } else if (request && row.channel === "crm") result = await sendToCrm(row, request);
+        else if (request) result = await sendToSheet(request);
         await ctx.runMutation(internal.outbox.finish, { id: row._id, result });
       } catch (error) {
         /* الاسم بس، من غير نص الخطأ، لأنه ممكن يكون شايل بيانات. */

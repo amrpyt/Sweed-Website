@@ -59,6 +59,7 @@ export function requestEmail(request: Doc<"requests">) {
 const ALERTS: Record<string, string> = {
   "delivery-failed": "إيميل أو نسخة طلب ما وصلتش بعد كل المحاولات. الطلب نفسه محفوظ في اللوحة.",
   "login-locked": "حساب في اللوحة اتقفل 15 دقيقة بعد 5 محاولات دخول غلط.",
+  "whatsapp-waiting": "في عميل على واتساب مستني حد من الفريق يرد عليه. افتح صفحة الواتساب في اللوحة.",
   "many-requests": "عدد الطلبات في الساعة أعلى من الطبيعي. راجع اللوحة، ممكن يكون سبام.",
 };
 

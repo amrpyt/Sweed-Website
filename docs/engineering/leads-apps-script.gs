@@ -1,54 +1,72 @@
 /**
- * سكريبت استقبال الطلبات من موقع سويد.
- *
- * بيحفظ الطلب في شيت، وبيبعت إيميل للمسؤول، وبيرجع { "ok": true }.
- * خطوات التركيب مكتوبة في آخر الملف.
+ * نسخة طلبات الموقع في شيت جوجل. بتستقبل من القاعدة بس، بكلمة تحقق.
+ * أسماء الأعمدة في أول سطر، والطلب المكرر ما بيتكتبش مرتين.
  */
+var COLUMNS = [
+  ['رقم الطلب', function (d) { return d.requestId; }],
+  ['الوقت', function (d) { return d.createdAt; }],
+  ['تجربة', function (d) { return d.isTest ? 'تجربة' : ''; }],
+  ['النوع', function (d) { return { booking: 'حجز', offer: 'عرض', whatsapp: 'واتساب' }[d.form]; }],
+  ['الاسم', function (d) { return d.name; }],
+  ['الواتساب', function (d) { return d.phone; }],
+  ['العرض', function (d) { return d.offer; }],
+  ['محتاج إيه', function (d) { return answer(d.need); }],
+  ['أكتر حاجة تعباه', function (d) { return answer(d.pain); }],
+  ['المجال', function (d) { return answer(d.sec); }],
+  ['المرحلة', function (d) { return answer(d.stg); }],
+  ['الهدف', function (d) { return answer(d.goal); }],
+  ['صاحب القرار', function (d) { return answer(d.who); }],
+  ['النشاط ومكانه', function (d) { return d.activity; }],
+  ['ملاحظة العميل', function (d) { return d.message; }],
+  ['التاريخ', function (d) { return d.date; }],
+  ['الساعة', function (d) { return d.hour; }],
+  ['المكان', function (d) { return d.place; }],
+  ['الموافقة', function (d) { return d.consent ? d.consent.version : ''; }],
+  ['الصفحة', function (d) { return d.page; }],
+  ['جاي من', function (d) { return d.source; }],
+  ['الحملة', function (d) { return d.utm ? [d.utm.source, d.utm.medium, d.utm.campaign].filter(Boolean).join('، ') : ''; }],
+  ['كود QR', function (d) { return d.qr; }],
+];
+
+function answer(a) {
+  return a ? a.text || a.shown : '';
+}
+
+/* أي كلام بيبدأ بعلامة معادلة بيتكتب نص. */
+function plain(v) {
+  v = v === undefined || v === null ? '' : String(v);
+  return /^\s*[=+\-@\t\r]/.test(v) ? "'" + v : v;
+}
+
 function doPost(e) {
-  var out = function (o) {
-    return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+  var reply = function (ok) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: ok })).setMimeType(ContentService.MimeType.JSON);
   };
   var props = PropertiesService.getScriptProperties();
   var lock = LockService.getScriptLock();
   try {
-    var b = JSON.parse(e.postData.contents);
-    if (!b || !props.getProperty('SECRET') || b.secret !== props.getProperty('SECRET')) return out({ ok: false });
-    var d = b.lead;
+    var body = JSON.parse(e.postData.contents);
+    var secret = props.getProperty('SECRET');
+    if (!secret || body.secret !== secret || !body.lead || !body.lead.requestId) return reply(false);
     lock.waitLock(10000);
-    var ss = SpreadsheetApp.openById(props.getProperty('SHEET_ID'));
-    var sh = ss.getSheetByName('الطلبات') || ss.insertSheet('الطلبات');
-    var safe = function (v) {
-      v = v === undefined || v === null ? '' : String(v);
-      return /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
-    };
-    var ids = sh.getLastRow() > 0 ? sh.getRange(1, 1, sh.getLastRow(), 1).getValues().map(String) : [];
-    var at = ids.indexOf(String(d.requestId));
-    var a = d.answers || {};
-    if (b.type === 'answers') {
-      if (at < 0) return out({ ok: false });
-      sh.getRange(at + 1, 16, 1, 5).setValues([[safe(a.sec), safe(a.stg), safe(a.goal), safe(a.who), safe(a.need)]]);
-      return out({ ok: true });
+    var book = SpreadsheetApp.openById(props.getProperty('SHEET_ID'));
+    var sheet = book.getSheetByName('الطلبات');
+    if (!sheet) {
+      sheet = book.insertSheet('الطلبات');
+      sheet.setRightToLeft(true);
     }
-    if (at >= 0) return out({ ok: true });
-    var cache = CacheService.getScriptCache();
-    var key = 'p' + d.phone;
-    var n = Number(cache.get(key) || 0);
-    if (n >= 3) return out({ ok: true, repeated: true });
-    var u = d.utm || {};
-    sh.appendRow([d.requestId, d.createdAt, d.name, d.phone, d.activity, d.city, d.serviceId, d.packageId,
-      d.note, d.consent ? 'موافق' : 'لا', d.page, d.source, u.source, u.campaign, d.qr,
-      a.sec, a.stg, a.goal, a.who, a.need].map(safe));
-    cache.put(key, String(n + 1), 21600);
-    try {
-      MailApp.sendEmail(props.getProperty('NOTIFY_EMAIL'), 'طلب جديد من الموقع ' + d.requestId,
-        'الاسم: ' + d.name + '\nالموبايل: ' + d.phone + '\nالنشاط: ' + d.activity +
-        '\nالمدينة: ' + d.city + '\nالخدمة: ' + (d.serviceId || d.packageId || 'مش محدد') +
-        '\nالكلام: ' + (d.note || '') + '\nالصفحة: ' + d.page);
-    } catch (mailErr) { console.error('mail failed'); }
-    return out({ ok: true });
-  } catch (err) {
-    console.error('lead failed');
-    return out({ ok: false });
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(COLUMNS.map(function (c) { return c[0]; }));
+      sheet.setFrozenRows(1);
+    }
+    var numbers = sheet.getRange(1, 1, sheet.getLastRow(), 1).getValues().map(function (r) { return String(r[0]); });
+    if (numbers.indexOf(String(body.lead.requestId)) < 0)
+      sheet.appendRow(COLUMNS.map(function (c) { return plain(c[1](body.lead)); }));
+    return reply(true);
+  } catch (error) {
+    /* من غير أي بيانات عميل في السجل. */
+    console.error('request not saved');
+    return reply(false);
   } finally {
     try { lock.releaseLock(); } catch (x) {}
   }

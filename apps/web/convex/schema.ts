@@ -19,7 +19,7 @@ const choice = v.object({ value: v.string(), shown: v.string(), text: v.optional
 
 /** الخانات بنفس أسماء الفورم المعتمد. */
 export const requestFields = {
-  form: v.union(v.literal("booking"), v.literal("offer")),
+  form: v.union(v.literal("booking"), v.literal("offer"), v.literal("whatsapp")),
   name: v.string(),
   phone: v.string(),
   offer: v.optional(v.string()),
@@ -76,8 +76,10 @@ export default defineSchema({
     .searchIndex("search_text", { searchField: "searchText", filterFields: ["status"] }),
 
   outbox: defineTable({
-    channel: v.union(v.literal("email"), v.literal("sheet")),
-    template: v.union(v.literal("request"), v.literal("alert")),
+    channel: v.union(v.literal("email"), v.literal("sheet"), v.literal("crm"), v.literal("whatsapp")),
+    template: v.union(v.literal("request"), v.literal("alert"), v.literal("message")),
+    event: v.optional(v.union(v.literal("request.created"), v.literal("request.updated"))),
+    messageId: v.optional(v.id("waMessages")),
     requestId: v.optional(v.id("requests")),
     alertId: v.optional(v.id("alerts")),
     status: v.union(
@@ -94,7 +96,39 @@ export default defineSchema({
     lastError: v.optional(v.string()),
   })
     .index("by_status_and_nextAt", ["status", "nextAt"])
+    .index("by_channel_and_status", ["channel", "status"])
     .index("by_requestId", ["requestId"]),
+
+  /** محادثة واتساب واحدة: مكان العميل في القايمة، وهل محتاج حد من الفريق. */
+  waChats: defineTable({
+    phone: v.string(),
+    /** حالة المحرك، بنفس شكلها في src/features/whatsapp/engine.ts. */
+    state: v.string(),
+    /** شخص لازم يكمل، والسبب. */
+    waiting: v.optional(v.string()),
+    /** الرسايل الآلية واقفة بطلب العميل. */
+    stopped: v.boolean(),
+    lastInboundAt: v.number(),
+    /** وقت تذكير اللي سكت في نص الأسئلة. */
+    remindAt: v.optional(v.number()),
+    summary: v.string(),
+    requestId: v.optional(v.id("requests")),
+  })
+    .index("by_phone", ["phone"])
+    .index("by_lastInboundAt", ["lastInboundAt"])
+    .index("by_remindAt", ["remindAt"]),
+
+  waMessages: defineTable({
+    chatId: v.id("waChats"),
+    from: v.union(v.literal("client"), v.literal("bot"), v.literal("team")),
+    text: v.string(),
+    /** جسم الرسالة بشكل واتساب، للي طالع بس. */
+    payload: v.optional(v.string()),
+    /** رقم الرسالة عند واتساب، عشان اللي يوصل مرتين يتحسب مرة. */
+    externalId: v.optional(v.string()),
+  })
+    .index("by_chatId", ["chatId"])
+    .index("by_externalId", ["externalId"]),
 
   alerts: defineTable({ kind: v.string(), at: v.number(), count: v.number() }).index("by_kind_and_at", [
     "kind",

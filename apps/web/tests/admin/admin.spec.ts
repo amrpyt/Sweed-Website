@@ -139,6 +139,42 @@ test("البحث والحالة والملاحظة والملف", async () => {
   if (shots) await file.saveAs(`${shots}/requests.xlsx`);
 });
 
+test("السي ار ام بيدخل برمزه بس، وبيشوف الحالة من غير اسم ولا رقم", async ({ request }) => {
+  const as = (token: string) => ({ headers: { authorization: `Bearer ${token}` } });
+  const right = as("crm-token-0123456789-0123456789-01");
+  for (const path of ["/api/crm/services", "/api/crm/slots", `/api/crm/requests/${number}`]) {
+    expect((await request.get(path)).status(), path).toBe(401);
+    expect((await request.get(path, as("guess"))).status(), path).toBe(401);
+    expect((await request.get(path, right)).status(), path).toBe(200);
+  }
+  const seen = (await (await request.get(`/api/crm/requests/${number}`, right)).json()) as object;
+  expect(Object.keys(seen).sort()).toEqual(["appointment", "number", "status", "test", "updatedAt"]);
+  const change = (data: object) => request.patch(`/api/crm/requests/${number}`, { ...right, data });
+  expect((await change({ status: "done", name: "x" })).status()).toBe(422);
+  expect((await change({ status: "scheduled" })).status()).toBe(200);
+  expect(await (await request.get(`/api/crm/requests/${number}`, right)).json()).toMatchObject({ status: "scheduled" });
+  expect((await request.get("/api/crm/requests/SW-270101-AAAA", right)).status()).toBe(404);
+});
+
+test("محاكي واتساب بيمشي الرحلة كاملة من غير ما رسالة تطلع", async () => {
+  await ownerPage.goto("/admin/whatsapp");
+  await ownerPage.getByRole("link", { name: "جرب المساعد" }).click();
+  const press = (name: string) => ownerPage.getByRole("button", { name }).click();
+  const write = async (text: string) => {
+    await ownerPage.getByLabel("اكتب زي العميل").fill(text);
+    await ownerPage.getByRole("button", { name: "ابعت", exact: true }).click();
+  };
+  await write("سلام");
+  await shot(ownerPage, "whatsapp-start");
+  for (const name of ["بصرف على إعلانات", "شركة أو فريلانسر", "مطعم أو كافيه"]) await press(name);
+  for (const row of [0, 0, 0, 0]) await ownerPage.locator(".ad-card > .ad-buttons button").nth(row).click();
+  await write("كريم");
+  await ownerPage.locator(".ad-card > .ad-buttons button").first().click();
+  await expect(ownerPage.locator(".ad-chat")).toContainText("تمام يا كريم");
+  await expect(ownerPage.locator(".ad-summary")).toContainText("الاسم: كريم");
+  await shot(ownerPage, "whatsapp-end");
+});
+
 test("المحرر ما بيشوفش الطلبات حتى لو كتب العنوان بإيده", async ({ browser }) => {
   await ownerPage.goto("/admin/staff");
   await ownerPage.getByLabel("الاسم").fill("محرر تجربة");

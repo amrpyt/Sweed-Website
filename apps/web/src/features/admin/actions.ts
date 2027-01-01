@@ -43,6 +43,24 @@ export async function eraseCustomer(_: Result, form: FormData): Promise<Result> 
   });
 }
 
+export async function retryDelivery(_: Result, form: FormData): Promise<Result> {
+  return attempt<Result>(async () => {
+    await backend().fetchAuthMutation(api.outbox.retry, { id: field(form, "id") as Id<"outbox"> });
+    revalidatePath("/admin");
+    return { ok: "رجعت للطابور" };
+  });
+}
+
+export async function replyOnWhatsapp(_: Result, form: FormData): Promise<Result> {
+  return attempt<Result>(async () => {
+    const id = field(form, "id") as Id<"waChats">;
+    if (form.get("step") === "done") await backend().fetchAuthMutation(api.whatsapp.handBack, { id });
+    else await backend().fetchAuthMutation(api.whatsapp.teamReply, { id, text: field(form, "text") });
+    revalidatePath("/admin/whatsapp", "layout");
+    return { ok: "تمام" };
+  });
+}
+
 const invited = ({ sent, link }: { sent: boolean; link?: string }): Result =>
   sent ? { ok: "الدعوة اتبعتت على الإيميل" } : { ok: "الإيميل مش موصول. ابعت اللينك ده للشخص بنفسك:", link };
 

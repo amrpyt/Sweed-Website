@@ -13,6 +13,7 @@ import type * as alerts from "../alerts.js";
 import type * as alertsList from "../alertsList.js";
 import type * as auth from "../auth.js";
 import type * as content from "../content.js";
+import type * as crm from "../crm.js";
 import type * as crons from "../crons.js";
 import type * as delivery from "../delivery.js";
 import type * as emails from "../emails.js";
@@ -21,8 +22,10 @@ import type * as limits from "../limits.js";
 import type * as outbox from "../outbox.js";
 import type * as requests from "../requests.js";
 import type * as serverKey from "../serverKey.js";
+import type * as services from "../services.js";
 import type * as staff from "../staff.js";
 import type * as status from "../status.js";
+import type * as whatsapp from "../whatsapp.js";
 
 import type {
   ApiFromModules,
@@ -36,6 +39,7 @@ declare const fullApi: ApiFromModules<{
   alertsList: typeof alertsList;
   auth: typeof auth;
   content: typeof content;
+  crm: typeof crm;
   crons: typeof crons;
   delivery: typeof delivery;
   emails: typeof emails;
@@ -44,8 +48,10 @@ declare const fullApi: ApiFromModules<{
   outbox: typeof outbox;
   requests: typeof requests;
   serverKey: typeof serverKey;
+  services: typeof services;
   staff: typeof staff;
   status: typeof status;
+  whatsapp: typeof whatsapp;
 }>;
 
 /**

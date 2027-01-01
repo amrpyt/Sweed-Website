@@ -55,6 +55,15 @@ jobs:
           # Chrome اللي موجود على الجهاز من الأول.
           PLAYWRIGHT_CHROMIUM_PATH: /usr/bin/google-chrome
 
+      - name: اللينكات وصفحات المراجعة مقفولة زي يوم النشر
+        run: |
+          bun run --cwd apps/web build
+          (cd apps/web && bunx next start --port 3001) &
+          npx --yes wait-on http://localhost:3001 --timeout 60000
+          LINK_CHECK_ORIGIN=http://localhost:3001 bun run links
+        env:
+          SHOW_DRAFT_PAGES: "false"
+
   browsers:
     # Playwright لسه ما بيدعمش سفاري على أحدث نسخة أوبونتو.
     runs-on: ubuntu-24.04

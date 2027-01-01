@@ -15,15 +15,16 @@ const origin = process.env.LINK_CHECK_ORIGIN ?? "http://127.0.0.1:3000";
 const startServer = !process.env.LINK_CHECK_ORIGIN;
 
 /** الصفحات اللي بنبدأ منها. باقي اللينكات بتتجمع منها. */
-const seeds = [
-  "/",
-  "/privacy",
+const drafts = [
   "/faq",
   "/enterprise",
   "/products",
   "/go/diagnosis",
   "/portfolio/factory-management",
 ];
+/** زي الموقع الحقيقي يوم النشر: صفحات المراجعة مقفولة، ومفيش لينك ظاهر بيوديلها. */
+const draftsClosed = process.env.SHOW_DRAFT_PAGES === "false";
+const seeds = ["/", "/privacy", ...(draftsClosed ? [] : drafts)];
 
 const skipPrefixes = ["/admin", "/api", "/_next"];
 

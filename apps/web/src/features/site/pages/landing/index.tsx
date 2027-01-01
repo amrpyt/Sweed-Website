@@ -15,7 +15,7 @@ export function LandingPage({ campaign }: { campaign: Campaign }) {
         <ContactStars className="sk-stars " />
         <SkNorth uid="landing-hero" className="sk-north kh-n" />
         <div className="container">
-          <h1 data-fit="">
+          <h1 data-fit="" suppressHydrationWarning>
             {`${campaign.title[0]} `}
             <span className="hl">{campaign.title[1]}</span>
           </h1>

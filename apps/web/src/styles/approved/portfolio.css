@@ -2666,4 +2666,5 @@ html[data-v][data-page][lang]:not([data-v="0"]) .mid{margin-top:20px}
   html[data-v][data-page][lang]:not([data-v="0"]) .wl{height:auto}
 }
 html[data-v][data-page][lang]:not([data-v="0"]) .w-hero .btn-primary{--sweed-action-bg:#ed2062;--sweed-action-border:#ed2062;--sweed-action-fill:#fff;--sweed-action-fill-color:#261b3e}
-:root{--hero:url(/approved/images/portfolio-02.webp)}
+:root{--hero:url(/approved/images/portfolio-02.avif)}
+@media(max-width:440px){:root{--hero:url(/approved/images/portfolio-02-m.avif)}}

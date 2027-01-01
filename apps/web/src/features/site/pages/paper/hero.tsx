@@ -40,7 +40,7 @@ export function PaperHero({
             <b>{name}</b>
           </nav>
         ) : null}
-        <h1 data-fit="">
+        <h1 data-fit="" suppressHydrationWarning>
           {`${title[0]} `}
           {title[1] ? <span className="hl">{title[1]}</span> : null}
         </h1>

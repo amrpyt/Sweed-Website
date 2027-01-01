@@ -58,7 +58,7 @@ export function PlainTop({
         ) : null}
         <b>{name}</b>
       </nav>
-      <h1 data-fit="">
+      <h1 data-fit="" suppressHydrationWarning>
         {`${title[0]} `}
         <span className="hl">{title[1]}</span>
       </h1>

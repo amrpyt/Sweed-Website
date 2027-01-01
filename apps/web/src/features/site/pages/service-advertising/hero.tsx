@@ -11,7 +11,7 @@ export function HeroSection({ c }: { c: AdvertisingContent["hero"] }) {
   return (
     <section className="xh xh-ads " id="service-hero">
       <div className="xh-ph" aria-hidden="true">
-        <Pic image={c.image} />
+        <Pic image={c.image} priority />
       </div>
       <AdvertisingStars className="sk-stars xn xn-w " />
       <AdvertisingStars2 className="sk-stars xn xn-m " />

@@ -1,5 +1,6 @@
 import { uploaded } from "@content/fields";
 import { images } from "@content/images";
+import { getImageProps } from "next/image";
 
 /** صورة من content/images.ts، أو صورة اترفعت من لوحة الإدارة. */
 export function photo(name: string): {
@@ -16,3 +17,15 @@ export function photo(name: string): {
     height: Number(upload[3]),
   };
 }
+
+/** لينك الصورة وهي جوه رسم SVG: نفس الصورة avif أو webp بعرض 1024، أو أصغر لو الأصل أصغر. */
+export const drawnPhoto = (name: string) => {
+  const { src, width, height } = photo(name);
+  return getImageProps({
+    src,
+    width: Math.min(width, 1024),
+    height,
+    alt: "",
+    quality: 85,
+  }).props.srcSet!.split(" ")[0]!;
+};

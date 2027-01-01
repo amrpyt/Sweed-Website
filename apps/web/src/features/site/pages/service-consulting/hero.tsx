@@ -12,7 +12,7 @@ export function HeroSection({ c }: { c: ConsultingContent["hero"] }) {
   return (
     <section className="xh xh-biz " id="service-hero">
       <div className="xh-ph" aria-hidden="true">
-        <Pic image={c.image} />
+        <Pic image={c.image} priority />
       </div>
       <ConsultingStars className="sk-stars xn xn-w " />
       <ConsultingStars2 className="sk-stars xn xn-m " />

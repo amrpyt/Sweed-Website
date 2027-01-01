@@ -18,7 +18,7 @@ export function HeroSection({ c }: { c: DiagnosisContent["hero"] }) {
         <div className="xh-a">
           <div className="dg-a">
             <div className="dg-p">
-              <Pic image={c.image} />
+              <Pic image={c.image} priority />
             </div>
             <DiagnosisArt />
             <div className="dg-m">

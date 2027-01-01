@@ -19,7 +19,7 @@ export function HeroSection({ c }: { c: BrandingContent["hero"] }) {
           <div className="bl">
             <div className="bd bd-h">
               <RouteStar2 className="bd-s" />
-              <Pic image={c.image} />
+              <Pic image={c.image} priority />
               <div className="bd-r">
                 {c.imgs.map((item, i) => (
                   <Pic key={i} image={item.image} />

@@ -39,7 +39,7 @@ export function HeroSection({ c }: { c: HomeContent["hero"] }) {
             <div className="home-public-page__heroEyebrowWrapper">
               <p className="home-public-page__heroEyebrow">{c.heroEyebrow}</p>
             </div>
-            <h1 className="home-public-page__heroH1" data-fit="">
+            <h1 className="home-public-page__heroH1" data-fit="" suppressHydrationWarning>
               <span className="home-public-page__h1Line">
                 <Words text={c.title} />
                 <br className="b2" />

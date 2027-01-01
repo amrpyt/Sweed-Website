@@ -1,3 +1,4 @@
+import { HeroBackground } from "@/features/site/hero-background";
 import { portfolio } from "@content/pages/portfolio";
 import { PortfolioBehaviors } from "./behaviors";
 import { HeroSection } from "./hero";
@@ -16,6 +17,7 @@ import { ContactSection } from "./contact";
 export function PortfolioPage() {
   return (
     <main className="sweed-reference-page" id="main-content" tabIndex={-1}>
+      <HeroBackground name="portfolio-02" />
       <HeroSection c={portfolio.hero} />
       <FootnoteSection c={portfolio.footnote} />
       <FiltersSection c={portfolio.filters} />

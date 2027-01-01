@@ -15,7 +15,7 @@ export function HeroSection({ c }: { c: OffersContent["hero"] }) {
           <ChevronIcon width="15" height="15" />
           <b>{c.strong}</b>
         </div>
-        <h1 data-fit="">
+        <h1 data-fit="" suppressHydrationWarning>
           {`${c.title} `}
           <span className="hl">{c.highlight}</span>
         </h1>

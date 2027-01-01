@@ -19,7 +19,7 @@ export function HeroSection({ article }: { article: Article }) {
           <ChevronIcon width="15" height="15" />
           <b>{topics[article.topics[0]]}</b>
         </nav>
-        <h1 data-fit="">
+        <h1 data-fit="" suppressHydrationWarning>
           {`${article.title[0]} `}
           <span className="hl">{article.title[1]}</span>
         </h1>
@@ -39,7 +39,7 @@ export function HeroSection({ article }: { article: Article }) {
           </span>
         </div>
         <figure>
-          <Pic image={{ file: article.images.cover, alt: "" }} loading="lazy" />
+          <Pic image={{ file: article.images.cover, alt: "" }} priority />
         </figure>
       </div>
     </section>

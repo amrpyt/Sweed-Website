@@ -5,8 +5,10 @@ import { analyticsIds } from "@/features/analytics/settings";
 import { ChatDock } from "@/features/ask-sweed/dock";
 import { isAskSweedVisible } from "@/lib/site-launch";
 import { UpIcon } from "../art";
+import { FitScript } from "../fit";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader, type NavPage } from "./site-header";
+import "@/styles/touch.css";
 
 export type SiteFrameProps = {
   /** اسم الصفحة في CSS المعتمد. أولوية القواعد مربوطة بالصفات دي فما تتشالش. */
@@ -76,6 +78,7 @@ export function SiteFrame({
         )}
         <SiteHeader active={active} />
         {children}
+        <FitScript />
         <SiteFooter measured={ids !== null} />
         <ChatDock text={shell.dock} ask={isAskSweedVisible()} pageName={name} />
         {ids ? <Consent ids={ids} text={shell.consent} /> : null}

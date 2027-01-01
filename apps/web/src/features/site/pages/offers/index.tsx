@@ -1,3 +1,4 @@
+import { HeroBackground } from "@/features/site/hero-background";
 import { offers } from "@content/pages/offers";
 import { OffersBehaviors } from "./behaviors";
 import { HeroSection } from "./hero";
@@ -12,6 +13,7 @@ import { CtaSection } from "./cta";
 export function OffersPage() {
   return (
     <main className="sweed-reference-page" id="main-content" tabIndex={-1}>
+      <HeroBackground name="offers-01" />
       <HeroSection c={offers.hero} />
       <QuizSection c={offers.quiz} />
       <PackagesSection c={offers.packages} />

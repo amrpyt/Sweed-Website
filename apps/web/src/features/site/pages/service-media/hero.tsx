@@ -11,7 +11,7 @@ export function HeroSection({ c }: { c: MediaContent["hero"] }) {
     <section className="xh xh-film" id="service-hero">
       <div className="fl-bg">
         <div className="on">
-          <Pic image={c.image} />
+          <Pic image={c.image} priority />
         </div>
         {c.blocks.map((item, i) => (
           <div key={i} className="">

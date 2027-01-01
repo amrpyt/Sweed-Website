@@ -2703,4 +2703,5 @@ html[data-v][data-page][lang]:not([data-v="0"]) .cf input[readonly]{background:#
   html[data-v][data-page][lang]:not([data-v="0"]) main .o-cta form.cf{padding:18px 16px}
   html[data-v][data-page][lang]:not([data-v="0"]) .tk-t{border-top-color:#dedee0}
 }
-:root{--hero:url(/approved/images/offers-01.webp)}
+:root{--hero:url(/approved/images/offers-01.avif)}
+@media(max-width:440px){:root{--hero:url(/approved/images/offers-01-m.avif)}}

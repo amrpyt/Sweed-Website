@@ -1,3 +1,4 @@
+import { fitTitles as fitAll } from "@/features/site/fit";
 import { shell } from "@content/shell";
 import { $, $$, goTo, type Behavior } from "./core";
 import { toast } from "./toast";
@@ -144,26 +145,7 @@ export const fitTitles: Behavior = ({ on, fontsReady }) => {
 
   const fit = () => {
     cards();
-    for (const title of $$("[data-fit]")) {
-      title.style.removeProperty("--fz");
-      title.classList.remove("two");
-      if (!title.offsetParent) continue;
-      const range = document.createRange();
-      range.selectNodeContents(title);
-      const width = () => range.getBoundingClientRect().width;
-      const max = parseFloat(getComputedStyle(title).fontSize);
-      const room = title.closest(".xh,.xw")
-        ? title.parentElement!.clientWidth
-        : 1240;
-      const available =
-        Math.min(room, document.documentElement.clientWidth - 32, 1240) - 2;
-      let size = Math.min(max, (max * available) / width());
-      if (size < (title.tagName === "H1" ? 30 : 18)) {
-        title.classList.add("two");
-        size = Math.min(max, (max * available) / width());
-      }
-      title.style.setProperty("--fz", `${Math.floor(size * 10) / 10}px`);
-    }
+    fitAll("[data-fit]");
   };
 
   let width = innerWidth;

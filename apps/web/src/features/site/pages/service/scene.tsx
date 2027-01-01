@@ -1,6 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from "react";
 import type { ImageName } from "@content/images";
-import { photo as sourceFor } from "@/features/site/photo";
+import { drawnPhoto } from "@/features/site/photo";
 
 type Ids = { shade: string; paper: string; clip: string };
 
@@ -75,7 +75,7 @@ export function Scene({
         </linearGradient>
       </defs>
       <image
-        href={sourceFor(photo).src}
+        href={drawnPhoto(photo)}
         width={box[0]}
         height={height ?? box[1]}
       />

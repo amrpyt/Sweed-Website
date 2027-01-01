@@ -3,11 +3,18 @@ import { PlainActionParts } from "@/features/site/action-parts";
 import { ChevronIcon } from "@/features/site/art";
 import type { IdentityContent } from "@content/pages/service-identity";
 import { IdentityStars, IdentityStars2 } from "./art";
+import { drawnPhoto } from "@/features/site/photo";
 import { SHAPES, TRY_SCENES } from "./scenes";
 
 export function HeroSection({ c }: { c: IdentityContent["hero"] }) {
   return (
     <section className="xh xh-ident " id="service-hero">
+      <link
+        rel="preload"
+        as="image"
+        href={drawnPhoto("service-identity-01")}
+        fetchPriority="high"
+      />
       <IdentityStars className="sk-stars xn xn-w " />
       <IdentityStars2 className="sk-stars xn xn-m " />
       <div className="xh-ph id-s">
@@ -27,7 +34,7 @@ export function HeroSection({ c }: { c: IdentityContent["hero"] }) {
             <ChevronIcon width="15" height="15" />
             <b>{c.strong}</b>
           </nav>
-          <h1 data-fit="">
+          <h1 data-fit="" suppressHydrationWarning>
             {`${c.title} `}
             <span className="hl">{c.highlight}</span>
           </h1>

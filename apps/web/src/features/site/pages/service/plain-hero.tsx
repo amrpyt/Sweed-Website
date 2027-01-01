@@ -16,7 +16,7 @@ export function PlainHero({
   return (
     <section className="xh xh-biz " id="service-hero">
       <div className="xh-ph" aria-hidden="true">
-        <Pic image={image} />
+        <Pic image={image} priority />
       </div>
       <ConsultingStars className="sk-stars xn xn-w " />
       <ConsultingStars2 className="sk-stars xn xn-m " />

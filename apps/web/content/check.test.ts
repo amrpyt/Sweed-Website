@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { join } from "node:path";
 import { problems, temporaryItems } from "./check";
+import * as newServices from "./new-services";
 import { home } from "./pages/home";
 import { temporary } from "./temporary";
 
@@ -16,7 +17,12 @@ afterEach(() => {
 
 describe("فحص المحتوى", () => {
   test("المحتوى الحالي سليم", () => {
-    expect(check({ "pages/home.ts": { home } })).toEqual([]);
+    expect(
+      check({
+        "pages/home.ts": { home },
+        "new-services.ts": { ...newServices },
+      }),
+    ).toEqual([]);
   });
 
   test("خانة فاضية أو صورة ناقصة أو لينك غلط بيوقفوا البناء برسالة واضحة", () => {

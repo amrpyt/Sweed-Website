@@ -6,4 +6,5 @@
 export const videos = {
   intro: "",
   services: "",
+  portfolio: "",
 };

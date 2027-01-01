@@ -1,7 +1,8 @@
+import { editable } from "./editable";
 import { company, whatsappLink } from "./company";
 
 /* الهيدر والفوتر وزراير المحادثة، مشتركين في كل الصفحات. */
-export const shell = {
+export const shell = editable("shell", {
   skip: "تخطي إلى المحتوى",
   readingProgress: "تقدم قراءة الصفحة",
   header: {
@@ -126,4 +127,4 @@ export const shell = {
     asked: "أهلا سويد، سألت على الموقع:",
   },
   toTop: "العودة للأعلى",
-};
+});

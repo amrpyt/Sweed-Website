@@ -1,6 +1,7 @@
+import { editable } from "../editable";
 import { company } from "../company";
 
-export const services = {
+export const services = editable("pages/services", {
   hero: {
     ariaLabel: "مكانك في الموقع",
     link: "الرئيسية",
@@ -391,6 +392,6 @@ export const services = {
     strong5: "شايف الشغل من موبايلك",
     text2: "الطلبات والمبيعات ومين محتاج متابعة",
   },
-};
+});
 
 export type ServicesContent = typeof services;

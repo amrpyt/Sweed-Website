@@ -1,10 +1,12 @@
+import { editable } from "./editable";
+
 /*
  * بيانات شركة سويد، مكتوبة مرة واحدة. أي صفحة محتاجة رقم أو عنوان أو لينك
  * بتقراه من هنا.
  */
 const whatsappNumber = "201068274662";
 
-export const company = {
+export const company = editable("company", {
   name: "سويد للإستشارات وتأسيس البراندات",
   slogan: "في مستوى تاني",
   since: 2011,
@@ -32,7 +34,7 @@ export const company = {
     { name: "تيك توك", icon: "fa-tiktok", href: "" },
     { name: "لينكدإن", icon: "fa-linkedin-in", href: "" },
   ],
-};
+});
 
 export const whatsappLink = (message: string) =>
   `${company.whatsappUrl}?text=${encodeURIComponent(message)}`;

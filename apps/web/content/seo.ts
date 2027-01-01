@@ -1,8 +1,10 @@
+import { editable } from "./editable";
+
 /** آخر مرة كلام الصفحات الأساسية اتغير فيها. بتتغير مع أي تعديل في المحتوى. */
 export const contentUpdated = "2027-01-01";
 
 /* عنوان كل صفحة ووصفها في جوجل وفي الرابط لما يتبعت. */
-export const seo = {
+export const seo = editable("seo", {
   "/": {
     title: "سويد للإستشارات وتأسيس البراندات، في مستوى تاني",
     description:
@@ -109,6 +111,6 @@ export const seo = {
     title: "شروط الاستخدام، سويد",
     description: "ست نقط بسيطة، عشان كل حاجة تبقى واضحة من الأول.",
   },
-};
+});
 
 export type SeoRoute = keyof typeof seo;

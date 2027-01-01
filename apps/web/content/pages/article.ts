@@ -1,5 +1,7 @@
+import { editable } from "../editable";
+
 /** الكلام الثابت حوالين أي مقال. كلام المقالات نفسها في content/articles. */
-export const articlePage = {
+export const articlePage = editable("pages/article", {
   place: "مكانك في الموقع",
   home: "الرئيسية",
   all: "المقالات",
@@ -41,4 +43,4 @@ export const articlePage = {
     temporary: "ترتيب مؤقت",
     all: "كل المقالات",
   },
-};
+});

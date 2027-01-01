@@ -10,12 +10,7 @@ const names = { email: "إيميل الطلبات", sheet: "نسخة الشيت"
 export default async function AdminHome() {
   const person = await requirePerson();
   if (person.role === "requests") redirect("/admin/requests");
-  if (person.role === "editor")
-    return (
-      <AdminShell person={person} active="/admin" title="المحتوى">
-        <p>تعديل النصوص والصور لسه بيتجهز، وهيظهر هنا.</p>
-      </AdminShell>
-    );
+  if (person.role === "editor") redirect("/admin/content");
 
   const [services, recent] = await Promise.all([
     backend().fetchAuthQuery(api.status.services, {}),

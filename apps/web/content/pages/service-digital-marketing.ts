@@ -1,3 +1,4 @@
+import { editable } from "../editable";
 import { company } from "../company";
 
 export type DayKind = "chk" | "plan" | "shot" | "post" | "reel" | "rep";
@@ -10,7 +11,7 @@ type Plan = {
   items: { kind: string; icon: string; strong: string; small: string }[];
 };
 
-export const digitalMarketing = {
+export const digitalMarketing = editable("pages/service-digital-marketing", {
   hero: {
     ariaLabel: "مكانك في الموقع",
     link: "الرئيسية",
@@ -507,6 +508,6 @@ export const digitalMarketing = {
       strong: "المحتوى والفيديو",
     },
   },
-};
+});
 
 export type DigitalMarketingContent = typeof digitalMarketing;

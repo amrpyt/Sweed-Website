@@ -1,6 +1,7 @@
+import { editable } from "../editable";
 import { company } from "../company";
 
-export const consulting = {
+export const consulting = editable("pages/service-consulting", {
   hero: {
     image: { file: "service-consulting-01", alt: "" },
     ariaLabel: "مكانك في الموقع",
@@ -515,6 +516,6 @@ export const consulting = {
       strong: "التسويق الشهري",
     },
   },
-};
+});
 
 export type ConsultingContent = typeof consulting;

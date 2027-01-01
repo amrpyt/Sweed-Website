@@ -1,3 +1,4 @@
+import { editable } from "../editable";
 import { company } from "../company";
 
 type Said = { label: string; letter: string };
@@ -11,7 +12,7 @@ type Question = {
   options: Option[];
 };
 
-export const contact = {
+export const contact = editable("pages/contact", {
   hero: {
     ariaLabel: "مكانك في الموقع",
     link: "الرئيسية",
@@ -292,6 +293,6 @@ export const contact = {
     ],
     strong2: "تابعنا",
   },
-};
+});
 
 export type ContactContent = typeof contact;

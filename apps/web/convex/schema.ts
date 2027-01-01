@@ -11,6 +11,9 @@ export const requestStatus = v.union(
   v.literal("closed"),
 );
 
+/** عنوان الخانة في ملف المحتوى، والكلام الجديد. */
+export const contentValues = v.array(v.object({ path: v.string(), value: v.string() }));
+
 /** إجابة من القايمة: القيمة زي ما السي ار ام محتاجها، والكلام اللي الزائر شافه أو كتبه. */
 const choice = v.object({ value: v.string(), shown: v.string(), text: v.optional(v.string()) });
 
@@ -135,70 +138,34 @@ export default defineSchema({
     target: v.optional(v.string()),
   }).index("by_at", ["at"]),
 
-  cmsArticles: defineTable({
-    slug: v.string(),
-    title: v.string(),
-    summary: v.string(),
-    category: v.string(),
-    readingTime: v.string(),
-    bodyJson: v.string(),
-    imageStorageId: v.optional(v.id("_storage")),
-    imageAlt: v.optional(v.string()),
-    published: v.boolean(),
-    updatedAt: v.number(),
-    updatedBy: v.string(),
-  })
-    .index("by_slug", ["slug"])
-    .index("by_published", ["published"]),
+  /** ملف محتوى واحد: المسودة، والمنشور، ورقم آخر نسخة. الكلام الأصلي نفسه في ملفات content. */
+  contentPieces: defineTable({
+    key: v.string(),
+    draft: v.optional(contentValues),
+    draftBy: v.optional(v.string()),
+    draftAt: v.optional(v.number()),
+    live: v.optional(contentValues),
+    version: v.number(),
+    publishedAt: v.optional(v.number()),
+    publishedBy: v.optional(v.string()),
+    /** بيزيد مع كل تغيير، عشان شخصين ما يمسحوش شغل بعض. */
+    revision: v.number(),
+  }).index("by_key", ["key"]),
 
-  cmsProjects: defineTable({
-    slug: v.string(),
+  contentVersions: defineTable({
+    key: v.string(),
+    version: v.number(),
+    values: contentValues,
+    by: v.string(),
+    /** لو النسخة دي رجوع، رقم النسخة اللي رجعنا لها. */
+    from: v.optional(v.number()),
+  }).index("by_key_and_version", ["key", "version"]),
+
+  contentImages: defineTable({
     name: v.string(),
-    sector: v.string(),
-    story: v.string(),
-    problem: v.string(),
-    result: v.string(),
-    imageStorageId: v.optional(v.id("_storage")),
-    imageAlt: v.optional(v.string()),
-    /** إذن العميل بعرض الشغل. إجباري قبل النشر. */
-    permissionGranted: v.boolean(),
-    permissionNote: v.optional(v.string()),
-    published: v.boolean(),
-    updatedAt: v.number(),
-    updatedBy: v.string(),
-  })
-    .index("by_slug", ["slug"])
-    .index("by_published", ["published"]),
-
-  cmsReviews: defineTable({
-    text: v.string(),
-    name: v.string(),
-    activity: v.string(),
-    /** إذن صاحب الرأي بالنشر. إجباري قبل النشر. */
-    permissionGranted: v.boolean(),
-    approvedOn: v.string(),
-    published: v.boolean(),
-    updatedAt: v.number(),
-    updatedBy: v.string(),
-  }).index("by_published", ["published"]),
-
-  cmsTeam: defineTable({
-    name: v.string(),
-    role: v.string(),
-    initials: v.string(),
-    imageStorageId: v.optional(v.id("_storage")),
-    order: v.number(),
-    published: v.boolean(),
-    updatedAt: v.number(),
-    updatedBy: v.string(),
-  }).index("by_order", ["order"]),
-
-  cmsImages: defineTable({
     storageId: v.id("_storage"),
-    /** وصف عربي للي في الصورة. إجباري عشان كل صورة ليها alt. */
-    alt: v.string(),
-    usage: v.string(),
-    updatedAt: v.number(),
-    updatedBy: v.string(),
-  }).index("by_usage", ["usage"]),
+    width: v.number(),
+    height: v.number(),
+    by: v.string(),
+  }).index("by_name", ["name"]),
 });

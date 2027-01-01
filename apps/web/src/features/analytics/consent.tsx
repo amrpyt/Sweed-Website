@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { shell } from "@content/shell";
+import type { shell } from "@content/shell";
 import { PlainActionParts } from "@/features/site/action-parts";
 import styles from "./consent.module.css";
 import type { AnalyticsIds } from "./settings";
 import { begin, choice, choose, forget, track } from "./track";
-
-const text = shell.consent;
 
 /** الضغطات اللي بتتحسب، من مكان واحد ومن غير ما كل زرار يعرف عن القياس. */
 function onClick(event: MouseEvent) {
@@ -18,7 +16,13 @@ function onClick(event: MouseEvent) {
   else if (target?.closest?.("[data-pick]")) track("offer_open");
 }
 
-export function Consent({ ids }: { ids: AnalyticsIds }) {
+export function Consent({
+  ids,
+  text,
+}: {
+  ids: AnalyticsIds;
+  text: typeof shell.consent;
+}) {
   const [asking, setAsking] = useState(false);
 
   useEffect(() => {

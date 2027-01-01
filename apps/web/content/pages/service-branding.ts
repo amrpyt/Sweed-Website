@@ -1,6 +1,7 @@
+import { editable } from "../editable";
 import { company } from "../company";
 
-export const branding = {
+export const branding = editable("pages/service-branding", {
   hero: {
     ariaLabel: "مكانك في الموقع",
     link: "الرئيسية",
@@ -338,6 +339,6 @@ export const branding = {
       strong: "الهوية البصرية",
     },
   },
-};
+});
 
 export type BrandingContent = typeof branding;

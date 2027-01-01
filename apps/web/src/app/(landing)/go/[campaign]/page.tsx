@@ -1,3 +1,4 @@
+import { loadContent } from "@/features/content/load";
 import { campaigns } from "@content/pages/landing";
 import { LandingPage } from "@/features/site/pages/landing";
 import { draftMetadata } from "@/features/site/seo";
@@ -5,6 +6,7 @@ import { draftMetadata } from "@/features/site/seo";
 type Props = { params: Promise<{ campaign: string }> };
 
 const find = async ({ params }: Props) => {
+  await loadContent();
   const { campaign } = await params;
   return campaigns.find(({ slug }) => slug === campaign)!;
 };

@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { createHmac, randomUUID } from "node:crypto";
+import sharp from "sharp";
 
 test.describe.configure({ mode: "serial" });
 
@@ -53,7 +54,7 @@ async function openAccount(page: Page, link: string, email: string) {
   await shot(page, "setup");
   await page.getByLabel("الكود من تطبيق الأكواد").fill(totp(secret));
   await page.getByRole("button", { name: "فعل الحساب" }).click();
-  await page.waitForURL(/\/admin(\/requests)?$/);
+  await page.waitForURL(/\/admin(\/requests|\/content)?$/);
   return secret;
 }
 
@@ -71,6 +72,7 @@ const send = (page: Page, request: object = {}, outer: object = {}, headers: Rec
 let ownerPage: Page;
 let secret: string;
 let number: string;
+let editorPage: Page;
 
 let visitors = 0;
 const freshPage = async (browser: Browser) =>
@@ -161,6 +163,63 @@ test("المحرر ما بيشوفش الطلبات حتى لو كتب العن�
   await editor.goto(`/admin/requests/${number}`);
   await expect(editor.getByRole("heading", { level: 1 })).toHaveText("المحتوى");
   expect((await editor.request.get("/api/admin/requests")).status()).toBe(403);
+  editorPage = editor;
+});
+
+test("تعديل كلمة وصورة: مسودة، معاينة، نشر، ورجوع للأصلي", async ({ browser }) => {
+  const visitor = await freshPage(browser);
+  const heading = (page: Page) => page.locator("h1").first();
+  const title = "عنوان من اللوحة";
+  await editorPage.goto("/admin/content");
+  await shot(editorPage, "content");
+  await editorPage.getByRole("link", { name: "الرئيسية", exact: true }).click();
+  await editorPage.getByLabel("دور على كلمة في الصفحة").fill("نصنع العلامات");
+  await editorPage.getByLabel("العنوان", { exact: true }).fill("");
+  await editorPage.getByRole("button", { name: "احفظ مسودة" }).click();
+  await expect(editorPage.getByText("ما ينفعش تفضل فاضية")).toBeVisible();
+  await editorPage.locator('[id="f:hero.title"]').fill(title);
+
+  /* ملف svg متسمي jpg بيترفض، والصورة الحقيقية بتتقص على مقاس مكانها. */
+  const picture = editorPage.locator('[id="f:hero.image.file"]');
+  await picture.setInputFiles({ name: "x.jpg", mimeType: "image/jpeg", buffer: Buffer.from("<svg onload=alert(1)>") });
+  await expect(editorPage.getByText("النوع ده مش مقبول")).toBeVisible();
+  const photo = await sharp({ create: { width: 3000, height: 3000, channels: 3, background: "#1f6f5c" } }).jpeg().toBuffer();
+  await picture.setInputFiles({ name: "photo.jpg", mimeType: "image/jpeg", buffer: photo });
+  await expect(editorPage.locator('.ad-field:has([id="f:hero.image.file"]) img')).toHaveAttribute("src", /^\/media\/[a-z0-9]{32}\.webp$/);
+  await editorPage.getByRole("button", { name: "احفظ مسودة" }).click();
+  await expect(editorPage.getByText("المسودة اتحفظت")).toBeVisible();
+  await shot(editorPage, "editor");
+
+  await visitor.goto("/");
+  await expect(heading(visitor)).toContainText("نصنع العلامات");
+  expect((await visitor.request.get("/api/admin/preview?piece=pages/home", { maxRedirects: 0 })).status()).toBe(403);
+  const preview = await editorPage.context().newPage();
+  await preview.goto("/api/admin/preview?piece=pages%2Fhome");
+  await expect(heading(preview)).toContainText(title);
+  await expect(preview.getByText("معاينة قبل النشر")).toBeVisible();
+  await shot(preview, "preview");
+  await preview.getByRole("link", { name: "اقفل المعاينة" }).click();
+  await preview.goto("/");
+  await expect(heading(preview)).toContainText("نصنع العلامات");
+
+  await editorPage.getByRole("button", { name: "انشر" }).click();
+  await expect(editorPage.getByText("اتنشر على الموقع.")).toBeVisible();
+  await visitor.reload();
+  await expect(heading(visitor)).toContainText(title);
+  const shown = visitor.locator('img[srcset*="media"]').first();
+  await expect(shown).toHaveJSProperty("complete", true);
+  expect(await shown.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(100);
+  await shot(visitor, "published");
+
+  await editorPage.reload();
+  await shot(editorPage, "versions");
+  const original = editorPage.getByRole("listitem").filter({ hasText: "الكلام الأصلي" });
+  await original.getByRole("button").click();
+  await original.getByRole("button", { name: "متأكد، رجعها" }).click();
+  await expect(editorPage.getByText("رجوع للأصلي")).toBeVisible();
+  await visitor.reload();
+  await expect(heading(visitor)).toContainText("نصنع العلامات");
+  await visitor.context().close();
 });
 
 test("الدخول مرة تانية محتاج الكود، والخروج من كل الأجهزة بيقفل الكل", async ({ browser }) => {

@@ -1,7 +1,8 @@
+import { editable } from "../editable";
 import type { Parts } from "@/features/site/pages/service/types";
 
 /** معرض الشغل: كل حاجة بننفذها، مقسومة على نوعها. */
-export const gallery = {
+export const gallery = editable("pages/gallery", {
   name: "معرض الشغل",
   title: ["كل حاجة عملناها", "أو نقدر نعملهالك"] as const,
   text: "لف براحتك، ولما حاجة تعجبك اطلب زيها.",
@@ -91,4 +92,4 @@ export const gallery = {
       },
     ],
   } satisfies Parts,
-};
+});

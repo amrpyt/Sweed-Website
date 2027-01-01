@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { seo, type SeoRoute } from "@content/seo";
+import { loadContent } from "@/features/content/load";
 import { siteConfig } from "@/content/site";
 
 /** المشترك بين كل الصفحات: عنوان الموقع الأساسي والأيقونة. */
@@ -14,8 +15,10 @@ export const siteMetadata: Metadata = {
   },
 };
 
-export const pageMetadata = (route: SeoRoute): Metadata =>
-  describe({ ...seo[route], route });
+export async function pageMetadata(route: SeoRoute): Promise<Metadata> {
+  await loadContent();
+  return describe({ ...seo[route], route });
+}
 
 /** صفحة لسه ما اتعرضتش على صاحب المشروع، أو صفحة حملة: مقفولة عن جوجل دايما. */
 export const draftMetadata = ({ title, ...page }: Described): Metadata => ({

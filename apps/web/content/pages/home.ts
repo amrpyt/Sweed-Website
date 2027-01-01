@@ -1,4 +1,6 @@
-export const home = {
+import { editable } from "../editable";
+
+export const home = editable("pages/home", {
   hero: {
     heroEyebrow: "سويد للإستشارات وتأسيس البراندات",
     title: "نصنع العلامات",
@@ -443,6 +445,6 @@ export const home = {
     text: "مش هنوعدك بطريق سهل، بس مش هتمشيه لوحدك.",
     label: "تواصل معنا",
   },
-};
+});
 
 export type HomeContent = typeof home;

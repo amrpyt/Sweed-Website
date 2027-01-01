@@ -4,8 +4,9 @@ import { roles } from "./labels";
 import type { Role } from "./session";
 
 const links: { href: string; label: string; roles: Role[] }[] = [
-  { href: "/admin", label: "الرئيسية", roles: ["owner", "editor", "requests"] },
+  { href: "/admin", label: "الرئيسية", roles: ["owner"] },
   { href: "/admin/requests", label: "الطلبات", roles: ["owner", "requests"] },
+  { href: "/admin/content", label: "المحتوى", roles: ["owner", "editor"] },
   { href: "/admin/staff", label: "الموظفين", roles: ["owner"] },
   { href: "/admin/log", label: "سجل العمليات", roles: ["owner"] },
 ];

@@ -1,6 +1,7 @@
+import { editable } from "../editable";
 import { company } from "../company";
 
-export const media = {
+export const media = editable("pages/service-media", {
   hero: {
     image: { file: "service-media-01", alt: "" },
     blocks: [
@@ -345,6 +346,6 @@ export const media = {
       strong: "التسويق الشهري",
     },
   },
-};
+});
 
 export type MediaContent = typeof media;

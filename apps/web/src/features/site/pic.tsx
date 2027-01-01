@@ -1,6 +1,6 @@
 import { getImageProps } from "next/image";
 import type { CSSProperties } from "react";
-import { images, type ImageName } from "@content/images";
+import { photo } from "./photo";
 
 type PicProps = {
   image: { file: string; alt: string };
@@ -30,9 +30,7 @@ export function Pic({
   sizes,
   priority,
 }: PicProps) {
-  const source = images[image.file as ImageName];
-  if (!source)
-    throw new Error(`صورة مش موجودة في content/images.ts: ${image.file}`);
+  const source = photo(image.file);
   const vector = source.src.endsWith(".svg");
   const { props } = getImageProps({
     src: source.src,

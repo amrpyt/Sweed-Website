@@ -1,6 +1,7 @@
+import { editable } from "../editable";
 import { company } from "../company";
 
-export const advertising = {
+export const advertising = editable("pages/service-advertising", {
   hero: {
     image: { file: "service-advertising-01", alt: "" },
     ariaLabel: "مكانك في الموقع",
@@ -343,6 +344,6 @@ export const advertising = {
       strong: "الهوية البصرية",
     },
   },
-};
+});
 
 export type AdvertisingContent = typeof advertising;

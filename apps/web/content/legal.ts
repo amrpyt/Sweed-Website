@@ -1,3 +1,4 @@
+import { editable } from "./editable";
 import type { ArticleSection } from "./articles";
 
 /*
@@ -21,7 +22,7 @@ const review = {
   text: "الكلام ده لسه ما اتراجعش قانونيا.",
 };
 
-export const privacy: LegalPage = {
+export const privacy: LegalPage = editable("legal.privacy", {
   name: "سياسة الخصوصية",
   title: ["إيه اللي بناخده منك،", "وبنعمل بيه إيه"],
   text: "بناخد اللي نحتاجه عشان نرد عليك بس، ومش بنبيعه لحد.",
@@ -102,10 +103,10 @@ export const privacy: LegalPage = {
   ],
   conclusion:
     "بناخد اللي نحتاجه عشان نرد عليك، وتقدر تطلب نسخة منه أو تمسحه في أي وقت.",
-};
+});
 
 /** الجزء ده بيظهر في الخصوصية بس لما القياس يتوصل. */
-export const measurement: ArticleSection = {
+export const measurement: ArticleSection = editable("legal.measurement", {
   id: "measurement",
   title: "والقياس؟",
   summary: "لو وافقت، جوجل أو ميتا بيعرفونا فتحت أنهي صفحة وضغطت على إيه.",
@@ -114,9 +115,9 @@ export const measurement: ArticleSection = {
       p: "مش بنبعتلهم اسمك ولا رقمك ولا اللي كتبته. ومن غير موافقتك مفيش قياس، وتقدر تغير اختيارك من آخر الصفحة.",
     },
   ],
-};
+});
 
-export const terms: LegalPage = {
+export const terms: LegalPage = editable("legal.terms", {
   name: "شروط الاستخدام",
   title: ["اللي بينا وبينك", "قبل ما نبدأ"],
   text: "ست نقط بسيطة، عشان كل حاجة تبقى واضحة من الأول.",
@@ -162,11 +163,11 @@ export const terms: LegalPage = {
     },
   ],
   conclusion: "قبل أي شغل هيوصلك عرض مكتوب، ومفيش حاجة بتبدأ غير لما توافق.",
-};
+});
 
-export const legalHelp = {
+export const legalHelp = editable("legal.help", {
   label: "عندك سؤال؟",
   title: "اسألنا على طول",
   text: "ابعت سؤالك على واتساب، وهنرد عليك.",
   ask: "ابعت سؤالك",
-};
+});

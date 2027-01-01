@@ -1,15 +1,16 @@
 /* الأسئلة الشائعة بمجموعاتها. أي صفحة محتاجة سؤال بتقراه من هنا. */
+import { editable } from "./editable";
 import type { Faq } from "@/features/site/pages/service/types";
 
-export const faqPage = {
+export const faqPage = editable("faq.page", {
   name: "الأسئلة الشائعة",
   title: ["اسأل", "براحتك"],
   text: "لو سؤالك مش هنا، ابعتلنا وهنرد عليك.",
   book: "احجز جلستك المجانية",
   ask: "ابعت سؤالك",
-} as const;
+} as const);
 
-export const faq = {
+export const faq = editable("faq", {
   session: {
     label: "الجلسة",
     title: "قبل ما تحجز",
@@ -110,4 +111,4 @@ export const faq = {
       },
     ],
   },
-} satisfies Record<string, Faq>;
+} satisfies Record<string, Faq>);

@@ -1,8 +1,9 @@
+import { editable } from "../editable";
 import { company } from "../company";
 import type { End, Parts } from "@/features/site/pages/service/types";
 
 /** صفحة الشركات الكبيرة. */
-export const enterprise = {
+export const enterprise = editable("pages/enterprise", {
   name: "الشركات الكبيرة",
   title: ["كبرت، والشغل", "بقى أصعب من الأول؟"] as const,
   text: "بنقعد معاك مع المؤسس، ونعملك عرض على قد حجم شغلك.",
@@ -93,4 +94,4 @@ export const enterprise = {
       strong: "الباقات والعروض",
     },
   } satisfies End,
-};
+});

@@ -1,6 +1,7 @@
+import { editable } from "../editable";
 import { company } from "../company";
 
-export const offers = {
+export const offers = editable("pages/offers", {
   hero: {
     label: "الرئيسية",
     strong: "العروض",
@@ -435,6 +436,6 @@ export const offers = {
     sent: "طلبك وصل، وهنكلمك على الواتساب في مواعيد الشغل.",
     number: "رقم الطلب",
   },
-};
+});
 
 export type OffersContent = typeof offers;

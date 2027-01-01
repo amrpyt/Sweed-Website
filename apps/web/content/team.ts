@@ -1,3 +1,4 @@
+import { editable } from "./editable";
 import { launched } from "./approval";
 
 /*
@@ -14,7 +15,7 @@ type Member = {
 
 const NO_NAME = "الاسم هنا";
 
-const members: Member[] = [
+const members: Member[] = editable("team", [
   {
     image: {
       file: "about-03",
@@ -59,7 +60,7 @@ const members: Member[] = [
     role: "مصمم الهوية والمحتوى",
     text: "بيحول فكرتك لشكل ثابت في كل مكان.",
   },
-];
+]);
 
 export const team = (): Member[] =>
   launched()

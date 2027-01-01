@@ -1,7 +1,8 @@
+import { editable } from "../editable";
 import { company } from "../company";
 
 /** كلام صفحة المقالات. عنوان أي مقال وصورته ووقته من content/articles. */
-export const articlesPage = {
+export const articlesPage = editable("pages/articles", {
   hero: {
     place: "مكانك في الموقع",
     home: "الرئيسية",
@@ -107,6 +108,6 @@ export const articlesPage = {
       { href: "/services", label: "شوف خدماتنا" },
     ],
   },
-};
+});
 
 export type ArticlesContent = typeof articlesPage;

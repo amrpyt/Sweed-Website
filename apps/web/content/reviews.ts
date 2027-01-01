@@ -1,3 +1,4 @@
+import { editable } from "./editable";
 import type { Approval } from "./approval";
 
 /* آراء العملاء. الكلام والاسم مؤقتين لحد ما رأي حقيقي يوصل بموافقة صاحبه. */
@@ -9,11 +10,11 @@ const waiting = {
   approval: null,
 };
 
-export const reviews: Review[] = [
+export const reviews: Review[] = editable("reviews", [
   { ...waiting, role: "صاحب مشروع" },
   { ...waiting, role: "مديرة تسويق" },
   { ...waiting, role: "صاحب متجر" },
   { ...waiting, role: "مدير مصنع" },
   { ...waiting, role: "صاحبة براند" },
   { ...waiting, role: "صاحب عيادة" },
-];
+]);

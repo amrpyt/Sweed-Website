@@ -40,6 +40,11 @@ const actions: Record<string, string> = {
   "customer:export": "نزل بيانات عميل",
   "customer:erase": "مسح بيانات عميل",
   "requests:export": "نزل ملف الطلبات",
+  "content:draft": "حفظ مسودة",
+  "content:discard": "لغى مسودة",
+  "content:publish": "نشر تعديل",
+  "content:restore": "رجع نسخة قديمة",
+  "content:image": "رفع صورة",
 };
 export const actionLabel = (action: string) =>
   actions[action] ?? (action.startsWith("request:") ? "عدل طلب" : action);

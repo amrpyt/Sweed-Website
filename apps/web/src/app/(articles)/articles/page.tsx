@@ -1,6 +1,7 @@
+import { withContent } from "@/features/content/load";
 import { ArticlesPage } from "@/features/site/pages/articles";
 import { pageMetadata } from "@/features/site/seo";
 
-export const metadata = pageMetadata("/articles");
+export const generateMetadata = () => pageMetadata("/articles");
 
-export default ArticlesPage;
+export default withContent(ArticlesPage);

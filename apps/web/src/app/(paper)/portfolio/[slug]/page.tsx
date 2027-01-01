@@ -1,3 +1,4 @@
+import { loadContent } from "@/features/content/load";
 import { homeProjects } from "@content/projects";
 import { ProjectPaper } from "@/features/site/pages/paper";
 import { draftMetadata } from "@/features/site/seo";
@@ -5,6 +6,7 @@ import { draftMetadata } from "@/features/site/seo";
 type Props = { params: Promise<{ slug: string }> };
 
 const find = async ({ params }: Props) => {
+  await loadContent();
   const { slug } = await params;
   return homeProjects.find((project) => project.slug === slug)!;
 };

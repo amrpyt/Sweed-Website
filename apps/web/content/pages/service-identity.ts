@@ -1,6 +1,7 @@
+import { editable } from "../editable";
 import { company } from "../company";
 
-export const identity = {
+export const identity = editable("pages/service-identity", {
   /* المثال اللي بيظهر قبل ما الزائر يكتب اسم مشروعه. */
   sample: {
     name: "وردة",
@@ -340,6 +341,6 @@ export const identity = {
       strong: "الدعاية واللوحات والمطبوعات",
     },
   },
-};
+});
 
 export type IdentityContent = typeof identity;

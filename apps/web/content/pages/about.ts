@@ -1,4 +1,6 @@
-export const about = {
+import { editable } from "../editable";
+
+export const about = editable("pages/about", {
   hero: {
     label: "الرئيسية",
     strong: "من نحن",
@@ -170,6 +172,6 @@ export const about = {
       { label: "شوف شغلنا", href: "/portfolio" },
     ],
   },
-};
+});
 
 export type AboutContent = typeof about;

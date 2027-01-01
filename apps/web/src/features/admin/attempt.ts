@@ -1,0 +1,29 @@
+import "server-only";
+import { ConvexError } from "convex/values";
+import { isBackendConnected } from "@/lib/backend";
+
+const ERRORS: Record<string, string> = {
+  denied: "مالكش صلاحية للخطوة دي، أو الجلسة خلصت. ادخل تاني.",
+  confirm: "اكتب كود جديد من تطبيق الأكواد الأول.",
+  "last-owner": "ده آخر مالك. لازم يفضل مالك واحد على الأقل.",
+  exists: "البريد ده له حساب بالفعل.",
+  invalid: "راجع الاسم والبريد.",
+  self: "ما ينفعش تعيد ضبط حسابك إنت من هنا.",
+  "too-long": "الكلام أطول من المسموح.",
+  stale:
+    "حد تاني عدل نفس الصفحة وإنت فاتحها. انسخ كلامك، وافتح الصفحة من جديد.",
+  nothing: "مفيش حاجة تتنشر.",
+};
+
+/** أي خطوة في اللوحة: الغلطة بترجع بكلام مفهوم، ومن غير تفاصيل السيرفر. */
+export async function attempt<T extends { error?: string }>(
+  work: () => Promise<T>,
+): Promise<T | { error: string }> {
+  if (!isBackendConnected()) return { error: "القاعدة مش موصولة." };
+  try {
+    return await work();
+  } catch (error) {
+    const code = error instanceof ConvexError ? String(error.data) : "";
+    return { error: ERRORS[code] ?? "الخطوة ما كملتش. جرب تاني." };
+  }
+}

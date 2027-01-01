@@ -1,91 +1,9 @@
-import type { ReactNode } from "react";
-import { shell } from "@content/shell";
-import { Consent } from "@/features/analytics/consent";
-import { analyticsIds } from "@/features/analytics/settings";
-import { ChatDock } from "@/features/ask-sweed/dock";
-import { isAskSweedVisible } from "@/lib/site-launch";
-import { UpIcon } from "../art";
-import { SiteFooter } from "./site-footer";
-import { SiteHeader, type NavPage } from "./site-header";
+import { loadContent } from "@/features/content/load";
+import { PreviewBar } from "@/features/content/preview-bar";
+import { SiteFrame, type SiteFrameProps } from "./site-frame";
 
-type SiteDocumentProps = {
-  /** اسم الصفحة في CSS المعتمد. أولوية القواعد مربوطة بالصفات دي فما تتشالش. */
-  page: string;
-  first?: "1" | "2";
-  active?: NavPage;
-  /** اسم الصفحة اللي بيتكتب في رسالة الواتساب. */
-  name?: string;
-  children: ReactNode;
-};
-
-/** القالب الواحد لكل صفحات الموقع: الهيدر والفوتر وزراير المحادثة والرجوع لفوق. */
-export function SiteDocument({
-  page,
-  first = "2",
-  active,
-  name,
-  children,
-}: SiteDocumentProps) {
-  const ids = analyticsIds();
-  const isHome = page === "home";
-
-  return (
-    <html
-      dir="rtl"
-      lang="ar"
-      data-page={page}
-      data-first={first}
-      data-v="2"
-      suppressHydrationWarning
-    >
-      <head>
-        <link
-          as="font"
-          crossOrigin="anonymous"
-          href="/approved/fonts/sweed-helvetica-arabic.woff2"
-          rel="preload"
-          type="font/woff2"
-        />
-      </head>
-      <body
-        className={isHome ? "sweed-header-home" : undefined}
-        suppressHydrationWarning
-      >
-        {isHome ? (
-          <>
-            <a className="home-public-page__skipLink" href="#home">
-              {shell.skip}
-            </a>
-            <div
-              aria-label={shell.readingProgress}
-              aria-valuemax={100}
-              aria-valuemin={0}
-              aria-valuenow={0}
-              className="progress-indicator__progressIndicator"
-              role="progressbar"
-            >
-              <div className="progress-indicator__progressBar" />
-            </div>
-          </>
-        ) : (
-          <a className="sweed-skip-link" href="#main-content">
-            {shell.skip}
-          </a>
-        )}
-        <SiteHeader active={active} />
-        {children}
-        <SiteFooter measured={ids !== null} />
-        <ChatDock ask={isAskSweedVisible()} pageName={name} />
-        {ids ? <Consent ids={ids} /> : null}
-        <button
-          className="back-to-top__backToTop"
-          aria-label={shell.toTop}
-          type="button"
-          hidden
-        >
-          <UpIcon width="20" height="20" />
-        </button>
-      </body>
-    </html>
-  );
+/** قالب الصفحة ومعاه آخر محتوى منشور. صفحة العطل بتستخدم SiteFrame لوحده، من غير قاعدة. */
+export async function SiteDocument(props: SiteFrameProps) {
+  await loadContent();
+  return <SiteFrame {...props} end={<PreviewBar />} />;
 }

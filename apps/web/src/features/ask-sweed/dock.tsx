@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { whatsappLink } from "@content/company";
-import { shell } from "@content/shell";
+import type { shell } from "@content/shell";
 import { AskStar, CloseIcon, SendIcon } from "./glyphs";
 import type { Option, Reply } from "./engine";
 
@@ -14,7 +14,6 @@ type Message = {
 };
 type Engine = typeof import("./engine");
 
-const text = shell.dock;
 const SAVED = "sweed:ask";
 const isPhone = () => innerWidth < 700;
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -39,9 +38,11 @@ function readSaved(): { log: Message[]; open: boolean } {
 }
 
 export function ChatDock({
+  text,
   pageName,
   ask,
 }: {
+  text: typeof shell.dock;
   pageName?: string;
   ask: boolean;
 }) {

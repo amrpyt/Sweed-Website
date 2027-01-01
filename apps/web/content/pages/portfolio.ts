@@ -1,6 +1,7 @@
+import { editable } from "../editable";
 import { company } from "../company";
 
-export const portfolio = {
+export const portfolio = editable("pages/portfolio", {
   hero: {
     blocks: [
       "تقرير استراتيجية",
@@ -420,6 +421,6 @@ export const portfolio = {
       { href: company.whatsappUrl, label: "كلمنا على واتساب" },
     ],
   },
-};
+});
 
 export type PortfolioContent = typeof portfolio;

@@ -1,8 +1,10 @@
+import { editable } from "../editable";
+
 /**
  * صفحات الهبوط: صفحة لكل حملة على /go/اسمها. دايما مقفولة عن جوجل وبرة المنيو.
  * عشان تعمل حملة جديدة زود سطر في campaigns.
  */
-export const campaigns = [
+export const campaigns = editable("pages/landing.campaigns", [
   {
     slug: "diagnosis",
     title: ["شغلك كويس،", "بس في حاجة واقفة؟"],
@@ -23,11 +25,11 @@ export const campaigns = [
     title: ["عندك افتتاح ومحتاج", "لوحة تتشاف؟"],
     text: "نعاين ونوريك البروفة قبل ما ننفذ، ومن 3 لحد 14 يوم",
   },
-];
+]);
 
 export type Campaign = (typeof campaigns)[number];
 
-export const landing = {
+export const landing = editable("pages/landing.landing", {
   action: "احجز جلستك المجانية",
   why: "شغالين من 2011، وشخص واحد مسؤول عنك، ومش هنبيعلك حاجة مش محتاجها.",
   problem: {
@@ -50,4 +52,4 @@ export const landing = {
       { icon: "plan", text: "ملخص مكتوب في نفس اليوم" },
     ],
   },
-};
+});

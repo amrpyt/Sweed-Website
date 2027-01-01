@@ -417,3 +417,95 @@ details summary {
     grid-template-columns: 110px minmax(0, 1fr);
   }
 }
+
+/* تعديل المحتوى */
+.ad-editor {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.ad-bar {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--ad-line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.ad-bar p {
+  margin: 0;
+}
+
+.ad-editor :is(input, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid #a39cb3;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.ad-editor [aria-invalid] {
+  border-color: #b3122f;
+}
+
+.ad-editor details.ad-card {
+  margin: 0;
+}
+
+.ad-editor summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.ad-field {
+  display: grid;
+  gap: 4px;
+  margin-top: 16px;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid transparent;
+}
+
+.ad-field[data-changed] {
+  border-color: var(--ad-pink);
+}
+
+.ad-field .ad-link {
+  margin: 0;
+  text-align: start;
+}
+
+.ad-image {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.ad-image img {
+  max-width: min(260px, 100%);
+  max-height: 180px;
+  border-radius: 10px;
+  background: var(--ad-soft);
+}
+
+.ad-pair {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .ad-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

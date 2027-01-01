@@ -1,0 +1,30 @@
+.bar {
+  position: fixed;
+  z-index: 2147483000;
+  top: 96px;
+  inset-inline: 0;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin-inline: auto;
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 20px;
+  padding: 4px 16px;
+  background: #ffd166;
+  color: #261b3e;
+  font:
+    700 15px/1.5 "SWEED Helvetica Arabic",
+    Tahoma,
+    sans-serif;
+}
+
+.bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+}

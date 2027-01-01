@@ -2,6 +2,7 @@ import type { HomeContent } from "@content/pages/home";
 import { publicOnly } from "@content/approval";
 import { logos } from "@content/logos";
 import { pad2 } from "@/features/site/format";
+import { Pic } from "@/features/site/pic";
 
 export function ClientsSection({ c }: { c: HomeContent["clients"] }) {
   const shown = publicOnly(logos);
@@ -34,8 +35,18 @@ export function ClientsSection({ c }: { c: HomeContent["clients"] }) {
                   key={j}
                   className="home-client-logo-marquee-section__logo"
                 >
-                  <i aria-hidden="true">{pad2(j + 1)}</i>
-                  {logo.name}
+                  {logo.image ? (
+                    <Pic
+                      image={{ file: logo.image, alt: logo.name }}
+                      sizes="160px"
+                      style={{ maxHeight: 48, width: "auto" }}
+                    />
+                  ) : (
+                    <>
+                      <i aria-hidden="true">{pad2(j + 1)}</i>
+                      {logo.name}
+                    </>
+                  )}
                 </span>
               ))}
             </div>

@@ -1,3 +1,4 @@
+import { editable } from "./editable";
 import { launched } from "./approval";
 
 /*
@@ -28,7 +29,7 @@ type SmallOffer = LiveOffer & {
   bar: string;
 };
 
-const big: BigOffer[] = [
+const big: BigOffer[] = editable("offers.big", [
   {
     image: { file: "offers-22", alt: "" },
     badge: "العرض الأقوى",
@@ -41,9 +42,9 @@ const big: BigOffer[] = [
     ends: "",
     days: 90,
   },
-];
+]);
 
-const small: SmallOffer[] = [
+const small: SmallOffer[] = editable("offers.small", [
   {
     icon: "rocket",
     title: "البراند جاهز للظهور",
@@ -66,7 +67,7 @@ const small: SmallOffer[] = [
     days: 14,
     bar: "46%",
   },
-];
+]);
 
 export const allOffers: LiveOffer[] = [...big, ...small];
 

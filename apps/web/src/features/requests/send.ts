@@ -11,7 +11,7 @@ export type SendResult =
 
 /**
  * بيبعت الطلب. النجاح بيرجع بس لو السيرفر رد برقم طلب محفوظ، وأي حاجة غير كده فشل ومعاه
- * لينك واتساب. المفتاح key لازم يفضل هو هو في كل محاولة لنفس الطلب، عشان ما يتسجلش مرتين.
+ * لينك واتساب. المفتاح key بييجي من request-key.ts.
  */
 export async function sendRequest(
   request: RequestInput,

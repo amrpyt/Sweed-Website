@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, mock, spyOn, test } from "bun:test";
 import { normalisePhone } from "./phone";
+import { requestKeys } from "./request-key";
 import { requestSchema, requestSchemaWith, shownDay, type RequestInput } from "./schema";
 import { sendRequest } from "./send";
 
@@ -110,5 +111,18 @@ describe("الإرسال من المتصفح", () => {
     for (const part of ["عميل تجربة", "مطعم في السادات", "التوصيل", "الأساس", "زووم"]) expect(message).toContain(part);
     answer({ ok: false }, 502);
     expect((await send()).ok).toBe(false);
+  });
+});
+
+describe("مفتاح الطلب", () => {
+  test("نفس الكلام نفس المفتاح، وأي تعديل بمفتاح جديد", () => {
+    const keys = requestKeys();
+    const first = keys.for({ n: "تجربة", m: "01000000000" });
+    expect(keys.for({ n: "تجربة", m: "01000000000" })).toBe(first);
+    const edited = keys.for({ n: "تجربة", m: "01000000001" });
+    expect(edited).not.toBe(first);
+    expect(keys.for({ n: "تجربة", m: "01000000001" })).toBe(edited);
+    keys.done();
+    expect(keys.for({ n: "تجربة", m: "01000000001" })).not.toBe(edited);
   });
 });

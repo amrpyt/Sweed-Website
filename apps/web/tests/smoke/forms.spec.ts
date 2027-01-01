@@ -100,6 +100,34 @@ test("طلب العرض: الخانة الناقصة بتتقال، والفشل
   expect(JSON.parse(bodies[0]!)).toMatchObject({ request: { source: "/about" } });
 });
 
+test("اللي يعدل طلبه بعد الفشل، التعديل بيوصل بمفتاح جديد", async ({
+  page,
+}) => {
+  const sent: { key: string; n: string }[] = [];
+  await page.route("**/api/requests", (route) => {
+    const { request } = JSON.parse(route.request().postData()!) as {
+      request: { key: string; n: string };
+    };
+    sent.push(request);
+    return route.fulfill({ status: 503, json: { ok: false } });
+  });
+  await page.goto("/offers", { waitUntil: "networkidle" });
+  await page.fill(".cf [name=n]", "تجربة");
+  await page.fill(".cf [name=t]", "01012345678");
+  const send = async (count: number) => {
+    await press(page.locator(".cf [data-send]"));
+    await expect.poll(() => sent.length).toBe(count);
+    await expect(page.locator('.cf a[href*="wa.me"]')).toBeVisible();
+  };
+  await send(1);
+  await send(2);
+  await page.fill(".cf [name=n]", "تجربة معدلة");
+  await send(3);
+  expect(sent[1]!.key).toBe(sent[0]!.key);
+  expect(sent[2]!.key).not.toBe(sent[0]!.key);
+  expect(sent[2]!.n).toBe("تجربة معدلة");
+});
+
 test("مفيش فورم تالت في أي صفحة", async ({ page }) => {
   for (const path of [
     "/",

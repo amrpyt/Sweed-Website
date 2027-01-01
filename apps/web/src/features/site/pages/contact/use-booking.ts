@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import type { ContactContent } from "@content/pages/contact";
 import { requestOrigin } from "@/features/requests/origin";
 import { normalisePhone } from "@/features/requests/phone";
+import { requestKeys } from "@/features/requests/request-key";
 import type { RequestInput } from "@/features/requests/schema";
 import { FAILED_MESSAGE, sendRequest } from "@/features/requests/send";
 import { $, goTo } from "@/features/site/behaviors/core";
@@ -41,8 +42,7 @@ export function useBooking(c: Content) {
   const [status, setStatus] = useState<Status>({ at: "writing" });
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const openedAt = useRef(0);
-  /* نفس المفتاح في كل محاولة لنفس الطلب، عشان ما يتسجلش مرتين. */
-  const key = useRef("");
+  const [keys] = useState(requestKeys);
   const last = c.questions.length + 1;
 
   useEffect(() => {
@@ -189,8 +189,8 @@ export function useBooking(c: Content) {
         ? { shown: picked.label, text: text.trim() }
         : { shown: picked.label };
     };
-    return {
-      form: "booking",
+    const body = {
+      form: "booking" as const,
       need: answer("need"),
       pain: answer("pain"),
       sec: answer("sec"),
@@ -204,10 +204,10 @@ export function useBooking(c: Content) {
       day: picks.day!.value,
       hour: picks.hour!.value,
       place: picks.place!.value,
-      agree: true,
-      key: (key.current ||= crypto.randomUUID()),
+      agree: true as const,
       ...requestOrigin(),
     };
+    return { ...body, key: keys.for(body) };
   };
 
   const send = async () => {
@@ -230,7 +230,7 @@ export function useBooking(c: Content) {
       setStatus({ at: "failed", whatsapp: result.whatsapp });
       return fail({ message: FAILED_MESSAGE });
     }
-    key.current = "";
+    keys.done();
     flushSync(() => setStatus({ at: "sent", number: result.number }));
     if (innerWidth < 1001) goTo($(".kf-x")!, calm());
   };

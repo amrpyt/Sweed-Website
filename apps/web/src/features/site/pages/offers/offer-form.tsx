@@ -5,6 +5,7 @@ import type { OffersContent } from "@content/pages/offers";
 import { privateLink, unrecorded } from "@/features/analytics/private";
 import { requestOrigin } from "@/features/requests/origin";
 import { normalisePhone } from "@/features/requests/phone";
+import { requestKeys } from "@/features/requests/request-key";
 import type { RequestInput } from "@/features/requests/schema";
 import { FAILED_MESSAGE, sendRequest } from "@/features/requests/send";
 import { HiddenField } from "@/features/requests/hidden-field";
@@ -20,8 +21,7 @@ export function OfferForm({ c }: { c: OffersContent["cta"] }) {
   const [status, setStatus] = useState<Status>({ at: "idle" });
   const [wrong, setWrong] = useState<string[]>([]);
   const openedAt = useRef(0);
-  /* نفس المفتاح في كل محاولة لنفس الطلب، عشان ما يتسجلش مرتين. */
-  const key = useRef("");
+  const [keys] = useState(requestKeys);
   useEffect(() => {
     openedAt.current = Date.now();
   }, []);
@@ -42,21 +42,20 @@ export function OfferForm({ c }: { c: OffersContent["cta"] }) {
       return;
     }
     setStatus({ at: "sending" });
-    key.current ||= crypto.randomUUID();
+    const body = {
+      form: "offer" as const,
+      o: value("o") as OfferRequest["o"],
+      n: value("n"),
+      t: value("t"),
+      ...requestOrigin(),
+    };
     const result = await sendRequest(
-      {
-        form: "offer",
-        o: value("o") as OfferRequest["o"],
-        n: value("n"),
-        t: value("t"),
-        key: key.current,
-        ...requestOrigin(),
-      },
+      { ...body, key: keys.for(body) },
       { openedAt: openedAt.current, website: value("website") },
     );
     if (!result.ok)
       return setStatus({ at: "failed", whatsapp: result.whatsapp });
-    key.current = "";
+    keys.done();
     form.reset();
     setStatus({ at: "sent", number: result.number });
   };

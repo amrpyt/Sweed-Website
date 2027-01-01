@@ -37,3 +37,9 @@ jobs:
           bun run --cwd apps/web start &
           npx --yes wait-on http://localhost:3000 --timeout 60000
           bun run links
+
+      - name: الطلبات واللوحة في متصفح
+        run: |
+          npx playwright install --with-deps chromium
+          bun run smoke:admin
+        working-directory: apps/web

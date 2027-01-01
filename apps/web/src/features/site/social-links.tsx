@@ -1,11 +1,13 @@
+import { launched } from "@content/approval";
 import { company } from "@content/company";
 import { shell } from "@content/shell";
 
-/** حسابات سويد. الحساب اللي لسه مالوش لينك بيطلع رسالة لحد ما يتضاف. */
+/** حسابات سويد. الحساب اللي لسه مالوش لينك بيطلع رسالة في المراجعة، وبيختفي عن الجمهور. */
 export function SocialLinks({ className }: { className: string }) {
+  const links = company.social.filter((item) => item.href || !launched());
   return (
     <div className={`soc ${className}`} aria-label={shell.social.groupLabel}>
-      {company.social.map((item) => (
+      {links.map((item) => (
         <a
           key={item.icon}
           href={item.href || "#social"}

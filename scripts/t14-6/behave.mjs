@@ -20,7 +20,7 @@ const list = pages.filter((p) => !wanted.length || wanted.includes(p.route));
 const CONTROLS =
   "main button, main summary, main input, main select, main a[href^='#']";
 const SKIP =
-  "[aria-hidden=true] *, [data-vid], [data-vid2], [data-video], .play, [type=submit]";
+  "[aria-hidden=true] *, [data-vid], [data-vid2], [data-video], .play, [type=submit], [data-send], [name=website]";
 
 const collect = ([controls, skip]) => {
   window.__controls = [...document.querySelectorAll(controls)].filter(
@@ -61,7 +61,8 @@ const state = async () => {
   const rows = [];
   for (const node of document.querySelectorAll("main *")) {
     if (node.closest("svg") && node.tagName !== "svg") continue;
-    const counting = node.matches("[data-count], .demo-video");
+    if (node.matches(":has(> [name=website]), [name=website]")) continue;
+    const counting = node.matches("[data-count], .demo-video, .cd b");
     const own = [...node.childNodes]
       .filter((n) => n.nodeType === 3)
       .map((n) => n.data.replace(/\s+/g, " ").trim())

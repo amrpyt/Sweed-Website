@@ -562,7 +562,12 @@ const mergeOne = (nodes) => {
   const base = { t: f.t, attrs, on: nodes.map(Boolean), n: nodes.length };
   if (f.t === "icon") return { ...base, names: nodes.map((n) => n?.name) };
   if (f.t === "art")
-    return { ...base, name: f.name, uids: nodes.map((n) => n?.uid) };
+    return {
+      ...base,
+      name: f.name,
+      arts: nodes.map((n) => n?.name),
+      uids: nodes.map((n) => n?.uid),
+    };
   return {
     ...base,
     tag: f.tag,
@@ -877,10 +882,18 @@ class Emit {
       const same = t.names.every((n) => n === t.names[0] || n === undefined);
       out = `<Icon name=${same ? js(t.names.find(Boolean)) : `{${sc.putLook("icon", t.names)}}`}${this.attrs(t, sc).replace(/ className="bic"/, "")} />`;
     } else if (t.t === "art") {
-      this.im.add(`Art:${t.name}`);
+      for (const name of t.arts) if (name) this.im.add(`Art:${name}`);
+      /* رسمة مختلفة لكل كارت */
+      const mixed = t.arts.some((name) => name && name !== t.name);
+      const tag = mixed
+        ? sc.putLook(
+            "art",
+            t.arts.map((name) => name && `@@${name}@@`),
+          )
+        : t.name;
       const u = t.uids.find(Boolean);
       const same = t.uids.every((x) => x === u);
-      out = `<${t.name}${u ? (same ? ` uid=${js(u)}` : ` uid={${sc.putLook("uid", t.uids)}}`) : ""}${this.attrs(t, sc)} />`;
+      out = `<${tag}${u ? (same ? ` uid=${js(u)}` : ` uid={${sc.putLook("uid", t.uids)}}`) : ""}${this.attrs(t, sc)} />`;
     } else if (t.tag === "img") out = this.pic(t, sc);
     else {
       const at = this.attrs(t, sc),
@@ -1100,7 +1113,7 @@ const build = (sc, tpl, name, contentKey, pageKey, slugs) => {
     lines.push(`import { pad2 } from "@/features/site/format";`);
   return {
     content: slugs ? sc.cd : sc.cd[0],
-    code: `${lines.join("\n")}\n\n${em.looks.map((l) => `const ${l.name} = ${toTs(l.data)};\n\n`).join("")}export function ${name}({ c${looked ? ", page" : ""} }: { c: ${pageKey}Content["${contentKey}"]${looked ? "; page: ServicePage" : ""} }) {\n${looked ? "  const look = LOOKS[page];\n" : ""}  return (${body});\n}\n`,
+    code: `${lines.join("\n")}\n\n${em.looks.map((l) => `const ${l.name} = ${toTs(l.data).replace(/"@@(\w+)@@"/g, "$1")};\n\n`).join("")}export function ${name}({ c${looked ? ", page" : ""} }: { c: ${pageKey}Content["${contentKey}"]${looked ? "; page: ServicePage" : ""} }) {\n${looked ? "  const look = LOOKS[page];\n" : ""}  return (${body});\n}\n`,
     hasContent: sc.cHit,
   };
 };

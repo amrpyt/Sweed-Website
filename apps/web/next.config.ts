@@ -8,7 +8,8 @@ const isDevelopment = process.env.NODE_ENV !== "production";
 
 // The site stays closed to search engines until SITE_LAUNCHED is explicitly "true".
 // Keep this in sync with src/lib/site-launch.ts.
-const isSiteLaunched = process.env.SITE_LAUNCHED?.trim().toLowerCase() === "true";
+const isSiteLaunched =
+  process.env.SITE_LAUNCHED?.trim().toLowerCase() === "true";
 
 const securityHeaders = [
   {
@@ -67,16 +68,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      /* T14-6: مؤقت لحد ما صفحتين الخدمة دول يتبنوا في المرحلة 2. */
       {
-        source: "/services/identity",
-        destination: "/services/branding",
-        permanent: false,
-      },
-      {
-        source: "/services/diagnosis",
-        destination: "/diagnosis",
-        permanent: false,
+        source: "/diagnosis",
+        destination: "/services/diagnosis",
+        permanent: true,
       },
       {
         source: "/services/development",

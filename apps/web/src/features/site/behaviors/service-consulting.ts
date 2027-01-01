@@ -8,6 +8,16 @@ import {
   words,
 } from "./service-parts";
 
+/** على الموبايل والتابلت: لو الرسمة مش باينة كلها، الصفحة بتتحرك لحد ما تبان هي وزرايرها. */
+function showWhole(node: HTMLElement, calm: boolean) {
+  if (innerWidth >= 1200) return;
+  const head = $("header")?.offsetHeight ?? 0;
+  const { top, bottom, height } = node.getBoundingClientRect();
+  if (top >= head && bottom <= innerHeight) return;
+  const space = Math.max(0, (innerHeight - head - height) / 2);
+  scrollBy({ top: top - head - space, behavior: calm ? "auto" : "smooth" });
+}
+
 /** موبايل صاحب الشركة قبل النظام وبعده. */
 export const ownerPhone: Behavior = ({ on, calm, every }) => {
   const phone = $(".bz-h")!;
@@ -22,6 +32,7 @@ export const ownerPhone: Behavior = ({ on, calm, every }) => {
     on(button, "click", () => {
       auto = false;
       show(button.dataset.m!);
+      showWhole(phone, calm);
     });
   if (!calm)
     every(5200, () => {

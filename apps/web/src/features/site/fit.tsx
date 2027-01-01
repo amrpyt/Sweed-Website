@@ -3,6 +3,9 @@
  * ما تظهر. الدالة بتتكتب جوه الصفحة زي ما هي، فممنوع تستخدم أي حاجة من برة جسمها.
  */
 export function fitTitles(selector: string) {
+  /* على الموبايل والتابلت العنوان بيفضل سطر واحد لحد 20، وباقي العناوين لحد 16. */
+  const small = document.documentElement.clientWidth < 1200;
+  const least = { h1: small ? 20 : 30, rest: small ? 16 : 18 };
   for (const title of document.querySelectorAll<HTMLElement>(selector)) {
     title.style.removeProperty("--fz");
     title.classList.remove("two");
@@ -17,7 +20,7 @@ export function fitTitles(selector: string) {
     const available =
       Math.min(room, document.documentElement.clientWidth - 32, 1240) - 2;
     let size = Math.min(max, (max * available) / width());
-    if (size < (title.tagName === "H1" ? 30 : 18)) {
+    if (size < (title.tagName === "H1" ? least.h1 : least.rest)) {
       title.classList.add("two");
       size = Math.min(max, (max * available) / width());
     }

@@ -58,6 +58,24 @@ html[data-v][data-page][lang][dir]:not([data-v="0"]) {
     white-space: nowrap;
   }
 
+  /* 8: مقاس الكلام بيتحسب من غير حركة. */
+  &[data-measure] main *,
+  main [data-fit] * {
+    transition: none !important;
+  }
+
+  /* 4: الفقرة الطويلة متظبطة من الناحيتين. */
+  main [data-full] {
+    text-align: justify !important;
+    text-align-last: start !important;
+    text-wrap: wrap;
+  }
+
+  /* 6: مسافة بين آخر كلمة في البوصلة والكارت. */
+  .vh-d .vd-c {
+    margin-top: 16px;
+  }
+
   /* 7: رقم كل خدمة جوه النجمة. */
   .xa-n {
     position: relative;

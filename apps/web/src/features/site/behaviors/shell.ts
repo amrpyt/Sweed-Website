@@ -1,6 +1,7 @@
 import { fitTitles as fitAll } from "@/features/site/fit";
 import { shell } from "@content/shell";
 import { $, $$, goTo, type Behavior } from "./core";
+import { oneLine, paragraphs } from "./one-line";
 import { toast } from "./toast";
 
 const H = "legacy-header__";
@@ -144,8 +145,14 @@ export const fitTitles: Behavior = ({ on, fontsReady }) => {
   };
 
   const fit = () => {
+    /* المقاس بيتقاس وهو واقف، مش في نص حركة. */
+    document.documentElement.dataset.measure = "";
     cards();
     fitAll("[data-fit]");
+    oneLine();
+    paragraphs();
+    void document.body.offsetWidth;
+    delete document.documentElement.dataset.measure;
   };
 
   let width = innerWidth;

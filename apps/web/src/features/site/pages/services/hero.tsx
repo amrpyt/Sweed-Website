@@ -27,7 +27,7 @@ export function HeroSection({ c }: { c: ServicesContent["hero"] }) {
             <b>{c.strong}</b>
           </nav>
           <span className="eyebrow">{c.label}</span>
-          <h1>
+          <h1 data-fit="" suppressHydrationWarning>
             {`${c.title} `}
             <span className="hl">{c.highlight}</span>
           </h1>

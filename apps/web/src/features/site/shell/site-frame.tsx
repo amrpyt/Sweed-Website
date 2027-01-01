@@ -12,6 +12,7 @@ import { SiteHeader, type NavPage } from "./site-header";
 import "@/styles/touch.css";
 import "@/styles/cues.css";
 import "@/styles/review.css";
+import "@/styles/small.css";
 
 export type SiteFrameProps = {
   /** اسم الصفحة في CSS المعتمد. أولوية القواعد مربوطة بالصفات دي فما تتشالش. */

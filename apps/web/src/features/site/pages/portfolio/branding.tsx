@@ -1,5 +1,4 @@
 import { isHidden } from "@content/temporary";
-import { TemporaryLabel } from "@/features/site/temporary";
 import type { PortfolioContent } from "@content/pages/portfolio";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
@@ -48,9 +47,6 @@ export function BrandingSection({ c }: { c: PortfolioContent["branding"] }) {
                     <article key={i} className="bc">
                       <figure>
                         <Pic image={item.image} loading="lazy" />
-                        {item.label ? (
-                          <TemporaryLabel>{item.label}</TemporaryLabel>
-                        ) : null}
                       </figure>
                       <div className="bc-b">
                         <span className="bc-i">

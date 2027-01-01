@@ -220,7 +220,6 @@ export const services = editable("pages/services", {
       { image: { file: "services-06", alt: "" } },
       { image: { file: "services-07", alt: "" } },
     ],
-    label2: "صور مؤقتة",
   },
   situations: {
     label: "ابدأ من مشكلتك",

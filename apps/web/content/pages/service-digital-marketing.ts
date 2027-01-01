@@ -429,9 +429,9 @@ export const digitalMarketing = editable("pages/service-digital-marketing", {
     ],
   },
   work: {
-    label: "من شغلنا",
-    title: "شهور اشتغلناها",
-    highlight: "مع عملائنا",
+    label: "أمثلة",
+    title: "شكل الشغل",
+    highlight: "طول الشهر",
     figures: [
       { image: { file: "offers-11", alt: "" }, caption: "خطة حملة بيع" },
       { image: { file: "services-04", alt: "" }, caption: "متابعة الأداء" },
@@ -440,7 +440,7 @@ export const digitalMarketing = editable("pages/service-digital-marketing", {
       { image: { file: "services-07", alt: "" }, caption: "تصفية الجمهور" },
       { image: { file: "home-13", alt: "" }, caption: "توزيع الميزانية" },
     ],
-    pending: "صور مؤقتة لحد ما نرفع الشغل الحقيقي",
+    temporary: true,
     more: "شوف أعمالنا",
   },
   team: {

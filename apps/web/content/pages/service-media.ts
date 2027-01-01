@@ -265,7 +265,7 @@ export const media = editable("pages/service-media", {
     ariaLabel: "قارن قبل وبعد",
   },
   work: {
-    label: "من شغلنا",
+    label: "أمثلة",
     title: "شوفنا",
     highlight: "على شاشة موبايلك",
     figures: [
@@ -278,7 +278,7 @@ export const media = editable("pages/service-media", {
       { image: { file: "portfolio-19", alt: "" }, caption: "موشن" },
       { image: { file: "portfolio-24", alt: "" }, caption: "شرح خدمة" },
     ],
-    pending: "صور مؤقتة لحد ما نرفع الشغل الحقيقي",
+    temporary: true,
     more: "شوف أعمالنا",
   },
   team: {

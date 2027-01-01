@@ -40,7 +40,6 @@ export const portfolio = editable("pages/portfolio", {
     title: "قبل ما نغير الشكل",
     highlight: "غيرنا القرار",
     text: "المشكلة كانت إيه، وعملنا إيه.",
-    label2: "صورة مؤقتة",
     strong: "المشكلة",
     strong2: "عملنا",
     cards: [
@@ -140,7 +139,6 @@ export const portfolio = editable("pages/portfolio", {
       },
       {
         image: { file: "services-08", alt: "" },
-        label: "صورة مؤقتة",
         title: "سناب شوب",
         mark: "كلام يوصل بسرعة",
         text: "شعار سهل ونغمة تتحفظ.",
@@ -232,7 +230,6 @@ export const portfolio = editable("pages/portfolio", {
         strong: "سناب شوب",
       },
     ],
-    label2: "صورة مؤقتة",
     ariaLabel: "اللي بعده",
     strong: "اللي عملناه",
     blocks2: [
@@ -285,7 +282,6 @@ export const portfolio = editable("pages/portfolio", {
         label: "فكرة تطبقها في نفس اليوم.",
       },
     ],
-    label3: "صورة مؤقتة",
     ariaLabel: "شوف الفيديو",
     label4: "ابدأ أول فيديو",
   },

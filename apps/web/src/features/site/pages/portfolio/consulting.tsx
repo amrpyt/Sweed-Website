@@ -1,5 +1,4 @@
 import { isHidden } from "@content/temporary";
-import { TemporaryLabel } from "@/features/site/temporary";
 import type { PortfolioContent } from "@content/pages/portfolio";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Pic } from "@/features/site/pic";
@@ -29,7 +28,6 @@ export function ConsultingSection({
                 <article key={i} className="cs">
                   <Pic image={item.image} loading="lazy" />
                   <span className="stt">{item.label}</span>
-                  <TemporaryLabel>{c.label2}</TemporaryLabel>
                   <div className="cs-b">
                     <h3>{item.title}</h3>
                     <i>{item.mark}</i>

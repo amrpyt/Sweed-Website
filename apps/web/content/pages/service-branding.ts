@@ -101,8 +101,8 @@ export const branding = editable("pages/service-branding", {
       { image: { file: "service-branding-03", alt: "" } },
     ],
     under: "0%",
-    strong: "الاستبيان الشامل",
-    label2: "أسئلة عن شغلك من كل ناحية",
+    strong: "اختار اللي محتاجه",
+    label2: "والمبنى هينور معاك",
     blocks: [
       {
         ariaLabel: "نفهم مشروعك وسوقك",
@@ -206,6 +206,7 @@ export const branding = editable("pages/service-branding", {
     highlight: "أنهي دور؟",
     text: "الفرق بين الباقات في العمق مش في الجودة. وبنرشحلك الأنسب في جلسة التشخيص.",
     choose: "اختار اللي محتاجه",
+    now: "الأنسب ليك لحد دلوقتي",
     needs: [
       { icon: "binoculars", floor: 0, label: "فهم السوق والعملاء" },
       { icon: "target", floor: 0, label: "أهدافك ورسالتك" },
@@ -252,26 +253,26 @@ export const branding = editable("pages/service-branding", {
     ],
   },
   work: {
-    label: "من شغلنا",
-    title: "براندات",
-    highlight: "اشتغلنا عليها",
+    label: "أمثلة",
+    title: "شكل الشغل",
+    highlight: "على البراند",
     figures: [
       { image: { file: "portfolio-12", alt: "" }, caption: "سويد" },
-      { image: { file: "services-08", alt: "" }, caption: "سناب شوب" },
+      { image: { file: "services-08", alt: "" }, caption: "اختيار الشكل" },
       {
         image: { file: "portfolio-06", alt: "" },
-        caption: "الضامر للاستثمار العقاري",
+        caption: "المكان على الطبيعة",
       },
       {
         image: { file: "portfolio-07", alt: "" },
-        caption: "بوبيان للتنمية العمرانية",
+        caption: "دراسة الموقع",
       },
       {
         image: { file: "portfolio-04", alt: "" },
-        caption: "الماهر للتطوير العقاري",
+        caption: "ورشة العمل",
       },
     ],
-    pending: "صور مؤقتة لحد ما نرفع الشغل الحقيقي",
+    temporary: true,
     more: "شوف أعمالنا",
   },
   team: {

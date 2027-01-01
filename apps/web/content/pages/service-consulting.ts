@@ -433,7 +433,7 @@ export const consulting = editable("pages/service-consulting", {
     ],
   },
   work: {
-    label: "من شغلنا",
+    label: "أمثلة",
     title: "قطاعات بنشتغل معاها",
     highlight: "كل يوم",
     figures: [
@@ -445,7 +445,7 @@ export const consulting = editable("pages/service-consulting", {
       { image: { file: "portfolio-41", alt: "" }, caption: "التطوير العقاري" },
       { image: { file: "portfolio-42", alt: "" }, caption: "الزراعة" },
     ],
-    pending: "صور مؤقتة لحد ما نرفع الشغل الحقيقي",
+    temporary: true,
     more: "شوف أعمالنا",
   },
   team: {

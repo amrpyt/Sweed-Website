@@ -384,7 +384,7 @@ export const softwareDevelopment = editable(
       ],
     },
     work: {
-      label: "من شغلنا",
+      label: "أمثلة",
       title: "أنظمة",
       highlight: "بنشتغل عليها",
       figures: [
@@ -397,7 +397,7 @@ export const softwareDevelopment = editable(
           caption: "متابعة من الموبايل",
         },
       ],
-      pending: "صور مؤقتة لحد ما نرفع الشغل الحقيقي",
+      temporary: true,
       more: "شوف أعمالنا",
     },
     faq: {

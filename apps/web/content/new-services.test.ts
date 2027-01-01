@@ -32,7 +32,7 @@ describe("الخدمات الجديدة", () => {
       "seo.title": "عنوان جوجل",
     });
     expect(full.sections.work?.figures).toHaveLength(1);
-    expect(full.sections.work?.pending).toBeUndefined();
+    expect(full.sections.work?.temporary).toBeUndefined();
     expect(full.sections.faq?.entries).toHaveLength(1);
     expect(full.seo.title).toBe("عنوان جوجل، سويد");
     expect(one({ ...ready, "team.title": "فريق", "team.image": photo }).sections.team?.title).toBe("فريق");

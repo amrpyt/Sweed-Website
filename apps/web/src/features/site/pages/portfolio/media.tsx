@@ -1,5 +1,4 @@
 import { isHidden } from "@content/temporary";
-import { TemporaryLabel } from "@/features/site/temporary";
 import type { PortfolioContent } from "@content/pages/portfolio";
 import { videos } from "@content/videos";
 import { PlayIcon } from "@/features/site/art";
@@ -30,7 +29,6 @@ export function MediaSection({ c }: { c: PortfolioContent["media"] }) {
               </figcaption>
             </figure>
           ))}
-          <TemporaryLabel>{c.label3}</TemporaryLabel>
           <button
             type="button"
             className="play"

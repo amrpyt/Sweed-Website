@@ -267,7 +267,7 @@ export const advertising = editable("pages/service-advertising", {
     label2: "مسؤوليتنا",
   },
   work: {
-    label: "من شغلنا",
+    label: "أمثلة",
     title: "شغل متعلق",
     highlight: "في الشارع",
     figures: [
@@ -276,7 +276,7 @@ export const advertising = editable("pages/service-advertising", {
       { image: { file: "portfolio-35", alt: "" }, caption: "كتالوج وتغليف" },
       { image: { file: "portfolio-38", alt: "" }, caption: "لوحات وبوسترات" },
     ],
-    pending: "صور مؤقتة لحد ما نرفع الشغل الحقيقي",
+    temporary: true,
     more: "شوف أعمالنا",
   },
   team: {

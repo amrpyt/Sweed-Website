@@ -273,7 +273,7 @@ export const identity = editable("pages/service-identity", {
       },
       { image: { file: "service-identity-15", alt: "" }, caption: "مقر سويد" },
     ],
-    pending: "صور مؤقتة لحد ما نرفع الشغل الحقيقي",
+    temporary: true,
     more: "شوف أعمالنا",
   },
   team: {

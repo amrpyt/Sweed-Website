@@ -1,5 +1,4 @@
 import { isHidden } from "@content/temporary";
-import { TemporaryLabel } from "@/features/site/temporary";
 import type { ServicesContent } from "@content/pages/services";
 import { Pic } from "@/features/site/pic";
 import { swipe } from "@/features/site/swipe";
@@ -24,9 +23,6 @@ export function GallerySection({ c }: { c: ServicesContent["gallery"] }) {
           ))}
         </div>
       </div>
-      <p className="vg-t">
-        <TemporaryLabel>{c.label2}</TemporaryLabel>
-      </p>
     </section>
   );
 }

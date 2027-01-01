@@ -1,5 +1,4 @@
 import { isHidden } from "@content/temporary";
-import { TemporaryLabel } from "@/features/site/temporary";
 import type { PortfolioContent } from "@content/pages/portfolio";
 import { RouteStar } from "@/features/site/art";
 import {
@@ -103,7 +102,6 @@ export function MarketingSection({ c }: { c: PortfolioContent["marketing"] }) {
                   <i key={i} />
                 ))}
               </div>
-              <TemporaryLabel>{c.label2}</TemporaryLabel>
               <div className="mk-act">
                 <span>
                   <HeartIcon width="22" height="22" />

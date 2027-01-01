@@ -130,6 +130,12 @@ export function problems(modules: Modules, publicDir: string): Found[] {
       else if (part.launch === "hide" && part.required)
         add("temporary.ts", `${name} ما ينفعش يتخفى، لازم يخلص: ${part.what}`);
     }
+  if (launched() && !company.emailConfirmed)
+    for (const [file, module] of Object.entries(modules))
+      walk(module, "", (value, path) => {
+        if (value.startsWith("mailto:") && path !== "company.emailUrl")
+          add(file, `الإيميل معروض في ${path} وهو لسه مش متأكد`);
+      });
   if (launched() && !retention)
     add("legal.ts", "مدة الاحتفاظ بالطلبات لسه ما اتحددتش");
   return found;

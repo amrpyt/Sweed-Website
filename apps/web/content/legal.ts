@@ -61,7 +61,7 @@ export const privacy: LegalPage = editable("legal.privacy", {
     },
     {
       id: "where",
-      title: "بيتحفظوا فين؟",
+      title: "مكان حفظهم؟",
       summary:
         "على خدمات بنستخدمها في تشغيل الموقع، وسيرفراتها ممكن تكون برة مصر.",
       details: [
@@ -124,7 +124,7 @@ export const recording: ArticleSection = editable("legal.recording", {
   id: "recording",
   title: "وحركة التصفح؟",
   summary:
-    "لو وافقت، بنسجل حركتك في الموقع: فتحت إيه، ووقفت فين، وضغطت على إيه.",
+    "لو وافقت، بنسجل حركتك في الموقع: فتحت إيه، ووقفت عند إيه، وضغطت على إيه.",
   details: [
     {
       p: "التسجيل على خدمة Microsoft Clarity، وبنستخدمه عشان نعرف إيه اللي مش واضح في الصفحات ونصلحه.",

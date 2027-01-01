@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 
 export const about = editable("pages/about", {
   hero: {
@@ -168,7 +169,7 @@ export const about = editable("pages/about", {
     highlight: "نتعرف على مشروعك",
     text: "جلسة ساعة نسمعك فيها، ونقولك بصراحة تبدأ بإيه.",
     links: [
-      { label: "احجز جلستك المجانية", href: "/contact" },
+      { label: bookLabel, href: "/contact" },
       { label: "شوف شغلنا", href: "/portfolio" },
     ],
   },

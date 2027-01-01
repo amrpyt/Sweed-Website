@@ -66,7 +66,9 @@ export function SiteFooter({ measured = false }: { measured?: boolean }) {
               <a href={company.phoneUrl} dir="ltr">
                 {company.phoneDisplay}
               </a>
-              <a href={company.emailUrl}>{company.email}</a>
+              {company.emailConfirmed ? (
+                <a href={company.emailUrl}>{company.email}</a>
+              ) : null}
               <span>{company.address}</span>
               <span>{company.hours}</span>
             </address>

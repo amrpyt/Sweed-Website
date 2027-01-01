@@ -37,12 +37,16 @@ export const shell = editable("shell", {
         ariaLabel: "اتصل بسويد",
         icon: "fas fa-phone",
       },
-      {
-        href: company.emailUrl,
-        label: "بريد",
-        ariaLabel: "راسل سويد بالبريد الإلكتروني",
-        icon: "fas fa-envelope",
-      },
+      ...(company.emailConfirmed
+        ? [
+            {
+              href: company.emailUrl,
+              label: "بريد",
+              ariaLabel: "راسل سويد بالبريد الإلكتروني",
+              icon: "fas fa-envelope",
+            },
+          ]
+        : []),
     ],
     profile: "بروفايل الشركة",
     profileLabel: "افتح بروفايل شركة سويد، الكتالوج التعريفي الرسمي",

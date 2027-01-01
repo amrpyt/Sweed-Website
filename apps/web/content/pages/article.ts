@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 
 /** الكلام الثابت حوالين أي مقال. كلام المقالات نفسها في content/articles. */
 export const articlePage = editable("pages/article", {
@@ -29,7 +30,7 @@ export const articlePage = editable("pages/article", {
   },
   service: {
     label: "محتاج حد يعملها معاك؟",
-    book: "احجز جلستك المجانية",
+    book: bookLabel,
     more: "اعرف الخدمة",
   },
   related: {

@@ -2,7 +2,7 @@ import { TemporaryLabel } from "@/features/site/temporary";
 import type { CSSProperties } from "react";
 import { endOf, liveOffers, type LiveOffer } from "@content/offers";
 import type { OffersContent } from "@content/pages/offers";
-import { PlainActionParts } from "@/features/site/action-parts";
+import { FreeTag, PlainActionParts } from "@/features/site/action-parts";
 import { CheckIcon } from "@/features/site/art";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
@@ -36,7 +36,10 @@ export function LiveSection({ c }: { c: Content }) {
                   <Icon name="calendar" />
                   {offer.badge}
                 </span>
-                <h3>{offer.title}</h3>
+                <h3>
+                  {offer.title}
+                  {offer.free ? <FreeTag /> : null}
+                </h3>
                 <p>{offer.text}</p>
                 <div className="tk-c">
                   <small>{offer.small}</small>

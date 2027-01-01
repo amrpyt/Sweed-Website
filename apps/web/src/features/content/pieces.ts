@@ -28,6 +28,7 @@ import "@content/pages/states";
 import "@content/projects";
 import "@content/reviews";
 import "@content/seo";
+import "@content/session";
 import "@content/cues";
 import "@content/shell";
 import "@content/stats";
@@ -81,6 +82,10 @@ export const groups: Group[] = [
   {
     title: "بيظهر في أكتر من صفحة",
     pieces: {
+      session: {
+        title: "زرار الحجز وكلمة مجانية",
+        page: "/",
+      },
       "offers.big": { title: "العرض الكبير وآخر يوم فيه", page: "/offers" },
       "offers.small": {
         title: "العروض الصغيرة وآخر يوم فيها",

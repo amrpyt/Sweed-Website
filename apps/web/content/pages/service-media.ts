@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 import { company } from "../company";
 
 export const media = editable("pages/service-media", {
@@ -19,7 +20,7 @@ export const media = editable("pages/service-media", {
     highlight: "مش بتبيع؟",
     text: "الناس بتتفرج وتعمل لايك وتمشي. إحنا بنبدأ من مشكلة عميلك، ونكتب ونصور ونمنتج فيديو آخره مكالمة أو زيارة.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: "#x-core", label: "شوف بنعمل إيه" },
     ],
   },
@@ -336,7 +337,7 @@ export const media = editable("pages/service-media", {
     highlight: "يجيب مكالمة",
     text: "هات آخر فيديو نزلته، ونقولك في ساعة الناس بتسيبه عند أنهي ثانية وليه.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: company.whatsappUrl, label: "كلمنا على واتساب" },
     ],
     next: {

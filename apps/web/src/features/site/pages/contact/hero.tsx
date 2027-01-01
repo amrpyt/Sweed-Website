@@ -1,4 +1,5 @@
 import type { ContactContent } from "@content/pages/contact";
+import { FreeTag } from "@/features/site/action-parts";
 import { ChevronIcon, ForwardArrow, SkNorth } from "@/features/site/art";
 import { ContactStars } from "@/features/site/pages/contact/art";
 import { Icon } from "@/features/site/icon";
@@ -45,6 +46,7 @@ export function HeroSection({ c }: { c: ContactContent["hero"] }) {
               <b data-fit="">
                 {`${book.strong} `}
                 <span className="hl">{book.highlight}</span>
+                <FreeTag />
               </b>
               <small>{book.small}</small>
             </span>

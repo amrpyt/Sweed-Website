@@ -120,7 +120,9 @@ export function wrongValue(field: Field, value: string): string | undefined {
   const { type, original, path, ask } = field;
   if (hidden.test(value)) return "فيها حروف مخفية، اكتبها من جديد";
   const mayBeEmpty =
-    Boolean(ask) || (type !== "text" && type !== "number" && !original);
+    Boolean(ask) ||
+    path === "free" ||
+    (type !== "text" && type !== "number" && !original);
   if (!value.trim()) return mayBeEmpty ? undefined : "ما ينفعش تفضل فاضية";
   switch (type) {
     case "text":

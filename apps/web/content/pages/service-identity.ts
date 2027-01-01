@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 import { company } from "../company";
 
 export const identity = editable("pages/service-identity", {
@@ -30,7 +31,7 @@ export const identity = editable("pages/service-identity", {
     shapes: "اختار الشكل",
     shapeNames: ["شكل 1", "شكل 2", "شكل 3"],
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: "#x-core", label: "شوف بتستلم إيه" },
     ],
     places: "اختار المكان",
@@ -331,7 +332,7 @@ export const identity = editable("pages/service-identity", {
     highlight: "من اللون",
     text: "هات لوجو أو صورة محلك، ونقولك في ساعة إيه يفضل وإيه يتغير.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: company.whatsappUrl, label: "كلمنا على واتساب" },
     ],
     next: {

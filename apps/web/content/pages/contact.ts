@@ -33,8 +33,8 @@ export const contact = editable("pages/contact", {
       },
       book: {
         href: "#booking",
-        strong: "احجز جلستك",
-        highlight: "المجانية",
+        strong: "احجز جلسة",
+        highlight: "التشخيص",
         small: "دقيقتين بس",
       },
     },
@@ -43,8 +43,8 @@ export const contact = editable("pages/contact", {
   },
   booking: {
     label: "جلسة التشخيص",
-    title: "احجز جلستك",
-    highlight: "المجانية",
+    title: "احجز جلسة",
+    highlight: "التشخيص",
     text: "8 خطوات سهلة، وإجاباتك بتتكتب لوحدها في الجواب.",
     stepWord: "الخطوة",
     stepsOf: "من 8",
@@ -289,7 +289,9 @@ export const contact = editable("pages/contact", {
     ],
     links: [
       { href: company.phoneUrl, strong: "مكالمات وواتساب", em: "01068274662" },
-      { href: company.emailUrl, strong: "الإيميل", em: company.email },
+      ...(company.emailConfirmed
+        ? [{ href: company.emailUrl, strong: "الإيميل", em: company.email }]
+        : []),
     ],
     strong2: "تابعنا",
   },

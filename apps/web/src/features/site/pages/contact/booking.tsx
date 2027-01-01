@@ -1,4 +1,5 @@
 import type { ContactContent } from "@content/pages/contact";
+import { FreeTag } from "@/features/site/action-parts";
 import { SkNorth } from "@/features/site/art";
 import { Cue } from "@/features/site/cue";
 import { isBookingLive } from "@/lib/booking-flag";
@@ -14,6 +15,7 @@ export function BookingSection({ c }: { c: ContactContent["booking"] }) {
         <h2 className="sec-title" data-fit="">
           {`${c.title} `}
           <span className="hl">{c.highlight}</span>
+          <FreeTag />
         </h2>
         <p className="sec-lead">{c.text}</p>
       </div>

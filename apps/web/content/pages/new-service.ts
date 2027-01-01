@@ -1,10 +1,11 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 import { company } from "../company";
 
 /** الكلام الثابت في صفحة أي خدمة اتضافت من اللوحة. نفس كلام صفحات الخدمات المعتمدة. */
 export const newServiceText = editable("pages/new-service", {
   parent: "خدماتنا",
-  book: "احجز جلستك المجانية",
+  book: bookLabel,
   seeAll: "شوف كل الخدمات",
   whatsapp: { href: company.whatsappUrl, label: "كلمنا على واتساب" },
   problems: "حاسس بده؟",

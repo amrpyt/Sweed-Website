@@ -16,7 +16,7 @@ export const company = editable("company", {
   phoneUrl: "tel:+201068274662",
   whatsappUrl: `https://wa.me/${whatsappNumber}`,
   email: "info@sweed.com",
-  /** يبقى true لما صاحب المشروع يأكد إن الإيميل ده شغال. */
+  /** يبقى true لما صاحب المشروع يأكد إن الإيميل ده شغال. وهو false الإيميل مش بيظهر في أي مكان. */
   emailConfirmed: false,
   emailUrl: "mailto:info@sweed.com",
   address,

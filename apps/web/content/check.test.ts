@@ -51,6 +51,17 @@ describe("فحص المحتوى", () => {
     ).toHaveLength(waiting.length);
   });
 
+  test("الإيميل المش متأكد ما يتعرضش في الموقع المفتوح", () => {
+    const shown = { "pages/x.ts": { page: { mail: "mailto:x@example.com" } } };
+    const mail = (lines: string[]) =>
+      lines.filter((line) => line.includes("الإيميل معروض"));
+    expect(mail(check(shown))).toEqual([]);
+    process.env.SITE_LAUNCHED = "true";
+    expect(mail(check(shown))).toEqual([
+      "pages/x.ts: الإيميل معروض في page.mail وهو لسه مش متأكد",
+    ]);
+  });
+
   test("قايمة المؤقت بتقول الملف والمكان", () => {
     for (const { file, what } of temporaryItems()) {
       expect(file).toBeTruthy();

@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 import { company } from "../company";
 
 export type DayKind = "chk" | "plan" | "shot" | "post" | "reel" | "rep";
@@ -21,7 +22,7 @@ export const digitalMarketing = editable("pages/service-digital-marketing", {
     highlight: "جابتلك إيه؟",
     text: "بتدفع كل شهر ومش عارف مين كلمك بسبب الإعلان ومين اشترى. إحنا بنمسك الشهر كله، وآخره تقرير يقولك فلوسك عملت إيه.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: "#x-core", label: "شوف شهر كامل معانا" },
     ],
     strong2: "يوم 12",
@@ -498,7 +499,7 @@ export const digitalMarketing = editable("pages/service-digital-marketing", {
     highlight: "سوا؟",
     text: "هات آخر إعلان دفعت فيه، ونقولك في ساعة كان ناقصه إيه.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: company.whatsappUrl, label: "كلمنا على واتساب" },
     ],
     next: {

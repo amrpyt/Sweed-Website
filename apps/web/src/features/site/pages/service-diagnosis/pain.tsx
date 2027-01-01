@@ -1,4 +1,5 @@
 import type { DiagnosisContent } from "@content/pages/service-diagnosis";
+import { bookLabel, session } from "@content/session";
 import { RouteStar4 } from "@/features/site/pages/service-diagnosis/art";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
@@ -36,7 +37,8 @@ export function PainSection({ c }: { c: DiagnosisContent["pain"] }) {
             data-sure={c.sure}
             data-here={c.here}
             data-service={c.service}
-            data-book={c.book}
+            data-book={c.book === bookLabel ? session.book : c.book}
+            data-free={session.free || undefined}
           >
             {c.problems.map((problem, i) => (
               <figure key={problem.label} className={i === 0 ? "on" : ""}>

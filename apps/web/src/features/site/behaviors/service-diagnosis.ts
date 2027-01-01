@@ -45,8 +45,14 @@ export const startFrom: Behavior = ({ on, calm }) => {
       $("b", result)!.textContent = answer;
       $("p", result)!.textContent = (here ? text.here : text.sure) ?? "";
       link.setAttribute("href", href);
-      $(".sweed-action-label", link)!.textContent =
-        (here ? text.book : text.service) ?? "";
+      const label = $(".sweed-action-label", link)!;
+      label.textContent = (here ? text.book : text.service) ?? "";
+      if (here && text.free) {
+        const free = document.createElement("small");
+        free.className = "free-tag";
+        free.textContent = text.free;
+        label.append(free);
+      }
       if (innerWidth <= 1000)
         result.scrollIntoView({
           block: "nearest",

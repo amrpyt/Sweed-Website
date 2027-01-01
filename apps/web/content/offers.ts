@@ -1,4 +1,5 @@
 import { editable } from "./editable";
+import { bookLabel } from "./session";
 import { launched } from "./approval";
 
 /*
@@ -20,6 +21,8 @@ type BigOffer = LiveOffer & {
   badge: string;
   small: string;
   points: string[];
+  /** جنب اسمه علامة مجانية، ونصها في session.ts. */
+  free: boolean;
 };
 
 type SmallOffer = LiveOffer & {
@@ -33,12 +36,13 @@ const big: BigOffer[] = editable("offers.big", [
   {
     image: { file: "offers-22", alt: "" },
     badge: "العرض الأقوى",
-    title: "جلسة التشخيص مجانية",
+    title: "جلسة التشخيص",
     text: "ساعة مع استشاري سويد، وتخرج منها بورقة فيها خطوتك الجاية.",
     small: "هتاخد معاك",
     points: ["وضعك النهارده", "أهم 3 مشاكل", "تبدأ منين"],
-    pick: "جلسة التشخيص المجانية",
-    button: "احجز جلستك المجانية",
+    free: true,
+    pick: "جلسة التشخيص",
+    button: bookLabel,
     ends: "",
     days: 90,
   },

@@ -1,12 +1,13 @@
 /* الأسئلة الشائعة بمجموعاتها. أي صفحة محتاجة سؤال بتقراه من هنا. */
 import { editable } from "./editable";
+import { bookLabel } from "./session";
 import type { Faq } from "@/features/site/pages/service/types";
 
 export const faqPage = editable("faq.page", {
   name: "الأسئلة الشائعة",
   title: ["اسأل", "براحتك"],
   text: "لو سؤالك مش هنا، ابعتلنا وهنرد عليك.",
-  book: "احجز جلستك المجانية",
+  book: bookLabel,
   ask: "ابعت سؤالك",
 } as const);
 
@@ -98,8 +99,8 @@ export const faq = editable("faq", {
   },
   place: {
     label: "المكان",
-    title: "فين",
-    highlight: "وإمتى؟",
+    title: "مكاننا",
+    highlight: "ومواعيدنا",
     entries: [
       {
         summary: "بتشتغلوا برة السادات؟",

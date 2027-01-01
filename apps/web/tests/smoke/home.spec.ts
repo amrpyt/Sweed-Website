@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { afterReview } from "../approved-changes";
 import { press } from "./press";
 
 /**
@@ -15,22 +16,19 @@ const bank = JSON.parse(
   ),
 ) as { q: { q: string; a: string; n: [string, string][] }[] };
 
-const approved = readFileSync(
-  new URL(
-    "../../../../references/approved-t14-6/texts/home.txt",
-    import.meta.url,
-  ),
-  "utf8",
-)
-  .split("\n")
-  .map((line) => line.trim())
-  .filter(Boolean)
-  /* الفرق الوحيد: رسالة الفيديو بقت بتقول الحقيقة، إنه لسه بيتجهز. */
-  .map((line) =>
-    line === "الفيديو التعريفي بيشتغل هنا في الموقع نفسه"
-      ? "الفيديو لسه بيتجهز"
-      : line,
-  );
+/* الفرق المسموح كله مكتوب بسببه في approved-changes.ts. */
+const approved = afterReview(
+  readFileSync(
+    new URL(
+      "../../../../references/approved-t14-6/texts/home.txt",
+      import.meta.url,
+    ),
+    "utf8",
+  )
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean),
+);
 
 const open = async (page: Page) => {
   const errors: string[] = [];

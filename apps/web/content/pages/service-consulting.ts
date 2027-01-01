@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 import { company } from "../company";
 
 export const consulting = editable("pages/service-consulting", {
@@ -12,7 +13,7 @@ export const consulting = editable("pages/service-consulting", {
     highlight: "عليك إنت؟",
     text: "الخصم عندك، والمورد عندك، والمشكلة عندك، حتى يوم إجازتك. بنكتب لشركتك نظام يخلي كل واحد عارف شغله، وإنت تفضى للكبير.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: "#x-all", label: "شوف كل الخدمات" },
     ],
     small: "الجمعة",
@@ -506,7 +507,7 @@ export const consulting = editable("pages/service-consulting", {
     highlight: "والشغل ماشي",
     text: "قولنا في ساعة إيه اللي واقف عليك، ونقولك تبدأ بأنهي نظام الأول.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: company.whatsappUrl, label: "كلمنا على واتساب" },
     ],
     next: {

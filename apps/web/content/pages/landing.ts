@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 
 /**
  * صفحات الهبوط: صفحة لكل حملة على /go/اسمها. دايما مقفولة عن جوجل وبرة المنيو.
@@ -30,7 +31,7 @@ export const campaigns = editable("pages/landing.campaigns", [
 export type Campaign = (typeof campaigns)[number];
 
 export const landing = editable("pages/landing.landing", {
-  action: "احجز جلستك المجانية",
+  action: bookLabel,
   why: "شغالين من 2011، وشخص واحد مسؤول عنك، ومش هنبيعلك حاجة مش محتاجها.",
   problem: {
     label: "حاسس بده؟",

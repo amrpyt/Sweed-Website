@@ -1,7 +1,8 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 import { company } from "../company";
 
-const book = { href: "/contact", label: "احجز جلستك المجانية" };
+const book = { href: "/contact", label: bookLabel };
 const home = { href: "/", label: "الرئيسية" };
 const whatsapp = { href: company.whatsappUrl, label: "كلمنا على واتساب" };
 

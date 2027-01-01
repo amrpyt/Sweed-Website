@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 import { company } from "../company";
 
 export const branding = editable("pages/service-branding", {
@@ -11,7 +12,7 @@ export const branding = editable("pages/service-branding", {
     highlight: "كل مرة؟",
     text: "مرة للمصمم ومرة للمسوق ومرة للمطبعة، وفي الآخر كل واحد بيطلعك بشكل. عندنا فريق واحد بيبني البراند كله معاك من الفكرة لحد الافتتاح.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: "#x-core", label: "شوف بتستلم إيه" },
     ],
     image: { file: "service-branding-01", alt: "" },
@@ -329,7 +330,7 @@ export const branding = editable("pages/service-branding", {
     highlight: "مرة واحدة بس",
     text: "ساعة واحدة نفهم فيها مشروعك، وتطلع منها عارف هتبدأ بأنهي دور.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: company.whatsappUrl, label: "كلمنا على واتساب" },
     ],
     next: {

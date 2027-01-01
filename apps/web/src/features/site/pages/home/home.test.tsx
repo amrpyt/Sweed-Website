@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { publicOnly } from "@content/approval";
 import { home } from "@content/pages/home";
 import { shell } from "@content/shell";
+import { afterReview } from "../../../../../tests/approved-changes";
 import { SiteFooter } from "../../shell/site-footer";
 import { SiteHeader } from "../../shell/site-header";
 import { HomePage } from ".";
@@ -15,10 +16,12 @@ const references = resolve(
   "../../../../../../../references/approved-t14-6/texts",
 );
 const approved = (name: string) =>
-  readFileSync(resolve(references, `${name}.txt`), "utf8")
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean);
+  afterReview(
+    readFileSync(resolve(references, `${name}.txt`), "utf8")
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean),
+  );
 
 /** النص الظاهر سطر سطر، بنفس طريقة ملفات texts. */
 function visibleText(markup: string): string[] {
@@ -47,15 +50,9 @@ afterEach(() => {
 describe("الرئيسية المعتمدة", () => {
   const markup = renderToStaticMarkup(<HomePage />);
 
-  /* الفرق الوحيد: رسالة الفيديو بقت بتقول الحقيقة، إنه لسه بيتجهز. */
+  /* الفرق المسموح كله مكتوب بسببه في tests/approved-changes.ts. */
   test("كلامها هو المعتمد سطر سطر وبنفس الترتيب", () => {
-    expect(visibleText(markup)).toEqual(
-      approved("home").map((line) =>
-        line === "الفيديو التعريفي بيشتغل هنا في الموقع نفسه"
-          ? shell.videoPending
-          : line,
-      ),
-    );
+    expect(visibleText(markup)).toEqual(approved("home"));
   });
 
   test("الهيدر والفوتر كلامهم هو المعتمد", () => {

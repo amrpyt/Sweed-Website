@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 import { company } from "../company";
 
 export const softwareDevelopment = editable(
@@ -14,7 +15,7 @@ export const softwareDevelopment = editable(
       highlight: "بإيدك؟",
       text: "دفتر هنا وشات هناك وورقة وقعت ورا المكتب. بنعملك موقع أو نظام أو تطبيق يلم شغلك كله في شاشة واحدة.",
       links: [
-        { href: "/contact", label: "احجز جلستك المجانية" },
+        { href: "/contact", label: bookLabel },
         { href: "#x-core", label: "شوف بنبني إيه" },
       ],
       paragraphs: [
@@ -428,7 +429,7 @@ export const softwareDevelopment = editable(
       highlight: "وخد النظام",
       text: "ورينا الطلب عندك بيمشي إزاي النهارده، ونقولك في ساعة إيه اللي يتشال من إيدك.",
       links: [
-        { href: "/contact", label: "احجز جلستك المجانية" },
+        { href: "/contact", label: bookLabel },
         { href: company.whatsappUrl, label: "كلمنا على واتساب" },
       ],
       next: {

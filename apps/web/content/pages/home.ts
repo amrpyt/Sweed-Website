@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 
 export const home = editable("pages/home", {
   hero: {
@@ -6,7 +7,7 @@ export const home = editable("pages/home", {
     title: "نصنع العلامات",
     titleEnd: "التي تقود",
     highlight: "المستقبل",
-    buttons: ["احجز جلستك المجانية", "شوف شغلنا"],
+    buttons: [bookLabel, "شوف شغلنا"],
     strong: "معا ستصل",
     label: "شريكك من قبل ما تبدأ لحد ما تكبر",
     image: {

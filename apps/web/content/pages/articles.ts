@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 import { company } from "../company";
 
 /** كلام صفحة المقالات. عنوان أي مقال وصورته ووقته من content/articles. */
@@ -104,7 +105,7 @@ export const articlesPage = editable("pages/articles", {
     highlight: "تعالى نحلها سوا",
     text: "كل مشروع ليه أرقامه وظروفه. احجز جلسة تشخيص ونبدأ من وضعك إنت.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: "/services", label: "شوف خدماتنا" },
     ],
   },

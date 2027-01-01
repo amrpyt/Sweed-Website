@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 import { company } from "../company";
 
 export const services = editable("pages/services", {
@@ -11,7 +12,7 @@ export const services = editable("pages/services", {
     highlight: "محتاجة نفس الخدمة",
     text: "قولنا إيه اللي تاعبك، ونبدأ بالخدمة اللي تحله الأول. مش لازم تاخدهم كلهم.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: "#svc-diag", label: "شوف الخدمات" },
     ],
     ariaLabel2: "اختار الخدمة",
@@ -308,7 +309,7 @@ export const services = editable("pages/services", {
     highlight: "سيبها علينا",
     text: "احكيلنا مشروعك في سطرين، ونقولك تبدأ بإيه.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: company.whatsappUrl, label: "كلمنا على واتساب" },
     ],
   },

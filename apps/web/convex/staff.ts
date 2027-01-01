@@ -21,7 +21,7 @@ async function hash(token: string) {
   return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-/** مين داخل، وناقصه إيه. من غير رفض، عشان صفحة الدخول تعرف توديه فين. */
+/** مين داخل، وناقصه إيه. من غير رفض، عشان صفحة الدخول تعرف توديه لأنهي خطوة. */
 export const me = query({
   args: {},
   handler: async (ctx) => {

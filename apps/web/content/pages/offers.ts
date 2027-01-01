@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 import { company } from "../company";
 
 export const offers = editable("pages/offers", {
@@ -46,7 +47,7 @@ export const offers = editable("pages/offers", {
       "وقدامك وقت تجهز ورقك.",
       "ومن غير أي التزام.",
     ],
-    buttons: ["شوف الباقة", "احجز جلستك المجانية"],
+    buttons: ["شوف الباقة", bookLabel],
     button: "السؤال اللي قبله",
   },
   packages: {

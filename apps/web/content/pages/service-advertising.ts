@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 import { company } from "../company";
 
 export const advertising = editable("pages/service-advertising", {
@@ -12,7 +13,7 @@ export const advertising = editable("pages/service-advertising", {
     highlight: "فعلا؟",
     text: "الناس بتعدي من قدامك كل يوم ومش واخدة بالها. إحنا بنصمم وننفذ كل حاجة عليها اسمك، من لافتة الشارع لحد تيشرت الموظف.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: "#x-core", label: "امشي في الشارع" },
     ],
     strong2: "خد عينهم لحظة وخليك في بالهم",
@@ -334,7 +335,7 @@ export const advertising = editable("pages/service-advertising", {
     highlight: "يقف",
     text: "ابعت صورة واجهتك، ونقولك في ساعة إيه اللي يخلي الناس تاخد بالها منك.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: company.whatsappUrl, label: "كلمنا على واتساب" },
     ],
     next: {

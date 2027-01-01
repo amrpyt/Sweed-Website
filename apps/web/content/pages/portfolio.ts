@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 import { company } from "../company";
 
 export const portfolio = editable("pages/portfolio", {
@@ -415,9 +416,9 @@ export const portfolio = editable("pages/portfolio", {
     label: "جاهز نبدأ",
     title: "المرة الجاية نحط",
     highlight: "مشروعك هنا",
-    text: "احجز جلستك المجانية أو كلمنا، ونتفق على أول خطوة.",
+    text: "احجز جلسة التشخيص أو كلمنا، ونتفق على أول خطوة.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: company.whatsappUrl, label: "كلمنا على واتساب" },
     ],
   },

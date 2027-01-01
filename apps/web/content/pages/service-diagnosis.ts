@@ -1,4 +1,5 @@
 import { editable } from "../editable";
+import { bookLabel } from "../session";
 import { company } from "../company";
 
 export const diagnosis = editable("pages/service-diagnosis", {
@@ -11,7 +12,7 @@ export const diagnosis = editable("pages/service-diagnosis", {
     highlight: "بإيه؟",
     text: "ساعة واحدة مع استشاري بيسمعك للآخر. تطلع منها عارف مشكلتك الحقيقية وأول خطوة، حتى لو ما كملتش معانا.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: "#x-core", label: "شوف الساعة ماشية إزاي" },
     ],
     image: { file: "service-diagnosis-01", alt: "جلسة تشخيص مع استشاري" },
@@ -85,7 +86,7 @@ export const diagnosis = editable("pages/service-diagnosis", {
     sure: "والجلسة هتأكد ده أو تغيره.",
     here: "ودي أصلا شغلتها، إننا نعرف المشكلة منين.",
     service: "شوف الخدمة",
-    book: "احجز ميعادك",
+    book: bookLabel,
   },
   all: {
     label: "جوه الجلسة",
@@ -309,7 +310,7 @@ export const diagnosis = editable("pages/service-diagnosis", {
     highlight: "تبدأ منين",
     text: "اختار اليوم اللي يناسبك وسيب الباقي علينا.",
     links: [
-      { href: "/contact", label: "احجز جلستك المجانية" },
+      { href: "/contact", label: bookLabel },
       { href: company.whatsappUrl, label: "كلمنا على واتساب" },
     ],
     next: {

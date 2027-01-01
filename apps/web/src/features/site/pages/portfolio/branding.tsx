@@ -5,6 +5,7 @@ import { BackArrow, ForwardArrow } from "@/features/site/art";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
+import { swipe } from "@/features/site/swipe";
 
 const cardsLook = [
   { icon: "eye" },
@@ -40,7 +41,7 @@ export function BrandingSection({ c }: { c: PortfolioContent["branding"] }) {
         </div>
         <div className="sl">
           <div className="sl-stage">
-            <div className="sl-projectsViewport">
+            <div className="sl-projectsViewport" {...swipe}>
               <div className="sl-track">
                 {c.cards.map((item, i) => {
                   const look = cardsLook[i % cardsLook.length];

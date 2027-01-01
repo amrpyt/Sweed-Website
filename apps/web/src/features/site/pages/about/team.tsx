@@ -4,6 +4,7 @@ import type { AboutContent } from "@content/pages/about";
 import { team } from "@content/team";
 import { BackArrow, ForwardArrow } from "@/features/site/art";
 import { Pic } from "@/features/site/pic";
+import { swipe } from "@/features/site/swipe";
 
 const PORTRAIT = {
   display: "block",
@@ -23,7 +24,7 @@ export function TeamSection({ c }: { c: AboutContent["team"] }) {
           <span className="hl">{c.highlight}</span>
         </h2>
         <p className="sec-lead reveal">{c.text}</p>
-        <div className="swiper team-swiper" style={{ marginTop: "40px" }}>
+        <div className="swiper team-swiper" {...swipe} style={{ marginTop: "40px" }}>
           <div className="swiper-wrapper">
             {team().map((item, i) => {
               return (

@@ -4,6 +4,7 @@ import { publicOnly } from "@content/approval";
 import { homeProjects } from "@content/projects";
 import { ActionParts } from "@/features/site/action-parts";
 import { Pic } from "@/features/site/pic";
+import { swipe } from "@/features/site/swipe";
 
 export function PortfolioSection({ c }: { c: HomeContent["portfolio"] }) {
   const shown = publicOnly(homeProjects);
@@ -29,7 +30,7 @@ export function PortfolioSection({ c }: { c: HomeContent["portfolio"] }) {
         </div>
         <div className="home-archigreen-projects-section__carouselStage">
           <div
-            className="home-archigreen-projects-section__projectsViewport"
+            className="home-archigreen-projects-section__projectsViewport" {...swipe}
             data-testid="home-portfolio-viewport"
             role="region"
             aria-roledescription="carousel"

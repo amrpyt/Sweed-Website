@@ -2,6 +2,7 @@ import type { HomeContent } from "@content/pages/home";
 import { publicOnly } from "@content/approval";
 import { reviews } from "@content/reviews";
 import { pad2 } from "@/features/site/format";
+import { swipe } from "@/features/site/swipe";
 
 export function ReviewsSection({ c }: { c: HomeContent["reviews"] }) {
   const shown = publicOnly(reviews).slice(0, 5);
@@ -23,7 +24,7 @@ export function ReviewsSection({ c }: { c: HomeContent["reviews"] }) {
         className="home-testimonials-section__marquee"
         aria-label={c.ariaLabel}
       >
-        <div className="home-testimonials-section__track">
+        <div className="home-testimonials-section__track" {...swipe}>
           {Array.from({ length: 2 }, (_, i) => (
             <div
               key={i}

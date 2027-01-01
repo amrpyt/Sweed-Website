@@ -4,6 +4,7 @@ import type { PortfolioContent } from "@content/pages/portfolio";
 import { BackArrow, ForwardArrow } from "@/features/site/art";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Pic } from "@/features/site/pic";
+import { swipe } from "@/features/site/swipe";
 
 export function ConsultingSection({
   c,
@@ -23,7 +24,7 @@ export function ConsultingSection({
       </div>
       <div className="sl">
         <div className="sl-stage">
-          <div className="sl-projectsViewport">
+          <div className="sl-projectsViewport" {...swipe}>
             <div className="sl-track">
               {c.cards.map((item, i) => (
                 <article key={i} className="cs">

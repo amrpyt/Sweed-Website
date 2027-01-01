@@ -2,6 +2,7 @@ import type { PortfolioContent } from "@content/pages/portfolio";
 import { ArrowDown, ArrowUp } from "@/features/site/pages/portfolio/art";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Pic } from "@/features/site/pic";
+import { swipe } from "@/features/site/swipe";
 
 export function AdvertisingSection({
   c,
@@ -28,7 +29,7 @@ export function AdvertisingSection({
               <span>{c.label2}</span>
             </figcaption>
           </figure>
-          <div className="wl-r">
+          <div className="wl-r" {...swipe}>
             {c.blocks.map((item, i) => (
               <div key={i} className="wl-c" data-s={i + 1}>
                 <div className="wl-t">

@@ -3,6 +3,7 @@ import { publicOnly } from "@content/approval";
 import { logos } from "@content/logos";
 import { pad2 } from "@/features/site/format";
 import { Pic } from "@/features/site/pic";
+import { swipe } from "@/features/site/swipe";
 
 export function ClientsSection({ c }: { c: HomeContent["clients"] }) {
   const shown = publicOnly(logos);
@@ -23,7 +24,7 @@ export function ClientsSection({ c }: { c: HomeContent["clients"] }) {
         className="home-client-logo-marquee-section__marquee"
         aria-label={c.ariaLabel}
       >
-        <div className="home-client-logo-marquee-section__track">
+        <div className="home-client-logo-marquee-section__track" {...swipe}>
           {Array.from({ length: 2 }, (_, i) => (
             <div
               key={i}

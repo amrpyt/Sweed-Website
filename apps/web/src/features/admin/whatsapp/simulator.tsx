@@ -54,6 +54,7 @@ export function Simulator({ site, address }: { site: string; address: string }) 
           {log.map((line, i) => (
             <li key={i} data-from={line.mine ? "client" : "bot"}>
               <p>{line.text}</p>
+              {line.message?.link ? <a href={line.message.link.url}>{line.message.link.title}</a> : null}
             </li>
           ))}
           <li ref={end} className="ad-chat-end" aria-hidden="true" />

@@ -77,7 +77,7 @@ describe("محرك واتساب", () => {
     expect(talk(["سلام", "عندي شكوى"]).send[0]!.text).toBe(textOf("WM22"));
     expect(talk(["سلام", "عندي شكوى", "الشغل اتأخر"]).handover).toBe("complaint");
     expect(talk(["سلام", 2, "عايز أكلم حد من الفريق"]).send[0]!.text).toBe(textOf("WM21"));
-    expect(talk(["سلام", 9], { now: NIGHT }).send[0]!.text).toBe(textOf("WM28"));
+    expect(talk(["سلام", "حد من الفريق"], { now: NIGHT }).send[0]!.text).toBe(textOf("WM28"));
   });
 
   test("الكلام العام مرة يوجهه، والتانية لشخص، وبعدها المساعد يسكت", () => {
@@ -103,7 +103,7 @@ describe("محرك واتساب", () => {
   test("برة المواعيد القايمة نفسها بكلام تاني", () => {
     const night = talk(["سلام"], { now: NIGHT });
     expect(night.send[0]!.text).toBe(textOf("WM27"));
-    expect(night.send[0]!.list!.rows).toHaveLength(10);
+    expect(night.send[0]!.list!.rows).toHaveLength(9);
     expect([isOpen(OPEN), isOpen(NIGHT), isOpen(Date.parse("2027-01-08T10:00:00Z"))]).toEqual([true, false, false]);
   });
 
@@ -111,7 +111,7 @@ describe("محرك واتساب", () => {
     const { limits } = flow;
     for (const message of flow.messages) {
       const buttons = message.type === "زراير";
-      expect(message.text.length, message.id).toBeLessThanOrEqual(limits.body_chars);
+      expect(message.text.length, message.id).toBeLessThanOrEqual(buttons ? limits.body_chars : limits.list_body_chars);
       expect(message.options.length, message.id).toBeLessThanOrEqual(buttons ? limits.buttons : limits.list_rows);
       for (const { title, description = "" } of message.options) {
         expect(title.length, title).toBeLessThanOrEqual(buttons ? limits.button_chars : limits.row_title_chars);
@@ -119,6 +119,39 @@ describe("محرك واتساب", () => {
       }
     }
     expect(payloadFor("201000000000", talk(["سلام"]).send[0]!)).toMatchObject({ type: "interactive", interactive: { type: "list" } });
+  });
+
+  test("التحية بيترد عليها بمثلها وبعدها الرسالة", () => {
+    expect(talk(["صباح الخير"]).send[0]!.text).toBe(`صباح النور.\n${textOf("WM01")}`);
+    expect(talk(["السلام عليكم"], { now: NIGHT }).send[0]!.text).toBe(`وعليكم السلام.\n${textOf("WM27")}`);
+  });
+
+  test("السؤال المكتوب بيترد عليه من بنك اسأل سويد ومعاه زرار القايمة", () => {
+    const answered = talk(["سلام", 2, "بتشتغلوا مع الخليج؟"]);
+    expect(answered.send[0]!.text).toStartWith("أيوه، معانا عملاء في السعودية");
+    expect(answered.send[0]!.buttons!.map(({ title }) => title)).toEqual(["افتح القايمة"]);
+    expect(talk(["سلام", 2, "بتشتغلوا مع الخليج؟", 0]).state.at).toBe("WM01");
+    expect(talk(["سلام", "تقسيط كام شهر"]).send[0]!.text).toBe(textOf("WM23"));
+    expect(talk(["سلام", "عايز فلوسي"]).send[0]!.text).toBe(textOf("WM22"));
+  });
+
+  test("الطلب السريع بيتكتب ويوصل لشخص", () => {
+    const end = talk(["سلام", 2, 4, 2, "تصميم بوست لافتتاح محل"]);
+    expect([end.handover, end.state.typed]).toEqual(["person", ["تصميم بوست لافتتاح محل"]]);
+  });
+
+  test("ميعاد التواصل اللي العميل بيكتبه بيوصل للفريق", () => {
+    const { state } = talk(["سلام", 2]);
+    const asked = reply(state, { type: "choice", id: "WM29:2" }, base);
+    expect(asked.send[0]!.text).toBe("تحب نكلمك إمتى؟");
+    const end = reply(asked.state, { type: "text", text: "بكره الساعة 5" }, base);
+    expect([end.handover, end.state.typed]).toEqual(["callback", ["بكره الساعة 5"]]);
+  });
+
+  test("الاختيار اللي بيفتح صفحة بيبعت زرار لينك واحد", () => {
+    const sent = talk(["سلام", 1, 0, 1, 0, 0, 0, 2], { band: "session" }).send[0]!;
+    expect(sent.link).toEqual({ title: "أختار ميعاد تاني", url: "https://sweed.test/contact" });
+    expect(payloadFor("201000000000", sent)).toMatchObject({ interactive: { type: "cta_url" } });
   });
 
   test("رقم اختيار ملعوب فيه ما بيوقعش المحرك", () => {

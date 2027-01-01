@@ -1,5 +1,6 @@
 import bookingFields from "../../../content/booking-fields.json";
 import flow from "../../../content/whatsapp-flow.json";
+import { findAnswer, replyFor } from "../ask-sweed/engine";
 
 /*
  * محرك قايمة واتساب. كل الكلام والانتقالات من content/whatsapp-flow.json، والملف ده بيطبق
@@ -14,7 +15,12 @@ const node = (id: string) => nodes.get(id)!;
 
 export type Slot = { title: string; date: string; hour: string };
 export type Row = { id: string; title: string; description?: string };
-export type Outgoing = { text: string; buttons?: Row[]; list?: { button: string; rows: Row[] } };
+export type Outgoing = {
+  text: string;
+  buttons?: Row[];
+  list?: { button: string; rows: Row[] };
+  link?: { title: string; url: string };
+};
 export type Input = { type: "choice"; id: string } | { type: "text"; text: string } | { type: "media" };
 
 const QUESTIONS = { WM10: "sec", WM11: "stg", WM12: "goal", WM13: "who" } as const;
@@ -29,8 +35,8 @@ export type State = {
   detail?: string;
   deadline?: string;
   answers: Partial<Record<QuestionKey, Answer>>;
-  /** خانة مستنية كلام مكتوب: حاجة تانية، أو شكوى. */
-  awaiting?: { kind: "other" | "complaint"; from?: string };
+  /** خانة مستنية كلام مكتوب: حاجة تانية، أو شكوى، أو ميعاد التواصل. */
+  awaiting?: { kind: "other" | "complaint" | "time"; from?: string };
   /** أقرب ميعادين اتعرضوا، واللي العميل اختاره. */
   offered?: Slot[];
   slot?: Slot;
@@ -81,6 +87,14 @@ const STOP = new Set(["وقف", "الغاء", "stop"]);
 const PRICE = /(^| )(بكام|سعر|السعر|اسعار|الاسعار|سعره|خصم|تقسيط|قسط|الدفع)( |$)/;
 const PERSON = /(حد من الفريق|عايز اكلم حد|عايزه اكلم حد|اكلم موظف|اكلم حد|موظف خدمه|خدمه العملاء)/;
 const COMPLAINT = /(^| )(شكوي|اشتكي|متضايق|متضايقه|زعلان|زعلانه|مش راضي|مش راضيه|مقصرين|اتاخرتوا|اتاخرتو)( |$)/;
+
+/** التحية بيترد عليها بمثلها، وبعدها رسالتنا. */
+const HELLO: [RegExp, string][] = [
+  [/(^| )صباح (الخير|النور)( |$)/, "صباح النور"],
+  [/(^| )مساء (الخير|النور)( |$)/, "مساء النور"],
+  [/(^| )(ال)?سلام عليكم( |$)/, "وعليكم السلام"],
+];
+const helloFor = (words: string) => HELLO.find(([said]) => said.test(words))?.[1];
 
 /** من السبت للخميس، من 10 الصبح لـ 7 بالليل بتوقيت القاهرة. */
 export function isOpen(now: number) {
@@ -171,6 +185,9 @@ function goTo(state: State, target: string, context: Context): Outcome {
       return human("person");
     case "مهمة":
       return human("callback");
+    case "مهمة بالميعاد اللي يكتبه":
+      /* سؤال الميعاد نفسه هو آخر جملة في WM28. */
+      return { state: { ...state, awaiting: { kind: "time" } }, send: [{ text: node("WM28").text.split(". ").at(-1)! }] };
     case "نهاية":
       return { state: { ...state, at: "end" }, send: [] };
     default:
@@ -191,7 +208,7 @@ function choose(state: State, id: string, index: number, context: Context): Outc
   const next = { ...state, awaiting: undefined };
 
   if (id === "WM01") {
-    const need = option.goes_to === "WM20" || option.goes_to === "WM21" ? state.need : option.title;
+    const need = option.goes_to === "WM20" ? state.need : option.title;
     return goTo({ ...next, need, detail: undefined, deadline: undefined }, option.goes_to, context);
   }
   if (/^WM0[2-8]$/.test(id)) return goTo({ ...next, detail: option.title }, option.goes_to, context);
@@ -208,7 +225,7 @@ function choose(state: State, id: string, index: number, context: Context): Outc
   }
   const link = (path: string): Outcome => ({
     state: { ...next, at: "end" },
-    send: [{ text: `${option.title}:\n${context.site}${path}` }],
+    send: [{ text: option.title, link: { title: option.title, url: `${context.site}${path}` } }],
   });
   switch (id) {
     case "WM14": {
@@ -241,6 +258,26 @@ function repeat(state: State, context: Context): Outcome {
 }
 
 export function reply(before: State | null, input: Input, context: Context): Outcome {
+  const outcome = respond(before, input, context);
+  const hello = input.type === "text" && helloFor(normal(input.text));
+  const [opening, ...rest] = outcome.send;
+  if (!hello || !opening) return outcome;
+  const name = outcome.state.name ? ` يا ${outcome.state.name}` : "";
+  return { ...outcome, send: [{ ...opening, text: `${hello}${name}.\n${opening.text}` }, ...rest] };
+}
+
+/** الكلام المكتوب بدل الضغط، بنفس مطابقة اسأل سويد. */
+function answerTyped(state: State, text: string, context: Context): Outcome | undefined {
+  const found = findAnswer(text);
+  if (/^RW0[123]$/.test(found)) return goTo(state, "WM23", context);
+  if (/^RW(06|07|15)$/.test(found)) return goTo(state, "WM22", context);
+  if (found === "AQ77") return goTo(state, "WM21", context);
+  if (!found.startsWith("AQ") || found === "AQ78") return undefined;
+  const { title } = node("WM24").options[0]!;
+  return { state: { ...state, vague: 0 }, send: [{ text: replyFor(found).text, buttons: [{ id: "WM24:0", title }] }] };
+}
+
+function respond(before: State | null, input: Input, context: Context): Outcome {
   const text = input.type === "text" ? input.text.trim().slice(0, 1000) : "";
   const words = normal(text);
   const first = !before || before.at === "" || before.at === "end" || before.stopped;
@@ -262,6 +299,8 @@ export function reply(before: State | null, input: Input, context: Context): Out
 
   if (state.awaiting?.kind === "complaint")
     return { state: { ...state, at: "human", awaiting: undefined, typed: [...state.typed, text] }, send: [], handover: "complaint" };
+  if (state.awaiting?.kind === "time")
+    return { state: { ...state, at: "human", awaiting: undefined, typed: [...state.typed, text] }, send: [], handover: "callback" };
   if (state.awaiting?.kind === "other") {
     const id = state.awaiting.from as keyof typeof QUESTIONS;
     const index = node(id).options.findIndex(({ description }) => description?.startsWith("اكتبها"));
@@ -277,6 +316,7 @@ export function reply(before: State | null, input: Input, context: Context): Out
 
   const same = nodes.get(state.at)?.options.findIndex(({ title }) => normal(title) === words) ?? -1;
   if (!first && same >= 0) return choose(state, state.at, same, context)!;
+  if (!first && state.at === "WM17" && !state.name && helloFor(words)) return goTo(state, "WM17", context);
   if (!first && state.at === "WM17" && !state.name && words.length >= 2)
     return goTo({ ...state, name: text.slice(0, 80) }, "WM17", context);
 
@@ -285,8 +325,11 @@ export function reply(before: State | null, input: Input, context: Context): Out
     const opened = goTo({ ...state, page }, start, context);
     return page || words.length < 20 ? opened : { ...opened, state: { ...opened.state, typed: [text] } };
   }
+  const typed = [...state.typed, text].slice(-10);
+  /* الرسالة دي طلبت منه يكتب محتاج إيه، فاللي كتبه بيوصل لشخص على طول. */
+  if (state.at === "WM21" || state.at === "WM28") return goTo({ ...state, typed }, state.at === "WM21" ? "شخص" : "مهمة", context);
   const vague = state.vague + 1;
-  return goTo({ ...state, vague, typed: [...state.typed, text].slice(-10) }, vague > 1 ? "WM25" : "WM24", context);
+  return answerTyped({ ...state, typed }, text, context) ?? goTo({ ...state, vague, typed }, vague > 1 ? "WM25" : "WM24", context);
 }
 
 /** الكلام اللي كان مكتوب على الزرار اللي العميل ضغطه. */
@@ -326,7 +369,7 @@ export function summary(state: State, phone: string) {
 }
 
 /** جسم الرسالة زي ما منصة واتساب الرسمية بتستقبله. */
-export function payloadFor(to: string, { text, buttons, list }: Outgoing) {
+export function payloadFor(to: string, { text, buttons, list, link }: Outgoing) {
   const base = { messaging_product: "whatsapp", recipient_type: "individual", to };
   if (buttons)
     return {
@@ -343,6 +386,16 @@ export function payloadFor(to: string, { text, buttons, list }: Outgoing) {
       ...base,
       type: "interactive",
       interactive: { type: "list", body: { text }, action: { button: list.button, sections: [{ rows: list.rows }] } },
+    };
+  if (link)
+    return {
+      ...base,
+      type: "interactive",
+      interactive: {
+        type: "cta_url",
+        body: { text },
+        action: { name: "cta_url", parameters: { display_text: link.title, url: link.url } },
+      },
     };
   return { ...base, type: "text", text: { body: text, preview_url: false } };
 }

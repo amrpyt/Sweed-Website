@@ -60,7 +60,7 @@ async function sendOut(ctx: MutationCtx, chat: { _id: Id<"waChats">; phone: stri
   const messageId = await ctx.db.insert("waMessages", {
     chatId: chat._id,
     from,
-    text: message.text,
+    text: message.link ? `${message.text}\n${message.link.url}` : message.text,
     payload: JSON.stringify(payloadFor(chat.phone.replace(/^\+/, ""), message)),
   });
   await enqueue(ctx, { channel: "whatsapp", template: "message", messageId });

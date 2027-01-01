@@ -16,6 +16,16 @@ export function ActionForm(props: {
       <div aria-live="polite">
         {result.error ? <p className="ad-error">{result.error}</p> : null}
         {result.ok ? <p className="ad-ok">{result.ok}</p> : null}
+        {result.next ? (
+          <>
+            <p>{result.next[0]}</p>
+            <ul>
+              {result.next.slice(1).map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ul>
+          </>
+        ) : null}
         {result.link ? (
           <input className="ad-copy" readOnly dir="ltr" aria-label="لينك الدعوة" value={result.link} />
         ) : null}

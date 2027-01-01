@@ -10,7 +10,8 @@ import { attempt } from "./attempt";
 import { isStatus } from "./labels";
 import { backend, type Role } from "./session";
 
-export type Result = { ok?: string; error?: string; link?: string };
+/** next: خطوات لسه على الموظف بعد ما العملية تنجح. */
+export type Result = { ok?: string; error?: string; link?: string; next?: string[] };
 
 const field = (form: FormData, name: string) => String(form.get(name) ?? "").trim();
 
@@ -39,7 +40,17 @@ export async function eraseCustomer(_: Result, form: FormData): Promise<Result> 
     await confirmWith(form);
     const count = await backend().fetchAuthMutation(api.requests.eraseCustomer, { phone: field(form, "phone") });
     revalidatePath("/admin/requests", "layout");
-    return { ok: `اتمسح ${count} من طلبات العميل` };
+    return {
+      ok: `اتمسح ${count} من طلبات العميل ومحادثته من اللوحة`,
+      next: [
+        "ناقص تمسح بيانات العميل بإيدك من الأماكن دي لو موصولة:",
+        "السي ار ام",
+        "جدول الطلبات على Google",
+        "إيميلات الطلبات الجديدة عند الفريق",
+        "محادثة العميل على موبايل الواتساب",
+        "والنسخ الاحتياطية بتتمسح لوحدها خلال 30 يوم",
+      ],
+    };
   });
 }
 

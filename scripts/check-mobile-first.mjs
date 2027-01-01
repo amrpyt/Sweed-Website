@@ -6,6 +6,8 @@ const ROOT = path.resolve("apps/web/src");
    السقف بينزل معاه عشان ما يرجعش تاني. */
 const LEGACY_MAX_WIDTH_BUDGET = 11;
 const EXCLUDED_PATH_FRAGMENTS = [
+  /* التصميم المعتمد منقول زي ما هو، وبيتراجع بمقارنة الصور في scripts/t14-6/compare.mjs. */
+  `${path.sep}styles${path.sep}approved${path.sep}`,
   `${path.sep}admin${path.sep}`,
   `${path.sep}offer-funnel${path.sep}admin-settings-form.module.css`,
 ];

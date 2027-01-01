@@ -32,5 +32,11 @@
     "clean": "bun run --cwd apps/web clean",
     "placeholders": "bun scripts/list-placeholders.mjs",
     "links": "node scripts/check-links.mjs"
+  },
+  "devDependencies": {
+    "parse5": "8.1.1",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.3"
   }
 }

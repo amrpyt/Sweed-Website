@@ -20,6 +20,8 @@ const CARBON_REM_VALUES = new Set([
 ]);
 
 const EXCLUDED_PATH_FRAGMENTS = [
+  /* التصميم المعتمد منقول زي ما هو، وبيتراجع بمقارنة الصور في scripts/t14-6/compare.mjs. */
+  `${path.sep}styles${path.sep}approved${path.sep}`,
   `${path.sep}admin${path.sep}`,
   `${path.sep}styles${path.sep}tokens.css`,
   `${path.sep}offer-funnel${path.sep}admin-settings-form.module.css`,

@@ -100,8 +100,8 @@ export function CoreSection({ c }: { c: BrandingContent["core"] }) {
             </p>
           </div>
         </div>
-        <div className="bc-l">
-          <Cue say="open" of=".bc-l" />
+        <div className="bc-l" data-picks="">
+          <Cue say="choose" of=".bc-l" />
           {c.blocks.map((item, i) => {
             const look = FLOORS[i]!;
             return (
@@ -120,7 +120,7 @@ export function CoreSection({ c }: { c: BrandingContent["core"] }) {
                   {item.items.map((sub, j) => {
                     return (
                       <li key={j}>
-                        <button type="button" data-w={`${i}-${j}`}>
+                        <button type="button" aria-pressed="false">
                           <i>
                             <Icon name={look.items[j]!} />
                           </i>

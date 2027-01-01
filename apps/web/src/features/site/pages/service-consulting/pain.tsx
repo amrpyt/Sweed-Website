@@ -23,7 +23,7 @@ export function PainSection({ c }: { c: ConsultingContent["pain"] }) {
       <SectionTitle c={c} />
       <div className="container">
         <Cue say="choose" />
-        <div className="bz-o">
+        <div className="bz-o" data-picks="">
           <ConsultingArt />
           <div className="me">
             <Pic image={c.image} loading="lazy" />

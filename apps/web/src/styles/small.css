@@ -133,6 +133,14 @@
       bottom: -12rem;
     }
 
+    /* اختيارات الباقة في سطر لوحدها، والمبنى والباقة تحتها. */
+    .bp-c {
+      grid-column: 1 / -1;
+    }
+    .bp-c .bp-n {
+      grid-template-columns: 1fr 1fr;
+    }
+
     /* الخيوط في الاستشارات: الكارت ما يخرجش من حرف الشاشة. */
     .bz-o button {
       left: clamp(6.5rem, var(--x), 100% - 6.5rem);
@@ -142,6 +150,9 @@
 
 @media (min-width: 736px) and (max-width: 1199px) {
   html[data-v][data-page][lang][dir]:not([data-v="0"]) {
+    .bp {
+      grid-template-columns: 1fr 1fr;
+    }
     /* كارت الخدمة على التابلت: الكلام جنب المثال. */
     .vx.vx.vx:nth-child(n) {
       grid-template-columns: 1fr 1fr;

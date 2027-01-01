@@ -7,6 +7,7 @@ import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
 import { Cue } from "@/features/site/cue";
+import { SomeOf } from "@/features/site/some-of";
 
 export function PacksSection({ c }: { c: BrandingContent["packs"] }) {
   return (
@@ -15,21 +16,34 @@ export function PacksSection({ c }: { c: BrandingContent["packs"] }) {
       <div className="container">
         <Cue say="choose" of=".bp-n" />
         <div className="bp" data-l="0">
-          <div className="bp-n" role="group" aria-label={c.choose}>
-            {c.needs.map((need, i) => (
-              <button
-                key={need.label}
-                type="button"
-                aria-pressed={i === 0}
-                className={i === 0 ? "on" : ""}
-                data-l={need.floor}
-              >
-                <i>
-                  <Icon name={need.icon} />
-                </i>
-                {need.label}
+          <div className="bp-c">
+            <div className="bp-now" role="status">
+              <button type="button">
+                <span>{c.now}</span>
+                <b>{c.cards[0]!.title}</b>
               </button>
-            ))}
+            </div>
+            <div
+              className="bp-n"
+              role="group"
+              aria-label={c.choose}
+              data-picks=""
+            >
+              {c.needs.map((need, i) => (
+                <button
+                  key={need.label}
+                  type="button"
+                  aria-pressed={i === 0}
+                  className={i === 0 ? "on" : ""}
+                  data-l={need.floor}
+                >
+                  <i>
+                    <Icon name={need.icon} />
+                  </i>
+                  {need.label}
+                </button>
+              ))}
+            </div>
           </div>
           <div className="bp-b">
             <BrandingStars4 className="sk-stars xn" />
@@ -53,7 +67,7 @@ export function PacksSection({ c }: { c: BrandingContent["packs"] }) {
               ))}
             </ol>
           </div>
-          <div className="bp-r" aria-live="polite">
+          <div className="bp-r">
             {c.cards.map((item, i) => (
               <article key={i} hidden={i > 0}>
                 <small>{c.small}</small>
@@ -67,6 +81,7 @@ export function PacksSection({ c }: { c: BrandingContent["packs"] }) {
                     </li>
                   ))}
                 </ul>
+                <SomeOf />
                 <a href="/offers" className="btn btn-primary">
                   <PlainActionParts>{c.more}</PlainActionParts>
                 </a>

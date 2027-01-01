@@ -1,5 +1,8 @@
 import type { ImageName } from "../images";
 
+/** صورة من content/images.ts، أو مرفوعة من لوحة الإدارة. */
+export type Photo = ImageName | `media/${string}`;
+
 /** المواضيع اللي في أول صفحة المقالات. */
 export const topics = {
   consult: "الاستشارات",
@@ -22,8 +25,10 @@ export type Block =
   | { quote: string }
   | { note: { title: string; text: string } }
   | { table: { head: string[]; rows: string[][] } }
-  | { image: ImageName }
-  | { video: { image: ImageName; label: string; caption: string } }
+  | { image: Photo }
+  | {
+      video: { image: Photo; label: string; caption: string; id?: string };
+    }
   | { cases: { icon: string; title: string; text: string }[] }
   | { links: { title: string; items: { href: string; label: string }[] } };
 
@@ -35,7 +40,7 @@ export type ArticleSection = {
   summary: string;
   /** التفاصيل، بتظهر لما الزائر يطلبها. */
   details: Block[];
-  image?: ImageName;
+  image?: Photo;
 };
 
 export type Article = {
@@ -52,16 +57,20 @@ export type Article = {
   readTime: string;
   /** أول موضوع هو الأساسي. */
   topics: readonly [Topic, ...Topic[]];
-  /** المشكلة اللي المقال بيحلها، في قسم حسب مشكلتك. */
+  /** المشكلة اللي المقال بيحلها، في قسم حسب مشكلتك. الفاضية ما بتظهرش هناك. */
   problem: { text: string; icon: string };
   /** كلام زيادة البحث بيلاقي بيه المقال. */
   goals: string[];
-  images: { cover: ImageName; card: ImageName; next: ImageName };
+  images: { cover: Photo; card: Photo; next: Photo };
   conclusion: string;
   service: { icon: string; title: string; text: string; href: string };
+  /** المقالات المقترحة. الفاضية بتتملي لوحدها. */
   similar: string[];
   interest: string[];
-  /** وقت المختصر والكامل، وnull لو المقال لسه ملخص بس. */
-  full: { short: string; whole: string } | null;
+  /**
+   * وقت المختصر والكامل. null يعني النص الكامل لسه هيتكتب، وshort يعني المقال قصير
+   * ومالوش تفاصيل.
+   */
+  full: { short: string; whole: string } | "short" | null;
   sections: ArticleSection[];
 };

@@ -3,10 +3,32 @@
 import { useState, useTransition } from "react";
 import { setHidden } from "./actions";
 
-/** حالة الخدمة الجديدة على الموقع، وزرار إخفائها أو رجوعها. */
+const words = {
+  service: {
+    draft: "لسه ما اتنشرتش، والزوار مش شايفينها.",
+    hidden: "مخفية من الموقع. لو نشرت تعديل عليها هتظهر تاني.",
+    shown: "ظاهرة على الموقع.",
+    link: "لينكها",
+    back: "رجعها للموقع",
+    hide: "اخفيها من الموقع",
+    sure: "متأكد، اخفيها",
+  },
+  article: {
+    draft: "لسه ما اتنشرش، والزوار مش شايفينه.",
+    hidden: "مخفي من الموقع. لو نشرت تعديل عليه هيظهر تاني.",
+    shown: "ظاهر على الموقع.",
+    link: "لينكه",
+    back: "رجعه للموقع",
+    hide: "اخفيه من الموقع",
+    sure: "متأكد، اخفيه",
+  },
+};
+
+/** حالة الخدمة أو المقال الجديد على الموقع، وزرار الإخفاء أو الرجوع. */
 export function Visibility(props: {
   piece: string;
-  slug: string;
+  kind: keyof typeof words;
+  page: string;
   revision: number;
   published: boolean;
   hidden: boolean;
@@ -15,15 +37,12 @@ export function Visibility(props: {
   const [error, setError] = useState<string>();
   const [busy, start] = useTransition();
   const { hidden } = props;
-  const state = !props.published
-    ? "لسه ما اتنشرتش، والزوار مش شايفينها."
-    : hidden
-      ? "مخفية من الموقع. لو نشرت تعديل عليها هتظهر تاني."
-      : "ظاهرة على الموقع.";
+  const say = words[props.kind];
   return (
     <section className="ad-card">
       <p>
-        {state} لينكها <bdi dir="ltr">{`/services/${props.slug}`}</bdi>
+        {!props.published ? say.draft : hidden ? say.hidden : say.shown}{" "}
+        {say.link} <bdi dir="ltr">{props.page}</bdi>
       </p>
       {props.published ? (
         <div className="ad-buttons">
@@ -44,11 +63,7 @@ export function Visibility(props: {
               });
             }}
           >
-            {hidden
-              ? "رجعها للموقع"
-              : asked
-                ? "متأكد، اخفيها"
-                : "اخفيها من الموقع"}
+            {hidden ? say.back : asked ? say.sure : say.hide}
           </button>
         </div>
       ) : null}

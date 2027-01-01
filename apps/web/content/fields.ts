@@ -1,3 +1,4 @@
+import { wrongWritten } from "./articles/blocks";
 import { images, type ImageName } from "./images";
 
 /*
@@ -12,8 +13,9 @@ export type FieldType =
   | "video"
   | "number"
   | "approval"
-  | "choice";
-/** خانة في خدمة جديدة: مالهاش كلام أصلي، فاسمها ومقاسها مكتوبين معاها. */
+  | "choice"
+  | "blocks";
+/** خانة في خدمة أو مقال جديد: مالهاش كلام أصلي، فاسمها ومقاسها مكتوبين معاها. */
 export type Ask = {
   section: string;
   label: string;
@@ -26,7 +28,9 @@ export type Ask = {
   needed?: boolean;
   /** الصورة بتتقص على مقاس الصورة دي. */
   slot?: ImageName;
-  choices?: Record<string, string>;
+  choices?: Readonly<Record<string, string>>;
+  /** الخانة بتظهر في اللوحة لما الخانة دي تتكتب. */
+  after?: string;
 };
 export type Field = {
   path: string;
@@ -34,6 +38,20 @@ export type Field = {
   original: string;
   ask?: Ask;
 };
+
+/** خانة في خدمة أو مقال جديد. القايمة بتبدأ بأول اختيار فيها. */
+export const asked = (
+  path: string,
+  section: string,
+  label: string,
+  ask: Omit<Ask, "section" | "label"> = {},
+  type: FieldType = ask.slot ? "image" : ask.choices ? "choice" : "text",
+): Field => ({
+  path,
+  type,
+  original: ask.choices ? Object.keys(ask.choices)[0]! : "",
+  ask: { section, label, ...ask },
+});
 
 const arabic = /[\u0600-\u06ff]/;
 /* خانات كلامها بيستخدمه الكود كعلامة، أو ليه نسخة قانونية متسجلة مع كل طلب. */
@@ -142,6 +160,8 @@ export function wrongValue(field: Field, value: string): string | undefined {
       return ask?.choices && Object.hasOwn(ask.choices, value)
         ? undefined
         : "اختار من القايمة";
+    case "blocks":
+      return wrongWritten(value);
     case "image":
       return uploaded.test(value) ? undefined : "الصورة لازم تترفع من هنا";
     case "date":

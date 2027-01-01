@@ -1,8 +1,9 @@
 import type { Article } from "@content/articles";
-import { articleHref, fullTitle } from "@content/articles";
+import { articleHref, articleSeo, fullTitle } from "@content/articles";
 import { company } from "@content/company";
 import { seo, type SeoRoute } from "@content/seo";
 import { siteConfig } from "@/content/site";
+import { photo } from "./photo";
 import { shareImage } from "./share-image";
 
 /**
@@ -100,9 +101,12 @@ export const articleData = (article: Article) => {
     {
       "@type": "Article",
       headline: fullTitle(article),
-      description: seo[route as SeoRoute].description,
+      description: articleSeo(article).description,
       datePublished: article.date,
-      image: at(shareImage(route)),
+      /* المقال الجديد مالوش صورة مشاركة معمولة، فصورته هي اللي بتتكتب. */
+      image: at(
+        route in seo ? shareImage(route) : photo(article.images.cover).src,
+      ),
       mainEntityOfPage: at(route),
       inLanguage: "ar-EG",
       author: publisher,

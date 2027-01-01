@@ -19,9 +19,9 @@ export function BodySection({ article }: { article: Article }) {
     <ReadingBody
       sections={article.sections}
       closed
-      long={article.full !== null}
+      long={article.full !== null && article.full !== "short"}
       top={
-        article.full ? (
+        article.full === "short" ? null : article.full ? (
           <Ways time={article.full} />
         ) : (
           <Unfinished {...c.unfinished} />
@@ -132,7 +132,7 @@ function Inside({
   );
 }
 
-function Ways({ time }: { time: NonNullable<Article["full"]> }) {
+function Ways({ time }: { time: Exclude<Article["full"], "short" | null> }) {
   const { label, short, full } = c.ways;
   return (
     <>

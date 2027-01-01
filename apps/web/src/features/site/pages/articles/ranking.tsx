@@ -2,7 +2,7 @@ import { isHidden } from "@content/temporary";
 import { TemporaryLabel } from "@/features/site/temporary";
 import {
   articleHref,
-  articles,
+  allArticles,
   dateText,
   findArticle,
   fullTitle,
@@ -25,7 +25,7 @@ export function RankingSection({ c }: { c: ArticlesContent["ranking"] }) {
               {`${newest.title} `}
               <span className="hl">{newest.highlight}</span>
             </h2>
-            {articles.slice(0, 3).map((article) => (
+            {allArticles().slice(0, 3).map((article) => (
               <Row
                 key={article.slug}
                 article={article}

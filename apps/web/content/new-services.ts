@@ -8,7 +8,7 @@ import type {
 } from "@/features/site/pages/service/types";
 import bookingFields from "./booking-fields.json";
 import { currentEdits, type AllEdits } from "./editable";
-import type { Ask, Field } from "./fields";
+import { asked as field, type Field } from "./fields";
 import { newServiceText as text } from "./pages/new-service";
 import { seo } from "./seo";
 
@@ -62,17 +62,6 @@ const icons = {
   factory: "مصنع",
 };
 
-const field = (
-  path: string,
-  section: string,
-  label: string,
-  ask: Omit<Ask, "section" | "label"> = {},
-): Field => ({
-  path,
-  type: ask.slot ? "image" : ask.choices ? "choice" : "text",
-  original: ask.choices ? Object.keys(ask.choices)[0]! : "",
-  ask: { section, label, ...ask },
-});
 const rows = (count: number, of: (at: string, number: number) => Field[]) =>
   Array.from({ length: count }, (_, i) => of(`${i}`, i + 1)).flat();
 

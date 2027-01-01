@@ -4,15 +4,21 @@ import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { wrongValue } from "@content/fields";
 import {
+  articleKey,
+  newArticleFields,
+  today,
+  unfinishedArticle,
+  wrongArticleSlug,
+} from "@content/new-articles";
+import {
   newServiceFields,
   serviceKey,
-  slugOf,
   unfinished,
   wrongSlug,
 } from "@content/new-services";
 import { api } from "../../../../convex/_generated/api";
 import { CONTENT_TAG } from "@/features/content/published";
-import { findPiece, pieceFields } from "@/features/content/pieces";
+import { addedPiece, findPiece, pieceFields } from "@/features/content/pieces";
 import { attempt } from "../attempt";
 import { backend } from "../session";
 
@@ -61,12 +67,16 @@ export async function saveDraft(
   });
 }
 
+const written = (form: FormData) => ({
+  name: String(form.get("name") ?? "").trim(),
+  slug: String(form.get("slug") ?? "")
+    .trim()
+    .toLowerCase(),
+});
+
 /** بيضيف الخدمة مسودة باسمها ولينكها، ويفتح صفحتها في اللوحة. */
 export async function createService(_: Saved, form: FormData): Promise<Saved> {
-  const name = String(form.get("name") ?? "").trim();
-  const slug = String(form.get("slug") ?? "")
-    .trim()
-    .toLowerCase();
+  const { name, slug } = written(form);
   const answer = await attempt<Saved>(async () => {
     const error =
       (name ? undefined : "اكتب اسم الخدمة.") ??
@@ -82,15 +92,40 @@ export async function createService(_: Saved, form: FormData): Promise<Saved> {
   return answer.error ? answer : redirect(pathOf(serviceKey(slug)));
 }
 
-/** اللي ناقص في مسودة الخدمة الجديدة. */
+/** بيضيف المقال مسودة بعنوانه ولينكه، ويفتح صفحته في اللوحة. */
+export async function createArticle(_: Saved, form: FormData): Promise<Saved> {
+  const { name, slug } = written(form);
+  const answer = await attempt<Saved>(async () => {
+    const error =
+      (name ? undefined : "اكتب عنوان المقال.") ??
+      wrongValue(newArticleFields[0]!, name) ??
+      wrongArticleSlug(slug);
+    if (error) return { error };
+    await backend().fetchAuthMutation(api.content.createArticle, {
+      slug,
+      title: name,
+    });
+    return {};
+  });
+  return answer.error ? answer : redirect(pathOf(articleKey(slug)));
+}
+
+/** اللي ناقص في مسودة الخدمة أو المقال الجديد. */
 async function missing(key: string): Promise<Record<string, string>> {
+  const kind = addedPiece(key)?.kind;
+  if (!kind) return {};
   const { piece } = await backend().fetchAuthQuery(api.content.piece, { key });
+  const values = Object.fromEntries(
+    (piece?.draft ?? []).map(({ path, value }) => [path, value]),
+  );
+  if (kind === "article") return unfinishedArticle(values);
   const rows = await backend().fetchAuthQuery(api.content.list, {});
   const others = rows.flatMap((row) =>
-    row.key !== key && row.name ? [row.name] : [],
+    row.key !== key && addedPiece(row.key)?.kind === "service" && row.name
+      ? [row.name]
+      : [],
   );
-  const values = (piece?.draft ?? []).map(({ path, value }) => [path, value]);
-  return unfinished(Object.fromEntries(values), others);
+  return unfinished(values, others);
 }
 
 export async function setHidden(
@@ -111,10 +146,15 @@ export async function setHidden(
 
 export async function publish(key: string, revision: number): Promise<Saved> {
   return attempt<Saved>(async () => {
-    const wrong = slugOf(key) ? await missing(key) : {};
+    const wrong = await missing(key);
     if (Object.keys(wrong).length)
       return { error: "المسودة محفوظة، بس في حاجات ناقصة قبل النشر.", wrong };
-    await backend().fetchAuthMutation(api.content.publish, { key, revision });
+    await backend().fetchAuthMutation(api.content.publish, {
+      key,
+      revision,
+      /* المقال اللي مالوش تاريخ بياخد يوم النشر، ويفضل عليه. */
+      day: addedPiece(key)?.kind === "article" ? today() : undefined,
+    });
     refreshSite();
     return { ok: "اتنشر على الموقع." };
   });

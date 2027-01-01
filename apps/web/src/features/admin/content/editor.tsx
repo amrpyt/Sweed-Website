@@ -3,59 +3,12 @@
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { mostLetters, type Field } from "@content/fields";
 import { discardDraft, publish, saveDraft, type Saved } from "./actions";
+import { BlocksField } from "./blocks-field";
 import { labelOf, sectionsOf } from "./field-labels";
+import { ImageField } from "./image-field";
 
 type Values = Record<string, string>;
 export type EditorField = Field & { src?: string };
-
-/** رفع صورة وشكلها الحالي. */
-function ImageField(props: {
-  piece: string;
-  field: EditorField;
-  value: string;
-  id: string;
-  onChange: (value: string) => void;
-}) {
-  const { field, value } = props;
-  const [state, setState] = useState<{ busy?: boolean; error?: string }>({});
-  const upload = /^media\/([a-z0-9]{32})-/.exec(value)?.[1];
-  const src = upload ? `/media/${upload}.webp` : field.src;
-
-  const send = async (file?: File) => {
-    if (!file) return;
-    setState({ busy: true });
-    const body = new FormData();
-    body.set("file", file);
-    body.set("piece", props.piece);
-    body.set("path", field.path);
-    const answer = (await fetch("/api/admin/images", { method: "POST", body })
-      .then((response) => response.json())
-      .catch(() => ({ error: "النت قطع. جرب تاني." }))) as {
-      value?: string;
-      error?: string;
-    };
-    setState({ error: answer.error });
-    if (answer.value) props.onChange(answer.value);
-  };
-
-  return (
-    <div className="ad-image">
-      {src ? (
-        // eslint-disable-next-line @next/next/no-img-element -- صورة صغيرة للمحرر بس
-        <img src={src} alt="" loading="lazy" />
-      ) : null}
-      <input
-        id={props.id}
-        type="file"
-        accept="image/jpeg,image/png,image/webp,image/avif"
-        disabled={state.busy}
-        onChange={(event) => void send(event.target.files?.[0])}
-      />
-      <small role="status">{state.busy ? "بترفع" : ""}</small>
-      {state.error ? <p className="ad-error">{state.error}</p> : null}
-    </div>
-  );
-}
 
 function ApprovalField(props: {
   value: string;
@@ -218,11 +171,13 @@ export function ContentEditor(props: {
               `${values[path]} ${original}`.includes(word),
             )
           : section.fields;
-        if (!shown.length) return null;
-        const added = Boolean(section.fields[0]!.ask);
+        const { ask: first } = section.fields[0]!;
+        const added = Boolean(first);
         const filled = section.fields.some(
           ({ path, type }) => type !== "choice" && values[path],
         );
+        const early = first?.after && !values[first.after] && !filled;
+        if (!shown.length || early) return null;
         return (
           <details
             key={`${section.id}:${Boolean(word)}`}
@@ -270,9 +225,19 @@ export function ContentEditor(props: {
                   {type === "image" ? (
                     <ImageField
                       piece={props.piece}
-                      field={field}
+                      path={path}
+                      original={(field as EditorField).src}
                       value={value}
                       id={id}
+                      onChange={change}
+                    />
+                  ) : type === "blocks" ? (
+                    <BlocksField
+                      piece={props.piece}
+                      path={path}
+                      value={value}
+                      id={id}
+                      describedBy={common["aria-describedby"]}
                       onChange={change}
                     />
                   ) : type === "approval" ? (

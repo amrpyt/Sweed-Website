@@ -7,6 +7,7 @@ import {
   minutesText,
   mostRead,
   nextArticle,
+  suggested,
   topics,
   type Article,
 } from "@content/articles";
@@ -20,6 +21,7 @@ const c = articlePage.related;
 
 export function RelatedSection({ article }: { article: Article }) {
   const next = nextArticle(article);
+  const { similar, interest } = suggested(article);
   const most = mostRead
     .filter((slug) => slug !== article.slug)
     .slice(0, 3)
@@ -50,8 +52,8 @@ export function RelatedSection({ article }: { article: Article }) {
           </div>
         </a>
         <div className="rx-3" id="most-viewed">
-          <Cards title={c.similar} slugs={article.similar} />
-          <Cards title={c.interest} slugs={article.interest} />
+          <Cards title={c.similar} slugs={similar} />
+          <Cards title={c.interest} slugs={interest} />
           {isHidden("mostRead") ? null : (
             <div className="dk">
               <h3>{c.most}</h3>

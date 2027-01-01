@@ -1,6 +1,6 @@
 import {
   articleHref,
-  articles,
+  allArticles,
   fullTitle,
   minutesWord,
   topics,
@@ -9,9 +9,8 @@ import type { ArticlesContent } from "@content/pages/articles";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Pic } from "@/features/site/pic";
 
-const byTime = articles.toSorted((a, b) => a.minutes - b.minutes);
-
 export function RelationSection({ c }: { c: ArticlesContent["relation"] }) {
+  const byTime = allArticles().toSorted((a, b) => a.minutes - b.minutes);
   return (
     <section className="aw" id="article-relationship">
       <div className="container">
@@ -35,7 +34,7 @@ export function RelationSection({ c }: { c: ArticlesContent["relation"] }) {
                     />
                     <span className="aw-n">
                       <b>{article.minutes}</b>
-                      {minutesWord}
+                      {minutesWord(article)}
                     </span>
                     <span className="aw-b">
                       <small>{topics[article.topics[0]]}</small>

@@ -30,7 +30,8 @@ export async function POST(request: Request) {
   const field =
     findPiece(piece) &&
     pieceFields(piece).find(
-      (item) => item.path === path && item.type === "image",
+      (item) =>
+        item.path === path && (item.type === "image" || item.type === "blocks"),
     );
   if (!field || !(file instanceof File))
     return answer({ error: "اختار صورة." }, 400);

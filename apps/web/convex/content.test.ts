@@ -170,6 +170,61 @@ describe("تعديل المحتوى", () => {
     await as.mutation(api.content.createService, { slug: "s3", name: "y" });
   });
 
+  test("مقال جديد: بيبدأ مسودة، وبياخد تاريخ أول نشر ويفضل عليه، وبيتخفي", async () => {
+    const { as } = await owner(t);
+    const key = "articles/test-article";
+    const title = { path: "title", value: "مقال تجربة" };
+    const article = { slug: "test-article", title: title.value };
+    await as.mutation(api.content.createArticle, article);
+    await expect(
+      as.mutation(api.content.createArticle, article),
+    ).rejects.toThrow("slug-taken");
+    await expect(
+      t.mutation(api.content.createArticle, article),
+    ).rejects.toThrow("denied");
+    const publish = (revision: number, day: string) =>
+      as.mutation(api.content.publish, { key, revision, day });
+    await publish(1, "2027-01-05");
+    const dated = [title, { path: "date", value: "2027-01-05" }];
+    expect(await live()).toEqual([{ key, values: dated }]);
+    await as.mutation(api.content.saveDraft, {
+      key,
+      values: [title],
+      revision: 2,
+    });
+    await publish(3, "2027-02-01");
+    expect(await live()).toEqual([{ key, values: dated }]);
+    await as.mutation(api.content.setHidden, {
+      key,
+      hidden: true,
+      revision: 4,
+    });
+    expect(await as.query(api.content.list, {})).toMatchObject([
+      { key, name: "مقال تجربة", hidden: true },
+    ]);
+  });
+
+  test("مقال من ملفات الموقع ما بيتخفيش من هنا", async () => {
+    const { as } = await owner(t);
+    const key = "articles/ads-without-return";
+    await as.mutation(api.content.saveDraft, {
+      key,
+      values: [{ path: "title.0", value: "عنوان" }],
+      revision: 0,
+    });
+    await as.mutation(api.content.publish, {
+      key,
+      revision: 1,
+      day: "2027-01-05",
+    });
+    expect(await live()).toEqual([
+      { key, values: [{ path: "title.0", value: "عنوان" }] },
+    ]);
+    await expect(
+      as.mutation(api.content.setHidden, { key, hidden: true, revision: 2 }),
+    ).rejects.toThrow("nothing");
+  });
+
   test("الصورة بتتحفظ باسمها وبترجع زي ما هي، والزائر ما يقدرش يرفع", async () => {
     const { as } = await owner(t);
     const name = "a1".repeat(16);

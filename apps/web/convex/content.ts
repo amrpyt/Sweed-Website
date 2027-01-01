@@ -33,6 +33,20 @@ const requireEditor = (ctx: QueryCtx | MutationCtx) =>
 
 const everyPiece = (ctx: QueryCtx) => ctx.db.query("contentPieces").take(200);
 
+type Values = NonNullable<Doc<"contentPieces">["live"]>;
+const at = (values: Values, name: string) =>
+  values.find(({ path }) => path === name)?.value;
+const nameOf = (values: Values) =>
+  at(values, "name") ??
+  [at(values, "title"), at(values, "highlight")].filter(Boolean).join(" ");
+/**
+ * اتضاف من اللوحة ومالوش ملف في الموقع. المقال الجديد عنوانه في خانة title، ومقالات
+ * الملفات عنوانها في title.0 وtitle.1.
+ */
+const isAdded = (key: string, values?: Values) =>
+  key.startsWith("services/") ||
+  (key.startsWith("articles/") && Boolean(values && at(values, "title")));
+
 /** المنشور كله، لسيرفر الموقع بس. */
 export const published = query({
   args: { serverKey: v.string() },
@@ -72,10 +86,10 @@ export const list = query({
         live,
       }) => ({
         key,
-        /* اسم الخدمة الجديدة وحالتها. باقي الملفات اسمها معروف في الموقع. */
-        ...(key.startsWith("services/")
+        /* اسم الخدمة أو المقال الجديد وحالته. باقي الملفات اسمها معروف في الموقع. */
+        ...(isAdded(key, draft ?? live)
           ? {
-              name: (draft ?? live)?.find(({ path }) => path === "name")?.value,
+              name: nameOf(draft ?? live ?? []),
               hidden: live?.some(({ path }) => path === "hidden") ?? false,
             }
           : {}),
@@ -119,6 +133,7 @@ export const saveDraft = mutation({
     if (
       values.length > MOST_FIELDS ||
       letters > MOST_LETTERS ||
+      (at(values, "title") && letters > MOST_ARTICLE_LETTERS) ||
       key.length > 80
     )
       throw new ConvexError("too-long");
@@ -137,50 +152,80 @@ export const saveDraft = mutation({
   },
 });
 
-const MOST_SERVICES = 30;
+const MOST = { services: 30, articles: 60 };
+/** أطول مقال جديد. كل المنشور بيتقري مرة واحدة، فلازم يفضل خفيف. */
+const MOST_ARTICLE_LETTERS = 60_000;
 
-/** خدمة جديدة من اللوحة. بتبدأ مسودة، وما بتظهرش للزوار غير بعد النشر. */
+/** صفحة جديدة من اللوحة. بتبدأ مسودة، وما بتظهرش للزوار غير بعد النشر. */
+async function create(
+  ctx: MutationCtx,
+  folder: keyof typeof MOST,
+  slug: string,
+  first: Values[number],
+) {
+  const staff = await requireEditor(ctx);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 60)
+    throw new ConvexError("slug");
+  if (first.value.length > 80) throw new ConvexError("too-long");
+  const key = `${folder}/${slug}`;
+  const row = await find(ctx, key);
+  /* صفحة اتلغت قبل ما تتنشر خالص، فاللينك بتاعها فاضي. */
+  const unused = row && !row.draft && !row.version;
+  if (row && !unused) throw new ConvexError("slug-taken");
+  /* مقالات الملفات اللي اتعدلت ليها سطور هنا، ومش محسوبة في العدد. */
+  const others = (
+    await ctx.db
+      .query("contentPieces")
+      .withIndex("by_key", (q) =>
+        q.gte("key", `${folder}/`).lt("key", `${folder}0`),
+      )
+      .take(MOST[folder] * 2)
+  ).filter(({ key, draft, live }) => isAdded(key, draft ?? live));
+  if (!unused && others.length >= MOST[folder])
+    throw new ConvexError(`many-${folder}`);
+  const draft = {
+    draft: [first],
+    draftBy: staff.name,
+    draftAt: Date.now(),
+    revision: (row?.revision ?? 0) + 1,
+  };
+  if (row) await ctx.db.patch("contentPieces", row._id, draft);
+  else await ctx.db.insert("contentPieces", { key, version: 0, ...draft });
+  return { staff, key };
+}
+
 export const createService = mutation({
   args: { slug: v.string(), name: v.string() },
   handler: async (ctx, { slug, name }) => {
-    const staff = await requireEditor(ctx);
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 40)
-      throw new ConvexError("slug");
-    if (name.length > 80) throw new ConvexError("too-long");
-    const key = `services/${slug}`;
-    const row = await find(ctx, key);
-    /* خدمة اتلغت قبل ما تتنشر خالص، فاللينك بتاعها فاضي. */
-    const unused = row && !row.draft && !row.version;
-    if (row && !unused) throw new ConvexError("slug-taken");
-    const others = await ctx.db
-      .query("contentPieces")
-      .withIndex("by_key", (q) =>
-        q.gte("key", "services/").lt("key", "services0"),
-      )
-      .take(MOST_SERVICES);
-    if (!unused && others.length === MOST_SERVICES)
-      throw new ConvexError("many-services");
-    const draft = {
-      draft: [{ path: "name", value: name }],
-      draftBy: staff.name,
-      draftAt: Date.now(),
-      revision: (row?.revision ?? 0) + 1,
-    };
-    if (row) await ctx.db.patch("contentPieces", row._id, draft);
-    else await ctx.db.insert("contentPieces", { key, version: 0, ...draft });
+    const { staff, key } = await create(ctx, "services", slug, {
+      path: "name",
+      value: name,
+    });
     await audit(ctx, staff, "content:service", key);
     return null;
   },
 });
 
-/** إخفاء خدمة جديدة أو رجوعها. بيتسجل كنسخة، والمسودة اللي مستنية بتفضل زي ما هي. */
+export const createArticle = mutation({
+  args: { slug: v.string(), title: v.string() },
+  handler: async (ctx, { slug, title }) => {
+    const { staff, key } = await create(ctx, "articles", slug, {
+      path: "title",
+      value: title,
+    });
+    await audit(ctx, staff, "content:article", key);
+    return null;
+  },
+});
+
+/** إخفاء خدمة أو مقال جديد أو رجوعه. بيتسجل كنسخة، والمسودة اللي مستنية بتفضل زي ما هي. */
 export const setHidden = mutation({
   args: { key: v.string(), hidden: v.boolean(), revision: v.number() },
   handler: async (ctx, { key, hidden, revision }) => {
     const staff = await requireEditor(ctx);
     const row = await find(ctx, key);
     requireFresh(row, revision);
-    if (!key.startsWith("services/") || !row?.live?.length)
+    if (!row?.live?.length || !isAdded(key, row.live))
       throw new ConvexError("nothing");
     const values = row.live.filter(({ path }) => path !== "hidden");
     if (hidden) values.push({ path: "hidden", value: "1" });
@@ -212,7 +257,7 @@ async function goLive(
   ctx: MutationCtx,
   staff: Doc<"staff">,
   row: Doc<"contentPieces">,
-  values: NonNullable<Doc<"contentPieces">["live"]>,
+  values: Values,
   { from, keepDraft }: { from?: number; keepDraft?: boolean } = {},
 ) {
   const version = row.version + 1;
@@ -236,13 +281,26 @@ async function goLive(
 }
 
 export const publish = mutation({
-  args: { key: v.string(), revision: v.number() },
-  handler: async (ctx, { key, revision }) => {
+  /* day تاريخ المقال الجديد لو المحرر ما كتبش تاريخ. */
+  args: {
+    key: v.string(),
+    revision: v.number(),
+    day: v.optional(v.string()),
+  },
+  handler: async (ctx, { key, revision, day }) => {
     const staff = await requireEditor(ctx);
     const row = await find(ctx, key);
     requireFresh(row, revision);
     if (!row?.draft) throw new ConvexError("nothing");
-    await goLive(ctx, staff, row, row.draft);
+    const dated =
+      !day || !isAdded(key, row.draft) || at(row.draft, "date")
+        ? row.draft
+        : [
+            ...row.draft,
+            /* التعديل اللي بعده بيفضل على تاريخ أول نشر. */
+            { path: "date", value: at(row.live ?? [], "date") ?? day },
+          ];
+    await goLive(ctx, staff, row, dated);
     await audit(
       ctx,
       staff,

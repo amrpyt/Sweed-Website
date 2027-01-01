@@ -1,6 +1,6 @@
 import {
   articleHref,
-  articles,
+  allArticles,
   fullTitle,
   minutesText,
   topics,
@@ -13,10 +13,13 @@ import { Pic } from "@/features/site/pic";
 import { ArticlesStars3 } from "./art";
 import { Cue } from "@/features/site/cue";
 
+/** المقال اللي مالوش مشكلة مكتوبة ما بيظهرش هنا. */
+const solving = () => allArticles().filter(({ problem }) => problem.text);
 const about = (article: Article) =>
   `${topics[article.topics[0]]}، ${minutesText(article)}`;
 
 export function ProblemsSection({ c }: { c: ArticlesContent["problems"] }) {
+  const articles = solving();
   const first = articles[0]!;
   return (
     <section className="ap" id="by-problem">
@@ -81,7 +84,7 @@ export function ProblemsSection({ c }: { c: ArticlesContent["problems"] }) {
 export function EnvelopePictures() {
   return (
     <div hidden id="artPics">
-      {articles.map(({ slug, images }) => (
+      {solving().map(({ slug, images }) => (
         <Pic
           key={slug}
           image={{ file: images.cover, alt: "" }}

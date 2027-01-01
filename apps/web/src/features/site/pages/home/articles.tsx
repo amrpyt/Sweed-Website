@@ -1,8 +1,28 @@
+import { dateText, fullTitle, minutesText, topics } from "@content/articles";
+import { newArticles } from "@content/new-articles";
 import type { HomeContent } from "@content/pages/home";
 import { ActionParts } from "@/features/site/action-parts";
 import { Pic } from "@/features/site/pic";
 
+/** المقالات الجديدة الأول، وبعدها المختارة، وعدد الكروت زي ما هو. */
+const cardsOf = (chosen: HomeContent["articles"]["articleCards"]) =>
+  [
+    ...newArticles().map((article) => ({
+      href: article.route,
+      image: {
+        file: article.images.card,
+        alt: `صورة مقال ${fullTitle(article)}`,
+      },
+      label: topics[article.topics[0]],
+      parts: [minutesText(article), dateText(article)],
+      link: fullTitle(article),
+      text: article.text,
+    })),
+    ...chosen,
+  ].slice(0, chosen.length);
+
 export function ArticlesSection({ c }: { c: HomeContent["articles"] }) {
+  const cards = cardsOf(c.articleCards);
   return (
     <section
       className="home-faq-blog-section__blogSection"
@@ -30,7 +50,7 @@ export function ArticlesSection({ c }: { c: HomeContent["articles"] }) {
             aria-live="off"
           >
             <div className="home-faq-blog-section__articlesGrid">
-              {c.articleCards.map((item, i) => (
+              {cards.map((item, i) => (
                 <article
                   key={i}
                   className="home-faq-blog-section__articleCard"
@@ -38,7 +58,7 @@ export function ArticlesSection({ c }: { c: HomeContent["articles"] }) {
                   data-testid="home-latest-article"
                   role="group"
                   aria-roledescription="slide"
-                  aria-label={`${i + 1} من ${c.articleCards.length}: ${item.link}`}
+                  aria-label={`${i + 1} من ${cards.length}: ${item.link}`}
                 >
                   <a
                     href={item.href}

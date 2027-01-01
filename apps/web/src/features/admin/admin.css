@@ -670,3 +670,38 @@ details summary {
     font-size: 12px;
   }
 }
+
+/* نص المقال حتة حتة */
+.ad-blocks {
+  display: grid;
+  gap: 12px;
+}
+
+.ad-blocks fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--ad-line);
+  border-radius: 12px;
+}
+
+.ad-blocks legend {
+  padding-inline: 8px;
+  font-weight: 700;
+}
+
+.ad-block-part {
+  display: grid;
+  gap: 4px;
+}
+
+.ad-blocks select {
+  width: auto;
+}
+
+.ad-blocks .ad-link:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { images, type ImageName } from "@content/images";
-import { slugOf } from "@content/new-services";
 import { api } from "../../../../../../convex/_generated/api";
 import { ContentEditor } from "@/features/admin/content/editor";
 import { labelOf } from "@/features/admin/content/field-labels";
@@ -10,7 +9,7 @@ import { Versions, type Version } from "@/features/admin/content/versions";
 import { when } from "@/features/admin/labels";
 import { backend, requirePerson } from "@/features/admin/session";
 import { AdminShell } from "@/features/admin/shell";
-import { findPiece, pieceFields } from "@/features/content/pieces";
+import { addedPiece, findPiece, pieceFields } from "@/features/content/pieces";
 
 type Values = { path: string; value: string }[];
 
@@ -20,11 +19,12 @@ const short = (value: string) => (value.length > 60 ? `${value.slice(0, 60)}...`
 function changes(key: string, before: Values, after: Values) {
   const [old, now] = [before, after].map((values) => new Map(values.map(({ path, value }) => [path, value])));
   const hidden = now!.has("hidden");
-  const moved = hidden === old!.has("hidden") ? [] : [hidden ? "اتخفت من الموقع" : "رجعت للموقع"];
+  const moved = hidden === old!.has("hidden") ? [] : [hidden ? "اختفى من الموقع" : "رجع للموقع"];
   const edited = pieceFields(key).flatMap((field) => {
     const from = old!.get(field.path) ?? field.original;
     const to = now!.get(field.path) ?? field.original;
     if (from === to) return [];
+    if (field.type === "blocks") return [`${field.ask!.section}: التفاصيل اتغيرت`];
     return field.type === "image" ? ["صورة اتغيرت"] : [`${labelOf(field)}: ${short(from) || "فاضي"}، بقت: ${short(to) || "فاضي"}`];
   });
   return [...moved, ...edited];
@@ -36,9 +36,9 @@ export default async function PiecePage({ params }: { params: Promise<{ piece: s
   const info = findPiece(key);
   if (!info) notFound();
   const { piece, versions } = await backend().fetchAuthQuery(api.content.piece, { key });
-  const slug = slugOf(key);
-  /* خدمة جديدة لسه ما اتضافتش، أو مسودتها اتلغت قبل ما تتنشر. */
-  if (slug && !piece?.draft && !piece?.version) redirect("/admin/content");
+  const added = addedPiece(key);
+  /* خدمة أو مقال لسه ما اتضافتش، أو مسودتها اتلغت قبل ما تتنشر. */
+  if (added && !piece?.draft && !piece?.version) redirect("/admin/content");
   const fields = pieceFields(key).map((field) =>
     field.type === "image" && field.original
       ? { ...field, src: images[field.original as ImageName].src as string }
@@ -54,17 +54,17 @@ export default async function PiecePage({ params }: { params: Promise<{ piece: s
       note: version.from === undefined ? "" : version.from ? `رجوع لنسخة ${version.from}` : "رجوع للأصلي",
       changes: i + 1 < versions.length || version.version === 1 ? changes(key, versions[i + 1]?.values ?? [], version.values) : [],
     })),
-    /* الخدمة الجديدة مالهاش كلام أصلي ترجعله. */
-    ...(slug ? [] : [{ version: 0, by: "", when: "", note: "", changes: [] }]),
+    /* اللي اتضاف من اللوحة مالوش كلام أصلي يرجعله. */
+    ...(added ? [] : [{ version: 0, by: "", when: "", note: "", changes: [] }]),
   ];
   const hidden = piece?.live?.some(({ path }) => path === "hidden") ?? false;
   return (
-    <AdminShell person={person} active="/admin/content" title={(slug && edited.get("name")) || info.title}>
+    <AdminShell person={person} active="/admin/content" title={(added && edited.get(added.kind === "article" ? "title" : "name")) || info.title}>
       <p>
         <Link href="/admin/content">كل الصفحات</Link>
       </p>
-      {slug ? (
-        <Visibility piece={key} slug={slug} revision={piece!.revision} published={Boolean(piece!.version)} hidden={hidden} />
+      {added ? (
+        <Visibility piece={key} kind={added.kind} page={added.page} revision={piece!.revision} published={Boolean(piece!.version)} hidden={hidden} />
       ) : null}
       <ContentEditor
         piece={key}

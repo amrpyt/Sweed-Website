@@ -1,7 +1,7 @@
 import { type CSSProperties } from "react";
 import {
   articleHref,
-  articles,
+  allArticles,
   fullTitle,
   minutesWord,
   searchText,
@@ -16,10 +16,11 @@ import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { ArticlesArt, ArticlesStars2, CsL, SkRose4 } from "./art";
 
-const countOf = (topic: string) =>
+const countOf = (articles: readonly Article[], topic: string) =>
   articles.filter((article) => article.topics.includes(topic as Topic)).length;
 
 export function LatestSection({ c }: { c: ArticlesContent["latest"] }) {
+  const articles = allArticles();
   return (
     <section className="al" id="latest">
       <ArticlesStars2 className="sk-stars " />
@@ -47,7 +48,7 @@ export function LatestSection({ c }: { c: ArticlesContent["latest"] }) {
                 <RouteStar className="st4" />
               </i>
               {name}
-              <small>{countOf(topic) || c.soon}</small>
+              <small>{countOf(articles, topic) || c.soon}</small>
             </button>
           ))}
         </div>
@@ -125,7 +126,7 @@ function Card({
           <span className="mn" style={ring}>
             <ArticlesArt />
             <b>{article.minutes}</b>
-            <small>{minutesWord}</small>
+            <small>{minutesWord(article)}</small>
           </span>
         </figure>
         <div>

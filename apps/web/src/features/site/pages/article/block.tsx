@@ -10,16 +10,16 @@ export function ArticleBlock({ block }: { block: Block }) {
   if ("steps" in block)
     return (
       <ol className="x">
-        {block.steps.map((step) => (
-          <li key={step}>{step}</li>
+        {block.steps.map((step, i) => (
+          <li key={i}>{step}</li>
         ))}
       </ol>
     );
   if ("points" in block)
     return (
       <ul className="x">
-        {block.points.map((point) => (
-          <li key={point}>{point}</li>
+        {block.points.map((point, i) => (
+          <li key={i}>{point}</li>
         ))}
       </ul>
     );
@@ -56,7 +56,7 @@ export function ArticleBlock({ block }: { block: Block }) {
         <button
           type="button"
           className="play"
-          data-video=""
+          data-video={block.video.id ?? ""}
           aria-label={block.video.label}
         >
           <PlaySolid width="30" height="30" />
@@ -67,8 +67,8 @@ export function ArticleBlock({ block }: { block: Block }) {
   if ("cases" in block)
     return (
       <div className="rc">
-        {block.cases.map((item) => (
-          <article key={item.title}>
+        {block.cases.map((item, i) => (
+          <article key={i}>
             <span>
               <Icon name={item.icon} />
             </span>
@@ -81,8 +81,8 @@ export function ArticleBlock({ block }: { block: Block }) {
   return (
     <div className="rl x0">
       <b>{block.links.title}</b>
-      {block.links.items.map((item) => (
-        <a key={item.href} href={item.href} target="_blank" rel="noreferrer">
+      {block.links.items.map((item, i) => (
+        <a key={i} href={item.href} target="_blank" rel="noreferrer">
           <Icon name="book" />
           <span>{item.label}</span>
           <ForwardArrow width="22" height="22" />
@@ -98,16 +98,16 @@ function Table({ head, rows }: { head: string[]; rows: string[][] }) {
       <table>
         <thead>
           <tr>
-            {head.map((title) => (
-              <th key={title}>{title}</th>
+            {head.map((title, i) => (
+              <th key={i}>{title}</th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {rows.map((cells) => (
-            <tr key={cells[0]}>
+          {rows.map((cells, row) => (
+            <tr key={row}>
               {cells.map((cell, i) => (
-                <td key={head[i]} data-l={head[i]}>
+                <td key={i} data-l={head[i]}>
                   {cell}
                 </td>
               ))}

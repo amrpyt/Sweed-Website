@@ -7,6 +7,8 @@ export type ArtProps = {
   id?: string;
   className?: string;
   style?: CSSProperties;
+  x?: string;
+  y?: string;
   width?: string;
   height?: string;
 };

@@ -1,295 +1,239 @@
-import { type CSSProperties } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 import type { ServicesContent } from "@content/pages/services";
+import { Swl } from "@/features/site/pages/service/art";
 import { SwipeIcon } from "@/features/site/pages/services/art";
 import { Cue } from "@/features/site/cue";
+import { Shot } from "./shot";
+
+/** كلمة في نص مكانها على الصورة، بنفس ميل المكان. */
+function Word({
+  at,
+  size,
+  fill,
+  font,
+  look,
+  children,
+}: {
+  at: string;
+  size: number;
+  fill: string;
+  font: string;
+  look?: string;
+  children: ReactNode;
+}) {
+  return (
+    <text
+      transform={at}
+      className={look}
+      fontSize={size}
+      textAnchor="middle"
+      fill={fill}
+      style={{ fontFamily: font }}
+    >
+      {children}
+    </text>
+  );
+}
+
+/** لوجو سويد الرسمي على الصورة، ونصه عند نقطة البداية. */
+const Official = ({
+  at,
+  width,
+  look,
+}: {
+  at: string;
+  width: number;
+  look: string;
+}) => (
+  <g transform={at}>
+    <Swl
+      className={`swl ${look}`}
+      x={`${-width / 2}`}
+      y={`${-width * 0.134}`}
+      width={`${width}`}
+      height={`${width * 0.268}`}
+    />
+  </g>
+);
+
+const SIGN = "matrix(.978 .208 0 1 540 205)";
+const SCREEN = "matrix(.918 -.12 .14 .93 267 248)";
+const BOX = "matrix(.84 .54 -.06 .98 513 424)";
+const COVER = "matrix(1 -.02 .17 .98 500 430)";
+
+/** نفس الأماكن الأربعة في الحالتين، والفرق في اللي مركب عليها. */
+function Places({
+  id,
+  cover,
+  sign,
+  screen,
+  box,
+  note,
+}: {
+  id: string;
+  cover: "sweed-notebook" | "sweed-notebook-blank";
+  sign: ReactNode;
+  screen: ReactNode;
+  box: ReactNode;
+  note?: ReactNode;
+}) {
+  return (
+    <svg viewBox="0 0 640 440" aria-hidden="true">
+      <rect width="640" height="440" fill="#fff" />
+      <Shot
+        clip={`${id}a`}
+        at={[0, 0, 376, 250]}
+        photo="service-identity-01"
+        view={[176, 0, 724, 482]}
+      >
+        {sign}
+      </Shot>
+      <Shot
+        clip={`${id}b`}
+        at={[384, 0, 256, 216]}
+        photo="service-identity-02"
+        view={[232, 205, 470, 396]}
+      >
+        <g transform={SCREEN}>
+          <clipPath id={`${id}s`}>
+            <rect width="201" height="417" rx="19" />
+          </clipPath>
+          <g clipPath={`url(#${id}s)`}>{screen}</g>
+          <path
+            d="M52-1h98c-6 2-4 17-16 17H68C56 16 58 1 52-1z"
+            fill="#0b0a10"
+          />
+        </g>
+      </Shot>
+      <Shot
+        clip={`${id}c`}
+        at={[0, 258, 376, 182]}
+        photo="service-identity-04"
+        view={[290, 300, 480, 232]}
+      >
+        {box}
+      </Shot>
+      <Shot
+        clip={`${id}d`}
+        at={[384, 224, 256, 216]}
+        photo={cover}
+        view={[90, 90, 720, 607]}
+      >
+        {note}
+      </Shot>
+    </svg>
+  );
+}
 
 export function IdentCard({ c }: { c: ServicesContent["identCard"] }) {
+  const id = useId();
   return (
     <div className="wv w4" style={{ "--p": "50" } as CSSProperties}>
       <Cue say="drag" />
       <div className="w4-b">
-        <svg viewBox="0 0 640 440" aria-hidden="true">
-          <rect width="640" height="440" fill="#f4f4f6" />
-          <rect y="352" width="640" height="88" fill="#dbdbdd" />
-          <g>
-            <rect x="60" y="118" width="250" height="234" fill="#fff" />
-            <rect x="60" y="86" width="250" height="62" rx="0" fill="#2f8f5b" />
-            <text
-              x="185"
-              y="130"
-              fontSize="36"
-              textAnchor="middle"
-              fill="#fff"
-              style={{ fontFamily: "Times New Roman,serif" }}
+        {/* من غير هوية: كل مكان باسم مختلف وخط ولون مختلفين. */}
+        <Places
+          id={`${id}0`}
+          cover="sweed-notebook-blank"
+          sign={
+            <Word
+              at={SIGN}
+              size={150}
+              fill="#9be3b0"
+              font="Times New Roman,serif"
+              look="lit-g"
             >
               {c.text}
-            </text>
-            <rect
-              x="84"
-              y="176"
-              width="110"
-              height="112"
-              rx="6"
-              fill="#cfe3d6"
-            />
-            <rect
-              x="216"
-              y="176"
-              width="70"
-              height="176"
-              rx="6"
-              fill="#2f8f5b"
-              opacity=".85"
-            />
-            <path
-              d="M60 148h250v18q-15.600 14-31.250 0-15.600 14-31.250 0-15.600 14-31.250 0-15.600 14-31.250 0-15.600 14-31.250 0-15.600 14-31.250 0-15.600 14-31.250 0-15.600 14-31.250 0z"
-              fill="#8fbf9f"
-            />
-          </g>
-          <g transform="translate(350 210)">
-            <path d="M0 26h96l8 142H-8z" fill="#c8372d" />
-            <path
-              d="M24 26c0-34 48-34 48 0"
-              fill="none"
-              stroke="#7b1f19"
-              strokeWidth="6"
-            />
-            <text
-              x="48"
-              y="100"
-              fontSize="24"
-              textAnchor="middle"
-              fill="#fff"
-              style={{ fontFamily: "cursive" }}
-            >
-              {c.text2}
-            </text>
-          </g>
-          <g transform="translate(486 84)">
-            <rect width="104" height="186" rx="18" fill="#261b3e" />
-            <rect x="7" y="9" width="90" height="168" rx="11" fill="#fff" />
-            <rect x="7" y="9" width="90" height="62" rx="11" fill="#2b6cb0" />
-            <text
-              x="52"
-              y="47"
-              fontSize="17"
-              textAnchor="middle"
-              fill="#fff"
-              style={{ fontFamily: "Courier New,monospace" }}
-            >
-              {c.text3}
-            </text>
-            <rect x="17" y="84" width="70" height="38" rx="7" fill="#d3e2f2" />
-            <rect x="17" y="132" width="70" height="30" rx="7" fill="#2b6cb0" />
-          </g>
-          <g transform="translate(474 300)">
-            <rect
-              width="130"
-              height="78"
-              rx="2"
-              fill="#fff"
-              stroke="#d9d9db"
-              strokeWidth="1.500"
-            />
-            <rect width="130" height="16" rx="0" fill="#d99a1c" />
-            <text
-              x="65"
-              y="40"
-              fontSize="20"
-              textAnchor="middle"
-              fill="#d99a1c"
-              style={{ fontFamily: "Arial,sans-serif" }}
-            >
+            </Word>
+          }
+          screen={
+            <>
+              <rect width="202" height="418" fill="#fff" />
+              <rect width="202" height="120" fill="#2b6cb0" />
+              <Word
+                at="translate(101 82)"
+                size={44}
+                fill="#fff"
+                font="Courier New,monospace"
+              >
+                {c.text3}
+              </Word>
+              <rect x="14" y="138" width="174" height="96" fill="#d3e2f2" />
+              <rect x="14" y="248" width="174" height="44" fill="#2b6cb0" />
+              <rect x="14" y="306" width="174" height="96" fill="#d3e2f2" />
+            </>
+          }
+          box={
+            <>
+              <g className="ink">
+                <polygon
+                  points="440,331 589,427 577,524 434,428"
+                  fill="#f2a29b"
+                />
+                <polygon
+                  points="589,427 660,383 650,478 577,524"
+                  fill="#c8372d"
+                />
+              </g>
+              <Word at={BOX} size={34} fill="#8f1d15" font="cursive" look="ink">
+                {c.text2}
+              </Word>
+            </>
+          }
+          note={
+            <Word at={COVER} size={66} fill="#d99a1c" font="Arial,sans-serif">
               {c.text4}
-            </text>
-            <path
-              d="M60 56h46M60 65h32"
-              stroke="#cacacc"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-          </g>
-        </svg>
+            </Word>
+          }
+        />
         <div className="w4-a">
-          <svg viewBox="0 0 640 440" aria-hidden="true">
-            <rect width="640" height="440" fill="#f7f7f9" />
-            <rect y="352" width="640" height="88" fill="#efeff1" />
-            <g>
-              <rect x="60" y="118" width="250" height="234" fill="#fff" />
-              <rect
-                x="60"
-                y="86"
-                width="250"
-                height="62"
-                rx="8"
-                fill="#33264f"
-              />
-              <g transform="translate(262 119) scale(1.15)">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <ellipse
-                    key={i}
-                    cx="0"
-                    cy="-11"
-                    rx="6.500"
-                    ry="11"
-                    transform={`rotate(${i * 72})`}
-                    fill="#ed2062"
-                  />
-                ))}
-                <circle r="5" fill="#fff" />
-              </g>
-              <text
-                x="166"
-                y="130"
-                fontSize="36"
-                textAnchor="middle"
-                fill="#fff"
-                style={{ fontFamily: "inherit" }}
-              >
-                {c.text5}
-              </text>
-              <rect
-                x="84"
-                y="176"
-                width="110"
-                height="112"
-                rx="6"
-                fill="#fde3ec"
-              />
-              <rect
-                x="216"
-                y="176"
-                width="70"
-                height="176"
-                rx="6"
-                fill="#33264f"
-                opacity=".85"
-              />
-              <path
-                d="M60 148h250v18q-15.600 14-31.250 0-15.600 14-31.250 0-15.600 14-31.250 0-15.600 14-31.250 0-15.600 14-31.250 0-15.600 14-31.250 0-15.600 14-31.250 0-15.600 14-31.250 0z"
-                fill="#ed2062"
-              />
-            </g>
-            <g transform="translate(350 210)">
-              <path d="M0 26h96l8 142H-8z" fill="#33264f" />
-              <path
-                d="M24 26c0-34 48-34 48 0"
-                fill="none"
-                stroke="#ed2062"
-                strokeWidth="6"
-              />
-              <g transform="translate(48 82) scale(1.3)">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <ellipse
-                    key={i}
-                    cx="0"
-                    cy="-11"
-                    rx="6.500"
-                    ry="11"
-                    transform={`rotate(${i * 72})`}
-                    fill="#ed2062"
-                  />
-                ))}
-                <circle r="5" fill="#fff" />
-              </g>
-              <text
-                x="48"
-                y="132"
-                fontSize="24"
-                textAnchor="middle"
-                fill="#fff"
-                style={{ fontFamily: "inherit" }}
-              >
-                {c.text6}
-              </text>
-            </g>
-            <g transform="translate(486 84)">
-              <rect width="104" height="186" rx="18" fill="#261b3e" />
-              <rect x="7" y="9" width="90" height="168" rx="11" fill="#fff" />
-              <rect x="7" y="9" width="90" height="62" rx="11" fill="#33264f" />
-              <g transform="translate(52 34) scale(0.8)">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <ellipse
-                    key={i}
-                    cx="0"
-                    cy="-11"
-                    rx="6.500"
-                    ry="11"
-                    transform={`rotate(${i * 72})`}
-                    fill="#ed2062"
-                  />
-                ))}
-                <circle r="5" fill="#fff" />
-              </g>
-              <text
-                x="52"
-                y="63"
-                fontSize="17"
-                textAnchor="middle"
-                fill="#fff"
-                style={{ fontFamily: "inherit" }}
-              >
-                {c.text7}
-              </text>
-              <rect
-                x="17"
-                y="84"
-                width="70"
-                height="38"
-                rx="7"
-                fill="#fde3ec"
-              />
-              <rect
-                x="17"
-                y="132"
-                width="70"
-                height="30"
-                rx="7"
-                fill="#ed2062"
-              />
-            </g>
-            <g transform="translate(474 300)">
-              <rect
-                width="130"
-                height="78"
-                rx="12"
-                fill="#fff"
-                stroke="#d9d9db"
-                strokeWidth="1.500"
-              />
-              <rect width="34" height="78" rx="10" fill="#33264f" />
-              <g transform="translate(17 40) scale(0.75)">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <ellipse
-                    key={i}
-                    cx="0"
-                    cy="-11"
-                    rx="6.500"
-                    ry="11"
-                    transform={`rotate(${i * 72})`}
-                    fill="#ed2062"
-                  />
-                ))}
-                <circle r="5" fill="#fff" />
-              </g>
-              <text
-                x="82"
-                y="40"
-                fontSize="20"
-                textAnchor="middle"
-                fill="#33264f"
-                style={{ fontFamily: "inherit" }}
-              >
-                {c.text8}
-              </text>
-              <path
-                d="M60 56h46M60 65h32"
-                stroke="#cacacc"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-            </g>
-          </svg>
+          {/* بهوية واحدة: لوجو سويد الرسمي وألوانه على نفس الأماكن. */}
+          <Places
+            id={`${id}1`}
+            cover="sweed-notebook"
+            sign={<Official at={SIGN} width={440} look="lit" />}
+            screen={
+              <>
+                <rect width="202" height="418" fill="#fff" />
+                <rect width="202" height="120" fill="#261b3e" />
+                <Official at="translate(101 70)" width={128} look="on-dark" />
+                <rect
+                  x="14"
+                  y="138"
+                  width="174"
+                  height="96"
+                  rx="14"
+                  fill="#fde3ec"
+                />
+                <rect
+                  x="14"
+                  y="248"
+                  width="174"
+                  height="44"
+                  rx="14"
+                  fill="#ed2062"
+                />
+                <rect
+                  x="14"
+                  y="306"
+                  width="174"
+                  height="96"
+                  rx="14"
+                  fill="#fde3ec"
+                />
+              </>
+            }
+            box={
+              <>
+                <polygon
+                  className="ink"
+                  points="589,427 660,383 650,478 577,524"
+                  fill="#ed2062"
+                />
+                <Official at={BOX} width={112} look="ink" />
+              </>
+            }
+          />
         </div>
         <span className="g0">{c.label}</span>
         <span className="g1">{c.label2}</span>

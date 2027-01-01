@@ -1,6 +1,7 @@
 import { type CSSProperties } from "react";
 import type { ServicesContent } from "@content/pages/services";
 import { Cue } from "@/features/site/cue";
+import { Shot, STAR } from "./shot";
 
 const buttonsLook = [
   { a: "#0f6b5c", b: "#f2b33d", a2: "#0f6b5c", b2: "#f2b33d" },
@@ -11,116 +12,134 @@ const buttonsLook = [
 export function AdsCard({ c }: { c: ServicesContent["adsCard"] }) {
   return (
     <div className="wv w7">
+      {/* طريق وواجهة وعلبة حقيقيين، واسم المشروع ولونه بيتركبوا عليهم. */}
       <svg viewBox="0 0 680 430" aria-hidden="true">
         <defs>
-          <linearGradient id="w7s" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#f2f2f4" />
-            <stop offset="1" stopColor="#ffeaf0" />
+          <linearGradient id="w7p" x1="0" x2="1">
+            <stop offset="0" stopColor="#15101f" />
+            <stop offset=".4" stopColor="#6d6480" />
+            <stop offset="1" stopColor="#1a1426" />
           </linearGradient>
+          <linearGradient id="w7f" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#fff" stopOpacity=".3" />
+            <stop offset=".5" stopColor="#fff" stopOpacity="0" />
+            <stop offset="1" stopColor="#120a22" stopOpacity=".42" />
+          </linearGradient>
+          <radialGradient id="w7l" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stopColor="#fff3d6" stopOpacity=".75" />
+            <stop offset="1" stopColor="#fff3d6" stopOpacity="0" />
+          </radialGradient>
         </defs>
-        <rect width="680" height="430" rx="28" fill="url(#w7s)" />
-        <circle cx="560" cy="92" r="40" fill="#fff" opacity=".8" />
-        <g fill="#fff" opacity=".75">
-          <rect x="20" y="170" width="70" height="190" />
-          <rect x="98" y="120" width="60" height="240" />
-          <rect x="316" y="190" width="64" height="170" />
-          <rect x="590" y="160" width="70" height="200" />
-        </g>
-        <rect y="352" width="680" height="78" fill="#ccccce" />
-        <path
-          d="M0 394h680"
-          stroke="#fff"
-          strokeWidth="5"
-          strokeDasharray="34 26"
-        />
-        <g className="g7" data-g="0">
-          <path d="M88 214v140M196 214v140" stroke="#6b5a86" strokeWidth="9" />
-          <rect x="34" y="62" width="216" height="152" rx="12" fill="#fff" />
-          <rect
-            x="42"
-            y="70"
-            width="200"
-            height="136"
-            rx="8"
+        <rect width="680" height="430" fill="#fff" />
+        <Shot
+          clip="w7a"
+          at={[0, 0, 402, 430]}
+          round={0}
+          photo="service-advertising-01"
+          view={[24, 0, 808, 864]}
+        >
+          <path d="M268 560v340h34V560zM576 574v326h34V574z" fill="url(#w7p)" />
+          <g transform="matrix(.998 .04 0 1 96 246)">
+            <rect x="-14" y="-14" width="694" height="368" fill="#0e0a18" />
+            <rect x="-9" y="-9" width="684" height="358" fill="#3a3348" />
+            <rect width="666" height="340" fill="var(--k1)" />
+            <path
+              d={STAR}
+              transform="translate(333 104) scale(1.5)"
+              fill="var(--k2)"
+            />
+            <text
+              x="333"
+              y="270"
+              fontSize="104"
+              textAnchor="middle"
+              fill="#fff"
+            >
+              {c.text}
+            </text>
+            <rect width="666" height="340" fill="url(#w7f)" />
+            {[84, 250, 416, 582].map((x) => (
+              <g key={x}>
+                <ellipse
+                  cx={x}
+                  cy="0"
+                  rx="130"
+                  ry="210"
+                  fill="url(#w7l)"
+                  clipPath="url(#w7c)"
+                />
+                <path
+                  d={`M${x} -14v-26h-4v26z`}
+                  fill="#0e0a18"
+                  stroke="#0e0a18"
+                  strokeWidth="4"
+                />
+                <rect
+                  x={x - 20}
+                  y="-48"
+                  width="40"
+                  height="11"
+                  rx="5"
+                  fill="#ffe9bd"
+                />
+              </g>
+            ))}
+            <clipPath id="w7c">
+              <rect width="666" height="340" />
+            </clipPath>
+          </g>
+        </Shot>
+        <Shot
+          clip="w7b"
+          at={[410, 0, 270, 211]}
+          round={0}
+          photo="service-identity-01"
+          view={[240, 20, 650, 508]}
+        >
+          <path
+            className="wash"
+            d="M178 0H480L886 139V366L178 242z"
             fill="var(--k1)"
           />
-          <path
-            d="M0-50c6 32 18 44 50 50-32 6-44 18-50 50-6-32-18-44-50-50 32-6 44-18 50-50z"
-            transform="translate(142 116) scale(0.42)"
-            fill="var(--k2)"
-          />
-          <text x="142" y="176" fontSize="29" textAnchor="middle" fill="#fff">
-            {c.text}
-          </text>
-        </g>
-        <g className="g7">
-          <rect x="402" y="160" width="176" height="196" rx="6" fill="#fff" />
-          <rect
-            x="394"
-            y="136"
-            width="192"
-            height="52"
-            rx="8"
-            fill="var(--k1)"
-          />
-          <path
-            d="M0-50c6 32 18 44 50 50-32 6-44 18-50 50-6-32-18-44-50-50 32-6 44-18 50-50z"
-            transform="translate(558 162) scale(0.24)"
-            fill="var(--k2)"
-          />
-          <text x="476" y="172" fontSize="25" textAnchor="middle" fill="#fff">
-            {c.text2}
-          </text>
-          <path
-            d="M402 188h176v16q-14.700 13-29.330 0-14.700 13-29.330 0-14.700 13-29.330 0-14.700 13-29.330 0-14.700 13-29.330 0-14.700 13-29.330 0z"
-            fill="var(--k2)"
-          />
-          <rect x="418" y="224" width="82" height="84" rx="6" fill="#f5f5f7" />
-          <rect
-            x="516"
-            y="224"
-            width="46"
-            height="132"
-            rx="6"
-            fill="var(--k1)"
-          />
-        </g>
-        <g className="g7 van">
-          <path
-            d="M196 304q0-12 12-12h150q12 0 22 11l30 33q9 9 9 22v24H196z"
-            fill="#fff"
-          />
-          <path d="M196 340h223v42H196z" fill="var(--k1)" />
-          <path d="M196 330h223v10H196z" fill="var(--k2)" />
-          <path d="M352 303h10q8 0 14 7l23 25h-47z" fill="#bfd3ea" />
-          <text
-            x="272"
-            y="325"
-            fontSize="23"
-            textAnchor="middle"
-            fill="var(--k1)"
-          >
-            {c.text3}
-          </text>
-          <circle cx="240" cy="384" r="21" fill="#261b3e" />
-          <circle cx="240" cy="384" r="9" fill="#f2f2f4" />
-          <circle cx="374" cy="384" r="21" fill="#261b3e" />
-          <circle cx="374" cy="384" r="9" fill="#f2f2f4" />
-        </g>
-        <g className="g7" transform="translate(596 262)">
-          <path d="M0 22h58l5 92H-5z" fill="var(--k1)" />
-          <path
-            d="M15 22c0-24 28-24 28 0"
-            fill="none"
-            stroke="var(--k2)"
-            strokeWidth="5"
-          />
-          <path
-            d="M0-50c6 32 18 44 50 50-32 6-44 18-50 50-6-32-18-44-50-50 32-6 44-18 50-50z"
-            transform="translate(29 66) scale(0.4)"
-            fill="var(--k2)"
-          />
-        </g>
+          <g transform="matrix(.978 .208 0 1 560 205)" className="lit">
+            <path
+              d={STAR}
+              transform="translate(262 -8) scale(.7)"
+              fill="var(--k2)"
+            />
+            <text x="-28" y="22" fontSize="80" textAnchor="middle" fill="#fff">
+              {c.text2}
+            </text>
+          </g>
+        </Shot>
+        <Shot
+          clip="w7d"
+          at={[410, 219, 270, 211]}
+          round={0}
+          photo="service-identity-04"
+          view={[395, 303, 290, 227]}
+        >
+          <g className="ink">
+            <polygon
+              points="440,331 589,427 577,524 434,428"
+              fill="var(--k1)"
+            />
+            <polygon
+              points="589,427 660,383 650,478 577,524"
+              fill="var(--k2)"
+            />
+          </g>
+          <g transform="matrix(.84 .54 -.06 .98 513 424)">
+            <path
+              d={STAR}
+              transform="translate(0 -18) scale(.3)"
+              fill="var(--k2)"
+            />
+            <text y="24" fontSize="24" textAnchor="middle" fill="#fff">
+              {c.text3}
+            </text>
+          </g>
+        </Shot>
       </svg>
       <Cue say="color" />
       <div className="w7-c" role="group" aria-label={c.ariaLabel}>

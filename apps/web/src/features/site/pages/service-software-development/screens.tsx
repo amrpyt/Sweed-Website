@@ -3,9 +3,12 @@ import type { SoftwareDevelopmentContent } from "@content/pages/service-software
 import { Pic } from "@/features/site/pic";
 import { SoftwareDevelopmentArt2, SoftwareDevelopmentArt3 } from "./art";
 
-/* الشاشات التسعة المرسومة، لمشروع ورد مثال. الكلام اللي جواها في المحتوى. */
+/* الشاشات التسعة المرسومة، على اسم سويد كمثال. الكلام اللي جواها في المحتوى. */
 type Words = SoftwareDevelopmentContent["core"]["screens"];
 
+const notebook = (
+  <Pic image={{ file: "sweed-notebook-small", alt: "" }} loading="lazy" />
+);
 const photo = (number: string) => (
   <Pic
     image={{ file: `service-software-development-${number}`, alt: "" }}
@@ -36,6 +39,16 @@ function Window({
     </div>
   );
 }
+
+/** الموبايل واقف على مكتب حقيقي. */
+const OnDesk = ({ look, children }: { look: string; children: ReactNode }) => (
+  <div className="on-desk">
+    <Pic image={{ file: "home-13", alt: "" }} loading="lazy" />
+    <div className={`cd-s mb ${look}`}>
+      <div className="bd">{children}</div>
+    </div>
+  </div>
+);
 
 const gallery = ["07", "08", "09"].map((number) => (
   <i key={number} className="g">
@@ -77,9 +90,9 @@ export const screens: ((t: Words) => ReactNode)[] = [
         <b>{t.name}</b>
         <em>{t.cart}</em>
       </nav>
-      {["10", "08", "09", "07"].map((number, i) => (
+      {["", "08", "09", "07"].map((number, i) => (
         <div key={number} className="pr">
-          {photo(number)}
+          {number ? photo(number) : notebook}
           <b>{t.products[i]}</b>
           <em>{t.add}</em>
         </div>
@@ -117,19 +130,17 @@ export const screens: ((t: Words) => ReactNode)[] = [
     </Window>
   ),
   ({ app: t }) => (
-    <div className="cd-s mb ap">
-      <div className="bd">
-        <b>{t.hello}</b>
-        {photo("06")}
-        <div>
-          {photo("10")}
-          {photo("08")}
-          {photo("09")}
-          {photo("07")}
-        </div>
-        <em>{t.again}</em>
+    <OnDesk look="ap">
+      <b>{t.hello}</b>
+      {photo("06")}
+      <div>
+        {notebook}
+        {photo("08")}
+        {photo("09")}
+        {photo("07")}
       </div>
-    </div>
+      <em>{t.again}</em>
+    </OnDesk>
   ),
   ({ links: t }) => (
     <Window look="au" title={t.title}>
@@ -142,15 +153,13 @@ export const screens: ((t: Words) => ReactNode)[] = [
     </Window>
   ),
   ({ chat: t }) => (
-    <div className="cd-s mb ch">
-      <div className="bd">
-        {t.lines.map((line, i) => (
-          <p key={line} className={i % 2 ? "o" : "i"}>
-            {line}
-          </p>
-        ))}
-        <em>{t.button}</em>
-      </div>
-    </div>
+    <OnDesk look="ch">
+      {t.lines.map((line, i) => (
+        <p key={line} className={i % 2 ? "o" : "i"}>
+          {line}
+        </p>
+      ))}
+      <em>{t.button}</em>
+    </OnDesk>
   ),
 ];

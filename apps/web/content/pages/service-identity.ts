@@ -5,10 +5,10 @@ import { company } from "../company";
 export const identity = editable("pages/service-identity", {
   /* المثال اللي بيظهر قبل ما الزائر يكتب اسم مشروعه. */
   sample: {
-    name: "وردة",
+    name: "سويد",
     order: "اطلب دلوقتي",
-    person: "أحمد علي",
-    role: "مدير المحل",
+    person: "اسمك هنا",
+    role: "وظيفتك",
   },
   hero: {
     ariaLabel: "مكانك في الموقع",
@@ -19,11 +19,11 @@ export const identity = editable("pages/service-identity", {
     highlight: "في كل مكان؟",
     text: "لون على اللافتة ولون على الصفحة ولوجو تالت على الكيس. جرب بنفسك مشروعك هيبقى شكله إيه لما يمشي بهوية واحدة.",
     nameLabel: "اكتب اسم مشروعك",
-    name: "وردة",
+    name: "سويد",
     empty: "مشروعك",
     colors: "اختار الألوان",
     palettes: [
-      { a: "#c2185b", b: "#fbe3c4", label: "ألوان 1" },
+      { a: "#ed2062", b: "#fde3ec", label: "ألوان 1" },
       { a: "#1f6f5c", b: "#f4e9d2", label: "ألوان 2" },
       { a: "#1f3f8f", b: "#ffd166", label: "ألوان 3" },
       { a: "#8a4b2a", b: "#f6e7d7", label: "ألوان 4" },

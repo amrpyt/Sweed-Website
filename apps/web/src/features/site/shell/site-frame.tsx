@@ -11,6 +11,7 @@ import { SiteFooter } from "./site-footer";
 import { SiteHeader, type NavPage } from "./site-header";
 import "@/styles/touch.css";
 import "@/styles/cues.css";
+import "@/styles/photos.css";
 import "@/styles/review.css";
 import "@/styles/small.css";
 

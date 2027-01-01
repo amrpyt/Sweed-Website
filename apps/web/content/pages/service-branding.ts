@@ -32,7 +32,7 @@ export const branding = editable("pages/service-branding", {
     compare: "قارن",
     alone: "8 جهات",
     together: "فريق واحد",
-    same: "وردة، ورد طازة كل يوم",
+    same: "سويد، بنفهم مشروعك الأول",
     voices: [
       {
         icon: "eye",
@@ -88,7 +88,7 @@ export const branding = editable("pages/service-branding", {
       "العميل شاف 8 مشاريع، ومعرفش يثق في مين.",
       "العميل شاف مشروع واحد، وافتكره من أول مرة.",
     ],
-    note: "وردة مشروع من خيالنا للتوضيح",
+    note: "مثال من خيالنا على اسم سويد للتوضيح",
   },
   core: {
     label: "بتستلم إيه",

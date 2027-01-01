@@ -982,6 +982,21 @@ export const images = {
     width: 480,
     height: 270,
   },
+  "sweed-notebook": {
+    src: "/approved/images/sweed-notebook.webp",
+    width: 960,
+    height: 970,
+  },
+  "sweed-notebook-blank": {
+    src: "/approved/images/sweed-notebook-blank.webp",
+    width: 960,
+    height: 970,
+  },
+  "sweed-notebook-small": {
+    src: "/approved/images/sweed-notebook-small.webp",
+    width: 400,
+    height: 400,
+  },
 } as const satisfies Record<string, SiteImage>;
 
 export type ImageName = keyof typeof images;

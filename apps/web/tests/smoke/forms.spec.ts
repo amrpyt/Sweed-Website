@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { press } from "./press";
 
 /** الفورمين الوحيدين في الموقع: الحجز وطلب العرض. */
 const NUMBER = "SW-270101-AB12";
@@ -16,17 +17,17 @@ async function fillBooking(page: Page, path: string) {
   await page.goto(path, { waitUntil: "networkidle" });
   for (const key of ["need", "pain", "sec", "stg", "goal", "who"]) {
     const question = page.locator(`[data-k=${key}]`);
-    await question.locator(".kq-o").nth(1).click();
+    await press(question.locator(".kq-o").nth(1));
     await expect(question).toBeHidden();
   }
   await page.fill("[name=n]", "تجربة");
   await page.fill("[name=m]", "٠١٠١٢٣٤٥٦٧٨");
   await page.fill("[name=a]", "محل");
-  await page.click("#kNext");
+  await press(page.locator("#kNext"));
   for (const key of ["day", "hour", "place"])
-    await page.locator(`[data-pickt=${key}] button:enabled`).first().click();
+    await press(page.locator(`[data-pickt=${key}] button:enabled`).first());
   await expect(page.locator("[name=agree]")).not.toBeChecked();
-  await page.click("#kNext");
+  await press(page.locator("#kNext"));
   await expect(page.locator(".kf-e")).toContainText("محتاجين موافقتك");
   await page.check("[name=agree]");
 }
@@ -41,7 +42,7 @@ test("الحجز: الفشل بيحافظ على الكلام، والنجاح �
 }) => {
   await failed(page);
   await fillBooking(page, "/contact?source=home-offers");
-  await page.click("#kNext");
+  await press(page.locator("#kNext"));
   await expect(page.locator(".kf-e")).toContainText("الطلب ما وصلش");
   await expect(page.locator("a.kf-r")).toHaveAttribute("href", /wa\.me/);
   await expect(page.locator("[name=n]")).toHaveValue("تجربة");
@@ -49,7 +50,7 @@ test("الحجز: الفشل بيحافظ على الكلام، والنجاح �
 
   await page.unroute("**/api/requests");
   const bodies = await save(page);
-  await page.click("#kNext");
+  await press(page.locator("#kNext"));
   await expect(page.locator(".kf-ok")).toContainText(NUMBER);
   expect(bodies).toHaveLength(1);
   const { request } = JSON.parse(bodies[0]!) as {
@@ -61,7 +62,7 @@ test("الحجز: الفشل بيحافظ على الكلام، والنجاح �
 test("صفحة الحملة بتستخدم نفس فورم الحجز", async ({ page }) => {
   const bodies = await save(page);
   await fillBooking(page, "/go/diagnosis");
-  await page.click("#kNext");
+  await press(page.locator("#kNext"));
   await expect(page.locator(".kf-ok")).toContainText(NUMBER);
   expect(bodies[0]).toContain("/go/diagnosis");
 });
@@ -71,22 +72,22 @@ test("طلب العرض: الخانة الناقصة بتتقال، والفشل
 }) => {
   await failed(page);
   await page.goto("/offers", { waitUntil: "networkidle" });
-  await page.locator("#main-packages .pk [data-pick]").first().click();
+  await press(page.locator("#main-packages .pk [data-pick]").first());
   await expect(page.locator('.cf [name="o"]')).not.toHaveValue("");
-  await page.click(".cf [data-send]");
+  await press(page.locator(".cf [data-send]"));
   await expect(
     page.locator(".cf small").filter({ hasText: /\S/ }).first(),
   ).toBeVisible();
 
   await page.fill(".cf [name=n]", "تجربة");
   await page.fill(".cf [name=t]", "01012345678");
-  await page.click(".cf [data-send]");
+  await press(page.locator(".cf [data-send]"));
   await expect(page.locator('.cf a[href*="wa.me"]')).toBeVisible();
   await expect(page.locator(".cf [name=n]")).toHaveValue("تجربة");
 
   await page.unroute("**/api/requests");
   await save(page);
-  await page.click(".cf [data-send]");
+  await press(page.locator(".cf [data-send]"));
   await expect(page.locator(".cf")).toContainText(NUMBER);
 });
 

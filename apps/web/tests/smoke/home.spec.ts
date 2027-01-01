@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { press } from "./press";
 
 /**
  * T14-6: الرئيسية المعتمدة. الملف ده بدل homepage-visual.spec.ts اللي كان بيثبت
@@ -110,7 +111,7 @@ test("الأسئلة: واحد بس مفتوح", async ({ page }) => {
   expect(await buttons.count()).toBe(total);
   for (let i = 0; i < total; i++) {
     if ((await buttons.nth(i).getAttribute("aria-expanded")) !== "true")
-      await buttons.nth(i).click();
+      await press(buttons.nth(i));
     await expect(buttons.nth(i)).toHaveAttribute("aria-expanded", "true");
     await expect(
       page.locator('.home-faq-blog-section__faqItem[data-open="true"]'),
@@ -128,7 +129,7 @@ test("خط الخدمات بينور كارت الخدمة", async ({ page }) =>
     /* على الموبايل أول أيقونتين وآخر اتنين برة الشاشة في التصميم المعتمد، ومكتوبة في قايمة القرارات. */
     if (box.x < 0 || box.x + box.width > width) continue;
     tried++;
-    await buttons.nth(i).click();
+    await press(buttons.nth(i));
     await expect(buttons.nth(i)).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("[class*=serviceItem].lit")).toHaveCount(1);
   }

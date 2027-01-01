@@ -4,8 +4,9 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests/smoke",
   testIgnore: /quality\.spec\.ts/,
-  timeout: 60_000,
-  expect: { timeout: 15_000 },
+  /* سيرفرات GitHub من غير كارت شاشة، وسفاري عليها بيرسم من 1 لـ 5 لقطات في الثانية. */
+  timeout: 180_000,
+  expect: { timeout: 30_000 },
   use: { baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3000" },
   projects: [
     { name: "safari", use: { ...devices["Desktop Safari"] } },

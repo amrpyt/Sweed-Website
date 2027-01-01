@@ -12,6 +12,7 @@ export function Logo({
   look = "",
   mark,
   word,
+  shape = <circle cx="50" cy="50" r="46" />,
   children,
 }: {
   at: string;
@@ -20,6 +21,8 @@ export function Logo({
   look?: string;
   mark: string;
   word: string;
+  /** العلامة جنب الاسم. */
+  shape?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -37,7 +40,7 @@ export function Logo({
           height={size}
           y={-size * 0.52}
         >
-          <circle cx="50" cy="50" r="46" />
+          {shape}
         </svg>
         {children}
       </g>

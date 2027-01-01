@@ -1,5 +1,5 @@
 import { unrecorded } from "@/features/analytics/private";
-import type { ComponentProps } from "react";
+import { Fragment, type ComponentProps } from "react";
 import { identity } from "@content/pages/service-identity";
 import { Logo, Scene } from "@/features/site/pages/service/scene";
 
@@ -10,20 +10,20 @@ import { Logo, Scene } from "@/features/site/pages/service/scene";
 const t = identity.sample;
 
 const DOT = <circle cx="50" cy="50" r="46" />;
-/** أشكال العلامة اللي الزائر بيختار منها. الأول هو اللي ظاهر. */
+const STAR = (
+  <path d="M50 2c6 32 16 42 48 48-32 6-42 16-48 48-6-32-16-42-48-48 32-6 42-16 48-48z" />
+);
+/** أشكال العلامة اللي الزائر بيختار منها. الأول هو اللي ظاهر، ونجمة سويد أولهم. */
 export const SHAPES = [
-  DOT,
+  <Fragment key="star">{STAR}</Fragment>,
+  <Fragment key="dot">{DOT}</Fragment>,
   <path key="arch" d="M8 96V50a42 42 0 0 1 84 0v46z" />,
-  <path
-    key="star"
-    d="M50 2c6 32 16 42 48 48-32 6-42 16-48 48-6-32-16-42-48-48 32-6 42-16 48-48z"
-  />,
 ];
 
 /** اسم التجربة على المكان. بيتغير مع اللي الزائر بيكتبه. */
 function Name(logo: Omit<ComponentProps<typeof Logo>, "children">) {
   return (
-    <Logo {...logo}>
+    <Logo {...logo} shape={STAR}>
       <text
         data-nm=""
         {...unrecorded}
@@ -101,7 +101,7 @@ function Phone() {
                     width="40"
                     height="40"
                   >
-                    {DOT}
+                    {STAR}
                   </svg>
                   <rect x={x + 18} y={y + 72} width="48" height="6" rx="3" />
                 </g>

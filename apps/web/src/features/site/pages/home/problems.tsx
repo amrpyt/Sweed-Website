@@ -4,6 +4,7 @@ import { DirectionDial } from "@/features/site/art";
 import { ActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { pad2 } from "@/features/site/format";
+import { Cue } from "@/features/site/cue";
 
 const problemCardsLook = [
   {
@@ -44,6 +45,11 @@ export function ProblemsSection({ c }: { c: HomeContent["problems"] }) {
           </h2>
           <p>{c.text}</p>
         </header>
+        <Cue
+          say="choose"
+          at="wide"
+          of=".home-problems-compass-section__problemList"
+        />
         <div
           className="home-problems-compass-section__problemLayout"
           data-has-selection="false"
@@ -81,6 +87,11 @@ export function ProblemsSection({ c }: { c: HomeContent["problems"] }) {
               </button>
             </div>
           </div>
+          <Cue
+            say="choose"
+            at="phone"
+            of=".home-problems-compass-section__problemList"
+          />
           <div
             className="home-problems-compass-section__problemList"
             role="group"

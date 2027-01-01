@@ -12,6 +12,7 @@ import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { DownIcon } from "./art";
 import { ArticleBlock } from "./block";
+import { Cue } from "@/features/site/cue";
 
 export function BodySection({ article }: { article: Article }) {
   return (
@@ -134,22 +135,25 @@ function Inside({
 function Ways({ time }: { time: NonNullable<Article["full"]> }) {
   const { label, short, full } = c.ways;
   return (
-    <div className="rg2" role="group" aria-label={label}>
-      <button type="button" className="on" data-m="short">
-        <Icon name="clock" />
-        <span>
-          <b>{short}</b>
-          <small>{time.short}</small>
-        </span>
-      </button>
-      <button type="button" data-m="full">
-        <Icon name="book" />
-        <span>
-          <b>{full}</b>
-          <small>{time.whole}</small>
-        </span>
-      </button>
-    </div>
+    <>
+      <Cue say="choose" />
+      <div className="rg2" role="group" aria-label={label}>
+        <button type="button" className="on" data-m="short">
+          <Icon name="clock" />
+          <span>
+            <b>{short}</b>
+            <small>{time.short}</small>
+          </span>
+        </button>
+        <button type="button" data-m="full">
+          <Icon name="book" />
+          <span>
+            <b>{full}</b>
+            <small>{time.whole}</small>
+          </span>
+        </button>
+      </div>
+    </>
   );
 }
 

@@ -10,6 +10,7 @@ import {
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
+import { Cue } from "@/features/site/cue";
 
 const buttonsLook = [{ icon: "coins" }, { icon: "pin" }, { icon: "briefcase" }];
 
@@ -40,6 +41,7 @@ export function MarketingSection({ c }: { c: PortfolioContent["marketing"] }) {
         <p className="sec-lead">{c.text}</p>
       </div>
       <div className="container mk">
+        <Cue say="choose" />
         <div className="mk-tabs">
           {c.buttons.map((item, i) => {
             const look = buttonsLook[i % buttonsLook.length];

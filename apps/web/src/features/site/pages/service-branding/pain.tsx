@@ -2,12 +2,14 @@ import type { BrandingContent } from "@content/pages/service-branding";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 export function PainSection({ c }: { c: BrandingContent["pain"] }) {
   return (
     <section className="xp" id="x-pain">
       <SectionTitle c={c} />
       <div className="container">
+        <Cue say="compare" />
         <div className="xsw" role="group" aria-label={c.compare}>
           <button type="button" className="on" data-j="0">
             {c.alone}

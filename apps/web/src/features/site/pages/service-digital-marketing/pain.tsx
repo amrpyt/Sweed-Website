@@ -2,12 +2,14 @@ import type { DigitalMarketingContent } from "@content/pages/service-digital-mar
 import { RouteStar } from "@/features/site/art";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 export function PainSection({ c }: { c: DigitalMarketingContent["pain"] }) {
   return (
     <section className="xp" id="x-pain">
       <SectionTitle c={c} />
       <div className="container">
+        <Cue say="answer" />
         <div className="mk-q">
           {c.cards.map((item, i) => (
             <article key={i}>

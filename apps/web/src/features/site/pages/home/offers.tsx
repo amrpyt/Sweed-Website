@@ -2,6 +2,7 @@ import { type CSSProperties } from "react";
 import type { HomeContent } from "@content/pages/home";
 import { ActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
+import { SwipeCue } from "@/features/site/cue";
 
 const blocksLook = [
   {
@@ -90,6 +91,7 @@ export function OffersSection({ c }: { c: HomeContent["offers"] }) {
             );
           })}
         </div>
+        <SwipeCue total={c.blocks.length} until={991} />
         <div className="home-offers-section__allOffersLink">
           <p>{c.text2}</p>
         </div>

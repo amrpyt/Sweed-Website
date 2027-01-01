@@ -3,6 +3,7 @@ import { CheckIcon } from "@/features/site/art";
 import { Icon } from "@/features/site/icon";
 import { SectionTitle } from "@/features/site/pages/service/title";
 import { screens } from "./screens";
+import { Cue } from "@/features/site/cue";
 
 export function CoreSection({ c }: { c: SoftwareDevelopmentContent["core"] }) {
   return (
@@ -10,6 +11,7 @@ export function CoreSection({ c }: { c: SoftwareDevelopmentContent["core"] }) {
       <SectionTitle c={c} />
       <div className="container">
         <div className="cd-c">
+          <Cue say="choose" />
           <div className="cd-l">
             {c.builds.map((build, i) => (
               <button

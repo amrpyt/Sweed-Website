@@ -4,6 +4,7 @@ import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 export function PainSection({ c }: { c: DiagnosisContent["pain"] }) {
   const first = c.problems[0]!;
@@ -11,6 +12,7 @@ export function PainSection({ c }: { c: DiagnosisContent["pain"] }) {
     <section className="xp" id="x-pain">
       <SectionTitle c={c} />
       <div className="container">
+        <Cue say="choose" of=".dg-q" />
         <div className="dg-b">
           <div className="dg-q">
             {c.problems.map((problem, i) => (

@@ -27,6 +27,7 @@ import {
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
+import { SwipeCue } from "@/features/site/cue";
 
 const SERVICES = [
   { key: "consult", icon: "growth" },
@@ -103,6 +104,7 @@ export function ServiceSection({ c }: { c: OffersContent["service"] }) {
             );
           })}
         </div>
+        <SwipeCue until={1199} />
       </div>
       <div className="sl" id="ofAll">
         <div className="sl-stage">

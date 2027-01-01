@@ -2,6 +2,7 @@ import type { ArticlesContent } from "@content/pages/articles";
 import { unrecorded } from "@/features/analytics/private";
 import { ChevronIcon, SkNorth, SkRose2 } from "@/features/site/art";
 import { ArticlesStars, SearchIcon } from "@/features/site/pages/articles/art";
+import { Cue } from "@/features/site/cue";
 
 export function HeroSection({ c }: { c: ArticlesContent["hero"] }) {
   return (
@@ -36,6 +37,7 @@ export function HeroSection({ c }: { c: ArticlesContent["hero"] }) {
             {c.button}
           </button>
         </label>
+        <Cue say="word" />
         <div className="as-h">
           <span>{c.hint}</span>
           {c.words.map((word) => (

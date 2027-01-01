@@ -2,12 +2,14 @@ import type { IdentityContent } from "@content/pages/service-identity";
 import { Pic } from "@/features/site/pic";
 import { Swl } from "@/features/site/pages/service/art";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 export function RuleSection({ c }: { c: IdentityContent["rule"] }) {
   return (
     <section className="xg id-q" id="x-rule">
       <SectionTitle c={c} />
       <div className="container">
+        <Cue say="answer" />
         <div className="id-qg">
           {c.cases.map((item, i) => (
             <button key={i} type="button" className={`g${i + 1}`}>

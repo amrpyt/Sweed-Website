@@ -2,6 +2,7 @@ import type { PortfolioContent } from "@content/pages/portfolio";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
+import { Cue } from "@/features/site/cue";
 
 const cardsLook = [
   { icon: "target" },
@@ -26,6 +27,7 @@ export function FoundationSection({
         <p className="sec-lead">{c.text}</p>
       </div>
       <div className="container">
+        <Cue say="open" />
         <div className="fn">
           {c.cards.map((item, i) => {
             const look = cardsLook[i % cardsLook.length];

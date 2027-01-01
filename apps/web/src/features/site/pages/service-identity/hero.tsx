@@ -6,6 +6,7 @@ import type { IdentityContent } from "@content/pages/service-identity";
 import { IdentityStars, IdentityStars2 } from "./art";
 import { drawnPhoto } from "@/features/site/photo";
 import { SHAPES, TRY_SCENES } from "./scenes";
+import { Cue } from "@/features/site/cue";
 
 export function HeroSection({ c }: { c: IdentityContent["hero"] }) {
   return (
@@ -51,6 +52,7 @@ export function HeroSection({ c }: { c: IdentityContent["hero"] }) {
                 autoComplete="off"
               />
             </label>
+            <Cue say="color" start />
             <div className="id-pl" role="group" aria-label={c.colors}>
               {c.palettes.map(({ a, b, label }, i) => (
                 <button
@@ -92,6 +94,7 @@ export function HeroSection({ c }: { c: IdentityContent["hero"] }) {
           </div>
         </div>
         <div className="xh-a">
+          <Cue say="compare" />
           <div className="id-tb" role="group" aria-label={c.places}>
             {c.placeNames.map((name, i) => (
               <button

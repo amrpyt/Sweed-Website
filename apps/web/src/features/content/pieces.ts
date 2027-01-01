@@ -28,6 +28,7 @@ import "@content/pages/states";
 import "@content/projects";
 import "@content/reviews";
 import "@content/seo";
+import "@content/cues";
 import "@content/shell";
 import "@content/stats";
 import "@content/team";
@@ -93,6 +94,7 @@ export const groups: Group[] = [
       videos: { title: "الفيديوهات", page: "/" },
       company: { title: "بيانات الشركة وحسابات السوشيال", page: "/" },
       shell: { title: "الهيدر والفوتر وزراير المحادثة", page: "/" },
+      cues: { title: "كلام اضغط هنا واسحب", page: "/" },
     },
   },
   {

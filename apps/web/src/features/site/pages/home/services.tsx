@@ -4,6 +4,7 @@ import { ActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { pad2 } from "@/features/site/format";
+import { Cue, SwipeCue } from "@/features/site/cue";
 
 const itemsLook = [
   {
@@ -84,6 +85,7 @@ export function ServicesSection({ c }: { c: HomeContent["services"] }) {
               {`${c.title} `}
               <span className="hl">{c.highlight}</span>
             </h2>
+            <Cue say="open" />
             <div className="h2k">
               <ServicesRoute />
               <ul className="svc-line h2q">
@@ -103,6 +105,7 @@ export function ServicesSection({ c }: { c: HomeContent["services"] }) {
                 <RouteStar className="st4" />
               </i>
             </div>
+            <SwipeCue until={735} />
           </div>
         </div>
         <div className="home-services-section__servicesContent">

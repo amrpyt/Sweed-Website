@@ -1,6 +1,7 @@
 import { TemporaryLabel } from "@/features/site/temporary";
 import { isHidden } from "@content/temporary";
 import { PlainActionParts } from "@/features/site/action-parts";
+import { Cue } from "@/features/site/cue";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "./title";
 import type { Work } from "./types";
@@ -38,6 +39,7 @@ export function WorkSection({
   return (
     <section className="xk" id="x-work">
       <SectionTitle c={c} />
+      {layout === "fan" ? <Cue say="open" of=".xk-fan" /> : null}
       <div className={LAYOUTS[layout]}>
         {moving ? (
           <div>

@@ -7,6 +7,7 @@ import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 type Content = DigitalMarketingContent["core"];
 type Plan = Content["plans"][number];
@@ -46,6 +47,7 @@ export function CoreSection({ c }: { c: Content }) {
     <section className="xc" id="x-core">
       <SectionTitle c={c} />
       <div className="container">
+        <Cue say="choose" />
         <div className="xsw mk-s" role="group" aria-label={c.choose}>
           {c.plans.map((plan, i) => (
             <button

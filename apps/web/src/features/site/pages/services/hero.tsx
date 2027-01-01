@@ -3,6 +3,7 @@ import { ChevronIcon, SkRose2 } from "@/features/site/art";
 import { SiteStars, VdO } from "@/features/site/pages/services/art";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
+import { Cue } from "@/features/site/cue";
 
 const buttonsLook = [
   { left: "79.3%", top: "20.7%", k: "biz", icon: "growth" },
@@ -44,6 +45,7 @@ export function HeroSection({ c }: { c: ServicesContent["hero"] }) {
           </div>
         </div>
         <div className="vh-d">
+          <Cue say="open" />
           <div className="vd" role="group" aria-label={c.ariaLabel2}>
             <VdO className="vd-o" />
             <SkRose2 className="sk-rose vd-r" />

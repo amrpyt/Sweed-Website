@@ -5,6 +5,7 @@ import { Fw } from "@/features/site/pages/service-software-development/art";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 const blocksLook = [
   {
@@ -34,6 +35,7 @@ export function FlowSection({ c }: { c: SoftwareDevelopmentContent["flow"] }) {
     <section className="xc fl-w" id="x-flow">
       <SectionTitle c={c} />
       <div className="container">
+        <Cue say="choose" />
         <div className="fl-t" role="tablist">
           {c.buttons.map((item, i) => (
             <button

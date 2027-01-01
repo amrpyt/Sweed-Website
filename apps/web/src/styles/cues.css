@@ -1,0 +1,275 @@
+/*
+ * علامة التفاعل: اضغط هنا، أو اسحب. شكل واحد فوق الأبيض وفوق الغامق.
+ * الأولوية عالية عشان قواعد الصفحات المعتمدة على div و span و button ما تغيرش شكلها.
+ */
+html[data-v][data-page][lang] .cue.cue.cue {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 36px;
+  margin: 16px auto;
+  padding: 4px 16px 4px 12px;
+  border: 1.5px solid #ed2062;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgb(38 27 62 / 0.1);
+  color: #261b3e;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: start;
+  pointer-events: none;
+}
+
+/* المسافة اللي بعدها بتخليها في سطر لوحدها. */
+html[data-v][data-page][lang] .cue.cue.cue-start {
+  --cue-line: 17rem;
+  margin-inline: 0 calc(100% - var(--cue-line));
+}
+html[data-v][data-page][lang] .cue.cue.cue[data-at="phone"] {
+  display: none;
+  order: 1;
+  margin-block: 0;
+}
+@media (max-width: 720px) {
+  html[data-v][data-page][lang] .cue.cue.cue[data-at="phone"] {
+    display: flex;
+  }
+  html[data-v][data-page][lang] .cue.cue.cue[data-at="wide"] {
+    display: none;
+  }
+}
+
+/* المكان اللي بعدها ليه مسافة لوحده، فالعلامة بتقرب منه. */
+html[data-v][data-page][lang]
+  :is(
+    .xp,
+    .xc,
+    .xg,
+    .xq,
+    .xk,
+    .xk > .container,
+    .xp > .container,
+    .xc > .container,
+    .xg > .container,
+    .xq > .container
+  )
+  > .cue.cue.cue:not(:has(+ .ad-l)) {
+  margin-bottom: 2px;
+}
+
+/* أول صفحة المقالات طولها ثابت، فبتطول بقد العلامة عشان الكلمات ما تتغطاش. */
+html[data-v][data-page][lang]:not([data-v="0"])
+  main
+  .ah:has([data-cue]:not([hidden])) {
+  height: calc(37rem + 62px);
+}
+@media (max-width: 720px) {
+  html[data-v][data-page][lang]:not([data-v="0"])
+    main
+    .ah:has([data-cue]:not([hidden])) {
+    height: auto;
+    min-height: calc(44rem + 62px);
+  }
+}
+
+/* كلام أول الصفحة بيتظبط لما خط الموقع يوصل، فالعلامة بتستنى لحد ما يثبت وبعدين تظهر في مكانها. */
+html[data-v][data-page][lang] .ah .cue.cue.cue:not([data-ready]) {
+  visibility: hidden;
+}
+
+/* السن اللي بيشاور على الزراير. */
+html[data-v][data-page][lang] .cue.cue:not(.cue-swipe)::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 4px);
+  inset-inline-start: calc(50% - 5px);
+  width: 9px;
+  height: 9px;
+  border: solid #ed2062;
+  border-width: 0 1.5px 1.5px 0;
+  background: #fff;
+  transform: rotate(45deg);
+}
+html[data-v][data-page][lang] .cue.cue.cue-start::after {
+  inset-inline-start: 20px;
+}
+
+html[data-v][data-page][lang] .cue.cue .cue-hand {
+  position: static;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  fill: none;
+  stroke: #ed2062;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cue-ring {
+  opacity: 0.45;
+}
+
+html[data-v][data-page][lang] .cue.cue :is(span, b) {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* تحت الصف اللي بيتسحب: كلام وعداد وسهم. */
+html[data-v][data-page][lang] .cue.cue.cue-swipe {
+  display: none;
+  gap: 12px;
+  margin: 16px auto 0;
+  padding: 4px 12px 4px 4px;
+}
+html[data-v][data-page][lang] .cue.cue .cue-count {
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid #dfdde4;
+  color: #6b6478;
+}
+html[data-v][data-page][lang] .cue.cue .cue-count b {
+  color: #c4164d;
+}
+html[data-v][data-page][lang] .cue.cue button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #261b3e;
+  box-shadow: none;
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+}
+html[data-v][data-page][lang] :is(.cue, .cue-edge) button svg,
+html[data-v][data-page][lang] .cue-edge svg {
+  position: static;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s;
+}
+html[data-v][data-page][lang] .cue[data-end] button svg {
+  transform: rotate(180deg);
+}
+
+/* سهم على طرف الشريط الثابت. */
+html[data-v][data-page][lang] .cue-edge.cue-edge {
+  position: absolute;
+  z-index: 2;
+  inset-block: 0;
+  left: 0;
+  display: none;
+  place-items: center;
+  width: 58px;
+  height: auto;
+  margin: 0;
+  padding: 0 0 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(90deg, #fff 62%, rgb(255 255 255 / 0));
+  color: #ed2062;
+  cursor: pointer;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+html[data-v][data-page][lang] .cue-edge[data-end] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+@media (max-width: 735px) {
+  html[data-v][data-page][lang] .cue.cue.cue-swipe[data-until="735"] {
+    display: flex;
+  }
+}
+@media (max-width: 860px) {
+  html[data-v][data-page][lang] .cue.cue.cue-swipe[data-until="860"] {
+    display: flex;
+  }
+}
+@media (max-width: 991px) {
+  html[data-v][data-page][lang] .cue.cue.cue-swipe[data-until="991"] {
+    display: flex;
+  }
+}
+@media (max-width: 1199px) {
+  html[data-v][data-page][lang] .cue.cue.cue-swipe[data-until="1199"] {
+    display: flex;
+  }
+  html[data-v][data-page][lang] .cue-edge.cue-edge {
+    display: grid;
+  }
+}
+html[data-v][data-page][lang] .cue.cue.cue[data-fits],
+html[data-v][data-page][lang] .cue-edge.cue-edge[data-fits] {
+  display: none;
+}
+
+/* الإيد بتضغط أو بتسحب طول ما العلامة شغالة، وبعدها بتثبت. */
+@media (prefers-reduced-motion: no-preference) {
+  .cue[data-cue="tap"] .cue-hand {
+    animation: cue-tap 1.3s ease-in-out 3 both paused;
+  }
+  .cue:is([data-cue="drag"], [data-cue="swipe"]) .cue-hand {
+    animation: cue-drag 1.3s ease-in-out 3 both paused;
+  }
+  .cue[data-moving] .cue-hand {
+    animation-play-state: running;
+  }
+}
+@keyframes cue-tap {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(3px) scale(0.86);
+  }
+}
+@keyframes cue-drag {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-4px);
+  }
+}
+@media print {
+  [data-cue] {
+    display: none !important;
+  }
+}
+
+/* في الشاشة العريضة الصورة بتبقى جنب الكلام، فالسن مالوش مكان يشاور عليه. */
+@media (min-width: 1001px) {
+  html[data-v][data-page][lang] .cue.cue[data-of=".fl-b"]::after {
+    content: none;
+  }
+}

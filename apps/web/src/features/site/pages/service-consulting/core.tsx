@@ -4,12 +4,14 @@ import { RouteStar3 } from "@/features/site/pages/service-consulting/art";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 export function CoreSection({ c }: { c: ConsultingContent["core"] }) {
   return (
     <section className="xc" id="x-core">
       <SectionTitle c={c} />
       <div className="container">
+        <Cue say="open" of=".bz-d" />
         <div className="bz-c">
           <div className="bz-d">
             {c.systems.map((system, i) => (

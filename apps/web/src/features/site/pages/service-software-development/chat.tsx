@@ -6,6 +6,7 @@ import {
 } from "@/features/site/pages/service-software-development/art";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
+import { Cue } from "@/features/site/cue";
 
 export function ChatSection({ c }: { c: SoftwareDevelopmentContent["chat"] }) {
   return (
@@ -40,6 +41,7 @@ export function ChatSection({ c }: { c: SoftwareDevelopmentContent["chat"] }) {
           <div className="ms" aria-live="polite">
             <p className="o">{c.text2}</p>
           </div>
+          <Cue say="ask" />
           <div className="qs">
             {c.questions.map((item, i) => (
               <button key={i} type="button" data-r={item.answer}>

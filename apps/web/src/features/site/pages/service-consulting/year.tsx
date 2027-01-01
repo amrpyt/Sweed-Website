@@ -8,6 +8,7 @@ import {
 import { RouteStar2 } from "@/features/site/pages/service/art";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
+import { Cue } from "@/features/site/cue";
 
 const itemsLook = [
   { icon: "chat" },
@@ -46,6 +47,7 @@ export function YearSection({ c }: { c: ConsultingContent["year"] }) {
           })}
           <RouteStar2 />
         </ol>
+        <Cue say="choose" of=".bz-yt" />
         <div className="bz-yc">
           <div className="bz-yt" role="group" aria-label={c.choose}>
             {c.times.map((time, i) => (

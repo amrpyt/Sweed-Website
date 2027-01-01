@@ -3,6 +3,7 @@ import type { ServicesContent } from "@content/pages/services";
 import { CheckIcon } from "@/features/site/art";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
+import { Cue } from "@/features/site/cue";
 
 const buttonsLook = [{ icon: "team" }, { icon: "compassRose" }];
 
@@ -21,6 +22,7 @@ const marksLook = [
 export function CodeCard({ c }: { c: ServicesContent["codeCard"] }) {
   return (
     <div className="wv w8" data-u="0">
+      <Cue say="compare" />
       <div className="wsw" role="group" aria-label={c.ariaLabel}>
         <button type="button" data-u="0" className="on">
           <Icon name="consultant" />

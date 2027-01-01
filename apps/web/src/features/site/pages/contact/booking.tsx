@@ -1,5 +1,6 @@
 import type { ContactContent } from "@content/pages/contact";
 import { SkNorth } from "@/features/site/art";
+import { Cue } from "@/features/site/cue";
 import { isBookingLive } from "@/lib/booking-flag";
 import { ContactArt as Street, ContactStars2, SkDove } from "./art";
 import { BookingDesk } from "./booking-desk";
@@ -17,6 +18,7 @@ export function BookingSection({ c }: { c: ContactContent["booking"] }) {
         <p className="sec-lead">{c.text}</p>
       </div>
       <div className="container">
+        <Cue say="choose" of=".kq-g" />
         <BookingDesk
           c={c}
           live={isBookingLive()}

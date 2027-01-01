@@ -4,6 +4,7 @@ import { ConsultingArt } from "@/features/site/pages/service-consulting/art";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 const buttonsLook = [
   { x: "82%", y: "12%", icon: "key" },
@@ -21,6 +22,7 @@ export function PainSection({ c }: { c: ConsultingContent["pain"] }) {
     <section className="xp" id="x-pain">
       <SectionTitle c={c} />
       <div className="container">
+        <Cue say="choose" />
         <div className="bz-o">
           <ConsultingArt />
           <div className="me">

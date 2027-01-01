@@ -1,6 +1,7 @@
 import type { PortfolioContent } from "@content/pages/portfolio";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
+import { Cue } from "@/features/site/cue";
 
 const blocksLook = [
   { backgroundImage: "var(--b0)" },
@@ -60,6 +61,7 @@ export function WebSection({ c }: { c: PortfolioContent["web"] }) {
             </div>
           </div>
           <div className="ux-notes">
+            <Cue say="choose" of=".ux-notes" />
             {c.blocks.map((item, i) => {
               const look = blocksLook1[i % blocksLook1.length];
               return (

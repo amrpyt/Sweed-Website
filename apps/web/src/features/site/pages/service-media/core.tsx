@@ -5,6 +5,7 @@ import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { pad2 } from "@/features/site/format";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 const blocksLook = [
   {
@@ -62,6 +63,7 @@ export function CoreSection({ c }: { c: MediaContent["core"] }) {
               </article>
             ))}
           </div>
+          <Cue say="open" />
           <div className="fl-t">
             <div className="rl" aria-hidden="true">
               {Array.from({ length: 41 }, (_, i) => (

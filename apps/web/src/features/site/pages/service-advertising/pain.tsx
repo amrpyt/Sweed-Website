@@ -3,6 +3,7 @@ import type { AdvertisingContent } from "@content/pages/service-advertising";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 export function PainSection({ c }: { c: AdvertisingContent["pain"] }) {
   return (
@@ -22,6 +23,7 @@ export function PainSection({ c }: { c: AdvertisingContent["pain"] }) {
               </div>
             ))}
           </div>
+          <Cue say="away" />
           <div className="ad-r">
             <span>{c.label2}</span>
             <input

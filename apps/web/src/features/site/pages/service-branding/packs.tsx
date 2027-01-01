@@ -6,12 +6,14 @@ import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 export function PacksSection({ c }: { c: BrandingContent["packs"] }) {
   return (
     <section className="xg" id="x-packs">
       <SectionTitle c={c} />
       <div className="container">
+        <Cue say="choose" of=".bp-n" />
         <div className="bp" data-l="0">
           <div className="bp-n" role="group" aria-label={c.choose}>
             {c.needs.map((need, i) => (

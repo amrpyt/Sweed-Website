@@ -25,6 +25,9 @@ function visibleText(markup: string): string[] {
   const lines: string[] = [];
   const walk = (node: Tree.ChildNode) => {
     if (node.nodeName === "svg" || node.nodeName === "script") return;
+    /* علامات اضغط واسحب إضافة بعد الاعتماد، والباقي لازم يفضل سطر سطر. */
+    if ("attrs" in node && node.attrs.some(({ name }) => name === "data-cue"))
+      return;
     if ("value" in node && node.nodeName === "#text") {
       const line = node.value.replace(/\s+/g, " ").trim();
       if (line) lines.push(line);

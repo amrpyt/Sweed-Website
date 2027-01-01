@@ -6,6 +6,7 @@ import { Pic } from "@/features/site/pic";
 import { Logo, Scene } from "@/features/site/pages/service/scene";
 
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 export function CoreSection({ c }: { c: AdvertisingContent["core"] }) {
   return (
     <section className="xc" id="x-core">
@@ -92,6 +93,7 @@ export function CoreSection({ c }: { c: AdvertisingContent["core"] }) {
             </p>
           </div>
         </div>
+        <Cue say="open" />
         <div className="ad-l">
           {c.cards.map((card, i) => (
             <button

@@ -1,6 +1,7 @@
 import type { NewService } from "@content/new-services";
 import type { ServicesContent } from "@content/pages/services";
 import { Icon } from "@/features/site/icon";
+import { SwipeEdge } from "@/features/site/cue";
 
 const linksLook = [
   { icon: "beam" },
@@ -39,6 +40,7 @@ export function NavSection({
           </a>
         ))}
       </div>
+      <SwipeEdge />
     </nav>
   );
 }

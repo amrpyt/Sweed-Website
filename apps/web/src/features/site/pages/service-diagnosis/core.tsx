@@ -2,12 +2,14 @@ import type { DiagnosisContent } from "@content/pages/service-diagnosis";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 export function CoreSection({ c }: { c: DiagnosisContent["core"] }) {
   return (
     <section className="xc" id="x-core">
       <SectionTitle c={c} />
       <div className="container">
+        <Cue say="open" />
         <div className="dg-c">
           {c.stops.map((stop, i) => (
             <article key={i} className={i === 0 ? "on" : ""} tabIndex={0}>

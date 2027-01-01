@@ -1,10 +1,12 @@
 import { type CSSProperties } from "react";
 import type { ServicesContent } from "@content/pages/services";
 import { SwipeIcon } from "@/features/site/pages/services/art";
+import { Cue } from "@/features/site/cue";
 
 export function IdentCard({ c }: { c: ServicesContent["identCard"] }) {
   return (
     <div className="wv w4" style={{ "--p": "50" } as CSSProperties}>
+      <Cue say="drag" />
       <div className="w4-b">
         <svg viewBox="0 0 640 440" aria-hidden="true">
           <rect width="640" height="440" fill="#f4f4f6" />

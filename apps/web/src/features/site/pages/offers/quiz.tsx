@@ -2,6 +2,7 @@ import type { OffersContent } from "@content/pages/offers";
 import { BackArrow, RouteStar, SkRose3 } from "@/features/site/art";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
+import { Cue } from "@/features/site/cue";
 
 const blocksLook = [
   {
@@ -55,6 +56,7 @@ export function QuizSection({ c }: { c: OffersContent["quiz"] }) {
             return (
               <div key={i} className={i === 0 ? "qz-s on" : "qz-s"} data-i={i}>
                 <h3>{item.title}</h3>
+                <Cue say="choose" />
                 <div className={i === 0 ? "qz-o n8" : "qz-o n3"}>
                   {item.buttons.map((sub, j) => {
                     const subLook =

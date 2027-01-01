@@ -1,5 +1,6 @@
 import { type CSSProperties } from "react";
 import type { ServicesContent } from "@content/pages/services";
+import { Cue } from "@/features/site/cue";
 
 const buttonsLook = [
   { a: "#0f6b5c", b: "#f2b33d", a2: "#0f6b5c", b2: "#f2b33d" },
@@ -121,6 +122,7 @@ export function AdsCard({ c }: { c: ServicesContent["adsCard"] }) {
           />
         </g>
       </svg>
+      <Cue say="color" />
       <div className="w7-c" role="group" aria-label={c.ariaLabel}>
         <span>{c.label}</span>
         <button

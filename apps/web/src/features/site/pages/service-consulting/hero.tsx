@@ -7,6 +7,7 @@ import {
 } from "@/features/site/pages/service-consulting/art";
 import { Pic } from "@/features/site/pic";
 import { ServiceTop } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 export function HeroSection({ c }: { c: ConsultingContent["hero"] }) {
   return (
@@ -44,6 +45,7 @@ export function HeroSection({ c }: { c: ConsultingContent["hero"] }) {
                 <span className="d">{c.label3}</span>
               </footer>
             </div>
+            <Cue say="compare" />
             <div className="bz-sw" role="group" aria-label={c.ariaLabel2}>
               <button type="button" className="on" data-m="0">
                 {c.button}

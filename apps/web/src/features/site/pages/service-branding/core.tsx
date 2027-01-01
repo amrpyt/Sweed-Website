@@ -4,6 +4,7 @@ import { RouteStar2 } from "@/features/site/pages/service/art";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 /* أيقونة كل دور، وأيقونة كل شباك فيه بالترتيب. */
 const FLOORS = [
@@ -100,6 +101,7 @@ export function CoreSection({ c }: { c: BrandingContent["core"] }) {
           </div>
         </div>
         <div className="bc-l">
+          <Cue say="open" of=".bc-l" />
           {c.blocks.map((item, i) => {
             const look = FLOORS[i]!;
             return (

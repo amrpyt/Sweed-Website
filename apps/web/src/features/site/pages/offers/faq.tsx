@@ -1,4 +1,5 @@
 import type { OffersContent } from "@content/pages/offers";
+import { Cue } from "@/features/site/cue";
 
 export function FaqSection({ c }: { c: OffersContent["faq"] }) {
   return (
@@ -12,6 +13,7 @@ export function FaqSection({ c }: { c: OffersContent["faq"] }) {
         <p className="sec-lead">{c.text}</p>
       </div>
       <div className="container">
+        <Cue say="ask" />
         <div className="fq-g">
           {c.entries.map((item, i) => (
             <details key={i} open={i === 0} name="fq">

@@ -11,6 +11,7 @@ import { ForwardArrow, RouteStar, SkNorth } from "@/features/site/art";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { ArticlesStars3 } from "./art";
+import { Cue } from "@/features/site/cue";
 
 const about = (article: Article) =>
   `${topics[article.topics[0]]}، ${minutesText(article)}`;
@@ -29,6 +30,7 @@ export function ProblemsSection({ c }: { c: ArticlesContent["problems"] }) {
         <p className="sec-lead">{c.text}</p>
       </div>
       <div className="container">
+        <Cue say="choose" of=".ap-l" />
         <div className="ap-g">
           <div className="ap-l" role="group" aria-label={c.list}>
             {articles.map((article) => (

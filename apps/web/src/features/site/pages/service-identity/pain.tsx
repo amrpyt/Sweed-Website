@@ -3,6 +3,7 @@ import type { IdentityContent } from "@content/pages/service-identity";
 import { RouteStar } from "@/features/site/art";
 import { SectionTitle } from "@/features/site/pages/service/title";
 import { MEET_SCENES } from "./scenes";
+import { Cue } from "@/features/site/cue";
 
 export function PainSection({ c }: { c: IdentityContent["pain"] }) {
   /* نفس الأماكن مرتين، والفرق بينهم في الألوان والخطوط من CSS. */
@@ -20,6 +21,7 @@ export function PainSection({ c }: { c: IdentityContent["pain"] }) {
     <section className="xp" id="x-pain">
       <SectionTitle c={c} />
       <div className="container">
+        <Cue say="drag" />
         <div className="id-ba" style={{ "--p": "50%" } as CSSProperties}>
           {side("bf")}
           {side("af")}

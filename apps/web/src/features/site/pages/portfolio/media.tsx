@@ -5,6 +5,7 @@ import { videos } from "@content/videos";
 import { PlayIcon } from "@/features/site/art";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Pic } from "@/features/site/pic";
+import { SwipeCue } from "@/features/site/cue";
 
 export function MediaSection({ c }: { c: PortfolioContent["media"] }) {
   if (isHidden("portfolioMedia")) return null;
@@ -54,6 +55,7 @@ export function MediaSection({ c }: { c: PortfolioContent["media"] }) {
             </button>
           ))}
         </div>
+        <SwipeCue until={860} />
         <div className="mid">
           <a className="btn btn-primary" href="/contact">
             <PlainActionParts>{c.label4}</PlainActionParts>

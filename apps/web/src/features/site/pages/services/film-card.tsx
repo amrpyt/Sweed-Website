@@ -2,6 +2,7 @@ import type { ServicesContent } from "@content/pages/services";
 import { videos } from "@content/videos";
 import { PlaySolid } from "@/features/site/art";
 import { Pic } from "@/features/site/pic";
+import { Cue } from "@/features/site/cue";
 
 export function FilmCard({ c }: { c: ServicesContent["filmCard"] }) {
   return (
@@ -21,6 +22,7 @@ export function FilmCard({ c }: { c: ServicesContent["filmCard"] }) {
           </button>
         </div>
       </div>
+      <Cue say="compare" />
       <div className="wsw" role="group" aria-label={c.ariaLabel2}>
         <button type="button" className="on" data-f="tall">
           <i className="z1" />

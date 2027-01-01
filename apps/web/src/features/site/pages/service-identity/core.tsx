@@ -4,6 +4,7 @@ import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { Swl } from "@/features/site/pages/service/art";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { Cue } from "@/features/site/cue";
 
 const MARKS = [
   "target",
@@ -72,6 +73,7 @@ export function CoreSection({ c }: { c: Content }) {
     <section className="xc" id="x-core">
       <SectionTitle c={c} />
       <div className="container">
+        <Cue say="open" of=".id-kt" />
         <div className="id-k">
           <div className="id-kt" role="group" aria-label={c.pagesLabel}>
             {c.pages.map((page, i) => (

@@ -5,6 +5,7 @@ import {
   MediaStars4,
 } from "@/features/site/pages/service-media/art";
 import { Pic } from "@/features/site/pic";
+import { Cue } from "@/features/site/cue";
 
 export function GradeSection({ c }: { c: MediaContent["grade"] }) {
   return (
@@ -29,6 +30,7 @@ export function GradeSection({ c }: { c: MediaContent["grade"] }) {
             <span>{c.label3}</span>
             <i style={{ "--l": "78%" } as CSSProperties} />
           </div>
+          <Cue say="drag" start of=".fl-b" />
         </div>
         <div className="fl-b" style={{ "--p": "50%" } as CSSProperties}>
           <div className="a">

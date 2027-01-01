@@ -15,6 +15,7 @@ import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { ArticlesArt, ArticlesStars2, CsL, SkRose4 } from "./art";
+import { SwipeCue } from "@/features/site/cue";
 
 const countOf = (topic: string) =>
   articles.filter((article) => article.topics.includes(topic as Topic)).length;
@@ -52,6 +53,7 @@ export function LatestSection({ c }: { c: ArticlesContent["latest"] }) {
           ))}
         </div>
       </div>
+      <SwipeCue until={860} />
       <div className="container">
         <div className="al-t">
           <span

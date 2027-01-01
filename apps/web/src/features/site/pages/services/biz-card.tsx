@@ -2,6 +2,7 @@ import { type CSSProperties } from "react";
 import type { ServicesContent } from "@content/pages/services";
 import { ServicesArt } from "@/features/site/pages/services/art";
 import { Icon } from "@/features/site/icon";
+import { Cue } from "@/features/site/cue";
 
 const partsLook = [{ icon: "growth" }, { icon: "pie" }, { icon: "team" }];
 
@@ -17,6 +18,7 @@ const partsLook1 = [
 export function BizCard({ c }: { c: ServicesContent["bizCard"] }) {
   return (
     <div className="wv w2">
+      <Cue say="compare" />
       <div className="wsw" role="group" aria-label={c.ariaLabel}>
         <button type="button" className="on" data-s="0">
           {c.button}

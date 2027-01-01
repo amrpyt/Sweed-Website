@@ -1,4 +1,5 @@
 import type { HomeContent } from "@content/pages/home";
+import { Cue } from "@/features/site/cue";
 
 export function FaqSection({ c }: { c: HomeContent["faq"] }) {
   return (
@@ -17,6 +18,7 @@ export function FaqSection({ c }: { c: HomeContent["faq"] }) {
             </h2>
           </div>
           <div className="home-faq-blog-section__accordion">
+            <Cue say="ask" of=".home-faq-blog-section__accordion" />
             {c.faqItems.map((item, i) => (
               <div
                 key={i}

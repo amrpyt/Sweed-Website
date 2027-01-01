@@ -39,13 +39,15 @@ mkdirSync(OUT, { recursive: true });
 const MOVING = process.argv.includes("--all")
   ? ".__none"
   : "[class*=projectsTrack],[class*=articlesGrid],[class*=marquee-section__track],[class*=testimonials-section__track],.h2k,[data-count],.marquee,[data-timer],.sl-track,.wl-t,.mq-t";
+/* علامات اضغط واسحب إضافة بطلب صاحب الموقع بعد الاعتماد، فبتتخفي هنا والمقارنة بتثبت إن الباقي زي ما هو. */
+const CUES = "[data-cue]";
 /* ملفات النص المعتمدة فيها كلام بعض الرسومات من غير بعض، فبنجرب القراية بيه ومن غيره. */
 const texts = (root, skip = "svg") => {
   const out = [];
   const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) {
     const n = walk.currentNode;
-    if (n.parentElement.closest(`script,style,template,noscript,${skip}`))
+    if (n.parentElement.closest(`script,style,template,noscript,[data-cue],${skip}`))
       continue;
     const t = n.data.replace(/\s+/g, " ").trim();
     if (t) out.push(t);
@@ -115,9 +117,10 @@ const capture = async (browser, url, [width, height]) => {
     await new Promise((r) => setTimeout(r, 900));
   });
   await page.addStyleTag({
-    content: `${MOVING}{visibility:hidden!important} *,*::before,*::after{transition:none!important;caret-color:transparent!important}`,
+    content: `${CUES}{display:none!important} ${MOVING}{visibility:hidden!important} *,*::before,*::after{transition:none!important;caret-color:transparent!important}`,
   });
-  await page.evaluate(() => {
+  await page.evaluate((cues) => {
+    for (const cue of document.querySelectorAll(cues)) cue.hidden = true;
     for (const a of document.getAnimations()) {
       try {
         a.effect.getComputedTiming().iterations === Infinity
@@ -127,7 +130,7 @@ const capture = async (browser, url, [width, height]) => {
         a.cancel();
       }
     }
-  });
+  }, CUES);
   await page.waitForTimeout(200);
   const info = await page.evaluate(() => ({
     height: document.documentElement.scrollHeight,

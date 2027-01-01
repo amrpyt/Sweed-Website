@@ -3,21 +3,18 @@
  *
  *   node scripts/t14-6/compare.mjs --base http://localhost:3000 --out <مجلد> [/ /about ...]
  */
-import { createServer } from "node:http";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { extname, join } from "node:path";
-import { createRequire } from "node:module";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import pixelmatch from "pixelmatch";
 import { PNG } from "pngjs";
+import {
+  REF,
+  REFBASE,
+  closeServer,
+  holdAuto,
+  openBrowser,
+  pages,
+} from "./reference.mjs";
 
-const require = createRequire(import.meta.url);
-const { chromium } = (() => {
-  try {
-    return require("@playwright/test");
-  } catch {
-    return require("playwright");
-  }
-})();
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(name);
   return i > 0 ? process.argv[i + 1] : fallback;
@@ -25,9 +22,6 @@ const arg = (name, fallback) => {
 const BASE = arg("--base", "http://localhost:3000"),
   OUT = arg("--out", "compare-report"),
   CALM = process.argv.includes("--calm");
-const REF = "references/approved-t14-6",
-  PUBLIC = "apps/web/public/approved";
-const pages = JSON.parse(readFileSync(`${REF}/data/pages.json`, "utf8"));
 const wanted = process.argv
   .slice(2)
   .filter((a, i, all) => a.startsWith("/") && !all[i - 1]?.startsWith("--"));
@@ -41,33 +35,10 @@ const WIDTHS = [
 ];
 mkdirSync(OUT, { recursive: true });
 
-const MIME = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css",
-  ".js": "text/javascript",
-  ".webp": "image/webp",
-  ".svg": "image/svg+xml",
-  ".woff2": "font/woff2",
-};
-const server = createServer((req, res) => {
-  const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  const file = /^\/(images|fonts)\//.test(path)
-    ? join(PUBLIC, path)
-    : join(REF, path);
-  if (!existsSync(file)) return res.writeHead(404).end();
-  res
-    .writeHead(200, {
-      "content-type": MIME[extname(file)] ?? "application/octet-stream",
-    })
-    .end(readFileSync(file));
-}).listen(0);
-await new Promise((ok) => server.once("listening", ok));
-const REFBASE = `http://localhost:${server.address().port}`;
-
 /* السلايدرات والعدادات والنجمة المتحركة بتتغطى في الاتنين. */
 const MOVING = process.argv.includes("--all")
   ? ".__none"
-  : "[class*=projectsTrack],[class*=articlesGrid],[class*=marquee-section__track],[class*=testimonials-section__track],.h2k,[data-count],.marquee,[data-timer]";
+  : "[class*=projectsTrack],[class*=articlesGrid],[class*=marquee-section__track],[class*=testimonials-section__track],.h2k,[data-count],.marquee,[data-timer],.sl-track,.wl-t,.mq-t";
 const texts = (root) => {
   const out = [];
   const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -99,15 +70,7 @@ const capture = async (browser, url, [width, height]) => {
     "console",
     (m) => m.type() === "error" && errors.push(m.text().slice(0, 300)),
   );
-  /* التبديل التلقائي بيقف في الصفحتين، عشان الصورة تتاخد على نفس الوضع. */
-  await page.addInitScript(() => {
-    const every = window.setInterval,
-      after = window.setTimeout;
-    window.setInterval = (fn, ms, ...a) =>
-      ms >= 2000 ? 0 : every(fn, ms, ...a);
-    window.setTimeout = (fn, ms, ...a) =>
-      ms >= 4000 && ms < 8000 ? 0 : after(fn, ms, ...a);
-  });
+  await holdAuto(page);
   await page.goto(url, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   const raw = await page.evaluate(
@@ -201,11 +164,7 @@ const diffLines = (a, b) => {
   return out;
 };
 
-const browser = await chromium.launch(
-  existsSync("/opt/pw-browsers/chromium")
-    ? { executablePath: "/opt/pw-browsers/chromium" }
-    : {},
-);
+const browser = await openBrowser();
 const jobs = list.flatMap((p) => [
     { p, text: true },
     ...WIDTHS.map((w) => ({ p, w })),
@@ -271,7 +230,7 @@ await Promise.all(
   }),
 );
 await browser.close();
-server.close();
+closeServer();
 results.sort(
   (a, b) => a.name.localeCompare(b.name) || (a.width ?? 0) - (b.width ?? 0),
 );

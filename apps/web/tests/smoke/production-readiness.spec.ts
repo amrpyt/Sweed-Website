@@ -43,27 +43,18 @@ test("production public routes respond and render the shared shell", async ({ pa
 });
 
 test("production admin surface is protected", async ({ page }) => {
-  const response = await page.request.get("/admin/offer-funnel", { failOnStatusCode: false });
+  const response = await page.request.get("/admin", { failOnStatusCode: false });
 
-  expect([401, 404]).toContain(response.status());
-  if (response.status() === 401) {
-    expect(response.headers()["www-authenticate"]).toContain("Basic");
-  }
+  /* 404 لو الدخول مش موصول، وتحويل لصفحة الدخول لو موصول. */
+  expect(new URL(response.url()).pathname === "/admin" ? response.status() : 404).toBe(404);
   expect(response.headers()["cache-control"]).toContain("no-store");
 });
 
-test("private OpenAI compatibility proxy is not publicly usable", async ({ page }) => {
-  const response = await page.request.post("/api/openai-compatible/v1/chat/completions", {
-    failOnStatusCode: false,
-    data: {
-      model: "gpt-4o-mini",
-      messages: [{ role: "user", content: "Reply only with OK" }],
-      max_tokens: 3,
-    },
-  });
-
-  expect([401, 404]).toContain(response.status());
-  expect(response.headers()["cache-control"]).toContain("no-store");
+test("the old AI routes are gone", async ({ page }) => {
+  for (const path of ["/api/openai-compatible/v1/chat/completions", "/api/ai/advisor"]) {
+    const response = await page.request.post(path, { failOnStatusCode: false, data: {} });
+    expect(response.status(), path).toBe(404);
+  }
 });
 
 test("production SEO endpoints and security headers are present", async ({ page }) => {
@@ -85,28 +76,6 @@ test("production SEO endpoints and security headers are present", async ({ page 
   const robots = await page.request.get("/robots.txt");
   expect(robots.ok()).toBeTruthy();
   expect(await robots.text()).toContain("Sitemap: https://sweed.com/sitemap.xml");
-});
-
-test("production advisor API accepts the public contract", async ({ page }) => {
-  const response = await page.request.post("/api/ai/advisor", {
-    data: {
-      mode: "advisor",
-      message: "ما هي خدمات سويد؟",
-      resourceId: "prod-readiness-smoke",
-      threadId: "prod-readiness-smoke",
-      history: [],
-    },
-  });
-
-  expect(response.ok()).toBeTruthy();
-  const body = await response.json();
-  expect(body).toMatchObject({
-    cta: { href: expect.any(String), label: expect.any(String) },
-    fallback: expect.any(Boolean),
-    message: expect.any(String),
-    recommendation: expect.any(String),
-    references: expect.any(Array),
-  });
 });
 
 test("production visual checkpoints can render key homepage sections", async ({ page }, testInfo) => {

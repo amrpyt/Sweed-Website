@@ -20,15 +20,6 @@ describe("final v4 P0 public-site contract", () => {
     expect(source).toContain("`/contact?service=${service.id}`");
   });
 
-  test("AI advisor links to real pages and has Arabic launcher labelling", () => {
-    const source = read("src/features/ai-advisor/ai-advisor-widget.tsx");
-
-    expect(source).toContain('const knowledgeBaseHref = "/faq"');
-    expect(source).toContain('const contactHref = "/contact"');
-    expect(source).toContain('aria-label="افتح مساعد سويد الذكي"');
-    expect(source).not.toContain("Open AI advisor");
-  });
-
   test("honeypots expose no visitor-facing helper text", () => {
     const leadForm = read("src/features/lead-form/lead-form.tsx");
 

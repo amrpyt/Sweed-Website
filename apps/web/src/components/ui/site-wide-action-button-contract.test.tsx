@@ -1,7 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AiAdvisorWidget } from "@/features/ai-advisor/ai-advisor-widget";
 import { ArticlesPublicPage } from "@/features/public-site/articles/articles-public-page";
 import { PortfolioPublicPage } from "@/features/public-site/portfolio/portfolio-public-page";
 import { ServicesPublicPage } from "@/features/public-site/pages/services-public-page";
@@ -50,12 +49,6 @@ describe("site-wide SWEED CTA contract", () => {
     expect(portfolio).toContain("شوف المشروع");
     /* القسم 8.8: كارت المقال كله لينك، فمفيش زرار جواه. */
     expect(articleBrowser).toContain('href="/articles/');
-  });
-
-  test("the advisor widget keeps the canonical action mechanism behind its flag", () => {
-    const advisor = renderToStaticMarkup(<AiAdvisorWidget />);
-
-    expectCanonicalAction(advisor, "إرسال التذكرة");
   });
 
   test("the retired demo routes are gone from the app", () => {

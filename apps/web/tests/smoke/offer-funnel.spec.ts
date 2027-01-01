@@ -18,7 +18,7 @@ test("no visitor page throws a popup in the visitor's face", async ({ page }) =>
 });
 
 test("the admin page is closed, and says nothing about itself when closed", async ({ request }) => {
-  for (const path of ["/admin/offer-funnel", "/admin/content"]) {
+  for (const path of ["/admin", "/admin/requests"]) {
     const response = await request.get(path, { maxRedirects: 0 });
     /* 404 لما مفيش قفل متظبط، و401 لما فيه. الاتنين مش فتح. */
     expect([401, 404], path).toContain(response.status());

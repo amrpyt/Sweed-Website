@@ -77,7 +77,8 @@ test("the phone menu opens, closes with Escape, and closes on an outside click",
 
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
-  await page.mouse.click(200, 760);
+  /* بيستنى الخلفية تكمل ظهورها، وبعدها يضغط تحت القايمة. */
+  await page.locator(".legacy-header__menuBackdrop").click({ position: { x: 200, y: 760 } });
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
 });
 

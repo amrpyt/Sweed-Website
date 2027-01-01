@@ -9,12 +9,6 @@ import { v } from "convex/values";
  * والميوتيشن نفسها بترفض.
  */
 export default defineSchema({
-  offerFunnelSettings: defineTable({
-    key: v.string(),
-    valueJson: v.string(),
-    updatedAt: v.number(),
-  }).index("by_key", ["key"]),
-
   cmsArticles: defineTable({
     slug: v.string(),
     title: v.string(),

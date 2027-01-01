@@ -9,7 +9,6 @@
  */
 
 import type * as cms from "../cms.js";
-import type * as offerFunnelSettings from "../offerFunnelSettings.js";
 
 import type {
   ApiFromModules,
@@ -19,7 +18,6 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   cms: typeof cms;
-  offerFunnelSettings: typeof offerFunnelSettings;
 }>;
 
 /**

@@ -24,7 +24,6 @@ const EXCLUDED_PATH_FRAGMENTS = [
   `${path.sep}styles${path.sep}approved${path.sep}`,
   `${path.sep}admin${path.sep}`,
   `${path.sep}styles${path.sep}tokens.css`,
-  `${path.sep}offer-funnel${path.sep}admin-settings-form.module.css`,
 ];
 
 const SPACING_DECLARATION = /\b(?:margin(?:-[\w-]+)?|padding(?:-[\w-]+)?|gap|row-gap|column-gap)\s*:\s*([^;]+)/g;

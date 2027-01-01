@@ -1,3 +1,4 @@
+import { unrecorded } from "@/features/analytics/private";
 import type { ComponentProps } from "react";
 import { identity } from "@content/pages/service-identity";
 import { Logo, Scene } from "@/features/site/pages/service/scene";
@@ -23,7 +24,12 @@ export const SHAPES = [
 function Name(logo: Omit<ComponentProps<typeof Logo>, "children">) {
   return (
     <Logo {...logo}>
-      <text data-nm="" y={logo.size * 0.3} fontSize={logo.size}>
+      <text
+        data-nm=""
+        {...unrecorded}
+        y={logo.size * 0.3}
+        fontSize={logo.size}
+      >
         {t.name}
       </text>
     </Logo>

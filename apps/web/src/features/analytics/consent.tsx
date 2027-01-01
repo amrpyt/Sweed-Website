@@ -29,7 +29,7 @@ export function Consent({
       begin(ids);
       if (document.getElementById("booking")) track("booking_open");
     };
-    const saved = choice();
+    const saved = choice(ids);
     if (saved === "yes") start();
     const open = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.("[data-consent]");
@@ -50,8 +50,8 @@ export function Consent({
   if (!asking) return null;
 
   const answer = (next: "yes" | "no") => {
-    const before = choice();
-    choose(next);
+    const before = choice(ids);
+    choose(ids, next);
     setAsking(false);
     if (next === "yes") begin(ids);
     else if (before === "yes") {
@@ -63,7 +63,7 @@ export function Consent({
 
   return (
     <section className={styles.bar} aria-label={text.label}>
-      <p>{text.text}</p>
+      <p>{ids.clarity ? `${text.text} ${text.recording}` : text.text}</p>
       <div>
         {(["yes", "no"] as const).map((option) => (
           <button

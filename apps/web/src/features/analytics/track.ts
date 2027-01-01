@@ -25,23 +25,28 @@ type Measured = Window & {
   gtag?: (...args: unknown[]) => void;
   fbq?: Fbq;
   _fbq?: Fbq;
+  clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
 };
 
-const key = "sweed-measurement";
+/**
+ * تسجيل حركة التصفح حاجة زيادة على القياس، فاللي وافق قبل ما يتوصل بيتسأل تاني.
+ * لحد ما يجاوب مفيش أي خدمة بتشتغل.
+ */
+const key = (ids: AnalyticsIds) => (ids.clarity ? "sweed-measurement-recording" : "sweed-measurement");
 
 /** الاختيار بيتحفظ على جهاز الزائر بس. null يعني لسه ما اختارش. */
-export function choice(): "yes" | "no" | null {
+export function choice(ids: AnalyticsIds): "yes" | "no" | null {
   try {
-    const saved = localStorage.getItem(key);
+    const saved = localStorage.getItem(key(ids));
     return saved === "yes" || saved === "no" ? saved : null;
   } catch {
     return "no";
   }
 }
 
-export function choose(answer: "yes" | "no") {
+export function choose(ids: AnalyticsIds, answer: "yes" | "no") {
   try {
-    localStorage.setItem(key, answer);
+    localStorage.setItem(key(ids), answer);
   } catch {
     /* المتصفح قافل التخزين، فالقياس بيفضل مقفول. */
   }
@@ -57,7 +62,7 @@ const load = (src: string) => {
 let on = false;
 
 /** بيحمل سكريبتات القياس مرة واحدة، وما بيتنادىش غير بعد موافقة الزائر. */
-export function begin({ google, meta }: AnalyticsIds) {
+export function begin({ google, meta, clarity }: AnalyticsIds) {
   if (on) return;
   on = true;
   const page = window as Measured;
@@ -86,6 +91,13 @@ export function begin({ google, meta }: AnalyticsIds) {
     fbq("track", "PageView");
     load("https://connect.facebook.net/en_US/fbevents.js");
   }
+  if (clarity) {
+    const record: NonNullable<Measured["clarity"]> = (...args) => void (record.q ??= []).push(args);
+    page.clarity = record;
+    /* الزائر وافق على القياس، مش على الإعلانات. */
+    record("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+    load(`https://www.clarity.ms/tag/${clarity}`);
+  }
 }
 
 /**
@@ -98,6 +110,7 @@ export function track(event: AnalyticsEvent) {
   const where = { page: location.pathname };
   page.gtag?.("event", events[event].google, where);
   page.fbq?.("track", events[event].meta, where);
+  page.clarity?.("event", events[event].google);
 }
 
 /** الزائر رجع في كلامه: امسح اللي القياس حفظه على جهازه. */
@@ -105,7 +118,7 @@ export function forget() {
   const names = document.cookie
     .split(";")
     .map((pair) => pair.split("=")[0]!.trim())
-    .filter((name) => /^(_ga|_gid|_fbp|_fbc)/.test(name));
+    .filter((name) => /^(_ga|_gid|_fbp|_fbc|_clck|_clsk)/.test(name));
   const domains = ["", location.hostname, location.hostname.replace(/^www\./, ".")];
   for (const name of names)
     for (const domain of domains)

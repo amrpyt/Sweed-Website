@@ -1,14 +1,16 @@
 import { afterEach, describe, expect, test } from "bun:test";
+import { Glob } from "bun";
 import { readFileSync } from "node:fs";
 import { publicPolicy } from "@/lib/security-headers";
 import { analyticsIds } from "./settings";
-import { begin, track } from "./track";
+import { privateLink } from "./private";
+import { begin, choice, choose, track } from "./track";
 
 const read = (path: string) =>
   readFileSync(new URL(path, import.meta.url), "utf8");
 
 describe("القياس", () => {
-  const real = { window: globalThis.window, document: globalThis.document, location: globalThis.location };
+  const real = { window: globalThis.window, document: globalThis.document, location: globalThis.location, localStorage: globalThis.localStorage };
   afterEach(() => Object.assign(globalThis, real));
 
   test("مش موصول من غير رقم صحيح", () => {
@@ -17,12 +19,16 @@ describe("القياس", () => {
     expect(analyticsIds({ GA_MEASUREMENT_ID: "G-1');alert(1)" })).toBeNull();
     expect(analyticsIds({ GA_MEASUREMENT_ID: " G-ABC1234 " })).toEqual({ google: "G-ABC1234", meta: undefined });
     expect(analyticsIds({ META_PIXEL_ID: "1234567890" })).toEqual({ google: undefined, meta: "1234567890" });
+    expect(analyticsIds({ CLARITY_PROJECT_ID: " abcde12345 " })).toEqual({ clarity: "abcde12345" });
+    expect(analyticsIds({ CLARITY_PROJECT_ID: "a/../b?x=1" })).toBeNull();
   });
 
   test("سياسة الأمان ما بتسمحش لحد من برة غير للخدمة الموصولة", () => {
-    expect(publicPolicy(null)).not.toMatch(/google|facebook/);
+    expect(publicPolicy(null)).not.toMatch(/google|facebook|clarity|bing/);
     expect(publicPolicy({ google: "G-ABC1234" })).not.toContain("facebook");
-    expect(publicPolicy({ meta: "1234567890" })).not.toContain("google");
+    expect(publicPolicy({ meta: "1234567890" })).not.toMatch(/google|clarity/);
+    expect(publicPolicy({ clarity: "abcde12345" })).toMatch(/script-src [^;]*clarity\.ms/);
+    expect(publicPolicy({ clarity: "abcde12345" })).not.toMatch(/google|facebook/);
   });
 
   test("مفيش حدث قبل الموافقة، وبعدها بيتبعت اسم الصفحة بس", () => {
@@ -40,11 +46,44 @@ describe("القياس", () => {
     expect(page).toEqual({});
     expect(scripts).toEqual([]);
 
-    begin({ google: "G-ABC1234" });
+    begin({ google: "G-ABC1234", clarity: "abcde12345" });
     track("lead_saved");
-    expect(scripts).toEqual(["https://www.googletagmanager.com/gtag/js?id=G-ABC1234"]);
+    expect(scripts).toEqual([
+      "https://www.googletagmanager.com/gtag/js?id=G-ABC1234",
+      "https://www.clarity.ms/tag/abcde12345",
+    ]);
     const sent = (page.dataLayer as ArrayLike<unknown>[]).map((entry) => Array.from(entry));
     expect(sent.at(-1)).toEqual(["event", "generate_lead", { page: "/contact" }]);
+    expect((page.clarity as { q: unknown[] }).q).toEqual([
+      ["consentv2", { ad_Storage: "denied", analytics_Storage: "granted" }],
+      ["event", "generate_lead"],
+    ]);
+  });
+
+  test("اللي وافق قبل تسجيل التصفح بيتسأل تاني لما يتوصل", () => {
+    const saved = new Map<string, string>();
+    Object.assign(globalThis, {
+      localStorage: { getItem: (name: string) => saved.get(name) ?? null, setItem: (name: string, value: string) => saved.set(name, value) },
+    });
+    choose({ google: "G-ABC1234" }, "yes");
+    expect(choice({ google: "G-ABC1234" })).toBe("yes");
+    expect(choice({ google: "G-ABC1234", clarity: "abcde12345" })).toBeNull();
+  });
+
+  test("كل مكان الزائر بيكتب فيه متغطي من التسجيل", () => {
+    const site = new URL("../", import.meta.url);
+    const typed = [...new Glob("{site,ask-sweed}/**/*.tsx").scanSync(site.pathname)].filter((file) =>
+      [...readFileSync(new URL(file, site), "utf8").matchAll(/<(?:input|textarea)[^>]*>/g)].some(([tag]) => !tag.includes('type="range"')),
+    );
+    /* الخانات دي جوه booking-desk المتغطي كله. */
+    const inside = ["site/pages/contact/booking-questions.tsx"];
+    expect(typed.length).toBeGreaterThan(3);
+    for (const file of typed.filter((name) => !inside.includes(name)))
+      expect(readFileSync(new URL(file, site), "utf8"), file).toContain("{...unrecorded}");
+  });
+
+  test("رسالة الواتساب ما بتبانش في عنوان اللينك", () => {
+    expect(privateLink("https://wa.me/201000000000?text=secret").href).toBe("https://wa.me/201000000000");
   });
 
   test("حدث الطلب بيطلع من مكان واحد، بعد ما السيرفر يرد برقم محفوظ", () => {

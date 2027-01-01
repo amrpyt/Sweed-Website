@@ -119,6 +119,22 @@ export const measurement: ArticleSection = editable("legal.measurement", {
   ],
 });
 
+/** بيتزاد على القياس لما Clarity يتوصل. محتاج مراجعة المحامي قبل الفتح للجمهور. */
+export const recording: ArticleSection = editable("legal.recording", {
+  id: "recording",
+  title: "وحركة التصفح؟",
+  summary:
+    "لو وافقت، بنسجل حركتك في الموقع: فتحت إيه، ووقفت فين، وضغطت على إيه.",
+  details: [
+    {
+      p: "التسجيل على خدمة Microsoft Clarity، وبنستخدمه عشان نعرف إيه اللي مش واضح في الصفحات ونصلحه.",
+    },
+    {
+      p: "اسمك ورقمك واللي بتكتبه في الفورم والمحادثة بيتغطوا على جهازك قبل ما التسجيل يتبعت. وتقدر توقفه في أي وقت من إعدادات القياس آخر الصفحة.",
+    },
+  ],
+});
+
 export const terms: LegalPage = editable("legal.terms", {
   name: "شروط الاستخدام",
   title: ["اللي بينا وبينك", "قبل ما نبدأ"],

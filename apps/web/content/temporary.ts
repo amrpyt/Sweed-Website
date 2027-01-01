@@ -58,7 +58,7 @@ const parts = {
   },
   legalReview: {
     page: "/privacy و/terms",
-    what: "مراجعة المحامي",
+    what: "مراجعة المحامي، ومعاها كلام تسجيل حركة التصفح",
     launch: null,
     required: true,
   },

@@ -39,6 +39,11 @@ export function publicPolicy(analytics: AnalyticsIds | null, humanCheck = Boolea
     connections.push("https://www.facebook.com", "https://connect.facebook.net");
     images.push("https://www.facebook.com");
   }
+  if (analytics?.clarity) {
+    scripts.push("https://*.clarity.ms");
+    connections.push("https://*.clarity.ms", "https://c.bing.com");
+    images.push("https://*.clarity.ms", "https://c.bing.com");
+  }
   if (humanCheck) scripts.push(TURNSTILE);
   if (development()) {
     scripts.push("'unsafe-eval'");

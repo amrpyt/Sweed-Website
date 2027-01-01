@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { unrecorded } from "@/features/analytics/private";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { ChevronIcon } from "@/features/site/art";
 import type { IdentityContent } from "@content/pages/service-identity";
@@ -39,7 +40,7 @@ export function HeroSection({ c }: { c: IdentityContent["hero"] }) {
             <span className="hl">{c.highlight}</span>
           </h1>
           <p>{c.text}</p>
-          <div className="id-t">
+          <div className="id-t" {...unrecorded}>
             <label>
               <span>{c.nameLabel}</span>
               <input

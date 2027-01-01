@@ -129,6 +129,10 @@ export const groups: Group[] = [
         title: "جزء القياس في الخصوصية",
         page: "/privacy",
       },
+      "legal.recording": {
+        title: "جزء تسجيل التصفح في الخصوصية",
+        page: "/privacy",
+      },
       "legal.help": { title: "آخر صفحتين الخصوصية والشروط", page: "/privacy" },
       "pages/states": { title: "صفحة الرابط الغلط", page: "/رابط-مش-موجود" },
       seo: { title: "عنوان كل صفحة ووصفها في جوجل", page: "/" },

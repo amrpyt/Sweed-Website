@@ -1,4 +1,5 @@
 import type { ArticlesContent } from "@content/pages/articles";
+import { unrecorded } from "@/features/analytics/private";
 import { ChevronIcon, SkNorth, SkRose2 } from "@/features/site/art";
 import { ArticlesStars, SearchIcon } from "@/features/site/pages/articles/art";
 
@@ -21,7 +22,7 @@ export function HeroSection({ c }: { c: ArticlesContent["hero"] }) {
           <span className="hl">{c.highlight}</span>
         </h1>
         <p>{c.text}</p>
-        <label className="as">
+        <label className="as" {...unrecorded}>
           <span className="as-i">
             <SearchIcon width="24" height="24" />
           </span>

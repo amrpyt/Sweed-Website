@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import type { OffersContent } from "@content/pages/offers";
+import { privateLink, unrecorded } from "@/features/analytics/private";
 import { requestOrigin } from "@/features/requests/origin";
 import { normalisePhone } from "@/features/requests/phone";
 import type { RequestInput } from "@/features/requests/schema";
@@ -61,7 +62,13 @@ export function OfferForm({ c }: { c: OffersContent["cta"] }) {
   };
 
   return (
-    <form className="cf" noValidate onSubmit={submit} data-picked={c.picked}>
+    <form
+      className="cf"
+      noValidate
+      onSubmit={submit}
+      data-picked={c.picked}
+      {...unrecorded}
+    >
       <label>
         {c.offer.label}
         <input name="o" readOnly placeholder={c.offer.placeholder} />
@@ -115,7 +122,7 @@ export function OfferForm({ c }: { c: OffersContent["cta"] }) {
       {status.at === "failed" ? (
         <>
           <small role="alert">{FAILED_MESSAGE}</small>
-          <a className="btn btn-ghost" href={status.whatsapp}>
+          <a className="btn btn-ghost" {...privateLink(status.whatsapp)}>
             <PlainActionParts>{c.label2}</PlainActionParts>
           </a>
         </>

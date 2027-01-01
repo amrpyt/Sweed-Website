@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import type { ContactContent } from "@content/pages/contact";
+import { privateLink, unrecorded } from "@/features/analytics/private";
 import { HiddenField } from "@/features/requests/hidden-field";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { BackArrow, RouteStar } from "@/features/site/art";
@@ -74,7 +75,7 @@ export function BookingDesk({ c, live, dove, street }: Props) {
   };
 
   return (
-    <div className="kf-g">
+    <div className="kf-g" {...unrecorded}>
       <form
         className="kf-f"
         id="kForm"
@@ -141,7 +142,7 @@ export function BookingDesk({ c, live, dove, street }: Props) {
         </div>
         {status.at === "failed" ? (
           <p style={{ marginBlockStart: 12 }}>
-            <a className="kf-r" href={status.whatsapp}>
+            <a className="kf-r" {...privateLink(status.whatsapp)}>
               {c.whatsapp}
             </a>
           </p>

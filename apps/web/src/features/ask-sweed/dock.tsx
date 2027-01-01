@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { whatsappLink } from "@content/company";
 import type { shell } from "@content/shell";
+import { privateLink, unrecorded } from "@/features/analytics/private";
 import { AskStar, CloseIcon, SendIcon } from "./glyphs";
 import type { Option, Reply } from "./engine";
 
@@ -235,6 +236,7 @@ export function ChatDock({
           className="sal-p"
           id="sal-p"
           role="dialog"
+          {...unrecorded}
           aria-label={text.ask}
           hidden={!open}
         >
@@ -286,8 +288,11 @@ export function ChatDock({
                     <a
                       key={option.label}
                       className="w"
-                      href={whatsappLink(
-                        `${text.asked} ${last.asked ?? option.label}`,
+                      {...privateLink(
+                        whatsappLink(
+                          `${text.asked} ${last.asked ?? option.label}`,
+                        ),
+                        true,
                       )}
                       target="_blank"
                       rel="noreferrer"

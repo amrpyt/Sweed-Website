@@ -946,7 +946,7 @@ class Emit {
   wrapOpt(t, sc, out) {
     if (!t.opt || t.on.every(Boolean)) return out;
     /* لو فيه محتوى اختياري جوه العنصر، وجوده هو الشرط */
-    const m = out.match(new RegExp(`${sc.c.replace("$", "\\$")}\\.(\\w+)`));
+    const m = out.match(new RegExp(`${sc.c.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&")}\\.(\\w+)`));
     const inner =
       out.startsWith("{") && out.endsWith("}") && !out.includes("<")
         ? out.slice(1, -1)

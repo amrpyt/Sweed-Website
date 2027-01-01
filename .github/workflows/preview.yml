@@ -1,0 +1,25 @@
+name: preview
+
+# أول ما Vercel يخلص لينك المراجعة، بيفتح كل صفحاته ويتأكد إنها شغالة. بيقرا بس، وما بيبعتش أي طلب.
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  open:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run --cwd apps/web smoke:live
+        env:
+          PLAYWRIGHT_CHROMIUM_PATH: /usr/bin/google-chrome
+          LIVE_URL: ${{ github.event.deployment_status.environment_url }}

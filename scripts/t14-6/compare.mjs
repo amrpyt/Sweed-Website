@@ -166,9 +166,15 @@ const uncloned = async (browser, url) => {
   const html = await (await p.goto(url)).text();
   await ctx.close();
   const q = await browser.newPage();
-  await q.setContent(html.replace(/<script[\s\S]*?<\/script>/g, ""), {
-    waitUntil: "commit",
-  });
+  /* DOMParser بيقرا الصفحة من غير ما يشغل أي سكريبت جواها. */
+  await q.evaluate((source) => {
+    const page = new DOMParser().parseFromString(source, "text/html");
+    for (const script of page.querySelectorAll("script")) script.remove();
+    document.replaceChild(
+      document.adoptNode(page.documentElement),
+      document.documentElement,
+    );
+  }, html);
   const r = await q.evaluate(
     `(() => { const texts = ${texts}; const main = document.querySelector("main"); return { main: texts(main), drawn: texts(main, "svg title,svg desc"), header: texts(document.querySelector("header")), footer: texts(document.querySelector("footer.sweed-common-footer")) }; })()`,
   );

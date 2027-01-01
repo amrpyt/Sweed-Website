@@ -25,7 +25,30 @@
   gap: 0.75rem;
 }
 
+/* الزرارين بنفس الشكل والمقاس بقصد، عشان الاختيار يبقى حر. */
 .bar button {
   width: 100%;
   min-height: 3rem;
+  padding: 0 1rem 0.25rem;
+  border: 1px solid #261b3e;
+  border-radius: 1rem;
+  background: #fff;
+  color: #261b3e;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.bar button:hover,
+.bar button:focus-visible {
+  background: #261b3e;
+  color: #fff;
+}
+
+.bar button:focus-visible {
+  outline: 3px solid rgb(237 32 98 / 0.28);
+  outline-offset: 3px;
 }

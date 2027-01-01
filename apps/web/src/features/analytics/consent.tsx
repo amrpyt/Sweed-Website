@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import type { shell } from "@content/shell";
-import { PlainActionParts } from "@/features/site/action-parts";
 import styles from "./consent.module.css";
 import type { AnalyticsIds } from "./settings";
 import { begin, choice, choose, forget, track } from "./track";
@@ -70,10 +69,9 @@ export function Consent({
           <button
             key={option}
             type="button"
-            className="btn btn-ghost"
             onClick={() => answer(option)}
           >
-            <PlainActionParts>{text[option]}</PlainActionParts>
+            {text[option]}
           </button>
         ))}
       </div>

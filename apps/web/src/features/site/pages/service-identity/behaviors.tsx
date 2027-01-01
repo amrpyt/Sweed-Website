@@ -6,7 +6,7 @@ import {
   guideBook,
   rightOrWrong,
 } from "@/features/site/behaviors/service-identity";
-import { workFan, workSteps } from "@/features/site/behaviors/service-parts";
+import { workFan } from "@/features/site/behaviors/service-parts";
 import {
   fitTitles,
   header,
@@ -18,7 +18,6 @@ const RUN = [
   fitTitles,
   header,
   scrollTools,
-  workSteps,
   workFan,
   tryIdentity,
   beforeAfter,

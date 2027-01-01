@@ -17,7 +17,6 @@ export const newServiceText = editable("pages/new-service", {
     highlight: "شغلنا",
     more: "شوف أعمالنا",
   },
-  steps: { label: "الخطوات", title: "إزاي", highlight: "بنشتغل؟" },
   faq: {
     label: "أسئلتك",
     title: "أسئلة بتتسأل",

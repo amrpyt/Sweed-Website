@@ -8,7 +8,6 @@ import {
   handoff,
   growth,
 } from "@/features/site/behaviors/service-consulting";
-import { workSteps } from "@/features/site/behaviors/service-parts";
 import {
   fitTitles,
   header,
@@ -20,7 +19,6 @@ const RUN = [
   fitTitles,
   header,
   scrollTools,
-  workSteps,
   ownerPhone,
   threads,
   drawers,

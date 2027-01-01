@@ -63,6 +63,10 @@ const fixedPaths: Record<string, RegExp> = {
     /^desk\.questions\.\d+\.(options|packages)\b|\.(options|packs)\.\d+\./,
   shell: /^social\.pending$/,
 };
+/* خطوات الشغل والأدوات محفوظة في صفحات الخدمات ومش بتظهر للزائر، فمالهاش خانة في اللوحة. */
+const unshown = (piece: string, path: string) =>
+  piece.startsWith("pages/service-") &&
+  /^team\.(steps|tools|label)\b/.test(path);
 
 const nameIn = (path: string) =>
   path.split(".").findLast((part) => !/^\d+$/.test(part)) ?? "";
@@ -83,7 +87,8 @@ function typeOf(
   if (piece === "videos") return "video";
   if (piece === "company" && /^social\.\d+\.href$/.test(path) && !value)
     return "link";
-  if (fixed.has(key) || fixedPaths[piece]?.test(path)) return undefined;
+  if (fixed.has(key) || fixedPaths[piece]?.test(path) || unshown(piece, path))
+    return undefined;
   return arabic.test(value) || (shown.has(key) && value) ? "text" : undefined;
 }
 

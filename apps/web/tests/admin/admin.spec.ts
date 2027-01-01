@@ -374,11 +374,6 @@ test("خدمة جديدة: إضافة، معاينة، نشر، طلب باسم�
     await upload(`works.${i}.image`, `service-consulting-0${i + 3}`);
     await box(`works.${i}.caption`).fill(`صورة تجربة ${i + 1}`);
   }
-  await open("بنشتغل إزاي");
-  for (const i of [0, 1, 2, 3]) {
-    await box(`steps.${i}.title`).fill(`خطوة ${i + 1}`);
-    await box(`steps.${i}.text`).fill("شرح الخطوة");
-  }
   await open("الأسئلة");
   await box("questions.0.title").fill("سؤال تجربة؟");
   await box("questions.0.text").fill("إجابة تجربة.");

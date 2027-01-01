@@ -6,7 +6,6 @@ import {
   street,
   handover,
 } from "@/features/site/behaviors/service-advertising";
-import { workSteps } from "@/features/site/behaviors/service-parts";
 import {
   fitTitles,
   header,
@@ -18,7 +17,6 @@ const RUN = [
   fitTitles,
   header,
   scrollTools,
-  workSteps,
   heroBoard,
   distance,
   street,

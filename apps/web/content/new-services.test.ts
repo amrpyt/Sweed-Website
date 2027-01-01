@@ -27,18 +27,15 @@ describe("الخدمات الجديدة", () => {
       "band.text": "جملة",
       "band.image": photo,
       "works.1.image": photo,
-      "steps.0.title": "خطوة",
       "questions.0.title": "سؤال؟",
       "questions.0.text": "إجابة",
       "seo.title": "عنوان جوجل",
     });
-    expect(full.sections.steps?.items).toEqual([{ strong: "خطوة", text: "" }]);
     expect(full.sections.work?.figures).toHaveLength(1);
     expect(full.sections.work?.pending).toBeUndefined();
     expect(full.sections.faq?.entries).toHaveLength(1);
     expect(full.seo.title).toBe("عنوان جوجل، سويد");
-    const team = one({ ...ready, "steps.0.title": "خطوة", "team.title": "فريق", "team.image": photo }).sections;
-    expect([team.team?.steps.length, team.steps]).toEqual([1, undefined]);
+    expect(one({ ...ready, "team.title": "فريق", "team.image": photo }).sections.team?.title).toBe("فريق");
   });
 
   test("الناقصة والمخفية ما بتظهرش للزوار", () => {

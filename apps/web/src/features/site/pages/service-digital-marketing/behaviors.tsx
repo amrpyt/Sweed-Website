@@ -5,7 +5,6 @@ import {
   fourQuestions,
   monthPlans,
 } from "@/features/site/behaviors/service-marketing";
-import { workSteps } from "@/features/site/behaviors/service-parts";
 import {
   fitTitles,
   header,
@@ -17,7 +16,6 @@ const RUN = [
   fitTitles,
   header,
   scrollTools,
-  workSteps,
   monthMoon,
   fourQuestions,
   monthPlans,

@@ -1,8 +1,8 @@
 import { RouteStar } from "@/features/site/art";
 import { Pic } from "@/features/site/pic";
-import { StepList } from "./steps";
 import type { Team } from "./types";
 
+/** الفريق والأرقام. الخطوات والأدوات لسه مكتوبة في المحتوى ومش بتظهر، عشان الصفحة تقصر. */
 export function TeamSection({ c }: { c: Team }) {
   return (
     <section className="xw xw-l" id="x-team">
@@ -35,15 +35,6 @@ export function TeamSection({ c }: { c: Team }) {
             ) : null}
           </div>
         </div>
-        {c.steps.length ? <StepList steps={c.steps} /> : null}
-        {c.tools.length ? (
-          <div className="xw-o">
-            <span>{c.label}</span>
-            {c.tools.map((item, i) => (
-              <b key={i}>{item}</b>
-            ))}
-          </div>
-        ) : null}
       </div>
     </section>
   );

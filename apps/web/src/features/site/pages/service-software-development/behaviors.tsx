@@ -7,7 +7,7 @@ import {
   buildScreens,
   replyDemo,
 } from "@/features/site/behaviors/service-software";
-import { workFan, workSteps } from "@/features/site/behaviors/service-parts";
+import { workFan } from "@/features/site/behaviors/service-parts";
 import {
   fitTitles,
   header,
@@ -19,7 +19,6 @@ const RUN = [
   fitTitles,
   header,
   scrollTools,
-  workSteps,
   workFan,
   paperToScreen,
   liveFlows,

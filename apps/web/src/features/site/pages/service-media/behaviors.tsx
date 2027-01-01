@@ -6,7 +6,6 @@ import {
   timeline,
   grading,
 } from "@/features/site/behaviors/service-media";
-import { workSteps } from "@/features/site/behaviors/service-parts";
 import {
   fitTitles,
   header,
@@ -18,7 +17,6 @@ const RUN = [
   fitTitles,
   header,
   scrollTools,
-  workSteps,
   camera,
   twoVideos,
   timeline,

@@ -4,7 +4,6 @@ import type {
   Faq,
   Parts,
   Team,
-  Title,
   Work,
 } from "@/features/site/pages/service/types";
 import bookingFields from "./booking-fields.json";
@@ -20,7 +19,6 @@ import { seo } from "./seo";
 const PREFIX = "services/";
 const PARTS = 6;
 const WORKS = 4;
-const STEPS = 4;
 const QUESTIONS = 6;
 
 export const serviceKey = (slug: string) => PREFIX + slug;
@@ -83,7 +81,7 @@ const INSIDE = "الخدمات اللي جواها";
 const PROBLEMS = "المشاكل اللي بتحلها";
 const BAND = "جملة على صورة";
 const WORK = "صور من الشغل";
-const TEAM = "بنشتغل إزاي";
+const TEAM = "الفريق";
 const FAQ = "الأسئلة";
 const END = "آخر الصفحة";
 const GOOGLE = "جوجل";
@@ -148,10 +146,6 @@ export const newServiceFields: Field[] = [
   field("team.text", TEAM, "الكلام", { most: 320, long: true }),
   field("team.image", TEAM, "الصورة", { slot: "home-12" }),
   field("team.caption", TEAM, "جملة على الصورة", { most: 60 }),
-  ...rows(STEPS, (i, number) => [
-    field(`steps.${i}.title`, TEAM, `الخطوة رقم ${number}`, { most: 30 }),
-    field(`steps.${i}.text`, TEAM, `شرح الخطوة رقم ${number}`, { most: 90 }),
-  ]),
 
   ...rows(QUESTIONS, (i, number) => [
     field(`questions.${i}.title`, FAQ, `السؤال رقم ${number}`, { most: 90 }),
@@ -202,11 +196,6 @@ const pairs: [path: string, needs: string, reason: string][] = [
     `works.${i}.caption`,
     `works.${i}.image`,
     "ارفع الصورة",
-  ]),
-  ...Array.from({ length: STEPS }, (_, i): [string, string, string] => [
-    `steps.${i}.text`,
-    `steps.${i}.title`,
-    "اكتب اسم الخطوة",
   ]),
   ...Array.from({ length: QUESTIONS }, (_, i): [string, string, string][] => [
     [`questions.${i}.title`, `questions.${i}.text`, "اكتب الإجابة"],
@@ -263,7 +252,6 @@ export type NewService = {
     band?: Band;
     work?: Work;
     team?: Team;
-    steps?: Title & { items: { strong: string; text: string }[] };
     faq?: Faq;
     end: End;
   };
@@ -300,11 +288,6 @@ function build(slug: string, values: Record<string, unknown>): NewService {
           image: picture(read(`works.${i}.image`)),
           caption: read(`works.${i}.caption`),
         }
-      : undefined,
-  );
-  const steps = list(STEPS, (i) =>
-    read(`steps.${i}.title`)
-      ? { strong: read(`steps.${i}.title`), text: read(`steps.${i}.text`) }
       : undefined,
   );
   const entries = list(QUESTIONS, (i) =>
@@ -365,20 +348,11 @@ function build(slug: string, values: Record<string, unknown>): NewService {
             highlight: read("team.highlight"),
             text: read("team.text"),
             items: [],
-            steps,
+            steps: [],
             label: "",
             tools: [],
           }
         : undefined,
-      steps:
-        !withTeam && steps.length
-          ? {
-              label: text.steps.label,
-              title: text.steps.title,
-              highlight: text.steps.highlight,
-              items: steps,
-            }
-          : undefined,
       faq: entries.length
         ? {
             label: text.faq.label,

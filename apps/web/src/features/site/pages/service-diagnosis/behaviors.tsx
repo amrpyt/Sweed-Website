@@ -6,7 +6,6 @@ import {
   sessionStops,
   sessionSheet,
 } from "@/features/site/behaviors/service-diagnosis";
-import { workSteps } from "@/features/site/behaviors/service-parts";
 import {
   fitTitles,
   header,
@@ -18,7 +17,6 @@ const RUN = [
   fitTitles,
   header,
   scrollTools,
-  workSteps,
   sessionClock,
   startFrom,
   sessionStops,

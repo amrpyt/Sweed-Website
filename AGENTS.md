@@ -1,88 +1,54 @@
-Use OpenSpec.
+# قواعد الشغل على موقع سويد
 
-## Project Direction
+آخر مراجعة 2027-01-01. حدث الملف لما النشر أو الفرع أو أوامر الفحص تتغير.
 
-- The current site must move toward modular React/Next implementation.
-- No feature work should start without selecting and applying the relevant Superpowers workflow and agent skills first.
-- Every completed atomic edit should be committed before starting the next independent task.
-- Do not add new product features directly inside legacy/static HTML files under `apps/web/site/` unless it is an urgent temporary production fix.
-- Always implement website changes in the modular React/Next code first. Do not edit the legacy/static HTML path as the normal solution.
-- Prefer building or updating focused React modules/components under `apps/web/src/features`, `apps/web/src/components`, or route-level Next files.
-- If a legacy HTML patch is unavoidable, document it as temporary, keep it small, and create/follow a Superpowers-backed agent-skills task to migrate that behavior into modular React.
-- For homepage work, the target structure is section-based React modules: hero, problems, quick help, partners, portfolio, services, offers, products, articles, FAQ, and contact.
-- Avoid expanding runtime DOM patch scripts. Treat existing runtime scripts as migration debt to remove once the related section is converted to React.
+## قبل أي شغل
 
-## Project Operations Reference
+1. اقرا [docs/T14-6/PROGRESS.md](docs/T14-6/PROGRESS.md): آخر اللي اتعمل، واللي جاي، واللي محتاج موافقة صاحب المشروع.
+2. الشكل والكلام المعتمدين في `references/approved-t14-6`. قواعدهم في [DESIGN.md](DESIGN.md).
+3. الموقع كله في `apps/web`. ما تشتغلش في `apps/web-v2` ولا `.archive`.
 
-Last verified: **2026-12-30**. Update this section whenever the deployment target,
-review branch, or validation commands change.
+## ممنوع من غير كلمة صاحب المشروع
 
-### Repository and Runtime
+- الدمج على `main`، والنشر للجمهور، وفتح الموقع لجوجل بـ `SITE_LAUNCHED`.
+- تغيير شكل أو كلام أو صورة معتمدة، أو إضافة سكشن أو صفحة للزائر.
+- الاشتراك أو الدفع أو فتح حساب أو قبول شروط باسمه.
+- إرسال رسالة أو إيميل لعميل حقيقي، أو مسح بيانات عملاء.
+- اختراع رقم أو رأي عميل أو نتيجة أو سعر أو موافقة.
 
-- Default branch: `main`; verify the active branch before committing, pulling, or pushing.
-- Git remote: `github-sweed:amrpyt/Sweed-Website.git`
-- Never print, copy, replace, or commit private keys, tokens, or passwords. All
-  secrets live in environment variables; `.env.example` lists the names only.
-- Package manager: Bun, declared in `package.json`; do not replace it with npm,
-  pnpm, or yarn.
-- The deployable Next.js application is `apps/web`.
+## قواعد الكود
 
-### Public Environment
+- Bun بس، ومن `bun.lock`. أي مكتبة جديدة تكون معروفة ومجانية وعليها تحديثات، واكتب سببها في PROGRESS.md.
+- كلام الزائر وصوره في `apps/web/content` بس، مش جوه المكونات.
+- متصفح الزائر ما بيكلمش القاعدة. سيرفر الموقع بس اللي بيكلمها، وكل دالة عامة في `convex` بتتأكد من مفتاح السيرفر أو من صلاحية الموظف.
+- التنقل بين صفحات الزوار تحميل صفحة كاملة بوسم `<a>`، عشان كل صفحة ليها CSS لوحدها.
+- أي ملف جديد في `convex` يتضاف في `convex/_generated/api.d.ts` لحد ما حساب Convex يتوصل ويتولد لوحده.
+- المفاتيح في إعدادات الخدمات بس. ما تتطبعش وما تتكتبش في الكود أو السجلات أو الصور. الأسماء في `.env.example`.
+- ممنوع تسكت اختبار أو تتخطاه عشان الفحص ينجح.
 
-- The site runs on Vercel: `https://sweed-website.vercel.app`
-- T14-5 §13: deployment is Vercel only, from a review branch. There is no VPS,
-  no systemd unit, no reverse proxy and no port of our own any more.
-- Work happens on `redesign/t14-5`. Merging to `main`, publishing to the real
-  site, and opening the site to search engines are the owner's calls, not an
-  agent's.
-- `vercel.json` runs `bun run check` before the build, so a red suite stops the
-  deployment.
-- Until launch the site is closed to search engines (A5). `SITE_LAUNCHED` must
-  stay unset or `false`; setting it to `true` is the owner's call, not an
-  agent's.
-
-### Standard Validation
-
-Run commands from the repository root unless a command explicitly changes
-directory.
+## الفحص قبل الرفع
 
 ```bash
-# Install only when dependencies are missing or the lockfile changed.
-bun install --frozen-lockfile
-
-# Required before every push.
 bun run check
+```
+
+```bash
 bun run build
 ```
 
-Deployment is Vercel's own build from the pushed branch. Never report success
-from a build result alone; open the deployed URL and check the pages you
-changed.
-
-### Browser and Regression Testing
-
-- Playwright configuration: `apps/web/playwright.config.ts`
-- Local test base URL: `http://localhost:3000`
-- The Playwright config picks up a system Chromium when `PLAYWRIGHT_CHROMIUM_PATH` is set.
-- Run focused tests for the changed feature, then the relevant public-site smoke suite when shared navigation or homepage behavior changes.
-
-Example:
+لو غيرت في صفحة، شغل `bun run smoke` وقارنها بالمعتمد. لو غيرت في اللوحة أو القاعدة، شغل `bun run smoke:admin`.
 
 ```bash
-cd apps/web
-PLAYWRIGHT_BASE_URL=http://localhost:3000 \
-  bun x playwright test tests/smoke/staggered-menu.spec.ts -c playwright.config.ts
+node scripts/t14-6/compare.mjs --base http://localhost:3000 --out /tmp/compare /about
 ```
 
-For visual or interaction bugs, do not rely only on computed styles or test attributes. Capture and inspect screenshots at representative desktop and mobile viewport sizes.
+على جهاز من غير متصفح Playwright حط مكان كروم في `PLAYWRIGHT_CHROMIUM_PATH`.
 
-### Git and Delivery Rules
+## الرفع
 
-- Commit completed atomic changes before starting an independent task, as stated above.
-- Do not push to GitHub unless the user explicitly asks for a push.
-- Before declaring a task complete, run `git status --short --branch` and report whether the branch is ahead of `origin/main`.
-- Do not store generated screenshots, temporary review assets or service credentials in the repository.
-- When sharing the demo with the user, use the canonical URL above and mention that a hard refresh may be required after CSS or JavaScript deployments.
+- كل بند في commit لوحده باسمه. مفيش force push ومفيش مسح فروع.
+- الموقع الحالي على `https://sweed-website.vercel.app` بيتنشر من `main`. كل فرع ليه لينك مراجعة لوحده.
+- افتح اللينك واتأكد بنفسك. نجاح البناء لوحده مش كفاية.
 
 <!-- convex-ai-start -->
 

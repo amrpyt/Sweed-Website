@@ -29,7 +29,8 @@ test("every visitor page answers 200 with its own h1 and the shared shell", asyn
 });
 
 test("the one lead form is on every page that asks for a request", async ({ page }) => {
-  for (const path of ["/", "/services", "/contact", "/diagnosis", "/enterprise"]) {
+  /* الرئيسية المعتمدة مفيهاش فورم: كل زرارها بيودي على صفحة الحجز، وده متغطي في home.spec.ts. */
+  for (const path of ["/services", "/contact", "/diagnosis", "/enterprise"]) {
     await page.goto(path, { waitUntil: "domcontentloaded" });
     await expect(page.getByTestId("lead-form"), path).toHaveCount(1);
     /* القسم 6: مربع الموافقة فاضي، والطلب بيوصل من غيره. */

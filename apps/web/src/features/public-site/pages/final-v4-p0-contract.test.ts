@@ -44,9 +44,8 @@ describe("final v4 P0 public-site contract", () => {
     expect(existsSync(resolve(root, "src/features/public-site/pages/article-detail-public-page.tsx"))).toBe(false);
   });
 
-  test("the homepage no longer ships the metrics section", () => {
-    /* T14-5 القسم 8.1: "يتشال من القديم: قسم home-why-metrics-section.tsx".
-       الأرقام اللي كانت فيه مكانش عليها إثبات. */
-    expect(existsSync(resolve(root, "src/features/homepage/home-why-metrics-section.tsx"))).toBe(false);
+  test("the rejected homepage is gone", () => {
+    /* T14-6: الرئيسية المعتمدة في features/site، والقديمة كلها اتشالت. */
+    expect(existsSync(resolve(root, "src/features/homepage"))).toBe(false);
   });
 });

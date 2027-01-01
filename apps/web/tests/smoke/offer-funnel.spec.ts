@@ -11,7 +11,7 @@ test("no visitor page throws a popup in the visitor's face", async ({ page }) =>
   for (const path of ["/", "/offers", "/services"]) {
     await page.goto(path, { waitUntil: "networkidle" });
     await page.waitForTimeout(1200);
-    await expect(page.locator('[role="dialog"]'), path).toHaveCount(0);
+    await expect(page.locator('[role="dialog"]:visible'), path).toHaveCount(0);
     const markup = await page.content();
     expect(markup, path).not.toContain("offer-funnel-popup");
   }

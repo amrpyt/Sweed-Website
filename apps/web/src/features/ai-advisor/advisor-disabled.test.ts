@@ -9,7 +9,8 @@ function read(relativePath: string) {
 const visitorPages = [
   "../../components/layout/site-shell.tsx",
   "../../features/public-site/pages/legal-public-page.tsx",
-  "../../features/homepage/home-page.tsx",
+  "../../features/site/pages/home/index.tsx",
+  "../../features/site/shell/site-document.tsx",
   "../../features/public-site/pages/contact-public-page.tsx",
   "../../features/public-site/pages/faq-public-page.tsx",
   "../../features/diagnosis/diagnosis-public-page.tsx",

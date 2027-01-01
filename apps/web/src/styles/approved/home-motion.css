@@ -1,0 +1,56 @@
+/* ظهور البطل أول ما الصفحة تفتح. بنفس توقيتات الصفحة المعتمدة، وهنا في CSS
+   عشان يبدأ مع أول رسمة ومايستناش JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-public-page__heroContent
+    > :is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(5)) {
+    animation: hero-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .home-public-page__heroContent > :nth-child(1) {
+    animation-delay: 80ms;
+  }
+  .home-public-page__heroContent > :nth-child(3) {
+    animation-delay: 250ms;
+  }
+  .home-public-page__heroContent > :nth-child(4) {
+    animation-delay: 350ms;
+  }
+  .home-public-page__heroContent > :nth-child(5) {
+    animation-delay: 440ms;
+  }
+  .home-public-page__heroH1 [data-word] {
+    animation: hero-word 700ms cubic-bezier(0.22, 1, 0.36, 1) 150ms backwards;
+  }
+  .home-public-page__heroH1 [data-word]:nth-of-type(2) {
+    animation-delay: 210ms;
+  }
+  .home-public-page__heroH1 [data-word]:nth-of-type(3) {
+    animation-delay: 270ms;
+  }
+  .home-public-page__heroH1 [data-word]:nth-of-type(4) {
+    animation-delay: 330ms;
+  }
+  .home-public-page__heroH1 .home-public-page__highlightText {
+    animation-delay: 390ms;
+  }
+  .home-public-page__buildingWrapper {
+    animation: hero-show 900ms ease 700ms backwards;
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@keyframes hero-word {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+    filter: blur(3px);
+  }
+}
+@keyframes hero-show {
+  from {
+    opacity: 0;
+  }
+}

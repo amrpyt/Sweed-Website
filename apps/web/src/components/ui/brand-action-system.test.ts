@@ -89,15 +89,15 @@ describe("نظام زرار سويد الموحد", () => {
   test("الصفحات بتستخدم المكون، ومفيش تلوين زرار جوه ملف صفحة", () => {
     const header = readSource("../../components/layout/site-header.tsx");
     const footer = readSource("../../components/layout/site-footer.tsx");
-    /* T14-5 القسم 8.1: سيكشن التواصل القديم اتشال، والرئيسية الجديدة
-       آخرها الفورم الموحد بشكل L9. */
-    const home = readSource("../../features/homepage/home-page.tsx");
+    /* T14-6: الرئيسية المعتمدة ليها أزرارها واختباراتها في features/site. */
+    const services = readSource(
+      "../../features/public-site/pages/services-public-page.tsx",
+    );
 
     expect(header).toContain("getBrandActionButtonClassName");
     expect(footer).toContain("BrandActionButtonContent");
     // القسم 6: الفورم الموحد هو الوحيد في الصفحة، وزرار الإرسال جواه.
-    expect(home).toContain("<LeadForm");
-    expect(home).not.toContain("<form");
-    expect(home).toContain("getBrandActionButtonClassName");
+    expect(services).toContain("<LeadForm");
+    expect(services).not.toContain("<form");
   });
 });

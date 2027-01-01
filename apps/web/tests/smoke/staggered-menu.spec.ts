@@ -23,16 +23,23 @@ test("the order from the right is the logo, then the menu, then the booking butt
   expect(logoBox!.x).toBeGreaterThan(ctaBox!.x);
 });
 
-test("the header is 64 tall on a computer and 56 on a phone, fixed and white", async ({ page }) => {
-  for (const [width, height] of [[1440, 65], [390, 57]] as const) {
+test("the header keeps its approved height, fixed and white", async ({ page }) => {
+  for (const [path, width, height] of [
+    /* T14-6: مقاسات الهيدر المعتمد. */
+    ["/", 1440, 77],
+    ["/", 390, 65],
+    /* الصفحات اللي لسه بالشكل القديم، وبتتبدل في المرحلة 2. */
+    ["/offers", 1440, 65],
+    ["/offers", 390, 57],
+  ] as const) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/", { waitUntil: "networkidle" });
+    await page.goto(path, { waitUntil: "networkidle" });
     const measured = await page.getByTestId("sweed-standard-header").evaluate((el) => {
       const cs = getComputedStyle(el);
       return { h: Math.round(el.getBoundingClientRect().height), pos: cs.position, bg: cs.backgroundColor };
     });
     /* المقاس = الارتفاع زائد الخط اللي تحته. */
-    expect(measured.h, String(width)).toBe(height);
+    expect(measured.h, `${path} ${width}`).toBe(height);
     expect(measured.pos).toBe("fixed");
     expect(measured.bg).toBe("rgb(255, 255, 255)");
   }
@@ -84,6 +91,8 @@ test("every menu item opens its own page, and none is a bare anchor", async ({ p
     .evaluateAll((nodes) => [...new Set(nodes.map((node) => node.getAttribute("href") ?? ""))]);
 
   for (const href of hrefs) {
+    /* حسابات السوشيال اللي لسه مالهاش لينك بتطلع رسالة، زي المعتمد. */
+    if (href === "#social") continue;
     expect(href).not.toBe("#");
     expect(href.startsWith("/") || href.startsWith("https://") || href.startsWith("tel:") || href.startsWith("mailto:")).toBe(true);
   }

@@ -14,6 +14,14 @@ export const requestStatus = v.union(
 /** عنوان الخانة في ملف المحتوى، والكلام الجديد. */
 export const contentValues = v.array(v.object({ path: v.string(), value: v.string() }));
 
+/** اللي بيتعد على المقال من صفحته. */
+export const articleEvent = v.union(
+  v.literal("reads"),
+  v.literal("finished"),
+  v.literal("booking"),
+  v.literal("whatsapp"),
+);
+
 /** إجابة من القايمة: القيمة زي ما السي ار ام محتاجها، والكلام اللي الزائر شافه أو كتبه. */
 const choice = v.object({ value: v.string(), shown: v.string(), text: v.optional(v.string()) });
 
@@ -200,6 +208,20 @@ export default defineSchema({
     /** لو النسخة دي رجوع، رقم النسخة اللي رجعنا لها. */
     from: v.optional(v.number()),
   }).index("by_key_and_version", ["key", "version"]),
+
+  /** أرقام كل مقال في اليوم. عداد بس، من غير أي حاجة عن الزائر أو الطلب. */
+  articleReads: defineTable({
+    slug: v.string(),
+    /** بتوقيت القاهرة. */
+    day: v.string(),
+    reads: v.number(),
+    finished: v.number(),
+    booking: v.number(),
+    whatsapp: v.number(),
+    requests: v.number(),
+  })
+    .index("by_slug_and_day", ["slug", "day"])
+    .index("by_day", ["day"]),
 
   /** آخر النسخ الاحتياطية ونجحت ولا لأ. النسخ نفسها في التخزين البعيد. */
   backups: defineTable({ day: v.string(), ok: v.boolean(), rows: v.number() }),

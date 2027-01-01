@@ -5,6 +5,7 @@ import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { internalQuery, mutation, query } from "./_generated/server";
 import { audit, requireConfirmed, requireStaff } from "./access";
 import { raiseAlert } from "./alerts";
+import { add } from "./articles";
 import { hit } from "./limits";
 import { enqueue } from "./outbox";
 import { requireServer } from "./serverKey";
@@ -67,8 +68,10 @@ export const submit = mutation({
     /** لما التقويم الحقيقي يتوصل: الميعاد الواحد لعميل واحد. */
     exclusive: v.boolean(),
     request: v.object(requestFields),
+    /** المقالات اللي اتقرت في نفس الزيارة. بتتعد وبس، وما بتتسجلش مع الطلب. */
+    articles: v.optional(v.array(v.string())),
   },
-  handler: async (ctx, { serverKey, visitor, idempotencyKey, isTest, exclusive, request }) => {
+  handler: async (ctx, { serverKey, visitor, idempotencyKey, isTest, exclusive, request, articles = [] }) => {
     requireServer(serverKey);
 
     const before = await ctx.db
@@ -100,6 +103,7 @@ export const submit = mutation({
         .join(" "),
     });
     await announce(ctx, requestId);
+    if (!isTest) for (const slug of new Set(articles.slice(0, 20))) await add(ctx, slug, "requests");
     return { ok: true as const, number };
   },
 });

@@ -10,7 +10,7 @@ export async function GET(request: Request) {
   const one = (name: string) => params.get(name)?.slice(0, 20) ?? undefined;
   try {
     await backend().fetchAuthMutation(api.stats.recordExport, {});
-    const { stats } = await loadStats({ period: one("period"), from: one("from"), to: one("to") });
+    const { stats, articles } = await loadStats({ period: one("period"), from: one("from"), to: one("to") });
     const text = (value: string, bold = false) => ({ value, type: String, fontWeight: bold ? ("bold" as const) : undefined });
     const sheet = (name: string, items: Count[]) => ({
       sheet: name,
@@ -40,6 +40,21 @@ export async function GET(request: Request) {
       sheet("مصدر الإعلان", stats.sources),
       sheet("الحملة", stats.campaigns),
       sheet("كود QR", stats.codes),
+      {
+        sheet: "المقالات",
+        data: [
+          ["المقال", "قراءات", "نسبة اللي كملوا", "ضغطوا على الحجز", "ضغطوا على واتساب", "طلبات"].map((name) => text(name, true)),
+          ...articles.map(({ name, reads, finished, booking, whatsapp, requests }) => [
+            text(name),
+            { value: reads, type: Number },
+            finished === null ? text("") : { value: finished / 100, type: Number, format: "0%" },
+            ...[booking, whatsapp, requests].map((value) => ({ value, type: Number })),
+          ]),
+        ],
+        columns: [{ width: 44 }, ...Array.from({ length: 5 }, () => ({ width: 18 }))],
+        rightToLeft: true,
+        stickyRowsCount: 1,
+      },
     ]).toBuffer();
     return new Response(new Uint8Array(buffer), {
       headers: {

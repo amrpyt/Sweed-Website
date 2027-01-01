@@ -4,10 +4,56 @@ import { readFileSync } from "node:fs";
 import { publicPolicy } from "@/lib/security-headers";
 import { analyticsIds } from "./settings";
 import { privateLink } from "./private";
+import { countReading, pressOf, readArticles, SECONDS } from "./reads";
 import { begin, choice, choose, track } from "./track";
 
 const read = (path: string) =>
   readFileSync(new URL(path, import.meta.url), "utf8");
+
+/** صفحة مقال مفتوحة قدام زائر، من غير متصفح. */
+const page = ["window", "document", "location", "sessionStorage", "fetch"] as const;
+const real = Object.fromEntries(page.map((name) => [name, globalThis[name]]));
+function openArticle() {
+  const saved = new Map<string, string>();
+  const sent: unknown[] = [];
+  Object.assign(globalThis, {
+    window: {},
+    location: { pathname: "/articles/test-article" },
+    document: { hidden: false, querySelector: () => ({}), createElement: () => ({}), head: { append: () => {} } },
+    sessionStorage: {
+      getItem: (name: string) => saved.get(name) ?? null,
+      setItem: (name: string, value: string) => saved.set(name, value),
+    },
+    fetch: async (_: string, { body }: { body: string }) => void sent.push(JSON.parse(body)),
+  });
+  let second = () => {};
+  let end: (entries: { isIntersecting: boolean }[]) => void = () => {};
+  let click: (event: object) => void = () => {};
+  countReading({
+    on: (_target: unknown, _type: string, run: typeof click) => (click = run),
+    every: (_ms: number, run: () => void) => (second = run),
+    watch: (run: typeof end) => ((end = run), { observe: () => {} }),
+  } as never);
+  return {
+    saved,
+    sent,
+    finish: () => end([{ isIntersecting: true }]),
+    wait: () => Array.from({ length: SECONDS }, second),
+    press: (href: string) => click({ target: { closest: () => ({ getAttribute: () => href }) } }),
+  };
+}
+
+/* القياس لما يشتغل ما بيقفلش غير مع صفحة جديدة، فاختبار قبل الموافقة لازم يبقى أول واحد. */
+describe("قراية المقالات قبل الموافقة", () => {
+  afterEach(() => void Object.assign(globalThis, real));
+  test("مفيش عد ولا حاجة بتتحفظ على الجهاز", () => {
+    const { saved, sent, finish, wait, press } = openArticle();
+    finish();
+    wait();
+    press("/contact");
+    expect([sent, readArticles(), saved.size]).toEqual([[], [], 0]);
+  });
+});
 
 describe("القياس", () => {
   const real = { window: globalThis.window, document: globalThis.document, location: globalThis.location, localStorage: globalThis.localStorage };
@@ -95,5 +141,34 @@ describe("القياس", () => {
   test("الزرارين بنفس الشكل والحجم", () => {
     expect(read("./consent.module.css")).toContain("grid-template-columns: 1fr 1fr;");
     expect(read("./consent.tsx").match(/<button/g)).toHaveLength(1);
+  });
+});
+
+describe("قراية المقالات بعد الموافقة", () => {
+  afterEach(() => void Object.assign(globalThis, real));
+
+  test("الحجز وواتساب سويد بس اللي بيتحسبوا، مش زرار المشاركة", () => {
+    expect(pressOf("/contact")).toBe("booking");
+    expect(pressOf("/contact?service=x")).toBe("booking");
+    expect(pressOf("https://wa.me/201000000000?text=x")).toBe("whatsapp");
+    for (const href of ["https://wa.me/?text=x", "/contacts", "/services", "", "tel:+20"])
+      expect(pressOf(href), href).toBeUndefined();
+  });
+
+  test("كل حاجة مرة واحدة في الزيارة", () => {
+    const { sent, finish, wait, press } = openArticle();
+    begin({});
+    finish();
+    wait();
+    press("https://wa.me/?text=x");
+    press("/contact");
+    press("/contact");
+    const slug = "test-article";
+    expect(sent).toEqual([
+      { slug, event: "reads" },
+      { slug, event: "finished" },
+      { slug, event: "booking" },
+    ]);
+    expect(readArticles()).toEqual([slug]);
   });
 });

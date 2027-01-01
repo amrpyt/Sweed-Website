@@ -1,8 +1,9 @@
 import { fetchMutation } from "convex/nextjs";
 import { z } from "zod";
+import { articles } from "@content/articles";
 import { api } from "../../../../convex/_generated/api";
 import { CONSENT_VERSION, requestSchemaWith, shownDay, type RequestValues } from "@/features/requests/schema";
-import { publishedServices } from "@/features/content/published";
+import { publishedArticles, publishedServices } from "@/features/content/published";
 import { backendUrl, isBackendConnected, serverKey } from "@/lib/backend";
 import { isBookingLive } from "@/lib/booking-flag";
 import { isHuman } from "@/lib/human-check";
@@ -15,7 +16,7 @@ const MAX_BYTES = 16_384;
 /** أقل وقت إنسان يقدر يملا فيه الفورم. */
 const MIN_ELAPSED = 2_000;
 
-const envelope = z.strictObject({ request: z.unknown(), website: z.string().max(200), elapsed: z.number(), human: z.string().max(4_000).optional() });
+const envelope = z.strictObject({ request: z.unknown(), website: z.string().max(200), elapsed: z.number(), human: z.string().max(4_000).optional(), articles: z.array(z.string().regex(/^[a-z0-9-]{1,60}$/)).max(20).default([]) });
 
 const reply = (body: object, status: number) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -57,6 +58,8 @@ export async function POST(request: Request) {
   if (!isBackendConnected()) return reply({ ok: false }, 503);
   if (!(await isHuman(outer.data.human))) return reply({ ok: false }, 403);
 
+  const known = new Set([...articles, ...(await publishedArticles().catch(() => []))].map(({ slug }) => slug));
+  const read = outer.data.articles.filter((slug) => known.has(slug));
   try {
     const result = await fetchMutation(
       api.requests.submit,
@@ -67,6 +70,7 @@ export async function POST(request: Request) {
         isTest: !isSiteLaunched() || process.env.VERCEL_ENV === "preview",
         exclusive: isBookingLive(),
         request: toRow(parsed.data),
+        articles: read.length ? read : undefined,
       },
       { url: backendUrl() },
     );

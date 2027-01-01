@@ -180,6 +180,29 @@ test("الإحصائيات: الطلبات الحقيقية بس، والفاض�
   await expect(card("الزوار")).toContainText("Clarity لسه مش موصول");
   await shot(ownerPage, "stats");
 
+  /* المقالات: من غير قراءات بيتقال، وبعدها الأرقام بتتجمع لكل مقال. */
+  await expect(card("المقالات")).toContainText("مفيش قراءات متسجلة");
+  const reads = ["ads-without-return", "five-brand-decisions"].flatMap((slug, i) =>
+    [0, 1].map((back) => ({
+      _id: `a${i}${back}`,
+      _creationTime: Date.now(),
+      slug,
+      day: new Date(Date.now() - (back + 1) * 86_400_000).toISOString().slice(0, 10),
+      reads: 20 - i * 10,
+      finished: 5,
+      booking: 2,
+      whatsapp: 1,
+      requests: i,
+    })),
+  );
+  await ownerPage.request.post(`${BACKEND}/api/mutation`, {
+    data: { path: "test:backup:putRows", args: { table: "articleReads", rows: JSON.stringify(reads) } },
+  });
+  await ownerPage.reload();
+  await expect(card("المقالات").locator("tbody tr").first()).toHaveText(/إعلاناتك مش بتبيع؟.*40.*25%.*4.*2.*0/);
+  await expect(card("المقالات").locator("tbody tr")).toHaveCount(6);
+  await shot(ownerPage, "stats-articles");
+
   const download = ownerPage.waitForEvent("download");
   await ownerPage.getByRole("link", { name: "نزل ملف Excel" }).click();
   const file = await download;

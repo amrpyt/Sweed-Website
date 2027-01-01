@@ -16,6 +16,7 @@ import { Pic } from "@/features/site/pic";
 
 export function RankingSection({ c }: { c: ArticlesContent["ranking"] }) {
   const { newest, most } = c;
+  const { counted, slugs } = mostRead();
   return (
     <section className="ar" id="most-viewed">
       <div className="container">
@@ -25,22 +26,26 @@ export function RankingSection({ c }: { c: ArticlesContent["ranking"] }) {
               {`${newest.title} `}
               <span className="hl">{newest.highlight}</span>
             </h2>
-            {allArticles().slice(0, 3).map((article) => (
-              <Row
-                key={article.slug}
-                article={article}
-                small={dateText(article)}
-              />
-            ))}
+            {allArticles()
+              .slice(0, 3)
+              .map((article) => (
+                <Row
+                  key={article.slug}
+                  article={article}
+                  small={dateText(article)}
+                />
+              ))}
           </div>
-          {isHidden("mostRead") ? null : (
+          {!counted && isHidden("mostRead") ? null : (
             <div className="ar-c dk">
               <h2 data-fit="">
                 {`${most.title} `}
                 <span className="hl">{most.highlight}</span>
               </h2>
-              <TemporaryLabel>{most.temporary}</TemporaryLabel>
-              {mostRead
+              {counted ? null : (
+                <TemporaryLabel>{most.temporary}</TemporaryLabel>
+              )}
+              {slugs
                 .slice(0, 3)
                 .map(findArticle)
                 .map((article, i) => (

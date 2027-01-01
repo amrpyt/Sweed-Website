@@ -52,6 +52,9 @@ export function choose(ids: AnalyticsIds, answer: "yes" | "no") {
   }
 }
 
+/** المقالات اللي اتقرت في الزيارة دي، على جهاز الزائر بس. */
+export const VISIT_KEY = "sweed-read-articles";
+
 const load = (src: string) => {
   const script = document.createElement("script");
   script.async = true;
@@ -60,6 +63,8 @@ const load = (src: string) => {
 };
 
 let on = false;
+/** الزائر وافق والقياس شغال. */
+export const isMeasuring = () => on;
 
 /** بيحمل سكريبتات القياس مرة واحدة، وما بيتنادىش غير بعد موافقة الزائر. */
 export function begin({ google, meta, clarity }: AnalyticsIds) {
@@ -123,4 +128,9 @@ export function forget() {
   for (const name of names)
     for (const domain of domains)
       document.cookie = `${name}=; max-age=0; path=/${domain && `; domain=${domain}`}`;
+  try {
+    sessionStorage.removeItem(VISIT_KEY);
+  } catch {
+    /* المتصفح قافل التخزين، فمفيش حاجة تتمسح. */
+  }
 }

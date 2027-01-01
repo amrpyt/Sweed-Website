@@ -1,8 +1,10 @@
 import "server-only";
 import { api } from "../../../convex/_generated/api";
-import { publishedServices } from "@/features/content/published";
+import { articles, fullTitle } from "@content/articles";
+import { loadContent } from "@/features/content/load";
+import { publishedArticles, publishedServices } from "@/features/content/published";
 import { backend } from "./session";
-import { readRange, startsAt, summarise, type StatRow } from "./stats";
+import { articleStats, readRange, startsAt, summarise, type ReadRow, type StatRow } from "./stats";
 
 /** أكتر من كده الأرقام بتبقى لأحدث طلبات، والصفحة بتقول ده. */
 export const MAX_ROWS = 10_000;
@@ -21,5 +23,24 @@ export async function loadStats(params: { period?: string; from?: string; to?: s
     cursor = result.continueCursor;
     done = result.isDone;
   }
-  return { period: range.period, complete: done, stats: summarise(rows, range, await publishedServices().catch(() => [])) };
+  const reads: ReadRow[] = [];
+  for (let at: string | null = null, more = true; more; ) {
+    const result: { page: ReadRow[]; isDone: boolean; continueCursor: string } = await backend().fetchAuthQuery(api.articles.rows, {
+      paginationOpts: { numItems: 1000, cursor: at },
+      from: range.from,
+      to: range.to,
+    });
+    reads.push(...result.page);
+    at = result.continueCursor;
+    more = !result.isDone;
+  }
+  await loadContent();
+  const [services, added] = await Promise.all([publishedServices().catch(() => []), publishedArticles().catch(() => [])]);
+  const written = [...articles, ...added].map((article) => ({ slug: article.slug, name: fullTitle(article) }));
+  return {
+    period: range.period,
+    complete: done,
+    stats: summarise(rows, range, [...services, ...added.map((article) => ({ route: article.route, name: fullTitle(article) }))]),
+    articles: articleStats(reads, written),
+  };
 }

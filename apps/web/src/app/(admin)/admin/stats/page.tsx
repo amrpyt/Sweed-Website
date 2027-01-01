@@ -3,7 +3,7 @@ import { analyticsIds } from "@/features/analytics/settings";
 import { loadStats, MAX_ROWS } from "@/features/admin/load-stats";
 import { requirePerson } from "@/features/admin/session";
 import { AdminShell } from "@/features/admin/shell";
-import { clarityHome, fullDay, googleHome, periods, type Column, type Count } from "@/features/admin/stats";
+import { clarityHome, fullDay, googleHome, periods, type ArticleStat, type Column, type Count } from "@/features/admin/stats";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -48,6 +48,45 @@ function Bars({ title, note, items, empty }: { title: string; note?: string; ite
   );
 }
 
+/** أرقام المقالات. من غير أسماء ولا أرقام تليفون، ومحدش بيعرف مين قرا إيه. */
+function Articles({ items }: { items: ArticleStat[] }) {
+  const counted = items.some(({ reads, requests }) => reads || requests);
+  return (
+    <section className="ad-card">
+      <h2>المقالات</h2>
+      <small>
+        بنعد اللي وافق على القياس بس، ومرة واحدة في الزيارة. القراية يعني فضل في المقال 10 ثواني أو ضغط على الحجز أو واتساب، وكمل يعني وصل للخلاصة. والطلب
+        بيتحسب لأي مقال صاحبه قراه في نفس الزيارة، حتى لو مش آخر صفحة.
+      </small>
+      {counted ? (
+        <table className="ad-table ad-reads">
+            <thead>
+              <tr>
+                {["المقال", "قراءات", "كملوا للآخر", "ضغطوا على الحجز", "ضغطوا على واتساب", "طلبات"].map((name) => (
+                <th key={name}>{name}</th>
+              ))}
+              </tr>
+            </thead>
+            <tbody>
+              {items.map(({ slug, name, reads, finished, booking, whatsapp, requests }) => (
+                <tr key={slug}>
+                  <td data-label="المقال">{name}</td>
+                  <td data-label="قراءات">{reads}</td>
+                  <td data-label="كملوا للآخر">{finished === null ? "لسه" : `${finished}%`}</td>
+                  <td data-label="ضغطوا على الحجز">{booking}</td>
+                  <td data-label="ضغطوا على واتساب">{whatsapp}</td>
+                  <td data-label="طلبات">{requests}</td>
+                </tr>
+              ))}
+            </tbody>
+        </table>
+      ) : (
+        <p>مفيش قراءات متسجلة في المدة دي. العد بيبدأ بعد فتح الموقع وتوصيل القياس، وزيارات التجربة مش بتتحسب.</p>
+      )}
+    </section>
+  );
+}
+
 function Visitors() {
   const ids = analyticsIds();
   return (
@@ -78,7 +117,7 @@ export default async function StatsPage({ searchParams }: Props) {
   const person = await requirePerson("requests");
   const params = await searchParams;
   const one = (name: string) => (typeof params[name] === "string" ? params[name].slice(0, 20) : undefined);
-  const { period, complete, stats } = await loadStats({ period: one("period"), from: one("from"), to: one("to") });
+  const { period, complete, stats, articles } = await loadStats({ period: one("period"), from: one("from"), to: one("to") });
   const { range } = stats;
   const query = new URLSearchParams(period === "custom" ? { period, from: range.from, to: range.to } : { period });
 
@@ -107,7 +146,7 @@ export default async function StatsPage({ searchParams }: Props) {
           <input type="date" name="to" defaultValue={range.to} required />
         </label>
         <button className="ad-button">اعرض</button>
-        {stats.total ? (
+        {stats.total || articles.some(({ reads }) => reads) ? (
           <a className="ad-button ad-button-line" href={`/api/admin/stats?${query}`}>
             نزل ملف Excel
           </a>
@@ -164,6 +203,7 @@ export default async function StatsPage({ searchParams }: Props) {
           </div>
         </>
       ) : null}
+      <Articles items={articles} />
       <Visitors />
     </AdminShell>
   );

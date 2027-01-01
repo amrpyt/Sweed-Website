@@ -1,7 +1,8 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { launched, type Approval } from "./approval";
-import { articleHref, articles, mostRead } from "./articles";
+import { articleHref, articles } from "./articles";
+import { mostReadByHand } from "./articles/most-read";
 import { company } from "./company";
 import { faq } from "./faq";
 import { images } from "./images";
@@ -103,9 +104,9 @@ export function problems(modules: Modules, publicDir: string): Found[] {
     for (const slug of [...article.similar, ...article.interest])
       if (!slugs.includes(slug)) add(file, `المقال المقترح ${slug} مش موجود`);
   }
-  for (const slug of mostRead)
+  for (const slug of mostReadByHand)
     if (!slugs.includes(slug))
-      add("articles/index.ts", `مقال الأكثر قراءة ${slug} مش موجود`);
+      add("articles/most-read.ts", `مقال الأكثر قراءة ${slug} مش موجود`);
 
   for (const offer of offers.allOffers)
     if (offer.ends && !isDate(offer.ends))

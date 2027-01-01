@@ -18,7 +18,7 @@ import { env, isBackupConnected } from "./services";
 const KEEP = 30;
 const PAGE = 200;
 const TIMEOUT = 60_000;
-const TABLES = ["requests", "waChats", "waMessages", "contentPieces", "contentVersions", "contentImages"] as const;
+const TABLES = ["requests", "waChats", "waMessages", "contentPieces", "contentVersions", "contentImages", "articleReads"] as const;
 type Table = (typeof TABLES)[number];
 type Snapshot = { version: 1; at: number; tables: { [T in Table]: Doc<T>[] } };
 
@@ -91,6 +91,7 @@ const tableName = v.union(
   v.literal("contentPieces"),
   v.literal("contentVersions"),
   v.literal("contentImages"),
+  v.literal("articleReads"),
 );
 
 export const page = internalQuery({
@@ -160,7 +161,7 @@ export const run = internalAction({
 const read = async (day: string) =>
   JSON.parse(new TextDecoder().decode(await open(dataName(day), await bucket().get(dataName(day))))) as Snapshot;
 
-const counts = (snapshot: Snapshot) => TABLES.map((table) => `${table} ${snapshot.tables[table].length}`).join(", ");
+const counts = (snapshot: Snapshot) => TABLES.map((table) => `${table} ${snapshot.tables[table]?.length ?? 0}`).join(", ");
 
 /** أسماء النسخ الموجودة. */
 export const list = internalAction({ args: {}, handler: async () => await bucket().list("data/") });
@@ -183,7 +184,9 @@ export const restore = internalAction({
       const stored = await ctx.storage.store(new Blob([bytes], { type: "image/webp" }));
       await ctx.runMutation(internal.backup.putImage, { image: JSON.stringify({ ...image, storageId: stored }) });
     }
-    for (const table of ["requests", "contentPieces", "contentVersions"] as const)
+    /* نسخة من قبل عداد المقالات مالهاش الجدول ده. */
+    tables.articleReads ??= [];
+    for (const table of ["requests", "contentPieces", "contentVersions", "articleReads"] as const)
       for (let i = 0; i < tables[table].length; i += 50)
         await ctx.runMutation(internal.backup.putRows, { table, rows: JSON.stringify(tables[table].slice(i, i + 50)) });
     const requestNumbers = new Map(tables.requests.map((row) => [row._id, row.number]));
@@ -213,7 +216,7 @@ export const putImage = internalMutation({
 });
 
 export const putRows = internalMutation({
-  args: { table: v.union(v.literal("requests"), v.literal("contentPieces"), v.literal("contentVersions")), rows: v.string() },
+  args: { table: v.union(v.literal("requests"), v.literal("contentPieces"), v.literal("contentVersions"), v.literal("articleReads")), rows: v.string() },
   handler: async (ctx, { table, rows }) => {
     if (table === "requests")
       for (const row of JSON.parse(rows) as Doc<"requests">[]) {
@@ -238,6 +241,14 @@ export const putRows = internalMutation({
           .withIndex("by_key_and_version", (q) => q.eq("key", row.key).eq("version", row.version))
           .first();
         if (!found) await ctx.db.insert("contentVersions", clean(row));
+      }
+    if (table === "articleReads")
+      for (const row of JSON.parse(rows) as Doc<"articleReads">[]) {
+        const found = await ctx.db
+          .query("articleReads")
+          .withIndex("by_slug_and_day", (q) => q.eq("slug", row.slug).eq("day", row.day))
+          .first();
+        if (!found) await ctx.db.insert("articleReads", clean(row));
       }
     return null;
   },

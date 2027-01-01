@@ -58,7 +58,33 @@ export const startsAt = (range: Range) => {
   return first ? Date.parse(first) - DAY : 0;
 };
 
-/** أسماء الخدمات المضافة من اللوحة بلينكاتها. */
+export type ReadRow = FunctionReturnType<typeof api.articles.rows>["page"][number];
+
+/** أرقام كل مقال في المدة، الأكتر قراءة الأول. المقال اللي ما اتقراش بيظهر بصفر. */
+export function articleStats(rows: ReadRow[], names: { slug: string; name: string }[]) {
+  const known = new Map(names.map(({ slug, name }) => [slug, name]));
+  const slugs = [...new Set([...known.keys(), ...rows.map(({ slug }) => slug)])];
+  return slugs
+    .map((slug) => {
+      const mine = rows.filter((row) => row.slug === slug);
+      const sum = (key: "reads" | "finished" | "booking" | "whatsapp" | "requests") =>
+        mine.reduce((total, row) => total + row[key], 0);
+      const reads = sum("reads");
+      return {
+        slug,
+        name: known.get(slug) ?? slug,
+        reads,
+        finished: reads ? Math.round((Math.min(reads, sum("finished")) / reads) * 100) : null,
+        booking: sum("booking"),
+        whatsapp: sum("whatsapp"),
+        requests: sum("requests"),
+      };
+    })
+    .sort((a, b) => b.reads - a.reads || b.requests - a.requests);
+}
+export type ArticleStat = ReturnType<typeof articleStats>[number];
+
+/** أسماء الخدمات والمقالات المضافة من اللوحة بلينكاتها. */
 export type Added = { route: string; name: string }[];
 
 const pageName = (path: string, added: Added) =>

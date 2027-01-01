@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { broughtBy, rank, readRange, startsAt, summarise, type StatRow } from "./stats";
+import { articleStats, broughtBy, rank, readRange, startsAt, summarise, type StatRow } from "./stats";
 
 const row = (at: string, change: Partial<StatRow> = {}): StatRow => ({
   at: Date.parse(at),
@@ -63,6 +63,22 @@ describe("الإحصائيات", () => {
     expect(broughtBy({ page: "/contact", source: "حاجة غريبة" })).toBe(broughtBy({ page: "/contact", source: undefined }));
     expect(broughtBy({ page: "/contact", source: "/services/test-service" }, [{ route: "/services/test-service", name: "خدمة تجربة" }])).toBe("خدمة تجربة");
     expect(broughtBy({ page: "/toString", source: undefined })).toBe("/toString");
+  });
+
+  test("أرقام المقالات بتتجمع على الأيام، واللي ما اتقراش بيظهر بصفر", () => {
+    const day = (slug: string, change: object) => ({ slug, day: "2027-01-01", reads: 0, finished: 0, booking: 0, whatsapp: 0, requests: 0, ...change });
+    const names = [
+      { slug: "a", name: "أول" },
+      { slug: "b", name: "تاني" },
+      { slug: "c", name: "تالت" },
+    ];
+    const rows = [day("a", { reads: 2, finished: 1 }), day("b", { reads: 5, finished: 1, booking: 1 }), day("a", { reads: 1, requests: 2, whatsapp: 1 }), day("old", { reads: 1 })];
+    expect(articleStats(rows, names)).toEqual([
+      { slug: "b", name: "تاني", reads: 5, finished: 20, booking: 1, whatsapp: 0, requests: 0 },
+      { slug: "a", name: "أول", reads: 3, finished: 33, booking: 0, whatsapp: 1, requests: 2 },
+      { slug: "old", name: "old", reads: 1, finished: 0, booking: 0, whatsapp: 0, requests: 0 },
+      { slug: "c", name: "تالت", reads: 0, finished: null, booking: 0, whatsapp: 0, requests: 0 },
+    ]);
   });
 
   test("القايمة الطويلة بتتجمع من غير ما رقم يضيع", () => {

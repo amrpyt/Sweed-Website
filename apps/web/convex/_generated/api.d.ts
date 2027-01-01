@@ -11,6 +11,7 @@
 import type * as access from "../access.js";
 import type * as alerts from "../alerts.js";
 import type * as alertsList from "../alertsList.js";
+import type * as articles from "../articles.js";
 import type * as auth from "../auth.js";
 import type * as backup from "../backup.js";
 import type * as content from "../content.js";
@@ -41,6 +42,7 @@ declare const fullApi: ApiFromModules<{
   access: typeof access;
   alerts: typeof alerts;
   alertsList: typeof alertsList;
+  articles: typeof articles;
   auth: typeof auth;
   backup: typeof backup;
   content: typeof content;

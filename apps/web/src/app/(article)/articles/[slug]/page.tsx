@@ -2,7 +2,7 @@ import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { articleHref, articles, articleSeo } from "@content/articles";
 import { findNewArticle } from "@content/new-articles";
-import { loadContent } from "@/features/content/load";
+import { loadContent, loadReads } from "@/features/content/load";
 import { publishedArticles } from "@/features/content/published";
 import { JsonLd } from "@/features/site/json-ld";
 import { ArticlePage } from "@/features/site/pages/article";
@@ -37,6 +37,7 @@ export async function generateMetadata(props: Props) {
 
 export default async function Page(props: Props) {
   const article = await find(props);
+  await loadReads();
   return (
     <>
       <ArticlePage article={article} />

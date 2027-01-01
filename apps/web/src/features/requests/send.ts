@@ -1,3 +1,4 @@
+import { readArticles } from "@/features/analytics/reads";
 import { track } from "@/features/analytics/track";
 import { humanToken } from "./human";
 import type { RequestInput } from "./schema";
@@ -23,7 +24,7 @@ export async function sendRequest(
     const response = await fetch("/api/requests", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ request, website: form.website, elapsed: Date.now() - form.openedAt, human }),
+      body: JSON.stringify({ request, website: form.website, elapsed: Date.now() - form.openedAt, human, articles: readArticles() }),
       signal: AbortSignal.timeout(20_000),
     });
     const body = (await response.json()) as { number?: unknown; field?: string; taken?: boolean };

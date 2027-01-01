@@ -1,5 +1,6 @@
 import { findNewArticle, newArticles } from "../new-articles";
 import { seo, type SeoRoute } from "../seo";
+import { countedMostRead, mostReadByHand } from "./most-read";
 import { topics, type Article } from "./types";
 import { articles } from "./written";
 
@@ -11,16 +12,12 @@ export const allArticles = (): readonly Article[] => {
     : articles;
 };
 
-/** ترتيب الأكثر قراءة مكتوب بالإيد لحد ما القياس يتوصل. */
-export const mostRead = [
-  "marketing-metrics-that-matter",
-  "how-to-choose-marketing-package",
-  "why-ai-demo-helps-sales",
-  "ads-without-return",
-];
+/** الأكثر قراءة، ومعاه هل الترتيب من الأرقام ولا لسه بالإيد. */
+export function mostRead() {
+  const counted = countedMostRead(allArticles().map(({ slug }) => slug));
+  return { counted: Boolean(counted), slugs: counted ?? mostReadByHand };
+}
 
-export const isArticle = (slug: string) =>
-  allArticles().some((article) => article.slug === slug);
 export function findArticle(slug: string): Article {
   const article =
     articles.find((item) => item.slug === slug) ?? findNewArticle(slug);

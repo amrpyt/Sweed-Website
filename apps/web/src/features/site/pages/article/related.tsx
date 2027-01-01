@@ -22,7 +22,8 @@ const c = articlePage.related;
 export function RelatedSection({ article }: { article: Article }) {
   const next = nextArticle(article);
   const { similar, interest } = suggested(article);
-  const most = mostRead
+  const { counted, slugs } = mostRead();
+  const most = slugs
     .filter((slug) => slug !== article.slug)
     .slice(0, 3)
     .map(findArticle);
@@ -54,10 +55,10 @@ export function RelatedSection({ article }: { article: Article }) {
         <div className="rx-3" id="most-viewed">
           <Cards title={c.similar} slugs={similar} />
           <Cards title={c.interest} slugs={interest} />
-          {isHidden("mostRead") ? null : (
+          {!counted && isHidden("mostRead") ? null : (
             <div className="dk">
               <h3>{c.most}</h3>
-              <TemporaryLabel>{c.temporary}</TemporaryLabel>
+              {counted ? null : <TemporaryLabel>{c.temporary}</TemporaryLabel>}
               {most.map((item, i) => (
                 <a key={item.slug} href={articleHref(item)}>
                   <i>

@@ -4,7 +4,8 @@
  */
 export type Approval = { date: string; scope: string } | null;
 
-const launched = () =>
+/** الموقع اتفتح للجمهور بكلمة صاحب المشروع. */
+export const launched = () =>
   process.env.SITE_LAUNCHED?.trim().toLowerCase() === "true";
 
 export const publicOnly = <T extends { approval: Approval }>(

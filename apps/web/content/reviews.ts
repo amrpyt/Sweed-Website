@@ -15,4 +15,5 @@ export const reviews: Review[] = [
   { ...waiting, role: "صاحب متجر" },
   { ...waiting, role: "مدير مصنع" },
   { ...waiting, role: "صاحبة براند" },
+  { ...waiting, role: "صاحب عيادة" },
 ];

@@ -4,7 +4,7 @@ import { reviews } from "@content/reviews";
 import { pad2 } from "@/features/site/format";
 
 export function ReviewsSection({ c }: { c: HomeContent["reviews"] }) {
-  const shown = publicOnly(reviews);
+  const shown = publicOnly(reviews).slice(0, 5);
   if (!shown.length) return null;
   return (
     <section

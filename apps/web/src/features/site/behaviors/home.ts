@@ -1,5 +1,6 @@
 import { $, $$, fadeIn, goTo, type Behavior } from "./core";
 import { goToContact } from "./go-to-contact";
+import { player } from "./inline-video";
 
 /** المبنى يبان كامل، يقف، وبعدها الهرم الأبيض يقفل عليه بالراحة مع النزول. */
 export const hero: Behavior = ({ calm, on, fontsReady, cleanup }) => {
@@ -225,7 +226,16 @@ export const video: Behavior = ({ on }) => {
   const trigger = $(".home-video-dialog__trigger");
   const dialog = $<HTMLDialogElement>(".home-video-dialog__dialog");
   if (!trigger || !dialog) return;
-  on(trigger, "click", () => dialog.showModal());
+  const frame = $("[data-video]", dialog);
+  const waiting = [...(frame?.childNodes ?? [])];
+  on(trigger, "click", () => {
+    dialog.showModal();
+    const id = frame?.dataset.video;
+    if (id)
+      frame.replaceChildren(player(id, $("h2", dialog)?.textContent ?? ""));
+  });
+  /* الفيديو بيقف لما النافذة تتقفل. */
+  on(dialog, "close", () => frame?.replaceChildren(...waiting));
   on($("button", dialog)!, "click", () => dialog.close());
   on(
     dialog,

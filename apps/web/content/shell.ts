@@ -95,6 +95,7 @@ export const shell = {
     ],
     wordmarkLabel: "SWEED - الرئيسية",
   },
+  videoPending: "الفيديو لسه بيتجهز",
   social: {
     groupLabel: "حسابات سويد",
     on: "سويد على",

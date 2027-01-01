@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 /* الرسومات والأسهم اللي في الصفحات المعتمدة. uid بيخلي أرقام التدرجات
    ما تتكررش لو الرسمة ظهرت مرتين في نفس الصفحة. */
-type ArtProps = {
+export type ArtProps = {
   uid?: string;
   id?: string;
   className?: string;
@@ -11,8 +11,7 @@ type ArtProps = {
   height?: string;
 };
 
-export function ActionArrow({ uid = "", ...rest }: ArtProps) {
-  void uid;
+export function ActionArrow({ ...rest }: ArtProps) {
   return (
     <svg
       aria-hidden="true"
@@ -61,8 +60,7 @@ export function SkNorth({ uid = "", ...rest }: ArtProps) {
   );
 }
 
-export function WaveSvg({ uid = "", ...rest }: ArtProps) {
-  void uid;
+export function WaveSvg({ ...rest }: ArtProps) {
   return (
     <svg
       viewBox="0 0 1200 300"
@@ -93,8 +91,7 @@ export function WaveSvg({ uid = "", ...rest }: ArtProps) {
   );
 }
 
-export function DirectionDial({ uid = "", ...rest }: ArtProps) {
-  void uid;
+export function DirectionDial({ ...rest }: ArtProps) {
   return (
     <svg viewBox="0 0 360 360" aria-hidden="true" {...rest}>
       <circle
@@ -217,8 +214,7 @@ export function DirectionDial({ uid = "", ...rest }: ArtProps) {
   );
 }
 
-export function ServicesRoute({ uid = "", ...rest }: ArtProps) {
-  void uid;
+export function ServicesRoute({ ...rest }: ArtProps) {
   return (
     <svg aria-hidden="true" {...rest}>
       <path />
@@ -227,8 +223,7 @@ export function ServicesRoute({ uid = "", ...rest }: ArtProps) {
   );
 }
 
-export function RouteStar({ uid = "", ...rest }: ArtProps) {
-  void uid;
+export function RouteStar({ ...rest }: ArtProps) {
   return (
     <svg viewBox="-50 -50 100 100" aria-hidden="true" {...rest}>
       <path
@@ -239,8 +234,7 @@ export function RouteStar({ uid = "", ...rest }: ArtProps) {
   );
 }
 
-export function SkRose({ uid = "", ...rest }: ArtProps) {
-  void uid;
+export function SkRose({ ...rest }: ArtProps) {
   return (
     <svg viewBox="0 0 200 200" aria-hidden="true" {...rest}>
       <circle
@@ -669,8 +663,7 @@ export function SkRose({ uid = "", ...rest }: ArtProps) {
   );
 }
 
-export function AskStar({ uid = "", ...rest }: ArtProps) {
-  void uid;
+export function AskStar({ ...rest }: ArtProps) {
   return (
     <svg viewBox="-50 -50 100 100" aria-hidden="true" {...rest}>
       <path
@@ -681,8 +674,7 @@ export function AskStar({ uid = "", ...rest }: ArtProps) {
   );
 }
 
-export function CloseIcon({ uid = "", ...rest }: ArtProps) {
-  void uid;
+export function CloseIcon({ ...rest }: ArtProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -698,8 +690,7 @@ export function CloseIcon({ uid = "", ...rest }: ArtProps) {
   );
 }
 
-export function SendIcon({ uid = "", ...rest }: ArtProps) {
-  void uid;
+export function SendIcon({ ...rest }: ArtProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -716,8 +707,7 @@ export function SendIcon({ uid = "", ...rest }: ArtProps) {
   );
 }
 
-export function UpIcon({ uid = "", ...rest }: ArtProps) {
-  void uid;
+export function UpIcon({ ...rest }: ArtProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -729,6 +719,965 @@ export function UpIcon({ uid = "", ...rest }: ArtProps) {
       {...rest}
     >
       <path d="m18 15-6-6-6 6" />
+    </svg>
+  );
+}
+
+export function ChevronIcon({ ...rest }: ArtProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...rest}
+    >
+      <path d="M15 6l-6 6 6 6" />
+    </svg>
+  );
+}
+
+export function SkRose2({ ...rest }: ArtProps) {
+  return (
+    <svg viewBox="0 0 200 200" aria-hidden="true" {...rest}>
+      <circle
+        cx="100"
+        cy="100"
+        r="96"
+        fill="#fff"
+        stroke="#261b3e"
+        strokeOpacity=".3"
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="100"
+        cy="100"
+        r="80"
+        fill="none"
+        stroke="#261b3e"
+        strokeOpacity=".22"
+        strokeDasharray="1 4"
+      />
+      <g stroke="#261b3e" strokeLinecap="round">
+        <path
+          d="M100 7V19"
+          transform="rotate(0 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(6 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(12 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(18 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(24 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(30 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(36 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(42 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(48 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(54 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(60 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(66 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(72 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(78 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(84 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(90 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(96 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(102 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(108 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(114 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(120 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(126 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(132 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(138 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(144 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(150 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(156 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(162 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(168 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(174 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(180 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(186 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(192 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(198 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(204 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(210 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(216 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(222 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(228 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(234 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(240 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(246 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(252 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(258 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(264 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(270 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(276 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(282 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(288 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(294 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(300 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(306 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(312 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(318 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(324 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(330 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(336 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(342 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(348 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(354 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+      </g>
+      <g className="nd" style={{ "--n": "0deg" } as CSSProperties}>
+        <g transform="rotate(45 100 100)">
+          <path d="M100 60L108 92L100 100Z" fill="#b9babf" />
+          <path d="M100 60L92 92L100 100Z" fill="#8a8b8e" />
+        </g>
+        <g transform="rotate(135 100 100)">
+          <path d="M100 60L108 92L100 100Z" fill="#b9babf" />
+          <path d="M100 60L92 92L100 100Z" fill="#8a8b8e" />
+        </g>
+        <g transform="rotate(225 100 100)">
+          <path d="M100 60L108 92L100 100Z" fill="#b9babf" />
+          <path d="M100 60L92 92L100 100Z" fill="#8a8b8e" />
+        </g>
+        <g transform="rotate(315 100 100)">
+          <path d="M100 60L108 92L100 100Z" fill="#b9babf" />
+          <path d="M100 60L92 92L100 100Z" fill="#8a8b8e" />
+        </g>
+        <g transform="rotate(90 100 100)">
+          <path d="M100 40L111 89L100 100Z" fill="#40354f" />
+          <path d="M100 40L89 89L100 100Z" fill="#261b3e" />
+        </g>
+        <g transform="rotate(180 100 100)">
+          <path d="M100 40L111 89L100 100Z" fill="#40354f" />
+          <path d="M100 40L89 89L100 100Z" fill="#261b3e" />
+        </g>
+        <g transform="rotate(270 100 100)">
+          <path d="M100 40L111 89L100 100Z" fill="#40354f" />
+          <path d="M100 40L89 89L100 100Z" fill="#261b3e" />
+        </g>
+        <g transform="rotate(0 100 100)">
+          <path d="M100 26L112 88L100 100Z" fill="#ff4f86" />
+          <path d="M100 26L88 88L100 100Z" fill="#d3164f" />
+        </g>
+        <circle
+          cx="100"
+          cy="100"
+          r="7"
+          fill="#fff"
+          stroke="#261b3e"
+          strokeWidth="2.5"
+        />
+      </g>
+    </svg>
+  );
+}
+
+export function PlayIcon({ ...rest }: ArtProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...rest}>
+      <path d="M8 5.2v13.6a.8.8 0 0 0 1.200.7l11-6.800a.8.8 0 0 0 0-1.400l-11-6.800A.8.8 0 0 0 8 5.200Z" />
+    </svg>
+  );
+}
+
+export function BackArrow({ ...rest }: ArtProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...rest}
+    >
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+export function ForwardArrow({ ...rest }: ArtProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...rest}
+    >
+      <path d="M19 12H5M11 6l-6 6 6 6" />
+    </svg>
+  );
+}
+
+export function SkRose3({ ...rest }: ArtProps) {
+  return (
+    <svg viewBox="0 0 200 200" aria-hidden="true" {...rest}>
+      <circle
+        cx="100"
+        cy="100"
+        r="96"
+        fill="#fff"
+        stroke="#261b3e"
+        strokeOpacity=".3"
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="100"
+        cy="100"
+        r="80"
+        fill="none"
+        stroke="#261b3e"
+        strokeOpacity=".22"
+        strokeDasharray="1 4"
+      />
+      <g stroke="#261b3e" strokeLinecap="round">
+        <path
+          d="M100 7V19"
+          transform="rotate(0 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(6 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(12 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(18 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(24 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(30 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(36 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(42 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(48 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(54 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(60 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(66 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(72 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(78 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(84 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(90 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(96 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(102 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(108 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(114 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(120 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(126 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(132 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(138 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(144 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(150 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(156 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(162 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(168 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(174 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(180 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(186 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(192 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(198 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(204 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(210 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(216 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(222 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(228 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(234 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(240 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(246 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(252 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(258 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(264 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(270 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(276 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(282 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(288 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(294 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(300 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(306 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(312 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(318 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 7V19"
+          transform="rotate(324 100 100)"
+          strokeWidth="2"
+          opacity="0.85"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(330 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(336 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(342 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(348 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+        <path
+          d="M100 9V13"
+          transform="rotate(354 100 100)"
+          strokeWidth="1"
+          opacity="0.4"
+        />
+      </g>
+      <g className="nd" style={{ "--n": "-150deg" } as CSSProperties}>
+        <g transform="rotate(45 100 100)">
+          <path d="M100 60L108 92L100 100Z" fill="#b9babf" />
+          <path d="M100 60L92 92L100 100Z" fill="#8a8b8e" />
+        </g>
+        <g transform="rotate(135 100 100)">
+          <path d="M100 60L108 92L100 100Z" fill="#b9babf" />
+          <path d="M100 60L92 92L100 100Z" fill="#8a8b8e" />
+        </g>
+        <g transform="rotate(225 100 100)">
+          <path d="M100 60L108 92L100 100Z" fill="#b9babf" />
+          <path d="M100 60L92 92L100 100Z" fill="#8a8b8e" />
+        </g>
+        <g transform="rotate(315 100 100)">
+          <path d="M100 60L108 92L100 100Z" fill="#b9babf" />
+          <path d="M100 60L92 92L100 100Z" fill="#8a8b8e" />
+        </g>
+        <g transform="rotate(90 100 100)">
+          <path d="M100 40L111 89L100 100Z" fill="#40354f" />
+          <path d="M100 40L89 89L100 100Z" fill="#261b3e" />
+        </g>
+        <g transform="rotate(180 100 100)">
+          <path d="M100 40L111 89L100 100Z" fill="#40354f" />
+          <path d="M100 40L89 89L100 100Z" fill="#261b3e" />
+        </g>
+        <g transform="rotate(270 100 100)">
+          <path d="M100 40L111 89L100 100Z" fill="#40354f" />
+          <path d="M100 40L89 89L100 100Z" fill="#261b3e" />
+        </g>
+        <g transform="rotate(0 100 100)">
+          <path d="M100 26L112 88L100 100Z" fill="#ff4f86" />
+          <path d="M100 26L88 88L100 100Z" fill="#d3164f" />
+        </g>
+        <circle
+          cx="100"
+          cy="100"
+          r="7"
+          fill="#fff"
+          stroke="#261b3e"
+          strokeWidth="2.5"
+        />
+      </g>
+    </svg>
+  );
+}
+
+export function PlaySolid({ ...rest }: ArtProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...rest}>
+      <path d="M8 5v14l11-7z" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function CheckIcon({ ...rest }: ArtProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...rest}
+    >
+      <path d="M5 12.500l4.500 4.500L19 7.500" />
+    </svg>
+  );
+}
+
+export function CloseIcon2({ ...rest }: ArtProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...rest}
+    >
+      <path d="M6 6l12 12M18 6L6 18" />
     </svg>
   );
 }

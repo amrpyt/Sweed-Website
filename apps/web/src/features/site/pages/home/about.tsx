@@ -1,5 +1,6 @@
 import { type CSSProperties } from "react";
 import type { HomeContent } from "@content/pages/home";
+import { videos } from "@content/videos";
 import { ActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
@@ -108,7 +109,10 @@ export function AboutSection({ c }: { c: HomeContent["about"] }) {
                       <i className="fas fa-xmark" aria-hidden="true" />
                     </button>
                   </div>
-                  <div className="home-video-dialog__videoFrame">
+                  <div
+                    className="home-video-dialog__videoFrame"
+                    data-video={videos.intro}
+                  >
                     <span className="demo-video">{c.label}</span>
                   </div>
                 </div>

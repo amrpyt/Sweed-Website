@@ -17,3 +17,16 @@ export function ActionParts({ children }: { children: ReactNode }) {
     </>
   );
 }
+
+/** نفس الزرار بأسماء الكلاسات اللي في الصفحات الداخلية. */
+export function PlainActionParts({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <span aria-hidden="true" className="sweed-action-fill" />
+      <span aria-hidden="true" className="sweed-action-icon">
+        <ActionArrow height="18" width="18" />
+      </span>
+      <span className="sweed-action-label">{children}</span>
+    </>
+  );
+}

@@ -102,7 +102,8 @@ export const fadeIn = (element: Element, delay: number, y = 20) =>
 
 /** نزول لعنصر في نفس الصفحة، تحت الهيدر على طول. */
 export function goTo(element: Element, calm: boolean) {
-  const header = $("[data-testid=sweed-standard-header]");
+  const header =
+    $("[data-jump-bar]") ?? $("[data-testid=sweed-standard-header]");
   const top =
     element.getBoundingClientRect().top + scrollY - (header?.offsetHeight ?? 0);
   scrollTo({ top: Math.max(0, top), behavior: calm ? "auto" : "smooth" });

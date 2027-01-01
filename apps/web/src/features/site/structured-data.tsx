@@ -56,26 +56,37 @@ const pathData = (steps: [name: string, path: string][]) => ({
 
 export const serviceData = (route: SeoRoute, entries: readonly Question[]) => {
   const { title, description } = seo[route];
-  const name = title.replace(/، سويد$/, "");
-  return [
-    {
-      "@type": "Service",
-      name,
-      description,
-      url: at(route),
-      provider: {
-        "@type": "ProfessionalService",
-        ...sweed,
-        name: company.name,
-      },
-    },
-    pathData([
-      ["خدماتنا", "/services"],
-      [name, route],
-    ]),
-    questionsData(entries),
-  ];
+  return describeService(
+    route,
+    title.replace(/، سويد$/, ""),
+    description,
+    entries,
+  );
 };
+
+export const describeService = (
+  route: string,
+  name: string,
+  description: string,
+  entries: readonly Question[],
+) => [
+  {
+    "@type": "Service",
+    name,
+    description,
+    url: at(route),
+    provider: {
+      "@type": "ProfessionalService",
+      ...sweed,
+      name: company.name,
+    },
+  },
+  pathData([
+    ["خدماتنا", "/services"],
+    [name, route],
+  ]),
+  ...(entries.length ? [questionsData(entries)] : []),
+];
 
 export const articleData = (article: Article) => {
   const route = articleHref(article);

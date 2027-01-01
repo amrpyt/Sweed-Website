@@ -14,6 +14,9 @@ export const applyEdits = (edits: AllEdits) => {
   current().edits = edits;
 };
 
+/** تعديلات الطلب الحالي، للخدمات اللي مالهاش ملف أصلا. */
+export const currentEdits = (): AllEdits => current().edits ?? {};
+
 const sources = new Map<string, object>();
 /** المحتوى زي ما هو في الملف، من غير أي تعديل. */
 export const sourceOf = (piece: string) => sources.get(piece);

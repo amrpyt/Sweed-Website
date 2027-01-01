@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { images, type ImageName } from "@content/images";
+import { slugOf } from "@content/new-services";
 import { api } from "../../../../../../convex/_generated/api";
 import { ContentEditor } from "@/features/admin/content/editor";
 import { labelOf } from "@/features/admin/content/field-labels";
+import { Visibility } from "@/features/admin/content/visibility";
 import { Versions, type Version } from "@/features/admin/content/versions";
 import { when } from "@/features/admin/labels";
 import { backend, requirePerson } from "@/features/admin/session";
@@ -17,12 +19,15 @@ const short = (value: string) => (value.length > 60 ? `${value.slice(0, 60)}...`
 /** الفرق بين نسختين بكلام يتقري: اسم الخانة، وكانت إيه وبقت إيه. */
 function changes(key: string, before: Values, after: Values) {
   const [old, now] = [before, after].map((values) => new Map(values.map(({ path, value }) => [path, value])));
-  return pieceFields(key).flatMap((field) => {
+  const hidden = now!.has("hidden");
+  const moved = hidden === old!.has("hidden") ? [] : [hidden ? "اتخفت من الموقع" : "رجعت للموقع"];
+  const edited = pieceFields(key).flatMap((field) => {
     const from = old!.get(field.path) ?? field.original;
     const to = now!.get(field.path) ?? field.original;
     if (from === to) return [];
     return field.type === "image" ? ["صورة اتغيرت"] : [`${labelOf(field)}: ${short(from) || "فاضي"}، بقت: ${short(to) || "فاضي"}`];
   });
+  return [...moved, ...edited];
 }
 
 export default async function PiecePage({ params }: { params: Promise<{ piece: string[] }> }) {
@@ -31,6 +36,9 @@ export default async function PiecePage({ params }: { params: Promise<{ piece: s
   const info = findPiece(key);
   if (!info) notFound();
   const { piece, versions } = await backend().fetchAuthQuery(api.content.piece, { key });
+  const slug = slugOf(key);
+  /* خدمة جديدة لسه ما اتضافتش، أو مسودتها اتلغت قبل ما تتنشر. */
+  if (slug && !piece?.draft && !piece?.version) redirect("/admin/content");
   const fields = pieceFields(key).map((field) =>
     field.type === "image" && field.original
       ? { ...field, src: images[field.original as ImageName].src as string }
@@ -46,13 +54,18 @@ export default async function PiecePage({ params }: { params: Promise<{ piece: s
       note: version.from === undefined ? "" : version.from ? `رجوع لنسخة ${version.from}` : "رجوع للأصلي",
       changes: i + 1 < versions.length || version.version === 1 ? changes(key, versions[i + 1]?.values ?? [], version.values) : [],
     })),
-    { version: 0, by: "", when: "", note: "", changes: [] },
+    /* الخدمة الجديدة مالهاش كلام أصلي ترجعله. */
+    ...(slug ? [] : [{ version: 0, by: "", when: "", note: "", changes: [] }]),
   ];
+  const hidden = piece?.live?.some(({ path }) => path === "hidden") ?? false;
   return (
-    <AdminShell person={person} active="/admin/content" title={info.title}>
+    <AdminShell person={person} active="/admin/content" title={(slug && edited.get("name")) || info.title}>
       <p>
         <Link href="/admin/content">كل الصفحات</Link>
       </p>
+      {slug ? (
+        <Visibility piece={key} slug={slug} revision={piece!.revision} published={Boolean(piece!.version)} hidden={hidden} />
+      ) : null}
       <ContentEditor
         piece={key}
         fields={fields}

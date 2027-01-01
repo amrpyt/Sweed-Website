@@ -1,3 +1,4 @@
+import { newServices } from "@content/new-services";
 import { services } from "@content/pages/services";
 import { ServicesBehaviors } from "./behaviors";
 import { HeroSection } from "./hero";
@@ -12,13 +13,14 @@ import { TrustedSection } from "./trusted";
 import { CtaSection } from "./cta";
 
 export function ServicesPage() {
+  const added = newServices();
   return (
     <main className="sweed-reference-page" id="main-content" tabIndex={-1}>
       <HeroSection c={services.hero} />
-      <NavSection c={services.nav} />
+      <NavSection c={services.nav} added={added} />
       <LegendSection c={services.legend} />
       <HowSection c={services.how} />
-      <ListSection c={services.list} />
+      <ListSection c={services.list} added={added} />
       <GallerySection c={services.gallery} />
       <SituationsSection c={services.situations} />
       <PromiseSection c={services.promise} />

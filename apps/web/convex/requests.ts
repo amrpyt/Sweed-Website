@@ -109,8 +109,10 @@ export const list = query({
     paginationOpts: paginationOptsValidator,
     status: v.optional(requestStatus),
     search: v.optional(v.string()),
+    /** الخدمة بالاسم اللي العميل اختاره في الفورم. */
+    need: v.optional(v.string()),
   },
-  handler: async (ctx, { paginationOpts, status, search }) => {
+  handler: async (ctx, { paginationOpts, status, search, need }) => {
     await requireStaff(ctx, ["requests"]);
     const words = search?.trim();
     if (words)
@@ -118,8 +120,21 @@ export const list = query({
         .query("requests")
         .withSearchIndex("search_text", (q) => {
           const found = q.search("searchText", words);
-          return status ? found.eq("status", status) : found;
+          const inStatus = status ? found.eq("status", status) : found;
+          return need ? inStatus.eq("need.shown", need) : inStatus;
         })
+        .paginate(paginationOpts);
+    if (need && status)
+      return await ctx.db
+        .query("requests")
+        .withIndex("by_need_and_status", (q) => q.eq("need.shown", need).eq("status", status))
+        .order("desc")
+        .paginate(paginationOpts);
+    if (need)
+      return await ctx.db
+        .query("requests")
+        .withIndex("by_need", (q) => q.eq("need.shown", need))
+        .order("desc")
         .paginate(paginationOpts);
     if (status)
       return await ctx.db

@@ -35,7 +35,8 @@ export async function POST(request: Request) {
   if (!field || !(file instanceof File))
     return answer({ error: "اختار صورة." }, 400);
 
-  const slot = field.original ? images[field.original as ImageName] : undefined;
+  const place = field.ask?.slot ?? (field.original as ImageName | "");
+  const slot = place ? images[place] : undefined;
   const ready = await prepareImage(Buffer.from(await file.arrayBuffer()), slot);
   if ("error" in ready) return answer(ready, 400);
   const { name, bytes, width, height } = ready;

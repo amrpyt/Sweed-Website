@@ -12,6 +12,7 @@ import "@content/pages/enterprise";
 import "@content/pages/gallery";
 import "@content/pages/home";
 import "@content/pages/landing";
+import "@content/pages/new-service";
 import "@content/pages/offers";
 import "@content/pages/portfolio";
 import "@content/pages/service-advertising";
@@ -33,6 +34,7 @@ import "@content/team";
 import "@content/videos";
 import { sourceOf, type AllEdits } from "@content/editable";
 import { fieldsOf, parsed, wrongValue, type Field } from "@content/fields";
+import { newServiceFields, slugOf } from "@content/new-services";
 
 type Piece = { title: string; page: string };
 type Group = { title: string; pieces: Record<string, Piece> };
@@ -69,6 +71,10 @@ export const groups: Group[] = [
       ...service("media", "المحتوى والفيديو"),
       ...service("advertising", "الدعاية"),
       ...service("software-development", "البرمجة"),
+      "pages/new-service": {
+        title: "الكلام الثابت في الخدمات الجديدة",
+        page: "/services",
+      },
     },
   },
   {
@@ -145,11 +151,15 @@ const all: Record<string, Piece> = Object.assign(
   ...groups.map(({ pieces }) => pieces),
 );
 export const pieceKeys = Object.keys(all);
-export const findPiece = (key: string) =>
-  Object.hasOwn(all, key) ? all[key] : undefined;
+export function findPiece(key: string): Piece | undefined {
+  if (Object.hasOwn(all, key)) return all[key];
+  const slug = slugOf(key);
+  return slug ? { title: "خدمة جديدة", page: `/services/${slug}` } : undefined;
+}
 
 const known = new Map<string, Field[]>();
 export function pieceFields(key: string): Field[] {
+  if (slugOf(key)) return newServiceFields;
   const before = known.get(key);
   if (before) return before;
   const source = sourceOf(key);
@@ -174,6 +184,7 @@ export function checked(
       const field = fields.get(path);
       if (field && !wrongValue(field, value))
         edits[key]![path] = parsed(field, value);
+      if (path === "hidden" && slugOf(key)) edits[key]!.hidden = value;
     }
   }
   return edits;

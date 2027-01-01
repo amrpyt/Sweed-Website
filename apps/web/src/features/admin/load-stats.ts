@@ -1,5 +1,6 @@
 import "server-only";
 import { api } from "../../../convex/_generated/api";
+import { publishedServices } from "@/features/content/published";
 import { backend } from "./session";
 import { readRange, startsAt, summarise, type StatRow } from "./stats";
 
@@ -20,5 +21,5 @@ export async function loadStats(params: { period?: string; from?: string; to?: s
     cursor = result.continueCursor;
     done = result.isDone;
   }
-  return { period: range.period, complete: done, stats: summarise(rows, range) };
+  return { period: range.period, complete: done, stats: summarise(rows, range, await publishedServices().catch(() => [])) };
 }

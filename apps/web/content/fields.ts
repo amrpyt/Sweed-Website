@@ -1,12 +1,39 @@
-import { images } from "./images";
+import { images, type ImageName } from "./images";
 
 /*
  * أنهي خانة تتعدل من لوحة الإدارة، ونوعها، وإيه المقبول فيها. التعديل في الكلام والصور بس:
  * اللينكات والأيقونات والألوان والترتيب والاختيارات المربوطة بالسي ار ام بتفضل في الملفات.
  */
 export type FieldType =
-  "text" | "image" | "date" | "link" | "video" | "number" | "approval";
-export type Field = { path: string; type: FieldType; original: string };
+  | "text"
+  | "image"
+  | "date"
+  | "link"
+  | "video"
+  | "number"
+  | "approval"
+  | "choice";
+/** خانة في خدمة جديدة: مالهاش كلام أصلي، فاسمها ومقاسها مكتوبين معاها. */
+export type Ask = {
+  section: string;
+  label: string;
+  note?: string;
+  most?: number;
+  long?: boolean;
+  /** كل سطر بند لوحده، وده أكبر عدد سطور. */
+  lines?: number;
+  /** لازم تتملي قبل النشر. */
+  needed?: boolean;
+  /** الصورة بتتقص على مقاس الصورة دي. */
+  slot?: ImageName;
+  choices?: Record<string, string>;
+};
+export type Field = {
+  path: string;
+  type: FieldType;
+  original: string;
+  ask?: Ask;
+};
 
 const arabic = /[\u0600-\u06ff]/;
 /* خانات كلامها بيستخدمه الكود كعلامة، أو ليه نسخة قانونية متسجلة مع كل طلب. */
@@ -82,25 +109,32 @@ const isDay = (value: string) =>
   /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
 const hidden =
   /[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/;
-export const mostLetters = (original: string) =>
-  Math.max(80, original.length * 2);
+export const mostLetters = ({ original, ask }: Field) =>
+  ask?.most ?? Math.max(80, original.length * 2);
 /** الصورة المرفوعة: اسم عشوائي ومقاسها. */
 export const uploaded = /^media\/([a-z0-9]{32})-(\d{1,4})x(\d{1,4})$/;
 const approval = /^(\d{4}-\d{2}-\d{2}) (.{2,120})$/;
 
 /** سبب الرفض بالعربي، أو undefined لو القيمة سليمة. */
-export function wrongValue(
-  { type, original, path }: Field,
-  value: string,
-): string | undefined {
+export function wrongValue(field: Field, value: string): string | undefined {
+  const { type, original, path, ask } = field;
   if (hidden.test(value)) return "فيها حروف مخفية، اكتبها من جديد";
-  const mayBeEmpty = type !== "text" && type !== "number" && !original;
+  const mayBeEmpty =
+    Boolean(ask) || (type !== "text" && type !== "number" && !original);
   if (!value.trim()) return mayBeEmpty ? undefined : "ما ينفعش تفضل فاضية";
   switch (type) {
     case "text":
-      return value.length > mostLetters(original)
-        ? `أطول من المكان، أكبر حاجة ${mostLetters(original)} حرف`
+      if (ask?.lines && value.split("\n").length > ask.lines)
+        return `أكبر حاجة ${ask.lines} سطور`;
+      if (ask && !ask.lines && value.includes("\n"))
+        return "اكتبها في سطر واحد";
+      return value.length > mostLetters(field)
+        ? `أطول من المكان، أكبر حاجة ${mostLetters(field)} حرف`
         : undefined;
+    case "choice":
+      return ask?.choices && Object.hasOwn(ask.choices, value)
+        ? undefined
+        : "اختار من القايمة";
     case "image":
       return uploaded.test(value) ? undefined : "الصورة لازم تترفع من هنا";
     case "date":

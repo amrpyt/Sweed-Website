@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, mock, spyOn, test } from "bun:test";
 import { normalisePhone } from "./phone";
-import { requestSchema, shownDay, type RequestInput } from "./schema";
+import { requestSchema, requestSchemaWith, shownDay, type RequestInput } from "./schema";
 import { sendRequest } from "./send";
 
 const day = (ahead: number) => {
@@ -55,6 +55,11 @@ describe("خانات الحجز", () => {
       pain: { value: "حاجة تانية", text: "التوصيل" },
       sec: { value: "محل أو مطعم أو خدمة", shown: "مطعم أو كافيه" },
     });
+  });
+  test("الخدمة المضافة من اللوحة بتتسجل باسمها، والاسم المش معروف بيترفض", () => {
+    const asked = { ...booking, need: { shown: "خدمة تجربة" } };
+    expect(requestSchemaWith(["خدمة تجربة"]).parse(asked)).toMatchObject({ need: { value: "خدمة تجربة", shown: "خدمة تجربة" } });
+    expect(requestSchema.safeParse(asked).success).toBe(false);
   });
   test("كل خانة بترفض القيمة الغلط لوحدها", () => {
     const script = "<script>alert(1)</script>";

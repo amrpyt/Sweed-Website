@@ -1,5 +1,6 @@
 import { RouteStar } from "@/features/site/art";
 import { Pic } from "@/features/site/pic";
+import { StepList } from "./steps";
 import type { Team } from "./types";
 
 export function TeamSection({ c }: { c: Team }) {
@@ -9,10 +10,12 @@ export function TeamSection({ c }: { c: Team }) {
         <div className="xw-g">
           <figure>
             <Pic image={c.image} loading="lazy" />
-            <figcaption>
-              <RouteStar className="s4" />
-              {c.caption}
-            </figcaption>
+            {c.caption ? (
+              <figcaption>
+                <RouteStar className="s4" />
+                {c.caption}
+              </figcaption>
+            ) : null}
           </figure>
           <div>
             <h2 data-fit="">
@@ -20,31 +23,27 @@ export function TeamSection({ c }: { c: Team }) {
               <span className="hl">{c.highlight}</span>
             </h2>
             <p>{c.text}</p>
-            <ul className="xw-f">
-              {c.items.map((item, i) => (
-                <li key={i}>
-                  <b>{item.strong}</b>
-                  <span>{item.label}</span>
-                </li>
-              ))}
-            </ul>
+            {c.items.length ? (
+              <ul className="xw-f">
+                {c.items.map((item, i) => (
+                  <li key={i}>
+                    <b>{item.strong}</b>
+                    <span>{item.label}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         </div>
-        <ol className="xw-s">
-          {c.steps.map((item, i) => (
-            <li key={i}>
-              <i>{i + 1}</i>
-              <b>{item.strong}</b>
-              <p>{item.text}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="xw-o">
-          <span>{c.label}</span>
-          {c.tools.map((item, i) => (
-            <b key={i}>{item}</b>
-          ))}
-        </div>
+        {c.steps.length ? <StepList steps={c.steps} /> : null}
+        {c.tools.length ? (
+          <div className="xw-o">
+            <span>{c.label}</span>
+            {c.tools.map((item, i) => (
+              <b key={i}>{item}</b>
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );

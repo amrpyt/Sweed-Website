@@ -106,6 +106,70 @@ describe("تعديل المحتوى", () => {
     ).rejects.toThrow("denied");
   });
 
+  test("خدمة جديدة: مسودة، نشر، إخفاء، ورجوع، والمسودة بتفضل", async () => {
+    const { as } = await owner(t);
+    const key = "services/test-service";
+    const name = [{ path: "name", value: "خدمة تجربة" }];
+    const create = (slug: string) =>
+      as.mutation(api.content.createService, { slug, name: "خدمة تجربة" });
+    await create("test-service");
+    await expect(create("test-service")).rejects.toThrow("slug-taken");
+    await expect(create("Test Service")).rejects.toThrow("slug");
+    await expect(
+      t.mutation(api.content.createService, { slug: "x", name: "x" }),
+    ).rejects.toThrow("denied");
+    expect(await live()).toEqual([]);
+    await expect(
+      as.mutation(api.content.setHidden, { key, hidden: true, revision: 1 }),
+    ).rejects.toThrow("nothing");
+
+    await as.mutation(api.content.publish, { key, revision: 1 });
+    await as.mutation(api.content.saveDraft, {
+      key,
+      values: [{ path: "name", value: "اسم جديد" }],
+      revision: 2,
+    });
+    await as.mutation(api.content.setHidden, {
+      key,
+      hidden: true,
+      revision: 3,
+    });
+    expect(await live()).toEqual([
+      { key, values: [...name, { path: "hidden", value: "1" }] },
+    ]);
+    expect(await as.query(api.content.list, {})).toMatchObject([
+      { key, name: "اسم جديد", hidden: true, waiting: true },
+    ]);
+    await as.mutation(api.content.setHidden, {
+      key,
+      hidden: false,
+      revision: 4,
+    });
+    expect(await live()).toEqual([{ key, values: name }]);
+    const actions = (await as.query(api.staff.log, {})).map(
+      ({ action }) => action,
+    );
+    for (const action of ["content:service", "content:hide", "content:show"])
+      expect(actions).toContain(action);
+  });
+
+  test("خدمة اتلغت قبل النشر بيتفتح لينكها، وفي حد لعدد الخدمات", async () => {
+    const { as } = await owner(t);
+    for (let i = 0; i < 30; i++)
+      await as.mutation(api.content.createService, {
+        slug: `s${i}`,
+        name: "x",
+      });
+    await expect(
+      as.mutation(api.content.createService, { slug: "more", name: "x" }),
+    ).rejects.toThrow("many-services");
+    await as.mutation(api.content.discardDraft, {
+      key: "services/s3",
+      revision: 1,
+    });
+    await as.mutation(api.content.createService, { slug: "s3", name: "y" });
+  });
+
   test("الصورة بتتحفظ باسمها وبترجع زي ما هي، والزائر ما يقدرش يرفع", async () => {
     const { as } = await owner(t);
     const name = "a1".repeat(16);

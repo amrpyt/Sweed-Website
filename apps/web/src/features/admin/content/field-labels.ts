@@ -48,7 +48,8 @@ const names: Record<string, string> = {
   story: "القصة",
 };
 
-export function labelOf({ path, type }: Field) {
+export function labelOf({ path, type, ask }: Field) {
+  if (ask) return ask.label;
   if (type === "image") return "الصورة";
   if (type === "link") return "لينك الحساب";
   const parts = path.split(".");
@@ -64,13 +65,17 @@ type Section = { id: string; title: string; fields: Field[] };
 export function sectionsOf(fields: Field[]): Section[] {
   const sections = new Map<string, Section>();
   for (const field of fields) {
-    const id = field.path.split(".")[0]!;
+    const id = field.ask?.section ?? field.path.split(".")[0]!;
     const section = sections.get(id) ?? { id, title: "", fields: [] };
     section.fields.push(field);
     sections.set(id, section);
   }
   const list = [...sections.values()];
   for (const section of list) {
+    if (section.fields[0]!.ask) {
+      section.title = section.id;
+      continue;
+    }
     const texts = section.fields.filter(({ type }) => type === "text");
     const title =
       texts.find(({ path }) =>

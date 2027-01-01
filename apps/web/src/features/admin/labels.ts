@@ -54,6 +54,9 @@ const actions: Record<string, string> = {
   "content:publish": "نشر تعديل",
   "content:restore": "رجع نسخة قديمة",
   "content:image": "رفع صورة",
+  "content:service": "ضاف خدمة جديدة",
+  "content:hide": "أخفى خدمة",
+  "content:show": "رجع خدمة للموقع",
 };
 export const actionLabel = (action: string) =>
   actions[action] ?? (action.startsWith("request:") ? "عدل طلب" : action);

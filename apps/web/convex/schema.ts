@@ -76,7 +76,10 @@ export default defineSchema({
     .index("by_phone", ["phone"])
     .index("by_status", ["status"])
     .index("by_date_and_hour", ["date", "hour"])
-    .searchIndex("search_text", { searchField: "searchText", filterFields: ["status"] }),
+    /* الاتنين لازمين: الأول بيرتب طلبات الخدمة بالأحدث، والتاني بيفرزها بالحالة كمان. */
+    .index("by_need", ["need.shown"])
+    .index("by_need_and_status", ["need.shown", "status"])
+    .searchIndex("search_text", { searchField: "searchText", filterFields: ["status", "need.shown"] }),
 
   outbox: defineTable({
     channel: v.union(v.literal("email"), v.literal("sheet"), v.literal("crm"), v.literal("whatsapp")),

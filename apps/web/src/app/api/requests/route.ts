@@ -1,7 +1,8 @@
 import { fetchMutation } from "convex/nextjs";
 import { z } from "zod";
 import { api } from "../../../../convex/_generated/api";
-import { CONSENT_VERSION, requestSchema, shownDay, type RequestValues } from "@/features/requests/schema";
+import { CONSENT_VERSION, requestSchemaWith, shownDay, type RequestValues } from "@/features/requests/schema";
+import { publishedServices } from "@/features/content/published";
 import { backendUrl, isBackendConnected, serverKey } from "@/lib/backend";
 import { isBookingLive } from "@/lib/booking-flag";
 import { isHuman } from "@/lib/human-check";
@@ -48,7 +49,9 @@ export async function POST(request: Request) {
   /* الخانة المخفية أو السرعة الزيادة بيرجعوا فشل عادي. مفيش رد نجاح على طلب ما اتحفظش. */
   if (!outer.success || outer.data.website || outer.data.elapsed < MIN_ELAPSED) return reply({ ok: false }, 400);
 
-  const parsed = requestSchema.safeParse(outer.data.request);
+  /* المخفية مقبولة كمان: الزائر ممكن يكون فاتح الفورم من قبل ما تتخفي. */
+  const services = await publishedServices().catch(() => []);
+  const parsed = requestSchemaWith(services.map(({ name }) => name)).safeParse(outer.data.request);
   if (!parsed.success) return reply({ ok: false, field: String(parsed.error.issues[0]?.path[0] ?? "form") }, 422);
 
   if (!isBackendConnected()) return reply({ ok: false }, 503);

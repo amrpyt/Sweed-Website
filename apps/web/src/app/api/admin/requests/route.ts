@@ -63,6 +63,7 @@ export async function GET(request: Request) {
           paginationOpts: { numItems: 200, cursor },
           search: params.get("q")?.slice(0, 100) || undefined,
           status: isStatus(status) ? status : undefined,
+          need: params.get("need")?.slice(0, 100) || undefined,
         });
       rows.push(...result.page);
       if (result.isDone) break;

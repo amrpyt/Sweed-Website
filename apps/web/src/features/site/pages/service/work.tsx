@@ -22,7 +22,7 @@ export function WorkSection({
   c: Work;
   layout: keyof typeof LAYOUTS;
 }) {
-  if (isHidden("serviceWork")) return null;
+  if (c.pending && isHidden("serviceWork")) return null;
   const moving = layout === "strip" || layout === "film";
   const figures = (copy = false) =>
     c.figures.map((item, i) => (
@@ -49,7 +49,7 @@ export function WorkSection({
         )}
       </div>
       <div className="xk-b">
-        <TemporaryLabel>{c.pending}</TemporaryLabel>
+        {c.pending ? <TemporaryLabel>{c.pending}</TemporaryLabel> : null}
         <a href="/portfolio" className="btn btn-ghost">
           <PlainActionParts>{c.more}</PlainActionParts>
         </a>

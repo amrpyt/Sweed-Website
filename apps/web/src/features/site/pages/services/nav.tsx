@@ -1,3 +1,4 @@
+import type { NewService } from "@content/new-services";
 import type { ServicesContent } from "@content/pages/services";
 import { Icon } from "@/features/site/icon";
 
@@ -12,7 +13,13 @@ const linksLook = [
   { icon: "gear" },
 ];
 
-export function NavSection({ c }: { c: ServicesContent["nav"] }) {
+export function NavSection({
+  c,
+  added,
+}: {
+  c: ServicesContent["nav"];
+  added: NewService[];
+}) {
   return (
     <nav className="vt" data-jump-bar="" aria-label={c.ariaLabel}>
       <div>
@@ -25,6 +32,12 @@ export function NavSection({ c }: { c: ServicesContent["nav"] }) {
             </a>
           );
         })}
+        {added.map(({ slug, name, icon }) => (
+          <a key={slug} href={`#svc-${slug}`}>
+            <Icon name={icon} />
+            <span>{name}</span>
+          </a>
+        ))}
       </div>
     </nav>
   );

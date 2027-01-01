@@ -34,9 +34,12 @@ type Packages = { shown: string; value: string }[];
  * إجابة من القايمة. المتصفح بيبعت الكلام الظاهر بس، والقيمة اللي بتتحفظ بتيجي من الملف،
  * فمحدش يقدر يبعت قيمة من عنده.
  */
-function choice(key: string) {
+function choice(key: string, added: string[] = []) {
   const question = bookingFields.find((field) => field.key === key)!;
-  const options = question.options as Option[];
+  const options = [
+    ...(question.options as Option[]),
+    ...added.map((name) => ({ shown: name, value: name, free_text: false, opens_packages: false })),
+  ];
   const packages = ("packages" in question ? question.packages : []) as Packages;
   return z
     .strictObject({ shown: z.string().max(80), text: text(60).optional(), pack: z.string().max(80).optional() })
@@ -54,6 +57,14 @@ function choice(key: string) {
       return { shown: option.shown, value: option.value };
     });
 }
+
+/** كل اسم بيتسجل في خانة محتاج إيه، ومعاه الباقة. */
+export const needNames = (() => {
+  const { options, packages } = bookingFields.find((field) => field.key === "need")! as { options: Option[]; packages: Packages };
+  return options.flatMap(({ shown, opens_packages }) =>
+    opens_packages ? packages.map((pack) => `${shown}، ${pack.shown}`) : shown,
+  );
+})();
 
 const time = bookingFields.find((field) => field.key === "time")!;
 const fixed = (key: string) => {
@@ -92,9 +103,9 @@ const origin = {
   utm,
 };
 
-const booking = z.strictObject({
+const booking = (services: string[]) => z.strictObject({
   form: z.literal("booking"),
-  need: choice("need"),
+  need: choice("need", services),
   pain: choice("pain"),
   sec: choice("sec"),
   stg: choice("stg"),
@@ -119,7 +130,9 @@ const offer = z.strictObject({
   ...origin,
 });
 
-export const requestSchema = z.discriminatedUnion("form", [booking, offer]);
+/** services أسماء الخدمات اللي اتضافت من اللوحة، وبتتسجل في الطلب باسمها. */
+export const requestSchemaWith = (services: string[]) => z.discriminatedUnion("form", [booking(services), offer]);
+export const requestSchema = requestSchemaWith([]);
 
 export type RequestInput = z.input<typeof requestSchema>;
 export type RequestValues = z.output<typeof requestSchema>;

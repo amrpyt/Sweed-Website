@@ -61,6 +61,7 @@ describe("الإحصائيات", () => {
     expect(broughtBy({ page: "/contact", source: "/services/branding" })).not.toContain("/");
     expect(broughtBy({ page: "/contact", source: "home-offers، باقة" })).toBe("الرئيسية");
     expect(broughtBy({ page: "/contact", source: "حاجة غريبة" })).toBe(broughtBy({ page: "/contact", source: undefined }));
+    expect(broughtBy({ page: "/contact", source: "/services/test-service" }, [{ route: "/services/test-service", name: "خدمة تجربة" }])).toBe("خدمة تجربة");
     expect(broughtBy({ page: "/toString", source: undefined })).toBe("/toString");
   });
 

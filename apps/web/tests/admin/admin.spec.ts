@@ -1,3 +1,4 @@
+import { wrongAccess } from "../access";
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { createHmac, randomUUID } from "node:crypto";
 import sharp from "sharp";
@@ -23,6 +24,7 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: `${shots}/${name}-1280.png`, fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth), name).toBeLessThanOrEqual(390);
+  await page.waitForTimeout(1500);
   await page.screenshot({ path: `${shots}/${name}-390.png`, fullPage: true });
   await page.setViewportSize({ width: 1280, height: 720 });
 }
@@ -313,6 +315,173 @@ test("تعديل كلمة وصورة: مسودة، معاينة، نشر، ور�
   await expect(editorPage.getByText("رجوع للأصلي")).toBeVisible();
   await visitor.reload();
   await expect(heading(visitor)).toContainText("نصنع العلامات");
+  await visitor.context().close();
+});
+
+test("خدمة جديدة: إضافة، معاينة، نشر، طلب باسمها، إخفاء، ورجوع", async ({ browser }) => {
+  /* رحلة طويلة: بتملا كل السكاشن وبترفع ست صور. */
+  test.setTimeout(150_000);
+  const visitor = await freshPage(browser);
+  const name = "خدمة تجربة";
+  const route = "/services/test-service";
+  const box = (path: string) => editorPage.locator(`[id="f:${path}"]`);
+  const open = (section: string) => editorPage.locator("summary", { hasText: section }).click();
+  expect((await visitor.goto(route))!.status()).toBe(404);
+  await expect(visitor.locator("h1")).toContainText("مش هنا");
+  await shot(visitor, "service-missing");
+
+  await editorPage.goto("/admin/content");
+  await editorPage.getByRole("link", { name: "خدمة جديدة", exact: true }).click();
+  await editorPage.getByLabel("اسم الخدمة").fill(name);
+  await editorPage.getByLabel("لينك الصفحة بالإنجليزي").fill("branding");
+  await editorPage.getByRole("button", { name: "ابدأ الخدمة" }).click();
+  await expect(editorPage.getByText("اللينك ده بتاع صفحة موجودة")).toBeVisible();
+  await shot(editorPage, "service-new");
+  await editorPage.getByLabel("اسم الخدمة").fill(name);
+  await editorPage.getByLabel("لينك الصفحة بالإنجليزي").fill("test-service");
+  await editorPage.getByRole("button", { name: "ابدأ الخدمة" }).click();
+  await editorPage.waitForURL("**/admin/content/services/test-service");
+  await expect(editorPage.getByText("لسه ما اتنشرتش")).toBeVisible();
+
+  /* الناقص بيوقف النشر ويقول مكانه. */
+  await box("title").fill("عنوان تجربة");
+  await editorPage.getByRole("button", { name: "انشر" }).click();
+  await expect(editorPage.getByText("في حاجات ناقصة قبل النشر")).toBeVisible();
+  await expect(box("text")).toBeFocused();
+
+  const photo = (name: string) =>
+    sharp(`public/approved/images/${name}.webp`).resize(1400, 1200).jpeg().toBuffer();
+  const upload = async (path: string, name: string) => {
+    await box(path).setInputFiles({ name: "photo.jpg", mimeType: "image/jpeg", buffer: await photo(name) });
+    await expect(editorPage.locator(".ad-image", { has: box(path) }).locator("img")).toBeVisible();
+  };
+  await box("highlight").fill("بالجزء الملون");
+  await box("text").fill("وصف تجربة للخدمة عشان نشوف شكل الصفحة، مش كلام حقيقي.");
+  await upload("image", "service-consulting-01");
+  await box("icon").selectOption("gear");
+  await open("الخدمات اللي جواها");
+  for (const i of [0, 1, 2]) {
+    await box(`parts.${i}.title`).fill(`جزء تجربة ${i + 1}`);
+    await box(`parts.${i}.items`).fill("بند أول\nبند تاني\nبند تالت\nبند رابع");
+  }
+  await open("المشاكل اللي بتحلها");
+  await box("problems").fill("مشكلة تجربة أولى\nمشكلة تجربة تانية\nمشكلة تجربة تالتة");
+  await open("جملة على صورة");
+  await box("band.text").fill("جملة تجربة على صورة");
+  await upload("band.image", "service-consulting-02");
+  await open("صور من الشغل");
+  for (const i of [0, 1, 2, 3]) {
+    await upload(`works.${i}.image`, `service-consulting-0${i + 3}`);
+    await box(`works.${i}.caption`).fill(`صورة تجربة ${i + 1}`);
+  }
+  await open("بنشتغل إزاي");
+  for (const i of [0, 1, 2, 3]) {
+    await box(`steps.${i}.title`).fill(`خطوة ${i + 1}`);
+    await box(`steps.${i}.text`).fill("شرح الخطوة");
+  }
+  await open("الأسئلة");
+  await box("questions.0.title").fill("سؤال تجربة؟");
+  await box("questions.0.text").fill("إجابة تجربة.");
+  await editorPage.getByRole("button", { name: "احفظ مسودة" }).click();
+  await expect(editorPage.getByText("المسودة اتحفظت")).toBeVisible();
+  await editorPage.evaluate(() => scrollTo(0, 0));
+  await shot(editorPage, "service-editor");
+
+  /* قبل النشر: المحرر بس شايفها. */
+  expect((await visitor.goto(route))!.status()).toBe(404);
+  const preview = await editorPage.context().newPage();
+  await preview.goto("/api/admin/preview?piece=services%2Ftest-service");
+  await expect(preview.locator("h1")).toContainText("عنوان تجربة");
+  await expect(preview.getByText("معاينة قبل النشر")).toBeVisible();
+  await preview.goto("/api/admin/preview?off=1");
+  await preview.close();
+
+  await editorPage.getByRole("button", { name: "انشر" }).click();
+  await expect(editorPage.getByText("اتنشر على الموقع.")).toBeVisible();
+  await expect(editorPage.getByText("ظاهرة على الموقع.")).toBeVisible();
+
+  const problems: string[] = [];
+  visitor.on("console", (message) => message.type() === "error" && problems.push(message.text()));
+  const answer = await visitor.goto(route);
+  expect(answer!.status()).toBe(200);
+  expect(answer!.headers()["x-robots-tag"]).toContain("noindex");
+  await expect(visitor).toHaveTitle(`${name}، سويد`);
+  await expect(visitor.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${route}$`));
+  await expect(visitor.locator("main > section")).toHaveCount(7);
+  await expect(visitor.locator(".tmp")).toHaveCount(0);
+  await shot(visitor, "service-page");
+  await visitor.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [390, 1280]) {
+    await visitor.setViewportSize({ width, height: 900 });
+    await visitor.reload();
+    await visitor.waitForTimeout(700);
+    expect(await wrongAccess(visitor)).toEqual([]);
+    expect(await visitor.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  await visitor.emulateMedia({ reducedMotion: null });
+  await visitor.goto("/services");
+  await expect(visitor.locator("#svc-test-service")).toContainText(name);
+  await expect(visitor.locator(`footer a[href="${route}"]`)).toHaveText(name);
+  await shot(visitor, "service-list");
+  expect(await (await visitor.request.get("/sitemap.xml")).text()).toContain(route);
+
+  await visitor.goto(route);
+  await visitor.locator("#service-hero .btn-primary").click();
+  await visitor.waitForURL("**/contact?service=test-service");
+  const option = visitor.getByRole("button", { name, exact: true });
+  await expect(option).toHaveAttribute("aria-pressed", "true");
+  await visitor.locator("#booking").scrollIntoViewIfNeeded();
+  await shot(visitor, "service-booking");
+  expect(problems).toEqual([]);
+
+  const day = new Date(Date.now() + 3 * 864e5);
+  if (day.getUTCDay() === 5) day.setUTCDate(day.getUTCDate() + 1);
+  const booking = (shown: string) => ({
+    form: "booking",
+    o: undefined,
+    t: undefined,
+    need: { shown },
+    pain: { shown: "المبيعات" },
+    sec: { shown: "شركة خدمات" },
+    stg: { shown: "لسه بيجهز أو فكرة" },
+    goal: { shown: "لسه ما حددتش" },
+    who: { shown: "أنا" },
+    m: "01000000001",
+    a: "نشاط تجربة",
+    day: day.toISOString().slice(0, 10),
+    hour: "2:00 م",
+    place: "زووم",
+    agree: true,
+    page: "/contact",
+    source: route,
+  });
+  expect((await send(visitor, booking("خدمة مش موجودة"))).status()).toBe(422);
+  const sent = await send(visitor, booking(name));
+  expect(sent.status()).toBe(201);
+  const asked = ((await sent.json()) as { number: string }).number;
+  await ownerPage.goto("/admin/requests");
+  await ownerPage.getByLabel("الخدمة").selectOption(name);
+  await ownerPage.getByRole("button", { name: "اعرض" }).click();
+  await expect(ownerPage.locator("tbody tr")).toHaveCount(1);
+  await shot(ownerPage, "service-requests");
+  await ownerPage.getByRole("link", { name: asked }).click();
+  await expect(ownerPage.getByText(name, { exact: true })).toBeVisible();
+
+  /* إخفاء ورجوع. */
+  await editorPage.getByRole("button", { name: "اخفيها من الموقع" }).click();
+  await editorPage.getByRole("button", { name: "متأكد، اخفيها" }).click();
+  await expect(editorPage.getByText("مخفية من الموقع.")).toBeVisible();
+  expect((await visitor.goto(route))!.status()).toBe(404);
+  await visitor.goto("/services");
+  await expect(visitor.locator("#svc-test-service")).toHaveCount(0);
+  await expect(visitor.locator(".vx")).toHaveCount(8);
+  await editorPage.goto("/admin/content");
+  await shot(editorPage, "service-added");
+  await editorPage.getByRole("link", { name, exact: true }).click();
+  await expect(editorPage.getByText("الكلام الأصلي")).toHaveCount(0);
+  await editorPage.getByRole("button", { name: "رجعها للموقع" }).click();
+  await expect(editorPage.getByText("ظاهرة على الموقع.")).toBeVisible();
+  expect((await visitor.goto(route))!.status()).toBe(200);
   await visitor.context().close();
 });
 

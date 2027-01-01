@@ -24,8 +24,8 @@ export type Parts = Title & {
 export type Band = { ariaLabel: string; image: Image; strong: string };
 export type Work = Title & {
   figures: { image: Image; caption: string }[];
-  /** بيظهر لحد ما صور الشغل الحقيقي تتحط. */
-  pending: string;
+  /** موجود يعني الصور دي مؤقتة لحد ما صور الشغل الحقيقي تتحط. */
+  pending?: string;
   more: string;
 };
 export type Team = {

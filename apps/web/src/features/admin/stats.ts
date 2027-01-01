@@ -58,12 +58,15 @@ export const startsAt = (range: Range) => {
   return first ? Date.parse(first) - DAY : 0;
 };
 
-const pageName = (path: string) =>
+/** أسماء الخدمات المضافة من اللوحة بلينكاتها. */
+export type Added = { route: string; name: string }[];
+
+const pageName = (path: string, added: Added) =>
   path === "/"
     ? "الرئيسية"
     : path === "/whatsapp"
       ? "محادثة واتساب"
-      : (Object.entries(seo).find(([key]) => key === path)?.[1].title.replace(/، سويد$/, "") ?? path);
+      : (Object.entries(seo).find(([key]) => key === path)?.[1].title.replace(/، سويد$/, "") ?? added.find(({ route }) => route === path)?.name ?? path);
 
 /* الزراير اللي بتبعت اسمها مع الزائر لصفحة الحجز، وكل واحد في أنهي صفحة. */
 const buttons: Record<string, string> = {
@@ -75,9 +78,9 @@ const buttons: Record<string, string> = {
 };
 
 /** الصفحة اللي جابت الطلب: اللي الزائر كان فيها قبل الفورم، ولو مفيش فصفحة الفورم نفسها. */
-export function broughtBy({ page, source }: Pick<StatRow, "page" | "source">) {
+export function broughtBy({ page, source }: Pick<StatRow, "page" | "source">, added: Added = []) {
   const first = source?.split("، ")[0] ?? "";
-  return pageName(first.startsWith("/") ? first : (buttons[first] ?? page));
+  return pageName(first.startsWith("/") ? first : (buttons[first] ?? page), added);
 }
 
 /** الأكتر الأول، واللي بعد الثامن بيتجمع في سطر واحد. */
@@ -118,7 +121,7 @@ function months(days: string[], range: Range): Column[] {
 }
 
 /** كل أرقام الصفحة والملف من مكان واحد. طلبات التجربة بتتعد لوحدها وما بتدخلش في أي رقم. */
-export function summarise(rows: StatRow[], asked: Range) {
+export function summarise(rows: StatRow[], asked: Range, added: Added = []) {
   const dated = rows.map((row) => ({ ...row, day: dayOf(row.at) }));
   const inside = (range: Range) => dated.filter(({ day }) => day >= range.from && day <= range.to);
   const real = inside(asked).filter((row) => !row.isTest);
@@ -134,7 +137,7 @@ export function summarise(rows: StatRow[], asked: Range) {
     months: months(days, range),
     statuses: Object.entries(statuses).map(([key, label]) => ({ label, count: real.filter((row) => row.status === key).length })),
     forms: rank(real.map((row) => forms[row.form])),
-    pages: rank(real.map(broughtBy)),
+    pages: rank(real.map((row) => broughtBy(row, added))),
     needs: rank(real.map((row) => row.need)),
     offers: rank(real.map((row) => row.offer)),
     sources: rank(real.map((row) => row.utmSource)),

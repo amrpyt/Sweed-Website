@@ -50,6 +50,23 @@ export function useBooking(c: Content) {
     return () => clearTimeout(timer.current);
   }, []);
 
+  /* جاي من صفحة خدمة جديدة، فاختيارها بيبقى متعلم والزائر يقدر يغيره. */
+  const needs = c.questions.find(({ key }) => key === "need")!.options;
+  useEffect(() => {
+    const asked = new URLSearchParams(location.search).get("service");
+    const option = needs.findIndex(
+      (item) => "slug" in item && item.slug === asked,
+    );
+    if (option < 0) return;
+    const need = { option, text: "" };
+    const soon = setTimeout(() =>
+      setAnswers((old) =>
+        old.choices.need ? old : { ...old, choices: { ...old.choices, need } },
+      ),
+    );
+    return () => clearTimeout(soon);
+  }, [needs]);
+
   const clear = () => setFailure({ message: "" });
   const show = (next: number) => {
     clearTimeout(timer.current);

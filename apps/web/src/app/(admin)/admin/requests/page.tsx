@@ -2,6 +2,8 @@ import { api } from "../../../../../convex/_generated/api";
 import { forms, isStatus, statuses, when } from "@/features/admin/labels";
 import { backend, requirePerson } from "@/features/admin/session";
 import { AdminShell } from "@/features/admin/shell";
+import { publishedServices } from "@/features/content/published";
+import { needNames as originalNeeds } from "@/features/requests/schema";
 
 const PAGE = 30;
 
@@ -13,14 +15,17 @@ export default async function RequestsPage({ searchParams }: Props) {
   const one = (name: string) => (typeof params[name] === "string" ? params[name].slice(0, 2_000) : "");
   const search = one("q").slice(0, 100);
   const status = isStatus(one("status")) ? one("status") : "";
+  const need = one("need").slice(0, 100);
+  const services = [...originalNeeds, ...(await publishedServices().catch(() => [])).map(({ name }) => name)];
 
   const result = await backend().fetchAuthQuery(api.requests.list, {
     paginationOpts: { numItems: PAGE, cursor: one("from") || null },
     search: search || undefined,
     status: isStatus(status) ? status : undefined,
+    need: need || undefined,
   });
   const link = (extra: Record<string, string>) =>
-    new URLSearchParams(Object.entries({ q: search, status, ...extra }).filter(([, value]) => value)).toString();
+    new URLSearchParams(Object.entries({ q: search, status, need, ...extra }).filter(([, value]) => value)).toString();
 
   return (
     <AdminShell person={person} active="/admin/requests" title="الطلبات">
@@ -37,6 +42,15 @@ export default async function RequestsPage({ searchParams }: Props) {
               <option key={value} value={value}>
                 {label}
               </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          الخدمة
+          <select name="need" defaultValue={need}>
+            <option value="">الكل</option>
+            {services.map((name) => (
+              <option key={name}>{name}</option>
             ))}
           </select>
         </label>
@@ -80,7 +94,7 @@ export default async function RequestsPage({ searchParams }: Props) {
           </tbody>
         </table>
       ) : (
-        <p>{search || status ? "مفيش طلبات بالبحث ده." : "لسه مفيش طلبات."}</p>
+        <p>{search || status || need ? "مفيش طلبات بالبحث ده." : "لسه مفيش طلبات."}</p>
       )}
       {result.isDone ? null : (
         <a className="ad-button ad-button-line" href={`/admin/requests?${link({ from: result.continueCursor })}`}>

@@ -206,3 +206,20 @@ test("السي ار ام بيقرا الحالة والميعاد بس، وبي�
   await expect(t.mutation(api.requests.crmRead, { serverKey: "guess", number })).rejects.toThrow("denied");
   expect(await t.mutation(api.requests.crmRead, { serverKey: SERVER_KEY, number: "SW-270101-AAAA" })).toBeNull();
 });
+
+test("فرز الطلبات بالخدمة لوحدها، ومع الحالة، ومع البحث", async () => {
+  const t = setup();
+  const { as } = await owner(t);
+  const need = (shown: string) => ({ need: { value: shown, shown } });
+  await submit(t, "a", { ...need("خدمة تجربة"), name: "منى" });
+  await submit(t, "b", { ...need("خدمة تجربة"), name: "سامي" });
+  await submit(t, "c", { ...need("برمجة"), name: "منى" });
+  const list = async (filter: object) =>
+    (await as.query(api.requests.list, { paginationOpts: { numItems: 10, cursor: null }, need: "خدمة تجربة", ...filter })).page.map(
+      ({ name }) => name,
+    );
+  expect(await list({})).toEqual(["سامي", "منى"]);
+  expect(await list({ status: "new" })).toEqual(["سامي", "منى"]);
+  expect(await list({ status: "done" })).toEqual([]);
+  expect(await list({ search: "منى" })).toEqual(["منى"]);
+});

@@ -3,7 +3,7 @@ import { company } from "../company";
 
 type Said = { label: string; letter: string };
 type Option = Said & { icon: string } & (
-    object | { packages: Said[] } | { other: true }
+    object | { packages: Said[] } | { other: true } | { slug: string }
   );
 type Question = {
   key: "need" | "pain" | "sec" | "stg" | "goal" | "who";

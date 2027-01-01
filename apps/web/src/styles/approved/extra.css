@@ -55,3 +55,37 @@ html[data-v][data-page][lang]:not([data-v="0"]) #x-steps
 html[data-v][data-page][lang]:not([data-v="0"]) #x-steps .xw-s {
   text-align: start;
 }
+html[data-v][data-page][lang]:not([data-v="0"]) main #x-steps h2:not(#x) {
+  margin: 12px auto 0 !important;
+  padding-bottom: 26px !important;
+  text-align: center !important;
+}
+html[data-v][data-page][lang]:not([data-v="0"])
+  main
+  #x-steps
+  h2:not(#x)::after {
+  content: "" !important;
+}
+@media (max-width: 720px) {
+  html[data-v][data-page][lang]:not([data-v="0"]) main #x-steps h2:not(#x) {
+    padding-bottom: 20px !important;
+  }
+}
+/* الخدمة الجديدة عدد كروتها مش ثابت، فالصف اللي مش مليان بيتوزع في النص. */
+@media (min-width: 861px) {
+  html[data-v][data-page][lang]:not([data-v="0"]) .xa-g.n1 article {
+    grid-column: 2 / span 4;
+  }
+  html[data-v][data-page][lang]:not([data-v="0"])
+    .xa-g:is(.n2, .n4)
+    article {
+    grid-column: span 3;
+  }
+  html[data-v][data-page][lang]:not([data-v="0"]) .xk-tilt {
+    display: flex;
+    justify-content: center;
+  }
+  html[data-v][data-page][lang]:not([data-v="0"]) .xk-tilt figure {
+    flex: 0 0 calc((100% - 48px) / 4);
+  }
+}

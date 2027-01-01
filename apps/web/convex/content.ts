@@ -69,8 +69,16 @@ export const list = query({
         version,
         publishedAt,
         publishedBy,
+        live,
       }) => ({
         key,
+        /* اسم الخدمة الجديدة وحالتها. باقي الملفات اسمها معروف في الموقع. */
+        ...(key.startsWith("services/")
+          ? {
+              name: (draft ?? live)?.find(({ path }) => path === "name")?.value,
+              hidden: live?.some(({ path }) => path === "hidden") ?? false,
+            }
+          : {}),
         waiting: Boolean(draft),
         draftBy,
         draftAt,
@@ -129,6 +137,59 @@ export const saveDraft = mutation({
   },
 });
 
+const MOST_SERVICES = 30;
+
+/** خدمة جديدة من اللوحة. بتبدأ مسودة، وما بتظهرش للزوار غير بعد النشر. */
+export const createService = mutation({
+  args: { slug: v.string(), name: v.string() },
+  handler: async (ctx, { slug, name }) => {
+    const staff = await requireEditor(ctx);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 40)
+      throw new ConvexError("slug");
+    if (name.length > 80) throw new ConvexError("too-long");
+    const key = `services/${slug}`;
+    const row = await find(ctx, key);
+    /* خدمة اتلغت قبل ما تتنشر خالص، فاللينك بتاعها فاضي. */
+    const unused = row && !row.draft && !row.version;
+    if (row && !unused) throw new ConvexError("slug-taken");
+    const others = await ctx.db
+      .query("contentPieces")
+      .withIndex("by_key", (q) =>
+        q.gte("key", "services/").lt("key", "services0"),
+      )
+      .take(MOST_SERVICES);
+    if (!unused && others.length === MOST_SERVICES)
+      throw new ConvexError("many-services");
+    const draft = {
+      draft: [{ path: "name", value: name }],
+      draftBy: staff.name,
+      draftAt: Date.now(),
+      revision: (row?.revision ?? 0) + 1,
+    };
+    if (row) await ctx.db.patch("contentPieces", row._id, draft);
+    else await ctx.db.insert("contentPieces", { key, version: 0, ...draft });
+    await audit(ctx, staff, "content:service", key);
+    return null;
+  },
+});
+
+/** إخفاء خدمة جديدة أو رجوعها. بيتسجل كنسخة، والمسودة اللي مستنية بتفضل زي ما هي. */
+export const setHidden = mutation({
+  args: { key: v.string(), hidden: v.boolean(), revision: v.number() },
+  handler: async (ctx, { key, hidden, revision }) => {
+    const staff = await requireEditor(ctx);
+    const row = await find(ctx, key);
+    requireFresh(row, revision);
+    if (!key.startsWith("services/") || !row?.live?.length)
+      throw new ConvexError("nothing");
+    const values = row.live.filter(({ path }) => path !== "hidden");
+    if (hidden) values.push({ path: "hidden", value: "1" });
+    await goLive(ctx, staff, row, values, { keepDraft: true });
+    await audit(ctx, staff, hidden ? "content:hide" : "content:show", key);
+    return null;
+  },
+});
+
 export const discardDraft = mutation({
   args: { key: v.string(), revision: v.number() },
   handler: async (ctx, { key, revision }) => {
@@ -152,14 +213,14 @@ async function goLive(
   staff: Doc<"staff">,
   row: Doc<"contentPieces">,
   values: NonNullable<Doc<"contentPieces">["live"]>,
-  from?: number,
+  { from, keepDraft }: { from?: number; keepDraft?: boolean } = {},
 ) {
   const version = row.version + 1;
   await ctx.db.patch("contentPieces", row._id, {
     live: values,
-    draft: undefined,
-    draftBy: undefined,
-    draftAt: undefined,
+    ...(keepDraft
+      ? {}
+      : { draft: undefined, draftBy: undefined, draftAt: undefined }),
     version,
     publishedAt: Date.now(),
     publishedBy: staff.name,
@@ -209,7 +270,7 @@ export const restore = mutation({
             .unique()
         : null;
     if (!row || (version !== 0 && !old)) throw new ConvexError("nothing");
-    await goLive(ctx, staff, row, old?.values ?? [], version);
+    await goLive(ctx, staff, row, old?.values ?? [], { from: version });
     await audit(ctx, staff, "content:restore", `${key}، من نسخة ${version}`);
     return null;
   },

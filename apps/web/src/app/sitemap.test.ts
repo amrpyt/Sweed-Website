@@ -4,8 +4,9 @@ import sitemap from "./sitemap";
 
 /** T14-5 القسم 11. */
 
-describe("public sitemap", () => {
-  const urls = sitemap().map((entry) => entry.url);
+describe("public sitemap", async () => {
+  const pages = await sitemap();
+  const urls = pages.map((entry) => entry.url);
 
   test("the base url comes from the environment, not a domain typed in the code", () => {
     /* لحد ما الدومين يتأكد القيمة المؤقتة هي لينك فيرسل. */
@@ -42,9 +43,9 @@ describe("public sitemap", () => {
   });
 
   test("dates every entry, and articles carry their own publishing date", () => {
-    const article = sitemap().find((entry) => entry.url.endsWith("/articles/ads-without-return"));
+    const article = pages.find((entry) => entry.url.endsWith("/articles/ads-without-return"));
     expect(article?.lastModified).toBe("2026-07-18");
-    for (const entry of sitemap()) {
+    for (const entry of pages) {
       const at = new Date(entry.lastModified as Date);
       expect(Number.isNaN(at.getTime())).toBe(false);
       expect(at.getFullYear()).toBeGreaterThanOrEqual(2026);

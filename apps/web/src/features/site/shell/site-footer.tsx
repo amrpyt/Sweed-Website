@@ -1,4 +1,5 @@
 import { company } from "@content/company";
+import { newServices } from "@content/new-services";
 import { shell } from "@content/shell";
 import { ActionParts } from "../action-parts";
 import { SkNorth, SkRose } from "../art";
@@ -50,6 +51,13 @@ export function SiteFooter({ measured = false }: { measured?: boolean }) {
                     {link.label}
                   </a>
                 ))}
+                {group.links.some(({ href }) => href.startsWith("/services/"))
+                  ? newServices().map(({ route, name }) => (
+                      <a key={route} href={route}>
+                        {name}
+                      </a>
+                    ))
+                  : null}
               </nav>
             ))}
             <address className="legacy-footer__contactGroup">

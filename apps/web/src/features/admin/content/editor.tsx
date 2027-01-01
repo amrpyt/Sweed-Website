@@ -115,22 +115,25 @@ export function ContentEditor(props: {
     return () => removeEventListener("beforeunload", warn);
   }, [dirty]);
 
+  /** النتيجة، ولو في خانة غلط بيفتح مكانها ويقف عندها. */
+  const show = (answer: Saved) => {
+    setResult(answer);
+    const first = props.fields.find(({ path }) => answer.wrong?.[path])?.path;
+    if (!first) return;
+    setSearch("");
+    requestAnimationFrame(() => {
+      const input = form.current?.querySelector<HTMLElement>(
+        `[id="f:${first}"]`,
+      );
+      input?.closest("details")?.setAttribute("open", "");
+      input?.focus();
+    });
+  };
   const save = async () => {
     const answer = await saveDraft(props.piece, saved.revision, values);
-    setResult(answer);
+    show(answer);
     if (answer.revision !== undefined)
       setSaved({ values, revision: answer.revision, draft: true });
-    const first = Object.keys(answer.wrong ?? {})[0];
-    if (first) {
-      setSearch("");
-      requestAnimationFrame(() => {
-        const input = form.current?.querySelector<HTMLElement>(
-          `[id="f:${first}"]`,
-        );
-        input?.closest("details")?.setAttribute("open", "");
-        input?.focus();
-      });
-    }
     return answer.revision;
   };
   const go = () =>
@@ -138,7 +141,7 @@ export function ContentEditor(props: {
       const revision = dirty ? await save() : saved.revision;
       if (revision === undefined) return;
       const answer = await publish(props.piece, revision);
-      setResult(answer);
+      show(answer);
       if (answer.ok) setSaved({ values, revision: revision + 1, draft: false });
     });
   const discard = () =>
@@ -216,18 +219,30 @@ export function ContentEditor(props: {
             )
           : section.fields;
         if (!shown.length) return null;
+        const added = Boolean(section.fields[0]!.ask);
+        const filled = section.fields.some(
+          ({ path, type }) => type !== "choice" && values[path],
+        );
         return (
           <details
             key={`${section.id}:${Boolean(word)}`}
             className="ad-card"
-            open={Boolean(word) || sections.length === 1}
+            open={
+              Boolean(word) ||
+              sections.length === 1 ||
+              (added && section === sections[0])
+            }
           >
             <summary>
               {section.title}
-              <small>{shown.length}</small>
+              <small>
+                {added ? (filled ? "مكتوب" : "فاضي") : shown.length}
+              </small>
             </summary>
             {shown.map((field) => {
-              const { path, type, original } = field;
+              const { path, type, original, ask } = field;
+              const most = mostLetters(field);
+              const rows = ask?.lines ?? (ask?.long ? 3 : 0);
               const id = `f:${path}`;
               const value = values[path] ?? "";
               const change = (next: string) =>
@@ -237,14 +252,21 @@ export function ContentEditor(props: {
                 id,
                 value,
                 "aria-invalid": Boolean(wrong) || undefined,
+                "aria-describedby": ask?.note ? `${id}:note` : undefined,
               };
               return (
                 <div
                   key={path}
                   className="ad-field"
-                  data-changed={value !== original || undefined}
+                  data-changed={(!ask && value !== original) || undefined}
                 >
-                  <label htmlFor={id}>{labelOf(field)}</label>
+                  <label htmlFor={id}>
+                    {labelOf(field)}
+                    {ask?.needed ? "، لازم" : ""}
+                  </label>
+                  {ask?.note ? (
+                    <small id={`${id}:note`}>{ask.note}</small>
+                  ) : null}
                   {type === "image" ? (
                     <ImageField
                       piece={props.piece}
@@ -255,11 +277,24 @@ export function ContentEditor(props: {
                     />
                   ) : type === "approval" ? (
                     <ApprovalField value={value} id={id} onChange={change} />
-                  ) : type === "text" && original.length > 60 ? (
+                  ) : ask?.choices ? (
+                    <select
+                      {...common}
+                      onChange={(event) => change(event.target.value)}
+                    >
+                      {Object.entries(ask.choices).map(([key, label]) => (
+                        <option key={key} value={key}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                  ) : type === "text" && (rows || original.length > 60) ? (
                     <textarea
                       {...common}
-                      rows={Math.min(8, Math.ceil(original.length / 70) + 1)}
-                      maxLength={mostLetters(original)}
+                      rows={
+                        rows || Math.min(8, Math.ceil(original.length / 70) + 1)
+                      }
+                      maxLength={most}
                       onChange={(event) => change(event.target.value)}
                     />
                   ) : (
@@ -276,14 +311,21 @@ export function ContentEditor(props: {
                       dir={
                         type === "link" || type === "video" ? "ltr" : undefined
                       }
-                      maxLength={
-                        type === "text" ? mostLetters(original) : undefined
-                      }
+                      maxLength={type === "text" ? most : undefined}
                       onChange={(event) => change(event.target.value)}
                     />
                   )}
                   {wrong ? <p className="ad-error">{wrong}</p> : null}
-                  {value !== original ? (
+                  {ask && type === "image" && value ? (
+                    <button
+                      type="button"
+                      className="ad-link"
+                      onClick={() => change("")}
+                    >
+                      شيل الصورة
+                    </button>
+                  ) : null}
+                  {!ask && value !== original ? (
                     <button
                       type="button"
                       className="ad-link"

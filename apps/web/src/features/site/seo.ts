@@ -29,7 +29,7 @@ export const draftMetadata = ({ title, ...page }: Described): Metadata => ({
 
 type Described = { title: string; description: string; route: string };
 
-function describe({ title, description, route }: Described): Metadata {
+export function describe({ title, description, route }: Described): Metadata {
   /* الصفحات اللي مش في seo.ts مالهاش صورة لوحدها، فبتاخد صورة الرئيسية. */
   const image = {
     url: shareImage(route in seo ? route : "/"),

@@ -96,8 +96,33 @@ const serial = (n) =>
   n.nodeName === "#text"
     ? n.value
     : `<${n.nodeName}${n.attrs.map((a) => ` ${a.name}=${a.value}`).join("")}>${n.childNodes.map(serial).join("")}`;
-export const loadPage = (name) =>
-  parse(readFileSync(`${REF}/pages/${name}.html`, "utf8"));
+export const loadPage = (name) => {
+  const doc = parse(readFileSync(`${REF}/pages/${name}.html`, "utf8"));
+  /* الصور المصغرة اللي السكريبت كان بيملاها من صور الفيديوهات */
+  const bar = find(doc, (n) => attr(n, "class")?.startsWith("reelbar"));
+  if (bar) {
+    const cine = find(doc, (n) =>
+      /(^| )cine( |$)/.test(attr(n, "class") ?? ""),
+    );
+    const big = all(cine, (n) => n.nodeName === "figure").map((f) =>
+      attr(
+        find(f, (n) => n.nodeName === "img"),
+        "src",
+      ),
+    );
+    all(bar, (n) => n.nodeName === "img").forEach(
+      (n, i) => attr(n, "src") || n.attrs.push({ name: "src", value: big[i] }),
+    );
+  }
+  return doc;
+};
+/* صفحات الخدمات كلها مجموعة واحدة، وصفحات المقال كمان */
+const unitOf = (page) =>
+  page.startsWith("service-")
+    ? "service"
+    : page.startsWith("article-")
+      ? "article"
+      : page;
 export const find = (n, fn) => {
   if (n.attrs && fn(n)) return n;
   for (const k of n.childNodes ?? []) {
@@ -226,7 +251,7 @@ const rawJsx = (n, ids) => {
     ? `<${n.nodeName}${at}>${kids}</${n.nodeName}>`
     : `<${n.nodeName}${at} />`;
 };
-const artFor = (n) => {
+const artFor = (n, unit = "site") => {
   const ids = new Map(
     all(n, (x) => x !== n && attr(x, "id") !== undefined).map((x, i) => [
       attr(x, "id"),
@@ -258,13 +283,34 @@ const artFor = (n) => {
       '<path d="M6 6l12 12M18 6L6 18"': "CloseIcon",
       '<path d="M19 12H5M11 6l-6 6 6 6"': "SendIcon",
       '<path d="m18 15-6-6-6 6"': "UpIcon",
+      '<path d="M15 6l-6 6 6 6"': "ChevronIcon",
+      '<path d="M8 5.2v13.6': "PlayIcon",
+      '<path d="M5 12h14M13 6l6 6-6 6"': "BackArrow",
+      '<path d="M6 9l6 6 6-6"': "DownIcon",
+      '<path d="M8 5v14l11-7z"': "PlaySolid",
+      '<circle cx="11" cy="11" r="6.500"': "SearchIcon",
+      '<path d="M5 12.500l4.500 4.500L19 7.500"': "CheckIcon",
+      '<path d="M12 20S4 15 4 9.200': "HeartIcon",
+      '<path d="M20 11.500a7.500': "BubbleIcon",
+      '<path d="M20 4 10.500 13.500': "PlaneIcon",
+      '<path d="M12 19V5M6 11l6-6 6 6"': "ArrowUp",
+      '<path d="M12 5v14M6 13l6 6 6-6"': "ArrowDown",
+      '<path d="M9 6l-6 6 6 6M15 6l6 6-6 6"': "SwipeIcon",
       '<path fill="currentColor" d="M0-50c6 32 18 44': "AskStar",
       '<path d="M0-50c6 32 18 44': "RouteStar",
     };
     const given = Object.keys(known).find((k) => body.startsWith(k));
     const b = given
-      ? known[given]
-      : camel(base)
+      ? known[given] === "SendIcon" && keep["stroke-width"] === "2.4"
+        ? "ForwardArrow"
+        : known[given]
+      : camel(
+          base === "glyph"
+            ? `${unit}-art`
+            : base === "sk-stars"
+              ? `${unit}-stars`
+              : base,
+        )
           .replace(/[^\w]/g, "")
           .replace(/^\w/, (c) => c.toUpperCase());
     name = b;
@@ -273,6 +319,27 @@ const artFor = (n) => {
     art[name] = { key, keep, body, ids: ids.size > 0 };
   }
   return { name, uid: ids.size ? [...ids.keys()][0] : null };
+};
+
+/* رسمة بتظهر في صفحة واحدة مكانها جنب الصفحة، والمشترك في art.tsx */
+const artUnits = new Map();
+const isIcon = (n) =>
+  iconKeys.has(`${attr(n, "viewBox")}|${n.childNodes.map(serial).join("")}`);
+const countArt = () => {
+  for (const f of files)
+    for (const n of all(
+      find(loadPage(f), (x) => x.nodeName === "body"),
+      (x) => isSvg(x) && !hasArabic(x) && !isIcon(x),
+    )) {
+      const { name } = artFor(n, unitOf(f));
+      if (!artUnits.has(name)) artUnits.set(name, new Set());
+      artUnits.get(name).add(unitOf(f));
+    }
+};
+const artHome = (name) => {
+  if (!artUnits.size) countArt();
+  const units = [...(artUnits.get(name) ?? [])];
+  return units.length === 1 && units[0] !== "home" ? units[0] : null;
 };
 
 /* ---------- شجرة مبسطة ---------- */
@@ -305,12 +372,25 @@ const simplify = (n) => {
       ),
     };
   }
-  return {
-    t: "el",
-    tag: n.nodeName,
-    attrs,
-    kids: n.childNodes.map(simplify).filter(Boolean),
-  };
+  return { t: "el", tag: n.nodeName, attrs, kids: tidy(n) };
+};
+/* المسافة بين سطرين في الملف بتفضل بس لو بين كلمتين أو عنصرين جنب بعض */
+const INLINE = new Set(
+  "a span b strong i em small button u s q bdi time label input select svg img br".split(
+    " ",
+  ),
+);
+const inline = (n) => n && (n.nodeName === "#text" || INLINE.has(n.nodeName));
+const tidy = (n) => {
+  const kids = n.childNodes.filter((k) => k.nodeName !== "#comment");
+  return kids
+    .filter(
+      (k, i) =>
+        k.nodeName !== "#text" ||
+        k.value.trim() ||
+        (inline(kids[i - 1]) && inline(kids[i + 1])),
+    )
+    .map(simplify);
 };
 const key = (n) =>
   n.t === "tx"
@@ -345,6 +425,21 @@ const sim = (a, b) => {
 };
 const LISTY = (n) => n.t === "el" && !["br", "hr"].includes(n.tag);
 
+/* جوه الرسومات: بيتجمعوا بس لو الفرق بينهم قيمة واحدة، زي زاوية اللفة */
+const SHAPES = new Set(
+  "g rect path circle ellipse line polyline polygon text tspan use stop".split(
+    " ",
+  ),
+);
+const twin = (a, b, max = 1) => {
+  if (a.t !== "el" || a.tag !== b.tag || a.kids.length !== b.kids.length)
+    return a.t === "tx" && b.t === "tx" && a.v === b.v;
+  const names = new Set([...Object.keys(a.attrs), ...Object.keys(b.attrs)]);
+  const changed = [...names].filter((k) => a.attrs[k] !== b.attrs[k]).length;
+  return changed <= max && a.kids.every((k, i) => twin(k, b.kids[i], 0));
+};
+const alike = (a, b) => (SHAPES.has(a.tag) ? twin(a, b) : sim(a, b) >= 0.6);
+
 /* صف متتالي متشابه بيبقى قايمة واحدة */
 const runs = (kids) => {
   const out = [];
@@ -359,7 +454,7 @@ const runs = (kids) => {
         nx &&
         LISTY(nx) &&
         last.key === key(nx) &&
-        sim(last.nodes[0], nx) >= 0.6
+        alike(last.nodes[0], nx)
       ) {
         last.ws = true;
         continue;
@@ -372,7 +467,7 @@ const runs = (kids) => {
       LISTY(n) &&
       last.list !== false &&
       last.key === key(n) &&
-      sim(last.nodes[0], n) >= 0.6
+      alike(last.nodes[0], n)
     )
       last.nodes.push(n);
     else
@@ -505,11 +600,17 @@ export const toTs = (v, ind = "") => {
       ? one
       : `[\n${v.map((x) => `${ind}  ${toTs(x, `${ind}  `)},\n`).join("")}${ind}]`;
   }
-  if (v && typeof v === "object")
+  if (v && typeof v === "object") {
+    const one = `{ ${Object.entries(v)
+      .filter(([, x]) => x !== undefined)
+      .map(([k, x]) => `${goodKey(k)}: ${toTs(x)}`)
+      .join(", ")} }`;
+    if (!one.includes("\n") && one.length < 78) return one;
     return `{\n${Object.entries(v)
       .filter(([, x]) => x !== undefined)
       .map(([k, x]) => `${ind}  ${goodKey(k)}: ${toTs(x, `${ind}  `)},\n`)
       .join("")}${ind}}`;
+  }
   return js(v);
 };
 const suffix = (cls) => {
@@ -795,6 +896,19 @@ class Emit {
         )
         .join("");
       sc.noWs = prev;
+      const plain = kids.match(
+        /^<span aria-hidden="true" className="sweed-action-fill" \/><span aria-hidden="true" className="sweed-action-icon"><\w+ [^>]*\/><\/span><span className="sweed-action-label">(.*)<\/span>$/,
+      );
+      if (plain && !plain[1].includes("</span>")) {
+        this.im.add("PlainAction");
+        for (const x of [...this.im])
+          if (x.startsWith("Art:ActionArrow")) this.im.delete(x);
+        return this.optional(
+          t,
+          sc,
+          `<${t.tag}${at}><PlainActionParts>${plain[1]}</PlainActionParts></${t.tag}>`,
+        );
+      }
       const act = kids.match(
         /^<span aria-hidden="true" className="brand-action-button__fill" data-sweed-action-fill="true" \/><span className="brand-action-button__iconBox"><(\w+) [^>]*\/><\/span><span className="brand-action-button__label">(.*)<\/span>$/,
       );
@@ -871,7 +985,7 @@ class Emit {
     let lookExpr = null;
     if (inner.lHit) {
       const L = cut(inner.ld);
-      if (!sc.parent || L.every((x) => js(x) === js(L[0]))) {
+      if ((!sc.parent && sc.n < 2) || L.every((x) => js(x) === js(L[0]))) {
         const nmL = `${nm}Look${this.looks.filter((x) => x.name.startsWith(`${nm}Look`)).length || ""}`;
         this.looks.push({
           name: nmL,
@@ -881,7 +995,20 @@ class Emit {
       } else lookExpr = sc.putLook(`${nm}Look`, L);
     }
     const fromContent = inner.cHit;
-    const src = fromContent ? sc.put(nm, cut(data)) : null;
+    let rows = fromContent ? cut(data) : null,
+      twice = false;
+    if (rows && !lookExpr && !inner.iHit) {
+      const half = (a) => js(toTs(a.slice(0, a.length / 2)));
+      twice = rows.every(
+        (a) =>
+          a.length >= 8 &&
+          a.length % 2 === 0 &&
+          half(a) === js(toTs(a.slice(a.length / 2))),
+      );
+      if (twice) rows = rows.map((a) => a.slice(0, a.length / 2));
+    }
+    const put = fromContent ? sc.put(nm, rows) : null;
+    const src = twice ? `[...${put}, ...${put}]` : put;
     const open = body.startsWith("{")
       ? `<Fragment key={${idx}}>${body}</Fragment>`
       : body.replace(/^<([\w.]+)/, `<$1 key={${idx}}`);
@@ -905,15 +1032,38 @@ class Emit {
     return `{Array.from({ length: ${len} }, (_, ${idx}) => ${full})}`;
   }
 }
-export const section = (nodes, name, contentKey, pageKey) => {
-  const em = new Emit(),
-    sc = new Scope({ c: "c", look: "LOOK", n: 1 });
-  const tpl = mergeKids([nodes.map(simplify).filter(Boolean)]);
+/* نفس السكشن في كذا صفحة: مكون واحد، ومحتوى لكل صفحة. اختلاف الشكل في LOOKS باسم الصفحة. */
+export const sharedSection = (perPage, name, contentKey, typeName, slugs) =>
+  build(
+    new Scope({ c: "c", look: "look", n: perPage.length }),
+    mergeKids(perPage.map((n) => [simplify(n)])),
+    name,
+    contentKey,
+    typeName,
+    slugs,
+  );
+export const section = (nodes, name, contentKey, pageKey) =>
+  build(
+    new Scope({ c: "c", look: "LOOK", n: 1 }),
+    mergeKids([nodes.map(simplify).filter(Boolean)]),
+    name,
+    contentKey,
+    pageKey,
+  );
+const build = (sc, tpl, name, contentKey, pageKey, slugs) => {
+  const em = new Emit();
   let body = tpl
     .map((t) => (t.t === "tx" ? em.text(t, sc, { tag: "p" }) : em.node(t, sc)))
     .join("");
   if (tpl.length > 1) body = `<>${body}</>`;
-  if (sc.lHit) em.looks.push({ name: "LOOK", data: sc.ld[0] });
+  const looked = slugs && sc.lHit;
+  if (sc.lHit && !slugs) em.looks.push({ name: "LOOK", data: sc.ld[0] });
+  if (looked)
+    em.looks.push({
+      name: "LOOKS",
+      data: Object.fromEntries(slugs.map((p, i) => [p, sc.ld[i]])),
+      type: "Record<string, Record<string, never>>",
+    });
   const arts = [...em.im]
       .filter((x) => x.startsWith("Art:"))
       .map((x) => x.slice(4))
@@ -926,10 +1076,22 @@ export const section = (nodes, name, contentKey, pageKey) => {
   lines.push(
     `import type { ${pageKey}Content } from "@content/pages/${PAGE}";`,
   );
-  if (arts.length)
-    lines.push(`import { ${arts.join(", ")} } from "@/features/site/art";`);
-  if (em.im.has("Action"))
-    lines.push(`import { ActionParts } from "@/features/site/action-parts";`);
+  const shared = arts.filter((a) => !artHome(a)),
+    own = arts.filter(artHome);
+  if (shared.length)
+    lines.push(`import { ${shared.join(", ")} } from "@/features/site/art";`);
+  if (own.length)
+    lines.push(
+      `import { ${own.join(", ")} } from "@/features/site/pages/${artHome(own[0])}/art";`,
+    );
+  const acts = [
+    em.im.has("Action") && "ActionParts",
+    em.im.has("PlainAction") && "PlainActionParts",
+  ].filter(Boolean);
+  if (acts.length)
+    lines.push(
+      `import { ${acts.join(", ")} } from "@/features/site/action-parts";`,
+    );
   if (em.im.has("Icon"))
     lines.push(`import { Icon } from "@/features/site/icon";`);
   if (em.im.has("Pic"))
@@ -937,12 +1099,13 @@ export const section = (nodes, name, contentKey, pageKey) => {
   if (em.im.has("pad2"))
     lines.push(`import { pad2 } from "@/features/site/format";`);
   return {
-    content: sc.cd[0],
-    code: `${lines.join("\n")}\n\n${em.looks.map((l) => `const ${l.name} = ${toTs(l.data)};\n\n`).join("")}export function ${name}({ c }: { c: ${pageKey}Content["${contentKey}"] }) {\n  return (${body});\n}\n`,
+    content: slugs ? sc.cd : sc.cd[0],
+    code: `${lines.join("\n")}\n\n${em.looks.map((l) => `const ${l.name} = ${toTs(l.data)};\n\n`).join("")}export function ${name}({ c${looked ? ", page" : ""} }: { c: ${pageKey}Content["${contentKey}"]${looked ? "; page: ServicePage" : ""} }) {\n${looked ? "  const look = LOOKS[page];\n" : ""}  return (${body});\n}\n`,
     hasContent: sc.cHit,
   };
 };
 export const writeShared = () => {
+  artHome("");
   const dir = `${WEB}/src/features/site`;
   mkdirSync(dir, { recursive: true });
   const none = new Map();
@@ -951,26 +1114,47 @@ export const writeShared = () => {
     `import type { CSSProperties, ReactNode } from "react";\n\n/* أيقونات سويد الرسمية، زي الصفحات المعتمدة بالظبط. */\nconst ICONS = {\n${icons.map((i) => `  ${i.name}: { box: ${js(i.viewBox)}, art: <>${i.kids.map((k) => rawJsx(k, none)).join("")}</> },\n`).join("")}} satisfies Record<string, { box: string; art: ReactNode }>;\n\nexport type IconName = keyof typeof ICONS;\n\ntype IconProps = { name: string; className?: string; style?: CSSProperties; width?: string; height?: string };\n\nexport function Icon({ name, className = "bic", ...rest }: IconProps) {\n  const icon = ICONS[name as IconName];\n  return (\n    <svg className={className} viewBox={icon.box} aria-hidden="true" {...rest}>\n      {icon.art}\n    </svg>\n  );\n}\n`,
   );
   writeFileSync(ART_FILE, JSON.stringify(art, null, 1));
-  writeFileSync(
-    `${dir}/art.tsx`,
-    `import type { CSSProperties } from "react";\n\n/* الرسومات والأسهم اللي في الصفحات المعتمدة. uid بيخلي أرقام التدرجات\n   ما تتكررش لو الرسمة ظهرت مرتين في نفس الصفحة. */\ntype ArtProps = { uid?: string; id?: string; className?: string; style?: CSSProperties; width?: string; height?: string };\n\n${Object.entries(
-      art,
-    )
-      .map(
-        ([n, a]) =>
-          `export function ${n}({ uid = "", ...rest }: ArtProps) {\n  ${a.ids ? "" : "void uid;\n  "}return (<svg${Object.entries(
-            a.keep,
-          )
-            .map(([k, v]) => propStr(k, v))
-            .join("")} {...rest}>${a.body}</svg>);\n}\n`,
-      )
-      .join("\n")}`,
-  );
+  const groups = new Map();
+  for (const name of Object.keys(art)) {
+    if (name === "ActionArrow2" || !emitted(name)) continue;
+    const unit = artHome(name);
+    const file = unit ? `${dir}/pages/${unit}/art.tsx` : `${dir}/art.tsx`;
+    groups.set(file, [...(groups.get(file) ?? []), name]);
+  }
+  for (const [file, names] of groups) {
+    mkdirSync(file.replace("/art.tsx", ""), { recursive: true });
+    const own = file !== `${dir}/art.tsx`;
+    const code = names.map(artCode).join("\n");
+    writeFileSync(
+      file,
+      `import type { ${own ? "ArtProps" : "CSSProperties"} } from "${own ? "@/features/site/art" : "react"}";${own && code.includes("as CSSProperties") ? `\nimport type { CSSProperties } from "react";` : ""}\n\n${
+        own
+          ? ""
+          : `/* الرسومات والأسهم اللي في الصفحات المعتمدة. uid بيخلي أرقام التدرجات\n   ما تتكررش لو الرسمة ظهرت مرتين في نفس الصفحة. */\nexport type ArtProps = { uid?: string; id?: string; className?: string; style?: CSSProperties; width?: string; height?: string };\n\n`
+      }${code}`,
+    );
+  }
+};
+/* الرسمة بتتكتب بعد ما صفحتها تتحول بس */
+const emitted = (name) => {
+  const unit = artHome(name);
+  return !unit || existsSync(`${WEB}/src/features/site/pages/${unit}`);
+};
+const artCode = (n) => {
+  const a = art[n];
+  return `export function ${n}({ ${a.ids ? 'uid = "", ' : ""}...rest }: ArtProps) {\n  return (<svg${Object.entries(
+    a.keep,
+  )
+    .map(([k, v]) => propStr(k, v))
+    .join("")} {...rest}>${a.body}</svg>);\n}\n`;
 };
 
 /* ---------- تشغيل ---------- */
 if (import.meta.main) {
-  const [page, pageKey, ...names] = process.argv.slice(2);
+  /* جزء:اسم بيطلع جزء من جوه سكشن في ملف لوحده، ومكانه بيبقى <x-slot /> */
+  const args = process.argv.slice(2);
+  const slots = args.filter((a) => a.includes(":")).map((a) => a.split(":"));
+  const [page, pageKey, ...names] = args.filter((a) => !a.includes(":"));
   setPage(page);
   const main = find(loadPage(page), (n) => n.nodeName === "main");
   const kids = main.childNodes.filter((n) => n.attrs);
@@ -984,18 +1168,31 @@ if (import.meta.main) {
   mkdirSync(dir, { recursive: true });
   mkdirSync(`${WEB}/content/pages`, { recursive: true });
   const content = {};
-  const comps = [];
-  names.forEach((n, i) => {
-    if (n === "-") return;
-    const C = n.replace(/^\w/, (c) => c.toUpperCase());
-    const r = section([kids[i]], `${C}Section`, n, pageKey);
-    content[n] = r.content;
+  const write = (node, name, suffix) => {
+    const C = name.replace(/^\w/, (c) => c.toUpperCase());
+    const r = section([node], `${C}${suffix}`, name, pageKey);
+    if (r.hasContent) content[name] = r.content;
     writeFileSync(
-      `${dir}/${n.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}.tsx`,
+      `${dir}/${name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}.tsx`,
       r.code,
     );
-    comps.push([n, C]);
+  };
+  const pulled = slots.map(([cls, name]) => {
+    const node = find(main, (n) =>
+      (attr(n, "class") ?? "").split(" ").includes(cls),
+    );
+    const list = node.parentNode.childNodes;
+    list[list.indexOf(node)] = {
+      nodeName: "x-slot",
+      tagName: "x-slot",
+      attrs: [],
+      childNodes: [],
+      parentNode: node.parentNode,
+    };
+    return [node, name];
   });
+  names.forEach((n, i) => n !== "-" && write(kids[i], n, "Section"));
+  for (const [node, name] of pulled) write(node, name, "");
   const ts = toTs(content),
     lower = pageKey.replace(/^\w/, (c) => c.toLowerCase());
   writeFileSync(
@@ -1003,5 +1200,5 @@ if (import.meta.main) {
     `${ts.includes("company.") ? `import { company } from "../company";\n\n` : ""}export const ${lower} = ${ts};\n\nexport type ${pageKey}Content = typeof ${lower};\n`,
   );
   writeShared();
-  console.log("sections", comps.map((c) => c[0]).join(" "), "bytes", ts.length);
+  console.log("sections", Object.keys(content).join(" "), "bytes", ts.length);
 }

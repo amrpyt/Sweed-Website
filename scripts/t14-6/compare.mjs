@@ -80,6 +80,14 @@ const texts = (root) => {
   return out;
 };
 
+/* الفروق المسموحة في القسم 6: رسايل العرض بالسلوك الحقيقي، والعداد قبل ما يعد. */
+const DEMO = {
+  "الفيديو التعريفي بيشتغل هنا في الموقع نفسه": "الفيديو لسه بيتجهز",
+};
+const allowed = ({ approved, site }) =>
+  DEMO[approved] === site ||
+  (/^\+?0%?$/.test(approved ?? "") && /^\+?\d+%?$/.test(site ?? ""));
+
 const capture = async (browser, url, [width, height]) => {
   const page = await browser.newPage({
     viewport: { width, height },
@@ -91,6 +99,15 @@ const capture = async (browser, url, [width, height]) => {
     "console",
     (m) => m.type() === "error" && errors.push(m.text().slice(0, 300)),
   );
+  /* التبديل التلقائي بيقف في الصفحتين، عشان الصورة تتاخد على نفس الوضع. */
+  await page.addInitScript(() => {
+    const every = window.setInterval,
+      after = window.setTimeout;
+    window.setInterval = (fn, ms, ...a) =>
+      ms >= 2000 ? 0 : every(fn, ms, ...a);
+    window.setTimeout = (fn, ms, ...a) =>
+      ms >= 4000 && ms < 8000 ? 0 : after(fn, ms, ...a);
+  });
   await page.goto(url, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   const raw = await page.evaluate(
@@ -206,7 +223,7 @@ await Promise.all(
           name,
           route: p.route,
           text: {
-            main: diffLines(lines(name), t.main),
+            main: diffLines(lines(name), t.main).filter((d) => !allowed(d)),
             header: diffLines(lines("_header"), t.header),
             footer: diffLines(lines("_footer").map(same), t.footer.map(same)),
             count: t.main.length,

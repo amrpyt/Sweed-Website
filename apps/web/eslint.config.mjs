@@ -5,12 +5,18 @@ import nextTypeScript from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTypeScript,
-  globalIgnores([
-    ".next/**",
-    "dist/**",
-    "node_modules/**",
-    "site/**",
-  ]),
+  {
+    /*
+     * التنقل بين صفحات الموقع المعتمدة تحميل كامل عن قصد: كل صفحة ليها ملفات CSS لوحدها،
+     * ولو التنقل حصل جوه نفس المستند هتفضل تنسيقات الصفحة القديمة محملة وتخرب شكل الجديدة.
+     */
+    files: ["src/features/site/**/*.tsx"],
+    rules: {
+      "@next/next/no-html-link-for-pages": "off",
+      "@next/next/no-head-element": "off",
+    },
+  },
+  globalIgnores([".next/**", "dist/**", "node_modules/**", "site/**"]),
 ]);
 
 export default eslintConfig;

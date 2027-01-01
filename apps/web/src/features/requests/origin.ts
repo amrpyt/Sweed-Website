@@ -41,6 +41,13 @@ export function rememberOrigin(): Landing {
   return landing;
 }
 
+/** الصفحة اللي كان فيها قبل صفحة الفورم، لو من الموقع نفسه. */
+const pageBefore = () => {
+  if (!document.referrer) return "";
+  const { origin, pathname } = new URL(document.referrer);
+  return origin === location.origin && pathname !== location.pathname ? pathname.slice(0, 100) : "";
+};
+
 /** الزرار اللي جابه للفورم، ومعاه الباقة أو المشكلة اللي كان واقف عندها. */
 const cameFrom = () => {
   const query = new URLSearchParams(location.search);
@@ -52,6 +59,6 @@ const cameFrom = () => {
 
 export const requestOrigin = () => ({
   page: location.pathname.replace(/(.)\/$/, "$1"),
-  source: cameFrom() || undefined,
+  source: cameFrom() || pageBefore() || undefined,
   ...rememberOrigin(),
 });

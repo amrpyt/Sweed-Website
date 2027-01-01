@@ -103,11 +103,13 @@ test("المحرر ما بيفتحش الطلبات، ومسؤول الطلبا�
   const clerk = await invited("r@sweed.test", "requests");
 
   await expect(editor.query(api.requests.list, page)).rejects.toThrow("denied");
+  await expect(editor.query(api.stats.rows, { ...page, from: 0 })).rejects.toThrow("denied");
   await expect(editor.query(api.staff.list, {})).rejects.toThrow("denied");
   await expect(clerk.query(api.staff.list, {})).rejects.toThrow("denied");
   await expect(clerk.query(api.staff.log, {})).rejects.toThrow("denied");
   await expect(clerk.mutation(api.requests.eraseCustomer, { phone: "+201000000000" })).rejects.toThrow("denied");
   expect((await clerk.query(api.requests.list, page)).page).toEqual([]);
+  expect((await clerk.query(api.stats.rows, { ...page, from: 0 })).page).toEqual([]);
 
   const people = await boss.as.query(api.staff.list, {});
   const id = (email: string) => people.find((person) => person.email === email)!._id;

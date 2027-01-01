@@ -139,6 +139,57 @@ test("البحث والحالة والملاحظة والملف", async () => {
   if (shots) await file.saveAs(`${shots}/requests.xlsx`);
 });
 
+test("الإحصائيات: الطلبات الحقيقية بس، والفاضي بيتقال، والملف بينزل", async () => {
+  await ownerPage.goto("/admin/stats");
+  await expect(ownerPage.getByText("مفيش طلبات حقيقية في المدة دي")).toBeVisible();
+  await expect(ownerPage.getByText("طلبات التجربة في المدة دي 1")).toBeVisible();
+  await shot(ownerPage, "stats-empty");
+
+  const needs = ["تأسيس براند وهوية", "إدارة إعلانات", "تسويق رقمي", "استشارة"];
+  const pages = ["/services/branding", "/services/advertising", "/", "/portfolio", "/articles/ads-without-return"];
+  const requests = Array.from({ length: 46 }, (_, i) => ({
+    _id: `r${i}`,
+    _creationTime: Date.now() - ((i * i) % 88) * 86_400_000,
+    ...(i % 3
+      ? { form: "booking", page: "/contact", source: pages[(i + (i >> 2)) % 5], need: { value: "x", shown: needs[(i + (i >> 3)) % 4] } }
+      : { form: "offer", page: "/offers", offer: ["باقة الأساس", "باقة على مقاسك"][i % 2] }),
+    ...(i % 4 === 0 ? { utm: { source: ["facebook", "google"][(i / 4) % 2], campaign: "تجربة يناير" } } : {}),
+    ...(i % 15 === 1 ? { qr: "office-sadat" } : {}),
+    name: "عميل تجربة",
+    phone: "+201000000000",
+    number: `SW-270101-T${i}`,
+    idempotencyKey: `stats-${i}`,
+    status: ["new", "contacted", "scheduled", "done", "closed"][(i + (i >> 3)) % 5],
+    staffNote: "",
+    isTest: false,
+    searchText: "",
+    updatedAt: Date.now(),
+  }));
+  const seeded = await ownerPage.request.post(`${BACKEND}/api/mutation`, {
+    data: { path: "test:backup:putRows", args: { table: "requests", rows: JSON.stringify(requests) } },
+  });
+  expect(seeded.ok()).toBe(true);
+
+  await ownerPage.reload();
+  await expect(ownerPage.locator(".ad-figure b")).toHaveText("46");
+  const card = (name: string) => ownerPage.locator(".ad-card", { has: ownerPage.getByRole("heading", { name, exact: true }) });
+  await expect(card("أكواد QR")).toContainText("office-sadat");
+  await expect(card("الصفحات اللي جابت طلبات")).toContainText("الرئيسية");
+  await expect(card("الزوار")).toContainText("Clarity لسه مش موصول");
+  await shot(ownerPage, "stats");
+
+  const download = ownerPage.waitForEvent("download");
+  await ownerPage.getByRole("link", { name: "نزل ملف Excel" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe("sweed-stats.xlsx");
+  if (shots) await file.saveAs(`${shots}/stats.xlsx`);
+
+  await ownerPage.getByLabel("من يوم").fill("2020-01-01");
+  await ownerPage.getByLabel("لحد يوم").fill("2020-01-31");
+  await ownerPage.getByRole("button", { name: "اعرض" }).click();
+  await expect(ownerPage.getByText("مفيش طلبات حقيقية في المدة دي")).toBeVisible();
+});
+
 test("فحص الصحة بيقول سليم من غير أي تفاصيل", async ({ request }) => {
   expect(await (await request.get("/api/health")).json()).toEqual({ ok: true });
 });
@@ -203,6 +254,9 @@ test("المحرر ما بيشوفش الطلبات حتى لو كتب العن�
   await editor.goto(`/admin/requests/${number}`);
   await expect(editor.getByRole("heading", { level: 1 })).toHaveText("المحتوى");
   expect((await editor.request.get("/api/admin/requests")).status()).toBe(403);
+  expect((await editor.request.get("/api/admin/stats")).status()).toBe(403);
+  await editor.goto("/admin/stats");
+  await expect(editor.getByRole("heading", { level: 1 })).toHaveText("المحتوى");
   editorPage = editor;
 });
 

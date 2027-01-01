@@ -27,6 +27,7 @@ import type * as serverKey from "../serverKey.js";
 import type * as services from "../services.js";
 import type * as settings from "../settings.js";
 import type * as staff from "../staff.js";
+import type * as stats from "../stats.js";
 import type * as status from "../status.js";
 import type * as whatsapp from "../whatsapp.js";
 
@@ -56,6 +57,7 @@ declare const fullApi: ApiFromModules<{
   services: typeof services;
   settings: typeof settings;
   staff: typeof staff;
+  stats: typeof stats;
   status: typeof status;
   whatsapp: typeof whatsapp;
 }>;

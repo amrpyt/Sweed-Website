@@ -44,6 +44,7 @@ const actions: Record<string, string> = {
   "customer:export": "نزل بيانات عميل",
   "customer:erase": "مسح بيانات عميل",
   "requests:export": "نزل ملف الطلبات",
+  "stats:export": "نزل ملف الإحصائيات",
   "settings:retention": "غير مدة الاحتفاظ",
   "outbox:retry": "أعاد إرسال",
   "whatsapp:reply": "رد على واتساب",

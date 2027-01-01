@@ -45,6 +45,11 @@ test("الحجز: الفشل بيحافظ على الكلام، والنجاح �
   await press(page.locator("#kNext"));
   await expect(page.locator(".kf-e")).toContainText("الطلب ما وصلش");
   await expect(page.locator("a.kf-r")).toHaveAttribute("href", /wa\.me/);
+  /* الرسالة فيها كلام الزائر، فبتتحط وقت الضغط بس. */
+  await page.route(/wa\.me/, (route) => route.fulfill({ status: 204 }));
+  const opened = page.waitForRequest(/wa\.me/);
+  await press(page.locator("a.kf-r"));
+  expect(new URL((await opened).url()).searchParams.get("text")).toContain("تجربة");
   await expect(page.locator("[name=n]")).toHaveValue("تجربة");
   await expect(page.locator(".kf-ok")).not.toContainText(NUMBER);
 
@@ -71,7 +76,10 @@ test("طلب العرض: الخانة الناقصة بتتقال، والفشل
   page,
 }) => {
   await failed(page);
-  await page.goto("/offers", { waitUntil: "networkidle" });
+  /* جاي من صفحة في الموقع، واسمها بيوصل مع الطلب للإحصائيات. */
+  await page.goto("/about");
+  await page.evaluate(() => location.assign("/offers"));
+  await page.waitForURL("**/offers", { waitUntil: "networkidle" });
   await press(page.locator("#main-packages .pk [data-pick]").first());
   await expect(page.locator('.cf [name="o"]')).not.toHaveValue("");
   await press(page.locator(".cf [data-send]"));
@@ -86,9 +94,10 @@ test("طلب العرض: الخانة الناقصة بتتقال، والفشل
   await expect(page.locator(".cf [name=n]")).toHaveValue("تجربة");
 
   await page.unroute("**/api/requests");
-  await save(page);
+  const bodies = await save(page);
   await press(page.locator(".cf [data-send]"));
   await expect(page.locator(".cf")).toContainText(NUMBER);
+  expect(JSON.parse(bodies[0]!)).toMatchObject({ request: { source: "/about" } });
 });
 
 test("مفيش فورم تالت في أي صفحة", async ({ page }) => {

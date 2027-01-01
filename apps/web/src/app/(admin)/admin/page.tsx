@@ -4,6 +4,7 @@ import { analyticsIds } from "@/features/analytics/settings";
 import { ActionForm, ConfirmCode } from "@/features/admin/action-form";
 import { retryDelivery, setRetention } from "@/features/admin/actions";
 import { alerts, channels, when } from "@/features/admin/labels";
+import { clarityHome } from "@/features/admin/stats";
 import { backend, requirePerson } from "@/features/admin/session";
 import { AdminShell } from "@/features/admin/shell";
 import { isBookingLive } from "@/lib/booking-flag";
@@ -17,7 +18,9 @@ const names = {
   sheet: "نسخة الشيت",
   backup: "النسخة الاحتياطية",
   human: "التحقق ضد السبام",
-  analytics: "القياس",
+  google: "جوجل أناليتكس",
+  meta: "بيكسل ميتا",
+  clarity: "تسجيل التصفح Clarity",
   calendar: "التقويم",
 } as const;
 /* معنى كل حالة بالكلام الصريح. */
@@ -28,7 +31,9 @@ const notes: Record<keyof typeof names, Partial<Record<keyof typeof states, stri
   sheet: { off: "الطلبات محفوظة هنا بس" },
   backup: { off: "مفيش نسخة بتتحفظ برة القاعدة" },
   human: { off: "الحدود والخانة المخفية شغالين لوحدهم" },
-  analytics: { off: "مفيش قياس ولا شريط موافقة" },
+  google: { off: "محتاج رقم حسابك. الزوار ما بيتعدوش", on: "بيشتغل بعد موافقة الزائر بس" },
+  meta: { off: "محتاج رقم البيكسل", on: "بيشتغل بعد موافقة الزائر بس" },
+  clarity: { off: "محتاج رقم مشروعك. مفيش تسجيل", on: "بيشتغل بعد موافقة الزائر بس" },
   calendar: { off: "الميعاد مبدئي وبيتأكد مع العميل" },
 };
 
@@ -43,11 +48,14 @@ export default async function AdminHome() {
     backend().fetchAuthQuery(api.alertsList.recent, {}),
     backend().fetchAuthQuery(api.settings.retention, {}),
   ]);
+  const ids = analyticsIds();
   const on = (ready: boolean) => (ready ? "on" : "off");
   const services = {
     ...status.states,
     human: on(isHumanCheckOn()),
-    analytics: on(analyticsIds() !== null),
+    google: on(Boolean(ids?.google)),
+    meta: on(Boolean(ids?.meta)),
+    clarity: on(Boolean(ids?.clarity)),
     calendar: on(isBookingLive()),
   } as const;
   const { backup } = status;
@@ -67,6 +75,11 @@ export default async function AdminHome() {
                   <small>
                     {backup.ok ? "آخر نسخة" : "آخر محاولة فشلت"}، {when(backup.at)}
                   </small>
+                ) : null}
+                {key === "clarity" && ids?.clarity ? (
+                  <a className="ad-button ad-button-line" href={clarityHome(ids.clarity)} target="_blank" rel="noreferrer">
+                    افتح Clarity
+                  </a>
                 ) : null}
                 {notes[key][services[key]] ? <small>{notes[key][services[key]]}</small> : null}
               </dd>

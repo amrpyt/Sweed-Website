@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
+import { publicPolicy } from "./src/lib/security-headers";
 
 const workspaceRoot = fileURLToPath(new URL("../..", import.meta.url));
 
@@ -9,35 +10,10 @@ const isDevelopment = process.env.NODE_ENV !== "production";
 // Keep this in sync with src/lib/site-launch.ts.
 const isSiteLaunched = process.env.SITE_LAUNCHED?.trim().toLowerCase() === "true";
 
-const scriptSrc = ["'self'", "'unsafe-inline'", "blob:", "https:"];
-if (isDevelopment) {
-  scriptSrc.push("'unsafe-eval'");
-}
-
-const connectSrc = ["'self'", "https:", "blob:"];
-if (isDevelopment) {
-  connectSrc.push("ws:", "wss:", "http://localhost:3000");
-}
-
 const securityHeaders = [
   {
     key: "Content-Security-Policy",
-    value: [
-      // القسم 9: مفيش صورة ولا خط ولا استايل بيتحمل من برة الموقع دلوقتي،
-      // فالسماح العام اتشال وبقى كل نوع على قد اللي بيستعمله بجد.
-      "default-src 'self' data: blob:",
-      `script-src ${scriptSrc.join(" ")}`,
-      "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob:",
-      "font-src 'self' data:",
-      `connect-src ${connectSrc.join(" ")}`,
-      "worker-src 'self' blob:",
-      // الفيديو الوحيد في الموقع هو فيديوهات مقال الإعلانات، وكلها nocookie.
-      "frame-src https://www.youtube-nocookie.com",
-      "frame-ancestors 'none'",
-      "base-uri 'self'",
-      "form-action 'self'",
-    ].join("; "),
+    value: publicPolicy(Boolean(process.env.NEXT_PUBLIC_ANALYTICS_ID?.trim())),
   },
   {
     key: "Referrer-Policy",

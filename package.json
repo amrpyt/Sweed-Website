@@ -10,10 +10,6 @@
   ],
   "scripts": {
     "dev": "bun run --cwd apps/web dev",
-    "mastra:dev": "bun run --cwd apps/web mastra:dev",
-    "mastra:build": "bun run --cwd apps/web mastra:build",
-    "mastra:studio:deploy": "bun run --cwd apps/web mastra:studio:deploy",
-    "mastra:server:deploy": "bun run --cwd apps/web mastra:server:deploy",
     "build": "bun run placeholders && bun run --cwd apps/web build",
     "start": "bun run --cwd apps/web start",
     "unit": "bun run --cwd apps/web unit",
@@ -28,7 +24,7 @@
     "capture:framer": "node scripts/capture-framer-site.mjs",
     "capture:studio": "bun run --cwd apps/capture-studio build && bun run --cwd apps/capture-studio dev",
     "capture:test": "node tests/capture-core-smoke.mjs",
-    "design:detect": "bun x impeccable detect apps/web/src/app apps/web/src/components apps/web/src/features/homepage apps/web/src/features/public-site apps/web/src/features/offer-funnel",
+    "design:detect": "bun x impeccable detect apps/web/src/app apps/web/src/components apps/web/src/features/public-site",
     "clean": "bun run --cwd apps/web clean",
     "placeholders": "bun scripts/list-placeholders.mjs",
     "links": "node scripts/check-links.mjs"
@@ -38,5 +34,8 @@
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
     "prettier": "^3.10.3"
+  },
+  "overrides": {
+    "ws": "8.23.4"
   }
 }

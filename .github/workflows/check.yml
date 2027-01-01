@@ -34,7 +34,7 @@ jobs:
         run: bun run --cwd apps/web build
 
       - name: محركات سفاري وفايرفوكس
-        run: bunx playwright install --with-deps webkit firefox
+        run: bunx playwright install --with-deps webkit
         working-directory: apps/web
 
       - name: الصفحات والفورمين على سفاري وآيفون وفايرفوكس

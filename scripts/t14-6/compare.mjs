@@ -66,6 +66,21 @@ const allowed = ({ approved, site }) =>
   DEMO[approved] === site ||
   (/^\+?0%?$/.test(approved ?? "") && /^\+?\d+%?$/.test(site ?? ""));
 
+/* كلام المظروف في المعتمد بيتكتب بعد التحميل، وفي الموقع جاي جاهز من السيرفر. */
+const EARLY = {
+  articles: [
+    "افتح المقال",
+    "الاستشارات، 6 دقايق",
+    "ليه بتتعب كتير والنتيجة قليلة؟",
+  ],
+};
+const withEarly = (name, list) => {
+  const [before, ...lines] = EARLY[name] ?? [];
+  return before
+    ? list.flatMap((x) => (x === before ? [...lines, x] : [x]))
+    : list;
+};
+
 const capture = async (browser, url, [width, height]) => {
   const page = await browser.newPage({
     viewport: { width, height },
@@ -189,7 +204,9 @@ await Promise.all(
           name,
           route: p.route,
           text: {
-            main: diffLines(lines(name), t.main).filter((d) => !allowed(d)),
+            main: diffLines(withEarly(name, lines(name)), t.main).filter(
+              (d) => !allowed(d),
+            ),
             header: diffLines(lines("_header"), t.header),
             footer: diffLines(lines("_footer").map(same), t.footer.map(same)),
             count: t.main.length,

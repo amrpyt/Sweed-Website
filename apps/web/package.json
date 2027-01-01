@@ -8,7 +8,7 @@
     "temporary": "bun scripts/content.ts --temporary",
     "build": "bun scripts/content.ts && next build",
     "start": "next start --hostname 0.0.0.0 --port 3000",
-    "unit": "bun test src content",
+    "unit": "bun test ./src ./content",
     "unit:backend": "vitest run",
     "typecheck": "tsc --noEmit && tsc --noEmit -p convex",
     "lint": "eslint src convex next.config.ts eslint.config.mjs",

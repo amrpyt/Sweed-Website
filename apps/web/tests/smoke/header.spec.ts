@@ -20,7 +20,7 @@ test("the order is the approved one: the profile button on the right, the menu, 
 });
 
 test("the header keeps its approved height, fixed and white", async ({
-  page,
+  context,
 }) => {
   for (const [path, width, height] of [
     ["/", 1440, 77],
@@ -28,6 +28,8 @@ test("the header keeps its approved height, fixed and white", async ({
     ["/offers", 1440, 77],
     ["/offers", 390, 65],
   ] as const) {
+    /* صفحة جديدة لكل مقاس: أداة الاختبار بتعلق على فايرفوكس لما نفس العنوان يتفتح مرتين ورا بعض. */
+    const page = await context.newPage();
     await page.setViewportSize({ width, height: 900 });
     await page.goto(path, { waitUntil: "networkidle" });
     const measured = await page
@@ -44,6 +46,7 @@ test("the header keeps its approved height, fixed and white", async ({
     expect(measured.h, `${path} ${width}`).toBe(height);
     expect(measured.pos).toBe("fixed");
     expect(measured.bg).toBe("rgb(255, 255, 255)");
+    await page.close();
   }
 });
 

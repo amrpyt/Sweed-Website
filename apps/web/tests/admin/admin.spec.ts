@@ -139,6 +139,10 @@ test("البحث والحالة والملاحظة والملف", async () => {
   if (shots) await file.saveAs(`${shots}/requests.xlsx`);
 });
 
+test("فحص الصحة بيقول سليم من غير أي تفاصيل", async ({ request }) => {
+  expect(await (await request.get("/api/health")).json()).toEqual({ ok: true });
+});
+
 test("السي ار ام بيدخل برمزه بس، وبيشوف الحالة من غير اسم ولا رقم", async ({ request }) => {
   const as = (token: string) => ({ headers: { authorization: `Bearer ${token}` } });
   const right = as("crm-token-0123456789-0123456789-01");

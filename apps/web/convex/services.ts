@@ -10,10 +10,15 @@ const isWhatsappReady = () => has("WHATSAPP_PHONE_ID", "WHATSAPP_TOKEN", "WHATSA
 /** من غير كلمة صاحب المشروع مفيش رسالة بتطلع لعميل، حتى لو كل المفاتيح موجودة. */
 export const isWhatsappLive = () => isWhatsappReady() && env("WHATSAPP_LIVE").toLowerCase() === "true";
 
+export const isBackupConnected = () =>
+  has("BACKUP_BUCKET", "BACKUP_ACCESS_KEY_ID", "BACKUP_SECRET_ACCESS_KEY", "BACKUP_KEY") &&
+  /^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(env("BACKUP_ENDPOINT"));
+
 export type ServiceState = "on" | "test" | "off";
-export const states = (): Record<"email" | "sheet" | "crm" | "whatsapp", ServiceState> => ({
+export const states = (): Record<"email" | "sheet" | "crm" | "whatsapp" | "backup", ServiceState> => ({
   email: isEmailConnected() ? "on" : "test",
   sheet: isSheetConnected() ? "on" : "off",
   crm: isCrmConnected() ? "on" : "off",
   whatsapp: isWhatsappLive() ? "on" : "test",
+  backup: isBackupConnected() ? "on" : "off",
 });

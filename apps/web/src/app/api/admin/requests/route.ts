@@ -14,7 +14,7 @@ async function file(requests: Doc<"requests">[], name: string, messages: Message
   const columns = (request: Doc<"requests">): [string, string][] => [
     ["رقم الطلب", request.number],
     ["تجربة", request.isTest ? "تجربة" : ""],
-    ["الوقت", when(request._creationTime)],
+    ["الوقت", when(request.createdAt ?? request._creationTime)],
     ["النوع", forms[request.form]],
     ["الحالة", statuses[request.status]],
     ["الاسم", request.name],

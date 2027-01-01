@@ -7,6 +7,7 @@ export const services = query({
   args: {},
   handler: async (ctx) => {
     await requireStaff(ctx, []);
-    return states();
+    const last = await ctx.db.query("backups").order("desc").first();
+    return { states: states(), backup: last && { at: last._creationTime, ok: last.ok } };
   },
 });

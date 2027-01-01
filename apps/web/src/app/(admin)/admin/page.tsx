@@ -1,10 +1,13 @@
 import { api } from "../../../../convex/_generated/api";
 import { redirect } from "next/navigation";
-import { ActionForm } from "@/features/admin/action-form";
-import { retryDelivery } from "@/features/admin/actions";
+import { analyticsIds } from "@/features/analytics/settings";
+import { ActionForm, ConfirmCode } from "@/features/admin/action-form";
+import { retryDelivery, setRetention } from "@/features/admin/actions";
 import { alerts, channels, when } from "@/features/admin/labels";
 import { backend, requirePerson } from "@/features/admin/session";
 import { AdminShell } from "@/features/admin/shell";
+import { isBookingLive } from "@/lib/booking-flag";
+import { isHumanCheckOn } from "@/lib/human-check";
 
 const states = { on: "موصولة", test: "تجربة", off: "مش موصولة" } as const;
 const names = {
@@ -12,6 +15,10 @@ const names = {
   crm: "السي ار ام",
   whatsapp: "رد واتساب الآلي",
   sheet: "نسخة الشيت",
+  backup: "النسخة الاحتياطية",
+  human: "التحقق ضد السبام",
+  analytics: "القياس",
+  calendar: "التقويم",
 } as const;
 /* معنى كل حالة بالكلام الصريح. */
 const notes: Record<keyof typeof names, Partial<Record<keyof typeof states, string>>> = {
@@ -19,6 +26,10 @@ const notes: Record<keyof typeof names, Partial<Record<keyof typeof states, stri
   crm: { off: "الطلبات محفوظة هنا، وهتتبعت كلها أول ما يتوصل" },
   whatsapp: { test: "المحاكي بس. مفيش رسالة بتطلع لعميل" },
   sheet: { off: "الطلبات محفوظة هنا بس" },
+  backup: { off: "مفيش نسخة بتتحفظ برة القاعدة" },
+  human: { off: "الحدود والخانة المخفية شغالين لوحدهم" },
+  analytics: { off: "مفيش قياس ولا شريط موافقة" },
+  calendar: { off: "الميعاد مبدئي وبيتأكد مع العميل" },
 };
 
 export default async function AdminHome() {
@@ -26,12 +37,20 @@ export default async function AdminHome() {
   if (person.role === "requests") redirect("/admin/requests");
   if (person.role === "editor") redirect("/admin/content");
 
-  const [services, failed, recent] = await Promise.all([
-
+  const [status, failed, recent, months] = await Promise.all([
     backend().fetchAuthQuery(api.status.services, {}),
     backend().fetchAuthQuery(api.outbox.failed, {}),
     backend().fetchAuthQuery(api.alertsList.recent, {}),
+    backend().fetchAuthQuery(api.settings.retention, {}),
   ]);
+  const on = (ready: boolean) => (ready ? "on" : "off");
+  const services = {
+    ...status.states,
+    human: on(isHumanCheckOn()),
+    analytics: on(analyticsIds() !== null),
+    calendar: on(isBookingLive()),
+  } as const;
+  const { backup } = status;
   return (
     <AdminShell person={person} active="/admin" title="حالة الموقع">
       <section className="ad-card">
@@ -44,6 +63,11 @@ export default async function AdminHome() {
                 <span className="ad-tag" data-state={services[key]}>
                   {states[services[key]]}
                 </span>
+                {key === "backup" && backup ? (
+                  <small>
+                    {backup.ok ? "آخر نسخة" : "آخر محاولة فشلت"}، {when(backup.at)}
+                  </small>
+                ) : null}
                 {notes[key][services[key]] ? <small>{notes[key][services[key]]}</small> : null}
               </dd>
             </div>
@@ -91,6 +115,25 @@ export default async function AdminHome() {
         ) : (
           <p>مفيش تنبيهات.</p>
         )}
+      </section>
+      <section className="ad-card">
+        <h2>مدة الاحتفاظ ببيانات العملاء</h2>
+        <p>
+          {months
+            ? `الطلب بيتمسح لوحده بعد ${months} شهر من آخر حركة عليه.`
+            : "لسه ما اتحددتش، فمفيش أي مسح تلقائي."}
+        </p>
+        <details>
+          <summary>غير المدة</summary>
+          <ActionForm action={setRetention}>
+            <label>
+              عدد الشهور، وفاضية يعني من غير مسح
+              <input name="months" inputMode="numeric" dir="ltr" maxLength={3} defaultValue={months ?? ""} />
+            </label>
+            <ConfirmCode />
+            <button className="ad-button">احفظ</button>
+          </ActionForm>
+        </details>
       </section>
     </AdminShell>
   );

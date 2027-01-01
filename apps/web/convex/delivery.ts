@@ -62,7 +62,7 @@ async function sendToSheet(request: Doc<"requests">): Promise<"sent" | "off"> {
   const response = await postSheet({
     secret: env("SWEED_LEADS_SECRET"),
     type: "request",
-    lead: { ...lead, requestId: request.number, createdAt: new Date(_creationTime).toISOString() },
+    lead: { ...lead, requestId: request.number, createdAt: new Date(request.createdAt ?? _creationTime).toISOString() },
   });
   const answer = (await response.json().catch(() => null)) as { ok?: boolean } | null;
   if (answer?.ok !== true) throw new DeliveryError("refused");

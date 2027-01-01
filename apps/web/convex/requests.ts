@@ -8,6 +8,7 @@ import { raiseAlert } from "./alerts";
 import { hit } from "./limits";
 import { enqueue } from "./outbox";
 import { requireServer } from "./serverKey";
+import { eraseRequest } from "./settings";
 import { chatLines, eraseChat } from "./whatsapp";
 import { requestFields, requestStatus } from "./schema";
 
@@ -205,12 +206,7 @@ export const eraseCustomer = mutation({
       .withIndex("by_phone", (q) => q.eq("phone", phone))
       .take(200);
     for (const request of requests) {
-      const deliveries = await ctx.db
-        .query("outbox")
-        .withIndex("by_requestId", (q) => q.eq("requestId", request._id))
-        .take(500);
-      for (const row of deliveries) await ctx.db.delete("outbox", row._id);
-      await ctx.db.delete("requests", request._id);
+      await eraseRequest(ctx, request._id);
     }
     await eraseChat(ctx, phone);
     await audit(ctx, staff, "customer:erase", requests.map((request) => request.number).join(" "));

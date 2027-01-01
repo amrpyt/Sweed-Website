@@ -17,7 +17,7 @@ export default async function RequestPage({ params }: { params: Promise<{ number
       <p className="ad-meta">
         <span dir="ltr">{request.number}</span>
         <span>{forms[request.form]}</span>
-        <span>{when(request._creationTime)}</span>
+        <span>{when(request.createdAt ?? request._creationTime)}</span>
         {request.isTest ? <span className="ad-tag" data-state="test">تجربة</span> : null}
       </p>
       <div className="ad-columns">

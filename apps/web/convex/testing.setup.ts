@@ -23,7 +23,7 @@ export function setup(site = SITE) {
   process.env.CONVEX_SITE_URL = site;
   process.env.BETTER_AUTH_SECRET = "test-secret-0123456789-0123456789-abcd";
   for (const name of Object.keys(process.env))
-    if (/^(EMAIL_|LEADS_|SWEED_LEADS_|CRM_|WHATSAPP_)/.test(name)) delete process.env[name];
+    if (/^(EMAIL_|LEADS_|SWEED_LEADS_|CRM_|WHATSAPP_|BACKUP_)/.test(name)) delete process.env[name];
   const t = convexTest(schema, modules);
   register(t, "betterAuth");
   return t;

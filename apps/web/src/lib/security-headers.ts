@@ -19,12 +19,13 @@ const development = () => process.env.NODE_ENV !== "production";
 
 /* الفيديو الوحيد في الموقع فيديوهات مقال الإعلانات. */
 const frames = "frame-src https://www.youtube-nocookie.com";
+const TURNSTILE = "https://challenges.cloudflare.com";
 
 /**
  * صفحات الزوار ثابتة ومتخزنة عشان السرعة، وNext بيكتب فيها سكريبت بيانات جوه الصفحة،
  * فـ unsafe-inline لازم تفضل هنا. السماح العام بأي https اتشال.
  */
-export function publicPolicy(analytics: AnalyticsIds | null) {
+export function publicPolicy(analytics: AnalyticsIds | null, humanCheck = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim())) {
   const scripts = ["'self'", "'unsafe-inline'"];
   const connections = ["'self'"];
   const images: string[] = [];
@@ -38,12 +39,13 @@ export function publicPolicy(analytics: AnalyticsIds | null) {
     connections.push("https://www.facebook.com", "https://connect.facebook.net");
     images.push("https://www.facebook.com");
   }
+  if (humanCheck) scripts.push(TURNSTILE);
   if (development()) {
     scripts.push("'unsafe-eval'");
     connections.push("ws:");
   }
   const rules = base.map((rule) => (rule.startsWith("img-src") ? [rule, ...images].join(" ") : rule));
-  return [...rules, frames, `script-src ${scripts.join(" ")}`, `connect-src ${connections.join(" ")}`].join("; ");
+  return [...rules, humanCheck ? `${frames} ${TURNSTILE}` : frames, `script-src ${scripts.join(" ")}`, `connect-src ${connections.join(" ")}`].join("; ");
 }
 
 /** لوحة الإدارة: كل سكريبت لازم معاه رقم الطلب، ومفيش سكريبت مكتوب جوه الصفحة بيشتغل. */

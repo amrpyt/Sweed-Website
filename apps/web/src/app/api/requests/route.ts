@@ -4,6 +4,8 @@ import { api } from "../../../../convex/_generated/api";
 import { CONSENT_VERSION, requestSchema, shownDay, type RequestValues } from "@/features/requests/schema";
 import { backendUrl, isBackendConnected, serverKey } from "@/lib/backend";
 import { isBookingLive } from "@/lib/booking-flag";
+import { isHuman } from "@/lib/human-check";
+import { reportTrouble } from "@/lib/report";
 import { readJsonBody } from "@/lib/request-guards";
 import { isSameOrigin, visitorMark } from "@/lib/server-request";
 import { isSiteLaunched } from "@/lib/site-launch";
@@ -12,7 +14,7 @@ const MAX_BYTES = 16_384;
 /** أقل وقت إنسان يقدر يملا فيه الفورم. */
 const MIN_ELAPSED = 2_000;
 
-const envelope = z.strictObject({ request: z.unknown(), website: z.string().max(200), elapsed: z.number() });
+const envelope = z.strictObject({ request: z.unknown(), website: z.string().max(200), elapsed: z.number(), human: z.string().max(4_000).optional() });
 
 const reply = (body: object, status: number) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -50,6 +52,7 @@ export async function POST(request: Request) {
   if (!parsed.success) return reply({ ok: false, field: String(parsed.error.issues[0]?.path[0] ?? "form") }, 422);
 
   if (!isBackendConnected()) return reply({ ok: false }, 503);
+  if (!(await isHuman(outer.data.human))) return reply({ ok: false }, 403);
 
   try {
     const result = await fetchMutation(
@@ -68,6 +71,7 @@ export async function POST(request: Request) {
     return result.reason === "taken" ? reply({ ok: false, taken: true }, 409) : reply({ ok: false }, 429);
   } catch {
     console.error("requests: save failed");
+    await reportTrouble("save");
     return reply({ ok: false }, 502);
   }
 }

@@ -2,7 +2,7 @@ import type { MutationCtx } from "./_generated/server";
 import { enqueue } from "./outbox";
 
 /** أنواع التنبيهات. من غير أي بيانات عميل، لا في التنبيه ولا في السجل. */
-export type AlertKind = "delivery-failed" | "login-locked" | "many-requests" | "whatsapp-waiting";
+export type AlertKind = "delivery-failed" | "login-locked" | "many-requests" | "whatsapp-waiting" | "backup-failed" | "save-failed" | "many-errors";
 
 const HOUR = 60 * 60_000;
 

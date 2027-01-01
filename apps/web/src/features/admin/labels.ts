@@ -28,6 +28,9 @@ export const alerts: Record<string, string> = {
   "delivery-failed": "إيميل أو نسخة طلب ما وصلتش بعد كل المحاولات",
   "login-locked": "حساب اتقفل 15 دقيقة بعد محاولات دخول غلط",
   "whatsapp-waiting": "عميل على واتساب مستني حد من الفريق",
+  "backup-failed": "النسخة الاحتياطية ما اتحفظتش",
+  "save-failed": "طلب ما اتحفظش من الموقع",
+  "many-errors": "أعطال الموقع زادت عن الطبيعي",
   "many-requests": "عدد طلبات أعلى من الطبيعي في ساعة",
 };
 
@@ -41,6 +44,7 @@ const actions: Record<string, string> = {
   "customer:export": "نزل بيانات عميل",
   "customer:erase": "مسح بيانات عميل",
   "requests:export": "نزل ملف الطلبات",
+  "settings:retention": "غير مدة الاحتفاظ",
   "outbox:retry": "أعاد إرسال",
   "whatsapp:reply": "رد على واتساب",
   "whatsapp:done": "رجع محادثة للمساعد",

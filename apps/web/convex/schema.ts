@@ -67,8 +67,11 @@ export default defineSchema({
     isTest: v.boolean(),
     searchText: v.string(),
     updatedAt: v.number(),
+    /** وقت الطلب الأصلي، للي رجع من نسخة احتياطية بس. */
+    createdAt: v.optional(v.number()),
   })
     .index("by_number", ["number"])
+    .index("by_updatedAt", ["updatedAt"])
     .index("by_idempotencyKey", ["idempotencyKey"])
     .index("by_phone", ["phone"])
     .index("by_status", ["status"])
@@ -194,6 +197,12 @@ export default defineSchema({
     /** لو النسخة دي رجوع، رقم النسخة اللي رجعنا لها. */
     from: v.optional(v.number()),
   }).index("by_key_and_version", ["key", "version"]),
+
+  /** آخر النسخ الاحتياطية ونجحت ولا لأ. النسخ نفسها في التخزين البعيد. */
+  backups: defineTable({ day: v.string(), ok: v.boolean(), rows: v.number() }),
+
+  /** سطر واحد. */
+  settings: defineTable({ retentionMonths: v.optional(v.number()) }),
 
   contentImages: defineTable({
     name: v.string(),

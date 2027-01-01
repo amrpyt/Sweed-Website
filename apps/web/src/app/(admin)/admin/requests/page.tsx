@@ -74,7 +74,7 @@ export default async function RequestsPage({ searchParams }: Props) {
                 </td>
                 <td data-label="النوع">{forms[request.form]}</td>
                 <td data-label="الحالة">{statuses[request.status]}</td>
-                <td data-label="الوقت">{when(request._creationTime)}</td>
+                <td data-label="الوقت">{when(request.createdAt ?? request._creationTime)}</td>
               </tr>
             ))}
           </tbody>

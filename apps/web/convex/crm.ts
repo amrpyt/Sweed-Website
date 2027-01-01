@@ -16,7 +16,7 @@ export function crmEvent(row: Doc<"outbox">, request: Doc<"requests">) {
       number: request.number,
       form: request.form,
       status: request.status,
-      createdAt: new Date(request._creationTime).toISOString(),
+      createdAt: new Date(request.createdAt ?? request._creationTime).toISOString(),
       updatedAt: new Date(request.updatedAt).toISOString(),
       offer: request.offer,
       answers: { need, pain, sec, stg, goal, who },

@@ -43,6 +43,16 @@ export async function eraseCustomer(_: Result, form: FormData): Promise<Result> 
   });
 }
 
+export async function setRetention(_: Result, form: FormData): Promise<Result> {
+  return attempt<Result>(async () => {
+    const months = field(form, "months");
+    await confirmWith(form);
+    await backend().fetchAuthMutation(api.settings.setRetention, { months: months ? Number(months) : null });
+    revalidatePath("/admin");
+    return { ok: months ? "اتحفظت" : "اتلغى المسح التلقائي" };
+  });
+}
+
 export async function retryDelivery(_: Result, form: FormData): Promise<Result> {
   return attempt<Result>(async () => {
     await backend().fetchAuthMutation(api.outbox.retry, { id: field(form, "id") as Id<"outbox"> });

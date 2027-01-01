@@ -45,18 +45,20 @@ test.describe("على الموبايل", () => {
     }) => {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
-      const still = await page.evaluate(() =>
-        [...document.querySelectorAll<HTMLElement>("main *")]
-          .filter(
-            (row) =>
-              /auto|scroll/.test(getComputedStyle(row).overflowX) &&
-              row.offsetHeight > 0 &&
-              row.scrollWidth - row.clientWidth > 4 &&
-              !row.dataset.strip,
-          )
-          .map((row) => row.className || row.tagName),
-      );
-      expect(still).toEqual([]);
+      const still = () =>
+        page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>("main *")]
+            .filter(
+              (row) =>
+                /auto|scroll/.test(getComputedStyle(row).overflowX) &&
+                row.offsetHeight > 0 &&
+                row.scrollWidth - row.clientWidth > 4 &&
+                !row.dataset.strip,
+            )
+            .map((row) => row.className || row.tagName),
+        );
+      /* الحركة بتشتغل بعد ما الصفحة تفتح بلحظة. */
+      await expect.poll(still).toEqual([]);
       await expect(
         page.locator(".cue-edge, .cue-swipe, .swiper-nav, .car-row button"),
       ).toHaveCount(0);
@@ -77,7 +79,11 @@ test.describe("على الموبايل", () => {
 
 test("الماوس بيوقف الشريط وبيسحبه في الناحيتين", async ({ page }) => {
   await open(page, LOOP);
-  expect(await moved(page, LOOP)).toBeGreaterThan(8);
+  const start = await place(page, LOOP);
+  /* سيرفر الفحص بيرسم كام فريم بس في الثانية، فالمهم إنه اتحرك مش سرعته. */
+  await expect
+    .poll(async () => Math.abs((await place(page, LOOP)) - start))
+    .toBeGreaterThan(8);
   const box = (await page.locator(LOOP).first().boundingBox())!;
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
   await page.mouse.move(x, y);
@@ -105,8 +111,9 @@ test("أسهم الكيبورد بتحرك الشريط، والتركيز بي�
       return now > 100;
     })
     .toBe(true);
-  await page.waitForTimeout(1500);
-  expect(await moved(page, LOOP)).toBeLessThan(1);
+  /* الخطوة بتخلص بهدوء، وبعدها الشريط بيفضل واقف. */
+  await expect.poll(() => moved(page, LOOP)).toBeLessThan(1);
+  expect(await moved(page, LOOP, 1500)).toBeLessThan(1);
 });
 
 test("مع تقليل الحركة الشريط ثابت خالص", async ({ page }) => {

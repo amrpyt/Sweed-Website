@@ -93,7 +93,7 @@ export function oneLine() {
       .map(({ needs }) => needs)
       .filter((needs) => needs >= (title ? 16 : 14));
     const next = Math.floor(Math.min(...fitting) * 10) / 10;
-    if (!fitting.length || next >= size) continue;
+    if (!fitting.length || next > size - 0.2) continue;
     for (const item of items) {
       item.node.style.setProperty("font-size", `${next}px`, "important");
       item.node.dataset.line = "";

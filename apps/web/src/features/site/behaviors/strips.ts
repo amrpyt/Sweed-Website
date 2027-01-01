@@ -8,7 +8,7 @@ import { $$, type Behavior, type Live } from "./core";
 const LOOPS =
   "[class*=projectsViewport], [class*=articlesViewport], [class*=-section__marquee], .mq, .vg-m, .vr-m";
 const ROWS =
-  ".h2k, .home-offers-section__offersGrid, .team-swiper, .filters > .container, .reelbar, .tb-in, .vt > div, .vs-g, .cs:has(> [data-t])";
+  ".h2k, .home-offers-section__offersGrid, .team-swiper, .filters > .container, .reelbar, .tb-in, .vt > div, .vs-g, .cs:has([data-t])";
 
 /** بكسل في الثانية. */
 const LOOP_SPEED = 36;
@@ -226,9 +226,9 @@ function slide(row: HTMLElement, live: Live) {
     if (!side || event.defaultPrevented) return;
     event.preventDefault();
     restFor(row);
-    const [first, second] = (
-      row.children.length > 1 ? row : row.firstElementChild!
-    ).children;
+    const [first, second] = [
+      ...(row.children.length > 1 ? row : row.firstElementChild!).children,
+    ].slice(-2);
     const step = second
       ? Math.abs(
           first!.getBoundingClientRect().left -

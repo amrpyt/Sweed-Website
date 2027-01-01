@@ -26,7 +26,10 @@ export function AllSection({ c, look = "" }: { c: Parts; look?: string }) {
               <ul>
                 {card.items.map((item, j) => (
                   <li key={j}>
-                    <RouteStar className="s4" />
+                    <i className="xa-n">
+                      <RouteStar className="s4" />
+                      <b>{j + 1}</b>
+                    </i>
                     <span>{item}</span>
                   </li>
                 ))}

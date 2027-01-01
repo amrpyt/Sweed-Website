@@ -58,6 +58,35 @@ html[data-v][data-page][lang][dir]:not([data-v="0"]) {
     white-space: nowrap;
   }
 
+  /* 7: رقم كل خدمة جوه النجمة. */
+  .xa-n {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    font-style: normal;
+  }
+  .xa-n > * {
+    grid-area: 1 / 1;
+  }
+  .xa-g .xa-n .s4 {
+    width: 32px;
+    margin: 0;
+  }
+  .xa-n b {
+    position: relative;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  main .xa-g li {
+    align-items: center;
+    gap: 4px;
+  }
+
   /* 13: اسم الخدمة هو العنوان الأول والأكبر، وجملته تحته. */
   main .vx .vx-h:not(#x) {
     display: flex !important;

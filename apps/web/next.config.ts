@@ -81,11 +81,27 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [390, 640, 768, 1024, 1280, 1440, 1920],
     imageSizes: [64, 96, 128, 200, 256, 360, 480],
+    qualities: [75, 85],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   poweredByHeader: false,
+  experimental: {
+    /* كل مجموعة صفحات ليها قالب html لوحدها، فصفحة الرابط الغلط ليها ملف مستقل. */
+    globalNotFound: true,
+  },
   async redirects() {
     return [
+      /* T14-6: مؤقت لحد ما صفحتين الخدمة دول يتبنوا في المرحلة 2. */
+      {
+        source: "/services/identity",
+        destination: "/services/branding",
+        permanent: false,
+      },
+      {
+        source: "/services/diagnosis",
+        destination: "/diagnosis",
+        permanent: false,
+      },
       {
         source: "/services/development",
         destination: "/services/software-development",

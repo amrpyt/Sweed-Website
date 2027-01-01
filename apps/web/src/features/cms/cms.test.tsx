@@ -67,7 +67,7 @@ describe("content admin, N10", () => {
   test("there is no shared password anywhere, and the panel is closed to google", () => {
     const session = read("./server/editor-session.ts");
     expect(session).not.toMatch(/password|كلمة السر ?=|secret ?=/i);
-    const route = read("../../app/admin/content/page.tsx");
+    const route = read("../../app/(legacy)/admin/content/page.tsx");
     expect(route).toContain("robots: { index: false, follow: false }");
   });
 });

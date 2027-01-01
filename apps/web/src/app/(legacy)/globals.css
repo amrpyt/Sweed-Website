@@ -4,7 +4,7 @@
 /* T14-5 البند 15-4: المكتبة دي كانت بتجيب 396 كيلوبايت ستايل لمكونات
    مفيش حاجة منها مستعملة في الموقع (drawer و modal و calendar و
    combo-box وغيرهم). اتشالت، والصفحات بقت أخف. */
-@import "../styles/tokens.css";
+@import "../../styles/tokens.css";
 
 /* T14-5 B2 and §12: one file, declared at weight 400 only. It used to be
    declared "400 900", so the browser treated it as already bold at every

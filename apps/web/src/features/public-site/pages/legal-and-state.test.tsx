@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import NotFound from "@/app/not-found";
+import NotFound from "@/app/(legacy)/not-found";
 import { errorPage, notFoundPage, privacyPage, termsPage } from "@/content/legal-pages";
 import { LegalPublicPage } from "./legal-public-page";
 
@@ -65,7 +65,7 @@ describe("404 and error pages, section 8.13", () => {
     expect(errorPage.title).toBe("حصلت مشكلة عندنا");
     expect(errorPage.retry).toBe("جرب تاني");
     expect(errorPage.whatsapp).toBe("كلمنا واتساب");
-    const source = read("../../../app/error.tsx");
+    const source = read("../../../app/(legacy)/error.tsx");
     expect(source).toContain("errorPage.title");
     expect(source).toContain("getWhatsappUrl()");
     expect(source).not.toContain("الصفحة وقفت لحظة");

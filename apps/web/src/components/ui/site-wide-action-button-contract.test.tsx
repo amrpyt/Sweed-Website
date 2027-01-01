@@ -60,7 +60,7 @@ describe("site-wide SWEED CTA contract", () => {
 
   test("the retired demo routes are gone from the app", () => {
     for (const route of ["crm-ai-demo", "midu-clone"]) {
-      expect(existsSync(new URL(`../../app/(marketing)/${route}`, import.meta.url))).toBe(false);
+      expect(existsSync(new URL(`../../app/(legacy)/(marketing)/${route}`, import.meta.url))).toBe(false);
     }
 
     expect(existsSync(new URL("../../features/crm-ai-demo", import.meta.url))).toBe(false);

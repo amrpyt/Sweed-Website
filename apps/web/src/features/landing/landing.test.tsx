@@ -49,7 +49,7 @@ describe("landing pages, section 11", () => {
   });
 
   test("every landing is kept out of google and out of the sitemap", () => {
-    const route = readFileSync(new URL("../../app/go/[campaign]/page.tsx", import.meta.url), "utf8");
+    const route = readFileSync(new URL("../../app/(legacy)/go/[campaign]/page.tsx", import.meta.url), "utf8");
     expect(route).toContain("robots: { index: false, follow: false }");
     /* الخريطة نفسها، مش الكود: ولا عنوان فيها من صفحات الحملات. */
     expect(sitemapUrls.some((url) => url.includes("/go/"))).toBe(false);

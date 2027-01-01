@@ -154,6 +154,16 @@
 
 محتاج حساب Cloudflare مجاني. من Turnstile ضيف عنوان الموقع، وحط `NEXT_PUBLIC_TURNSTILE_SITE_KEY` و`TURNSTILE_SECRET_KEY` في Vercel، وابني من جديد. الزائر ما بيشوفش حاجة غير لو Cloudflare شكت فيه. ومتجربش على حساب حقيقي لسه.
 
+## 9. فتح لينك المراجعة
+
+Vercel قافل لينكات المراجعة على اللي داخل بحساب المشروع. ده أأمن، والأحسن يفضل كده.
+
+- عشان تفتحه إنت: ادخل على vercel.com من نفس الموبايل أو الكمبيوتر بحساب المشروع، وبعدها افتح اللينك.
+- عشان حد تاني يشوفه: من صفحة النسخة في Vercel دوس Share، واختار أي حد معاه اللينك. الخطة المجانية بتسمح بشخص واحد.
+- عشان الفحص التلقائي يفتحه: في Vercel افتح Settings وبعدها Deployment Protection، واعمل سر من Protection Bypass for Automation. حطه في أسرار GitHub باسم `VERCEL_AUTOMATION_BYPASS_SECRET`، وضيف متغير `PREVIEW_CHECK` بقيمة `true`.
+
+أسماء الأزرار من صفحات Vercel، وممكن تفرق شوية على شاشتك.
+
 ## التجربة من غير أي حساب
 
 - `node tests/backend/server.mjs` من `apps/web`: سيرفر محلي في الذاكرة بنفس ملفات القاعدة.

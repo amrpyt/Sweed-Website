@@ -9,6 +9,13 @@ export default defineConfig({
   use: {
     ...devices["Pixel 7"],
     baseURL: process.env.LIVE_URL,
+    /* لينكات المراجعة مقفولة بدخول Vercel. المفتاح ده بيفتحها للفحص بس، ومكانه أسرار GitHub. */
+    extraHTTPHeaders: process.env.VERCEL_AUTOMATION_BYPASS_SECRET
+      ? {
+          "x-vercel-protection-bypass":
+            process.env.VERCEL_AUTOMATION_BYPASS_SECRET,
+        }
+      : undefined,
     launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH },
   },
 });

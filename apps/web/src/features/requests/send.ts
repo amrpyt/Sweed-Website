@@ -1,3 +1,4 @@
+import { track } from "@/features/analytics/track";
 import type { RequestInput } from "./schema";
 import { requestWhatsappLink } from "./whatsapp";
 
@@ -24,7 +25,10 @@ export async function sendRequest(
       signal: AbortSignal.timeout(20_000),
     });
     const body = (await response.json()) as { number?: unknown; field?: string; taken?: boolean };
-    if (response.status === 201 && typeof body.number === "string") return { ok: true, number: body.number };
+    if (response.status === 201 && typeof body.number === "string") {
+      track("lead_saved");
+      return { ok: true, number: body.number };
+    }
     return { ...failed, field: body.field, taken: body.taken };
   } catch {
     return failed;

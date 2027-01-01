@@ -6,7 +6,8 @@ import { SocialLinks } from "../social-links";
 
 const text = shell.footer;
 
-export function SiteFooter() {
+/** measured: القياس موصول، فيظهر لينك تغيير الاختيار. */
+export function SiteFooter({ measured = false }: { measured?: boolean }) {
   return (
     <footer className="legacy-footer__footer sweed-common-footer">
       <div className="legacy-footer__inner">
@@ -71,6 +72,11 @@ export function SiteFooter() {
                 {link.label}
               </a>
             ))}
+            {measured ? (
+              <a href="#measurement" data-consent="">
+                {shell.consent.change}
+              </a>
+            ) : null}
           </nav>
         </div>
         <a

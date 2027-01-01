@@ -1,67 +1,60 @@
-import { describe, expect, test } from "bun:test";
+import { afterEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { analyticsEvents, sanitizePayload } from "@/lib/analytics";
+import { publicPolicy } from "@/lib/security-headers";
+import { analyticsIds } from "./settings";
+import { begin, track } from "./track";
 
-/** T14-5 القسم 11: القياس. */
+const read = (path: string) =>
+  readFileSync(new URL(path, import.meta.url), "utf8");
 
-function read(relativePath: string) {
-  return readFileSync(new URL(relativePath, import.meta.url), "utf8");
-}
+describe("القياس", () => {
+  const real = { window: globalThis.window, document: globalThis.document, location: globalThis.location };
+  afterEach(() => Object.assign(globalThis, real));
 
-describe("analytics, section 11", () => {
-  test("the eight events the brief lists, and nothing else", () => {
-    expect([...analyticsEvents]).toEqual([
-      "generate_lead",
-      "whatsapp_click",
-      "view_package",
-      "quote_request",
-      "catalog_download",
-      "newsletter_signup",
-      "qr_visit",
-      "cookie_consent",
-    ]);
+  test("مش موصول من غير رقم صحيح", () => {
+    expect(analyticsIds({})).toBeNull();
+    expect(analyticsIds({ GA_MEASUREMENT_ID: "  " })).toBeNull();
+    expect(analyticsIds({ GA_MEASUREMENT_ID: "G-1');alert(1)" })).toBeNull();
+    expect(analyticsIds({ GA_MEASUREMENT_ID: " G-ABC1234 " })).toEqual({ google: "G-ABC1234", meta: undefined });
+    expect(analyticsIds({ META_PIXEL_ID: "1234567890" })).toEqual({ google: undefined, meta: "1234567890" });
   });
 
-  test("a visitor's name, phone, email or message never leaves the device", () => {
-    const clean = sanitizePayload({
-      page: "/offers",
-      name: "محمد",
-      phone: "01000000000",
-      email: "a@b.com",
-      message: "عايز عرض",
-      notes: "حاجة",
-      city: "السادات",
-      item: "PK1",
+  test("سياسة الأمان ما بتسمحش لحد من برة غير للخدمة الموصولة", () => {
+    expect(publicPolicy(null)).not.toMatch(/google|facebook/);
+    expect(publicPolicy({ google: "G-ABC1234" })).not.toContain("facebook");
+    expect(publicPolicy({ meta: "1234567890" })).not.toContain("google");
+  });
+
+  test("مفيش حدث قبل الموافقة، وبعدها بيتبعت اسم الصفحة بس", () => {
+    const scripts: string[] = [];
+    const page: Record<string, unknown> = {};
+    Object.assign(globalThis, {
+      window: page,
+      location: { pathname: "/contact", search: "?name=secret" },
+      document: {
+        createElement: () => ({}),
+        head: { append: (script: { src: string }) => scripts.push(script.src) },
+      },
     });
+    track("lead_saved");
+    expect(page).toEqual({});
+    expect(scripts).toEqual([]);
 
-    expect(clean).toEqual({ page: "/offers", item: "PK1" });
+    begin({ google: "G-ABC1234" });
+    track("lead_saved");
+    expect(scripts).toEqual(["https://www.googletagmanager.com/gtag/js?id=G-ABC1234"]);
+    const sent = (page.dataLayer as ArrayLike<unknown>[]).map((entry) => Array.from(entry));
+    expect(sent.at(-1)).toEqual(["event", "generate_lead", { page: "/contact" }]);
   });
 
-  test("nothing is sent without an analytics id and the visitor's yes", () => {
-    const source = read("../../lib/analytics.ts");
-    expect(source).toContain("NEXT_PUBLIC_ANALYTICS_ID");
-    expect(source).toContain("export function isAnalyticsOn()");
-    expect(source).toContain("if (!isAnalyticsOn()) return false;");
+  test("حدث الطلب بيطلع من مكان واحد، بعد ما السيرفر يرد برقم محفوظ", () => {
+    const source = read("../requests/send.ts");
+    expect(source.match(/track\(/g)).toHaveLength(1);
+    expect(source.indexOf("response.status === 201")).toBeLessThan(source.indexOf('track("lead_saved")'));
   });
 
-  test("the lead event fires only after the save succeeded", () => {
-    const form = read("../lead-form/lead-form.tsx");
-    const success = form.slice(form.indexOf("if (response.ok && body?.ok && body.requestId)"));
-    expect(success).toContain('track("generate_lead", { page, source })');
-
-    /* سطر الحدث نفسه: الصفحة والمصدر وبس، مفيش ولا قيمة من اللي
-       الزائر كتبه. اسم الزائر بيفضل في الجهاز عشان رسالة الشكر. */
-    const line = form.split("\n").find((row) => row.includes('track("generate_lead"')) ?? "";
-    for (const banned of ["values.", "name", "phone", "email", "message"]) {
-      expect(line.replace("generate_lead", "")).not.toContain(banned);
-    }
-  });
-
-  test("the consent bar has two buttons of the same size", () => {
-    const css = read("./consent-bar.module.css");
-    expect(css).toContain("flex: 1 1 0;");
-    const bar = read("./consent-bar.tsx");
-    expect(bar).toContain("consentBar.accept");
-    expect(bar).toContain("consentBar.decline");
+  test("الزرارين بنفس الشكل والحجم", () => {
+    expect(read("./consent.module.css")).toContain("grid-template-columns: 1fr 1fr;");
+    expect(read("./consent.tsx").match(/<button/g)).toHaveLength(1);
   });
 });

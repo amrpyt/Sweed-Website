@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { shell } from "@content/shell";
+import { Consent } from "@/features/analytics/consent";
+import { analyticsIds } from "@/features/analytics/settings";
 import { ChatDock } from "@/features/ask-sweed/dock";
 import { isAskSweedVisible } from "@/lib/site-launch";
 import { UpIcon } from "../art";
@@ -24,6 +26,7 @@ export function SiteDocument({
   name,
   children,
 }: SiteDocumentProps) {
+  const ids = analyticsIds();
   const isHome = page === "home";
 
   return (
@@ -71,8 +74,9 @@ export function SiteDocument({
         )}
         <SiteHeader active={active} />
         {children}
-        <SiteFooter />
+        <SiteFooter measured={ids !== null} />
         <ChatDock ask={isAskSweedVisible()} pageName={name} />
+        {ids ? <Consent ids={ids} /> : null}
         <button
           className="back-to-top__backToTop"
           aria-label={shell.toTop}

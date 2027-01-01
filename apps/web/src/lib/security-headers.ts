@@ -1,3 +1,5 @@
+import type { AnalyticsIds } from "../features/analytics/settings";
+
 /**
  * سياسة المحتوى. مفيش سكريبت أو اتصال بيتسمح لبرة الموقع غير المكتوب هنا بالاسم.
  */
@@ -22,18 +24,26 @@ const frames = "frame-src https://www.youtube-nocookie.com";
  * صفحات الزوار ثابتة ومتخزنة عشان السرعة، وNext بيكتب فيها سكريبت بيانات جوه الصفحة،
  * فـ unsafe-inline لازم تفضل هنا. السماح العام بأي https اتشال.
  */
-export function publicPolicy(analytics: boolean) {
+export function publicPolicy(analytics: AnalyticsIds | null) {
   const scripts = ["'self'", "'unsafe-inline'"];
   const connections = ["'self'"];
-  if (analytics) {
+  const images: string[] = [];
+  if (analytics?.google) {
     scripts.push("https://www.googletagmanager.com");
     connections.push("https://*.google-analytics.com", "https://*.analytics.google.com");
+    images.push("https://*.google-analytics.com");
+  }
+  if (analytics?.meta) {
+    scripts.push("https://connect.facebook.net");
+    connections.push("https://www.facebook.com", "https://connect.facebook.net");
+    images.push("https://www.facebook.com");
   }
   if (development()) {
     scripts.push("'unsafe-eval'");
     connections.push("ws:");
   }
-  return [...base, frames, `script-src ${scripts.join(" ")}`, `connect-src ${connections.join(" ")}`].join("; ");
+  const rules = base.map((rule) => (rule.startsWith("img-src") ? [rule, ...images].join(" ") : rule));
+  return [...rules, frames, `script-src ${scripts.join(" ")}`, `connect-src ${connections.join(" ")}`].join("; ");
 }
 
 /** لوحة الإدارة: كل سكريبت لازم معاه رقم الطلب، ومفيش سكريبت مكتوب جوه الصفحة بيشتغل. */

@@ -3,6 +3,7 @@ import { CheckIcon, ForwardArrow, RouteStar } from "@/features/site/art";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
+import { SomeOf } from "@/features/site/some-of";
 
 const LOOKS = [
   { className: "pk", icon: "idea", button: "btn btn-ghost" },
@@ -48,6 +49,7 @@ export function PackagesSection({ c }: { c: OffersContent["packages"] }) {
                     </li>
                   ))}
                 </ul>
+                <SomeOf />
                 <button
                   type="button"
                   className={look.button}

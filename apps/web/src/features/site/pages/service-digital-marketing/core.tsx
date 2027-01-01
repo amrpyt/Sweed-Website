@@ -8,6 +8,7 @@ import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
 import { Cue } from "@/features/site/cue";
+import { SomeOf } from "@/features/site/some-of";
 
 type Content = DigitalMarketingContent["core"];
 type Plan = Content["plans"][number];
@@ -92,6 +93,7 @@ export function CoreSection({ c }: { c: Content }) {
                   </li>
                 ))}
               </ul>
+              <SomeOf />
             </div>
           </div>
         ))}

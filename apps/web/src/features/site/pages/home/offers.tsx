@@ -2,6 +2,7 @@ import { type CSSProperties } from "react";
 import type { HomeContent } from "@content/pages/home";
 import { ActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
+import { SomeOf } from "@/features/site/some-of";
 
 const blocksLook = [
   {
@@ -78,6 +79,7 @@ export function OffersSection({ c }: { c: HomeContent["offers"] }) {
                       </li>
                     ))}
                   </ul>
+                  <SomeOf />
                   <button
                     className="brand-action-button__actionButton brand-action-button__primary brand-action-button__compact home-offers-section__offerAction"
                     type="button"

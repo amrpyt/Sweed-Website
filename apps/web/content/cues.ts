@@ -13,4 +13,9 @@ export const cues = editable("cues", {
   away: "حرك الدايرة وابعد عن اللافتة",
 });
 
+/** السطر اللي تحت أي مربع فيه قايمة مختصرة. القوايم الكاملة مش بيتحط عليها. */
+export const someOf = editable("someOf", {
+  text: "دي بعض الأعمال اللي هتستلمها",
+});
+
 export type CueWords = keyof typeof cues;

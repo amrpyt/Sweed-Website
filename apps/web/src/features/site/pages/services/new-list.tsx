@@ -4,6 +4,7 @@ import { CheckIcon, RouteStar } from "@/features/site/art";
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
+import { SomeOf } from "@/features/site/some-of";
 
 /** الخدمات المضافة من اللوحة، بنفس كارت الخدمة وبتكمل الترقيم. */
 export function NewCards({
@@ -42,6 +43,7 @@ export function NewCards({
               </li>
             ))}
           </ul>
+          <SomeOf />
           <div>
             <a href={service.route} className="btn btn-primary">
               <PlainActionParts>{c.label}</PlainActionParts>

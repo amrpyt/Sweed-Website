@@ -27,6 +27,7 @@ import {
 import { PlainActionParts } from "@/features/site/action-parts";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
+import { SomeOf } from "@/features/site/some-of";
 
 const SERVICES = [
   { key: "consult", icon: "growth" },
@@ -141,6 +142,7 @@ export function ServiceSection({ c }: { c: OffersContent["service"] }) {
                           </li>
                         ))}
                       </ul>
+                      <SomeOf />
                       <div className="oc-f">
                         <span>
                           <Icon name="clock" />

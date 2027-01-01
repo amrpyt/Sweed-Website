@@ -4,6 +4,7 @@ import { Icon } from "@/features/site/icon";
 import { SectionTitle } from "@/features/site/pages/service/title";
 import { screens } from "./screens";
 import { Cue } from "@/features/site/cue";
+import { SomeOf } from "@/features/site/some-of";
 
 export function CoreSection({ c }: { c: SoftwareDevelopmentContent["core"] }) {
   return (
@@ -39,6 +40,7 @@ export function CoreSection({ c }: { c: SoftwareDevelopmentContent["core"] }) {
                       </li>
                     ))}
                   </ul>
+                  <SomeOf />
                 </div>
               </article>
             ))}

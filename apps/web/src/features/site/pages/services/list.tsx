@@ -13,6 +13,7 @@ import { FilmCard } from "./film-card";
 import { IdentCard } from "./ident-card";
 import { MktCard } from "./mkt-card";
 import { NewCards } from "./new-list";
+import { SomeOf } from "@/features/site/some-of";
 
 /* ترتيب الخدمات زي ترتيب الكروت في المحتوى. */
 const KEYS = [
@@ -82,6 +83,7 @@ export function ListSection({
                     </li>
                   ))}
                 </ul>
+                <SomeOf />
                 <div>
                   <a href={item.href} className="btn btn-primary">
                     <PlainActionParts>{c.label}</PlainActionParts>

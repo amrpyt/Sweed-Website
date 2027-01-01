@@ -100,6 +100,7 @@ export const groups: Group[] = [
       company: { title: "بيانات الشركة وحسابات السوشيال", page: "/" },
       shell: { title: "الهيدر والفوتر وزراير المحادثة", page: "/" },
       cues: { title: "كلام اضغط هنا واسحب", page: "/" },
+      someOf: { title: "السطر اللي تحت القوايم المختصرة", page: "/services" },
     },
   },
   {

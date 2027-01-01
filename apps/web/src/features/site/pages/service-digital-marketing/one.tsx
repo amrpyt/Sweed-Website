@@ -3,6 +3,7 @@ import { CheckIcon } from "@/features/site/art";
 import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
+import { SomeOf } from "@/features/site/some-of";
 
 const cardsLook = [{ icon: "key" }, { icon: "target" }, { icon: "pie" }];
 
@@ -30,6 +31,7 @@ export function OneSection({ c }: { c: DigitalMarketingContent["one"] }) {
                     </li>
                   ))}
                 </ul>
+                <SomeOf />
                 <strong>{item.strong}</strong>
               </article>
             );

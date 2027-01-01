@@ -200,3 +200,104 @@ html[data-v][data-page][lang] [data-strip="row"][data-strip] {
     content: none;
   }
 }
+
+/* تحت القايمة المختصرة، T14-8 بند 15. */
+html[data-v][data-page][lang] main .some-of.some-of:not(#x):not(#y) {
+  grid-column: 1 / -1;
+  margin: 8px 0 0 !important;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #6b6577;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: start;
+}
+
+html[data-v][data-page][lang]
+  main
+  .some-of.some-of:not(#x):not(#y):not(:last-child) {
+  margin-bottom: 16px !important;
+}
+html[data-v][data-page][lang] main ul:has(+ .some-of):not(#x):not(#y) {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+html[data-v][data-page][lang] main .bz-f .some-of.some-of:not(#x):not(#y) {
+  padding-inline: 24px;
+}
+/* على اللاب القايمة جنب العنوان، فالسطر بيفضل تحتها. */
+html[data-v][data-page][lang] main .cd-v .some-of.some-of:not(#x):not(#y) {
+  grid-column: -2 / -1;
+}
+
+/* البند المتعلم بلون وعلامة صح في كل الأشكال، T14-8 بند 16. */
+html[data-v][data-page][lang] [data-picks] button > i {
+  position: relative;
+}
+html[data-v][data-page][lang] [data-picks] [aria-pressed="true"] > i::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -6px;
+  inset-inline-end: -8px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ed2062;
+  border-radius: 50%;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ed2062' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.500 4.500 9-10'/%3E%3C/svg%3E")
+    center / 13px no-repeat;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) .bc-l li button.on {
+  background: #ed2062;
+}
+html[data-v][data-page][lang]:not([data-v="0"])
+  .bc-l
+  li
+  button.on
+  :is(b, small):not(#x) {
+  color: #fff;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) .bc-l li button.on i {
+  background: #fff;
+}
+
+/* الباقة الأنسب فوق الاختيارات، T14-8 بند 17. */
+html[data-v][data-page][lang] .bp-c {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+html[data-v][data-page][lang] .bp-c .bp-n {
+  flex: 1;
+}
+html[data-v][data-page][lang] .bp-now {
+  position: sticky;
+  top: 80px;
+  z-index: 4;
+}
+html[data-v][data-page][lang] .bp-now button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 16px 8px;
+  border: 0;
+  border-radius: 16px;
+  background: #261b3e;
+  box-shadow: 0 8px 20px rgb(38 27 62 / 0.22);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  text-align: start;
+  cursor: pointer;
+}
+html[data-v][data-page][lang] .bp-now b {
+  color: #ff9dbb;
+  font-size: 1.15rem;
+  font-weight: 500;
+}

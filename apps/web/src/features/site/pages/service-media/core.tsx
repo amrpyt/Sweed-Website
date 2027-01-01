@@ -6,6 +6,7 @@ import { Pic } from "@/features/site/pic";
 import { pad2 } from "@/features/site/format";
 import { SectionTitle } from "@/features/site/pages/service/title";
 import { Cue } from "@/features/site/cue";
+import { SomeOf } from "@/features/site/some-of";
 
 const blocksLook = [
   {
@@ -59,6 +60,7 @@ export function CoreSection({ c }: { c: MediaContent["core"] }) {
                       </li>
                     ))}
                   </ul>
+                  <SomeOf />
                 </div>
               </article>
             ))}

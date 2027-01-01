@@ -1,3 +1,4 @@
+import { someOf } from "../content/cues";
 import { shell } from "../content/shell";
 
 /**
@@ -16,3 +17,6 @@ const changes: Record<string, string[]> = {
 
 export const afterReview = (lines: string[]) =>
   lines.flatMap((line) => changes[line] ?? [line]);
+
+/** سطور اتضافت بقرار من صاحب المشروع بعد الاعتماد. T14-8 بند 15. */
+export const isAdded = (line: string) => line === someOf.text;

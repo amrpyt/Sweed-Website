@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { publicOnly } from "@content/approval";
 import { home } from "@content/pages/home";
 import { shell } from "@content/shell";
-import { afterReview } from "../../../../../tests/approved-changes";
+import { afterReview, isAdded } from "../../../../../tests/approved-changes";
 import { SiteFooter } from "../../shell/site-footer";
 import { SiteHeader } from "../../shell/site-header";
 import { HomePage } from ".";
@@ -33,7 +33,7 @@ function visibleText(markup: string): string[] {
       return;
     if ("value" in node && node.nodeName === "#text") {
       const line = node.value.replace(/\s+/g, " ").trim();
-      if (line) lines.push(line);
+      if (line && !isAdded(line)) lines.push(line);
     }
     if ("childNodes" in node) node.childNodes.forEach(walk);
   };

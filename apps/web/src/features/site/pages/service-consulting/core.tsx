@@ -5,6 +5,7 @@ import { Icon } from "@/features/site/icon";
 import { Pic } from "@/features/site/pic";
 import { SectionTitle } from "@/features/site/pages/service/title";
 import { Cue } from "@/features/site/cue";
+import { SomeOf } from "@/features/site/some-of";
 
 export function CoreSection({ c }: { c: ConsultingContent["core"] }) {
   return (
@@ -51,6 +52,7 @@ export function CoreSection({ c }: { c: ConsultingContent["core"] }) {
                     </li>
                   ))}
                 </ul>
+                <SomeOf />
                 <p>
                   <span>{c.change}</span>
                   <b>{system.change}</b>

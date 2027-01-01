@@ -1,9 +1,0 @@
-{
-  "name": "@sweed/ui",
-  "private": true,
-  "type": "module",
-  "exports": {
-    ".": "./src/index.ts",
-    "./utils": "./src/utils.ts"
-  }
-}

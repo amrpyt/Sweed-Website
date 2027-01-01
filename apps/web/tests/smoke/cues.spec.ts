@@ -92,7 +92,7 @@ const show = async (page: Page) => {
 
 test("الحركة بتقف أول ما الزائر يضغط", async ({ page }) => {
   const cue = await show(page);
-  await page.mouse.wheel(0, 300);
+  await page.evaluate(() => scrollBy(0, 300));
   await expect(cue).toHaveAttribute("data-moving", "");
   await page.locator("#x-pain .bz-o button").first().click();
   await expect(cue).not.toHaveAttribute("data-moving", "");
@@ -102,7 +102,7 @@ test("الحركة بتقف أول ما الزائر يضغط", async ({ page })
 test("اللي طالب تقليل الحركة بيشوف العلامة ثابتة", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const cue = await show(page);
-  await page.mouse.wheel(0, 300);
+  await page.evaluate(() => scrollBy(0, 300));
   await page.waitForTimeout(600);
   await expect(cue).toBeVisible();
   await expect(cue).not.toHaveAttribute("data-moving", "");

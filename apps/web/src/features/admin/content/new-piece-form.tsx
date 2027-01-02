@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { createArticle, createService } from "./actions";
+import { createArticle, createOffer, createService } from "./actions";
 
 const forms = {
   service: {
@@ -22,10 +22,25 @@ const forms = {
     longest: 60,
     start: "ابدأ المقال",
   },
+  offer: {
+    send: createOffer,
+    name: "اسم العرض",
+    most: 40,
+    example: "إدارة السوشيال ميديا",
+    link: "social-media",
+    longest: 40,
+    start: "ابدأ الصفحة",
+  },
 };
 
-/** أول خطوة في خدمة أو مقال جديد: الاسم واللينك. */
-export function NewPieceForm({ kind }: { kind: keyof typeof forms }) {
+/** أول خطوة في خدمة أو مقال أو صفحة هبوط: الاسم واللينك، وتبدأ من إيه لو فيه. */
+export function NewPieceForm({
+  kind,
+  from,
+}: {
+  kind: keyof typeof forms;
+  from?: { slug: string; name: string }[];
+}) {
   const form = forms[kind];
   const [result, send, busy] = useActionState(form.send, {});
   return (
@@ -55,6 +70,23 @@ export function NewPieceForm({ kind }: { kind: keyof typeof forms }) {
           حروف صغيرة وأرقام وشرطة بين الكلام. اللينك ما بيتغيرش بعد كده.
         </small>
       </label>
+      {from ? (
+        <label>
+          ابدأ بكلام عرض موجود
+          <select name="from" defaultValue={from[0]?.slug}>
+            {from.map(({ slug, name }) => (
+              <option key={slug} value={slug}>
+                {name}
+              </option>
+            ))}
+            <option value="">صفحة فاضية</option>
+          </select>
+          <small>
+            هتلاقي كل الخانات مكتوبة وتغير البيانات بس. السعر والميعاد والآراء
+            مش بيتنسخوا.
+          </small>
+        </label>
+      ) : null}
       {result.error ? (
         <p className="ad-error" role="alert">
           {result.error}

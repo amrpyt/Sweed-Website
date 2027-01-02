@@ -653,6 +653,77 @@ test("مقال جديد: إضافة، نص بكل الأنواع، معاينة�
   await visitor.context().close();
 });
 
+test("صفحة هبوط: تعديل السعر، صفحة جديدة من عرض موجود، طلب منها، وإخفاء", async ({ browser }) => {
+  test.setTimeout(150_000);
+  const visitor = await freshPage(browser);
+  const box = (path: string) => editorPage.locator(`[id="f:${path}"]`);
+  const open = (section: string) => editorPage.locator("summary", { hasText: section }).first().click();
+  const publish = async () => {
+    await editorPage.getByRole("button", { name: "انشر" }).click();
+    await expect(editorPage.getByText("اتنشر على الموقع.")).toBeVisible();
+  };
+  await visitor.goto("/offer/asas");
+  await expect(visitor.locator("#price .now")).toContainText("54,990");
+
+  /* المكتوبة في الملفات بتتعدل زي أي صفحة، والعداد بيظهر بميعاد حقيقي بس. */
+  await editorPage.goto("/admin/content");
+  await editorPage.getByRole("link", { name: "باقة الأساس", exact: true }).click();
+  await shot(editorPage, "offer-editor");
+  await open("السعر");
+  await box("price.before").fill("50000");
+  await editorPage.getByRole("button", { name: "انشر" }).click();
+  await expect(editorPage.getByText("لازم يبقى أكبر من السعر الحالي")).toBeVisible();
+  await box("price.before").fill("60000");
+  await box("price.ends").fill(new Date(Date.now() + 5 * 864e5).toISOString().slice(0, 10));
+  await publish();
+  await visitor.reload();
+  await expect(visitor.locator("#price .was")).toContainText("60,000");
+  await expect(visitor.locator("[data-end] b").first()).toHaveText(/^[45]$/);
+
+  /* صفحة جديدة بكلام العرض ده، من غير سعره ولا ميعاده. */
+  await editorPage.goto("/admin/content");
+  await editorPage.getByRole("link", { name: "صفحة هبوط جديدة", exact: true }).click();
+  await shot(editorPage, "offer-new");
+  await editorPage.getByLabel("اسم العرض").fill("عرض تجربة");
+  await editorPage.getByLabel("لينك الصفحة بالإنجليزي").fill("test-offer");
+  await editorPage.getByLabel("ابدأ بكلام عرض موجود").selectOption("asas");
+  await editorPage.getByRole("button", { name: "ابدأ الصفحة" }).click();
+  await editorPage.waitForURL("**/admin/content/offer/test-offer");
+  await expect(box("code")).toHaveValue("LP-03");
+  await expect(box("price.now")).toHaveValue("");
+  await editorPage.getByRole("button", { name: "انشر" }).click();
+  await expect(editorPage.getByText("اكتب السعر، أو كلام مكانه")).toBeAttached();
+  expect((await visitor.goto("/offer/test-offer"))!.status()).toBe(404);
+  await box("price.now").fill("1500");
+  await publish();
+  expect((await visitor.goto("/offer/test-offer"))!.status()).toBe(200);
+  await expect(visitor.locator("#price .now")).toContainText("1,500");
+
+  /* الطلب بيتسجل باسم العرض وكوده واللي الزائر علم عليه. */
+  const pain = visitor.locator("[data-pain]").first();
+  await pain.click();
+  await expect(pain).toHaveAttribute("aria-pressed", "true");
+  await visitor.locator("#ask [name=n]").fill("عميل هبوط");
+  await visitor.locator("#ask [name=t]").fill("01022223333");
+  await visitor.waitForTimeout(2_000);
+  await visitor.locator("#ask [type=submit]").click();
+  await expect(visitor.locator("#ask .done")).toContainText("SW-");
+  await ownerPage.goto("/admin/requests");
+  await ownerPage.getByLabel("بحث").fill("01022223333");
+  await ownerPage.getByRole("button", { name: "اعرض" }).click();
+  await ownerPage.getByRole("link", { name: /^SW-/ }).first().click();
+  await expect(ownerPage.getByText("عرض تجربة، LP-03")).toBeVisible();
+  await expect(ownerPage.getByText(/علم على/)).toBeVisible();
+
+  await editorPage.reload();
+  await editorPage.getByRole("button", { name: "اخفيها من الموقع" }).click();
+  await editorPage.getByRole("button", { name: "متأكد، اخفيها" }).click();
+  await expect(editorPage.getByText("رجعها للموقع")).toBeVisible();
+  expect((await visitor.goto("/offer/test-offer"))!.status()).toBe(404);
+  await expect(visitor.locator('main a[href*="wa.me"]')).toBeVisible();
+  await visitor.context().close();
+});
+
 test("الدخول مرة تانية محتاج الكود، والخروج من كل الأجهزة بيقفل الكل", async ({ browser }) => {
   const other = await freshPage(browser);
   await signIn(other, "owner@sweed.test", "wrong-wrong-wrong");

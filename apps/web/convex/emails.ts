@@ -43,7 +43,8 @@ export function requestEmail(request: Doc<"requests">) {
     ["الميعاد المطلوب", [request.day, request.hour, request.place].filter(Boolean).join("، ")],
     ["جاي من", [request.page, request.source, request.utm?.campaign].filter(Boolean).join("، ")],
   ];
-  const title = `${request.isTest ? "تجربة، " : ""}${booking ? "طلب حجز جديد" : "طلب عرض جديد"}`;
+  const kind = booking ? "طلب حجز جديد" : request.form === "landing" ? "طلب من صفحة هبوط" : "طلب عرض جديد";
+  const title = `${request.isTest ? "تجربة، " : ""}${kind}`;
   const note = booking ? "الميعاد مبدئي، ومحتاج تأكيد مع العميل." : "العميل مستني تفاصيل العرض.";
   return {
     subject: `${title} ${request.number}`,

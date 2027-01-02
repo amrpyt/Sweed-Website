@@ -114,6 +114,23 @@ describe("الإرسال من المتصفح", () => {
   });
 });
 
+describe("طلب صفحة الهبوط", () => {
+  const landing = { form: "landing", offer: "asas", n: "عميل", t: "٠١٠٠٠٠٠٠٠٠٠", pains: ["مشكلة"], option: "لسه فكرة", ...origin, page: "/offer/asas" } satisfies RequestInput;
+  test("الرقم بيتوحد، والغلط بيترفض بمكانه", () => {
+    expect(requestSchema.parse(landing)).toMatchObject({ t: "+201000000000", pains: ["مشكلة"] });
+    for (const [key, value] of [["offer", "../x"], ["n", "ع"], ["t", "123"], ["pains", Array(7).fill("x")]] as const)
+      expect(fieldOf({ [key]: value }, landing), key).toBe(key);
+    expect(requestSchema.safeParse({ ...landing, price: 1 }).success).toBe(false);
+  });
+  test("لو الطلب ما وصلش، الواتساب فيه كلامه", async () => {
+    spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("network"));
+    const result = await sendRequest(landing, { openedAt: 0, website: "" });
+    mock.restore();
+    if (result.ok) throw new Error("مفروض يفشل");
+    for (const part of ["عميل", "مشكلة", "لسه فكرة"]) expect(decodeURIComponent(result.whatsapp)).toContain(part);
+  });
+});
+
 describe("مفتاح الطلب", () => {
   test("نفس الكلام نفس المفتاح، وأي تعديل بمفتاح جديد", () => {
     const keys = requestKeys();

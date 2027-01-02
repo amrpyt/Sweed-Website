@@ -26,7 +26,7 @@ export type Modules = Record<string, unknown>;
 
 /* خانات مسموح تفضل فاضية، وكل واحدة ليها معنى في الصفحة. خانات الخدمة الجديدة بتتملي من اللوحة. */
 const mayBeEmpty =
-  /(^|\.)(alt|ends|retention|drawing|kind|letter|note|heads\[0\]|social\[\d\]\.href|logos\[\d+\]\.image|videos\.\w+|(newServiceFields|newArticleFields)\[\d+\]\.original)$/;
+  /(^|\.)(alt|ends|retention|drawing|kind|letter|note|heads\[0\]|social\[\d\]\.href|logos\[\d+\]\.image|videos\.\w+|(newServiceFields|newArticleFields|offerPageFields)\[\d+\]\.original)$/;
 const openPages = [
   ...Object.keys(seo),
   ...campaigns.map(({ slug }) => `/go/${slug}`),

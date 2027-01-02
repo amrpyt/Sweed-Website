@@ -220,7 +220,7 @@ components:
           required: [number, form, status, createdAt, updatedAt, answers]
           properties:
             number: { $ref: "#/components/schemas/Number" }
-            form: { type: string, enum: [booking, offer, whatsapp] }
+            form: { type: string, enum: [booking, offer, whatsapp, landing] }
             status: { $ref: "#/components/schemas/Status" }
             createdAt: { type: string, format: date-time }
             updatedAt: { type: string, format: date-time }

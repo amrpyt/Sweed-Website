@@ -31,7 +31,7 @@ const find = (ctx: QueryCtx, key: string) =>
 const requireEditor = (ctx: QueryCtx | MutationCtx) =>
   requireStaff(ctx, ["editor"]);
 
-const everyPiece = (ctx: QueryCtx) => ctx.db.query("contentPieces").take(200);
+const everyPiece = (ctx: QueryCtx) => ctx.db.query("contentPieces").take(300);
 
 type Values = NonNullable<Doc<"contentPieces">["live"]>;
 const at = (values: Values, name: string) =>
@@ -40,11 +40,12 @@ const nameOf = (values: Values) =>
   at(values, "name") ??
   [at(values, "title"), at(values, "highlight")].filter(Boolean).join(" ");
 /**
- * اتضاف من اللوحة ومالوش ملف في الموقع. المقال الجديد عنوانه في خانة title، ومقالات
+ * اتضاف من اللوحة ومالوش ملف في الموقع، وكل صفحات الهبوط. المقال الجديد عنوانه في خانة title، ومقالات
  * الملفات عنوانها في title.0 وtitle.1.
  */
 const isAdded = (key: string, values?: Values) =>
   key.startsWith("services/") ||
+  key.startsWith("offer/") ||
   (key.startsWith("articles/") && Boolean(values && at(values, "title")));
 
 /** المنشور كله، لسيرفر الموقع بس. */
@@ -152,7 +153,7 @@ export const saveDraft = mutation({
   },
 });
 
-const MOST = { services: 30, articles: 60 };
+const MOST = { services: 30, articles: 60, offer: 40 };
 /** أطول مقال جديد. كل المنشور بيتقري مرة واحدة، فلازم يفضل خفيف. */
 const MOST_ARTICLE_LETTERS = 60_000;
 
@@ -161,12 +162,17 @@ async function create(
   ctx: MutationCtx,
   folder: keyof typeof MOST,
   slug: string,
-  first: Values[number],
+  first: Values,
 ) {
   const staff = await requireEditor(ctx);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 60)
     throw new ConvexError("slug");
-  if (first.value.length > 80) throw new ConvexError("too-long");
+  const letters = first.reduce(
+    (sum, { path, value }) => sum + path.length + value.length,
+    0,
+  );
+  if (!first[0] || first[0].value.length > 80 || letters > MOST_ARTICLE_LETTERS)
+    throw new ConvexError("too-long");
   const key = `${folder}/${slug}`;
   const row = await find(ctx, key);
   /* صفحة اتلغت قبل ما تتنشر خالص، فاللينك بتاعها فاضي. */
@@ -184,7 +190,7 @@ async function create(
   if (!unused && others.length >= MOST[folder])
     throw new ConvexError(`many-${folder}`);
   const draft = {
-    draft: [first],
+    draft: first,
     draftBy: staff.name,
     draftAt: Date.now(),
     revision: (row?.revision ?? 0) + 1,
@@ -197,10 +203,9 @@ async function create(
 export const createService = mutation({
   args: { slug: v.string(), name: v.string() },
   handler: async (ctx, { slug, name }) => {
-    const { staff, key } = await create(ctx, "services", slug, {
-      path: "name",
-      value: name,
-    });
+    const { staff, key } = await create(ctx, "services", slug, [
+      { path: "name", value: name },
+    ]);
     await audit(ctx, staff, "content:service", key);
     return null;
   },
@@ -209,25 +214,44 @@ export const createService = mutation({
 export const createArticle = mutation({
   args: { slug: v.string(), title: v.string() },
   handler: async (ctx, { slug, title }) => {
-    const { staff, key } = await create(ctx, "articles", slug, {
-      path: "title",
-      value: title,
-    });
+    const { staff, key } = await create(ctx, "articles", slug, [
+      { path: "title", value: title },
+    ]);
     await audit(ctx, staff, "content:article", key);
     return null;
   },
 });
 
-/** إخفاء خدمة أو مقال جديد أو رجوعه. بيتسجل كنسخة، والمسودة اللي مستنية بتفضل زي ما هي. */
+/** صفحة هبوط جديدة. بتبدأ بكلام عرض موجود أو فاضية، وأول خانة فيها اسمها. */
+export const createOffer = mutation({
+  args: { slug: v.string(), values: contentValues },
+  handler: async (ctx, { slug, values }) => {
+    const { staff, key } = await create(ctx, "offer", slug, values);
+    await audit(ctx, staff, "content:offer", key);
+    return null;
+  },
+});
+
+/**
+ * إخفاء خدمة أو مقال جديد أو صفحة هبوط أو رجوعها. بيتسجل كنسخة، والمسودة اللي مستنية بتفضل
+ * زي ما هي. صفحة الهبوط المكتوبة في الملفات بتتخفي حتى لو عمرها ما اتعدلت.
+ */
 export const setHidden = mutation({
   args: { key: v.string(), hidden: v.boolean(), revision: v.number() },
   handler: async (ctx, { key, hidden, revision }) => {
     const staff = await requireEditor(ctx);
-    const row = await find(ctx, key);
-    requireFresh(row, revision);
-    if (!row?.live?.length || !isAdded(key, row.live))
+    const found = await find(ctx, key);
+    requireFresh(found, revision);
+    const written = /^offer\/[a-z0-9-]{1,40}$/.test(key);
+    if (!written && (!found?.live?.length || !isAdded(key, found.live)))
       throw new ConvexError("nothing");
-    const values = row.live.filter(({ path }) => path !== "hidden");
+    const row =
+      found ??
+      (await ctx.db.get(
+        "contentPieces",
+        await ctx.db.insert("contentPieces", { key, version: 0, revision: 0 }),
+      ))!;
+    const values = (row.live ?? []).filter(({ path }) => path !== "hidden");
     if (hidden) values.push({ path: "hidden", value: "1" });
     await goLive(ctx, staff, row, values, { keepDraft: true });
     await audit(ctx, staff, hidden ? "content:hide" : "content:show", key);

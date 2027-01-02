@@ -32,6 +32,15 @@ test("الطلب بيتسجل برقم، والتكرار بيرجع نفس ال
   expect(await t.run((ctx) => ctx.db.query("requests").collect())).toHaveLength(1);
 });
 
+test("طلب صفحة الهبوط بيتسجل بعرضه ونسخة الموافقة، والإيميل بيقول جاي منين", async () => {
+  const t = setup();
+  const landing = { form: "landing" as const, offer: "باقة الأساس، LP-01", page: "/offer/asas", consent: { at: 1, version: "landing-1" } };
+  expect((await submit(t, "a", landing)).ok).toBe(true);
+  const [row] = await t.run((ctx) => ctx.db.query("requests").collect());
+  expect(row).toMatchObject(landing);
+  expect(requestEmail(row!).subject).toContain("طلب من صفحة هبوط");
+});
+
 test("من غير مفتاح السيرفر محدش يقدر يسجل طلب من بره الموقع", async () => {
   const t = setup();
   await expect(

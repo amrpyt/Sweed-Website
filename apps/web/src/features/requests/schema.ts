@@ -5,6 +5,7 @@ import { normalisePhone } from "./phone";
 
 /** بيتغير مع أي تغيير في نص الموافقة، عشان كل طلب يبقى معروف وافق على أنهي كلام. */
 export const CONSENT_VERSION = "booking-1";
+export const LANDING_CONSENT_VERSION = "landing-1";
 
 /* حروف تحكم واتجاه مخفية، بتتشال من أي كلام مكتوب. */
 const HIDDEN = /[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g;
@@ -130,8 +131,22 @@ const offer = z.strictObject({
   ...origin,
 });
 
+/**
+ * طلب من صفحة هبوط. المتصفح بيبعت اسم الصفحة في اللينك والكلام اللي الزائر علم عليه، والسيرفر
+ * بيجيب اسم العرض وكوده من المنشور، وبيسيب أي كلام مش مكتوب في الصفحة.
+ */
+const landing = z.strictObject({
+  form: z.literal("landing"),
+  offer: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(60),
+  n: required(2, 80),
+  t: phone,
+  pains: z.array(z.string().max(100)).max(6).default([]),
+  option: z.string().max(100).optional(),
+  ...origin,
+});
+
 /** services أسماء الخدمات اللي اتضافت من اللوحة، وبتتسجل في الطلب باسمها. */
-export const requestSchemaWith = (services: string[]) => z.discriminatedUnion("form", [booking(services), offer]);
+export const requestSchemaWith = (services: string[]) => z.discriminatedUnion("form", [booking(services), offer, landing]);
 export const requestSchema = requestSchemaWith([]);
 
 export type RequestInput = z.input<typeof requestSchema>;

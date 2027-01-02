@@ -24,7 +24,8 @@ const drafts = [
 ];
 /** زي الموقع الحقيقي يوم النشر: صفحات المراجعة مقفولة، ومفيش لينك ظاهر بيوديلها. */
 const draftsClosed = process.env.SHOW_DRAFT_PAGES === "false";
-const seeds = ["/", "/privacy", ...(draftsClosed ? [] : drafts)];
+/** صفحات الهبوط مفتوحة للي معاه اللينك، ومفيش صفحة بتوديلها. */
+const seeds = ["/", "/privacy", "/offer/asas", "/offer/signs", ...(draftsClosed ? [] : drafts)];
 
 const skipPrefixes = ["/admin", "/api", "/_next"];
 

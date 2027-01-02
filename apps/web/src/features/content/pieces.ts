@@ -13,6 +13,7 @@ import "@content/pages/gallery";
 import "@content/pages/home";
 import "@content/pages/landing";
 import "@content/pages/new-service";
+import "@content/pages/offer-page";
 import "@content/pages/offers";
 import "@content/pages/portfolio";
 import "@content/pages/service-advertising";
@@ -37,6 +38,11 @@ import "@content/videos";
 import { sourceOf, type AllEdits } from "@content/editable";
 import { fieldsOf, parsed, wrongValue, type Field } from "@content/fields";
 import { newArticleFields, newArticleSlug } from "@content/new-articles";
+import {
+  fieldsOfOffer,
+  isWrittenOffer,
+  offerPageSlug,
+} from "@content/new-offer-pages";
 import { newServiceFields, slugOf } from "@content/new-services";
 
 type Piece = { title: string; page: string };
@@ -130,6 +136,10 @@ export const groups: Group[] = [
         title: "تفاصيل المشروع",
         page: "/portfolio/factory-management",
       },
+      "pages/offer-page": {
+        title: "الكلام الثابت في صفحات الهبوط",
+        page: "/offer/asas",
+      },
       "pages/landing.campaigns": {
         title: "صفحات الحملات",
         page: "/go/diagnosis",
@@ -165,14 +175,25 @@ export function findPiece(key: string): Piece | undefined {
   return addedPiece(key);
 }
 
-/** خدمة أو مقال اتضاف من اللوحة، ومالوش ملف. */
-export function addedPiece(
-  key: string,
-): (Piece & { kind: "service" | "article" }) | undefined {
+type Added = Piece & {
+  kind: "service" | "article" | "offer";
+  /** ليه كلام أصلي في الملفات، فبيفتح ويترجع له من غير ما يتضاف الأول. */
+  written?: boolean;
+};
+
+/** خدمة أو مقال أو صفحة هبوط بتتضاف من اللوحة. */
+export function addedPiece(key: string): Added | undefined {
   if (slugOf(key))
     return { kind: "service", title: "خدمة جديدة", page: `/${key}` };
   if (newArticleSlug(key))
     return { kind: "article", title: "مقال جديد", page: `/${key}` };
+  if (offerPageSlug(key))
+    return {
+      kind: "offer",
+      title: "صفحة هبوط",
+      page: `/${key}`,
+      written: isWrittenOffer(key),
+    };
   return undefined;
 }
 
@@ -180,6 +201,8 @@ const known = new Map<string, Field[]>();
 export function pieceFields(key: string): Field[] {
   if (slugOf(key)) return newServiceFields;
   if (newArticleSlug(key)) return newArticleFields;
+  const offer = offerPageSlug(key);
+  if (offer) return fieldsOfOffer(offer);
   const before = known.get(key);
   if (before) return before;
   const source = sourceOf(key);

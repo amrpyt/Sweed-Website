@@ -11,7 +11,7 @@ export const statuses = {
 export type Status = keyof typeof statuses;
 export const isStatus = (value?: string): value is Status => Boolean(value && value in statuses);
 
-export const forms = { booking: "حجز", offer: "عرض", whatsapp: "واتساب" } as const;
+export const forms = { booking: "حجز", offer: "عرض", whatsapp: "واتساب", landing: "صفحة هبوط" } as const;
 
 export const deliveries: Record<string, string> = {
   waiting: "في الطابور",
@@ -56,6 +56,7 @@ const actions: Record<string, string> = {
   "content:image": "رفع صورة",
   "content:service": "ضاف خدمة جديدة",
   "content:article": "ضاف مقال جديد",
+  "content:offer": "ضاف صفحة هبوط",
   "content:hide": "أخفى صفحة ضافها",
   "content:show": "رجع صفحة للموقع",
 };

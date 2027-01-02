@@ -204,6 +204,40 @@ describe("تعديل المحتوى", () => {
     ]);
   });
 
+  test("صفحة هبوط: نسخة من عرض بتبدأ مسودة، والمكتوبة في الملفات بتتخفي وترجع", async () => {
+    const { as } = await owner(t);
+    const values = [
+      { path: "name", value: "عرض تجربة" },
+      { path: "code", value: "LP-03" },
+    ];
+    const create = { slug: "test-offer", values };
+    await as.mutation(api.content.createOffer, create);
+    await expect(as.mutation(api.content.createOffer, create)).rejects.toThrow(
+      "slug-taken",
+    );
+    await expect(
+      as.mutation(api.content.createOffer, { slug: "x", values: [] }),
+    ).rejects.toThrow("too-long");
+    await expect(t.mutation(api.content.createOffer, create)).rejects.toThrow(
+      "denied",
+    );
+    expect(await live()).toEqual([]);
+    const key = "offer/test-offer";
+    await as.mutation(api.content.publish, { key, revision: 1 });
+    expect(await live()).toEqual([{ key, values }]);
+
+    const written = "offer/asas";
+    const hide = (hidden: boolean, revision: number) =>
+      as.mutation(api.content.setHidden, { key: written, hidden, revision });
+    await hide(true, 0);
+    expect((await live()).find((row) => row.key === written)?.values).toEqual([
+      { path: "hidden", value: "1" },
+    ]);
+    await expect(hide(false, 0)).rejects.toThrow("stale");
+    await hide(false, 1);
+    expect((await live()).map((row) => row.key)).toEqual([key]);
+  });
+
   test("مقال من ملفات الموقع ما بيتخفيش من هنا", async () => {
     const { as } = await owner(t);
     const key = "articles/ads-without-return";

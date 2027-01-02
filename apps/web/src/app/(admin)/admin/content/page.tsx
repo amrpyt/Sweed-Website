@@ -4,6 +4,7 @@ import { when } from "@/features/admin/labels";
 import { backend, requirePerson } from "@/features/admin/session";
 import { AdminShell } from "@/features/admin/shell";
 import { addedPiece, groups } from "@/features/content/pieces";
+import { offerPageKey, writtenOffers } from "@content/new-offer-pages";
 
 const adding = {
   service: {
@@ -22,20 +23,35 @@ const adding = {
     draft: "لسه ما اتنشرش",
     hidden: "مخفي",
   },
+  offer: {
+    title: "صفحات الهبوط للإعلانات",
+    text: "قالب واحد ثابت، وكل عرض ببياناته. بتظهر للي معاه اللينك بس، ومش في القايمة ولا في جوجل.",
+    href: "/admin/content/new-offer",
+    button: "صفحة هبوط جديدة",
+    draft: "لسه ما اتنشرتش",
+    hidden: "مخفية",
+  },
 } as const;
-const kinds = ["service", "article"] as const;
+const kinds = ["offer", "service", "article"] as const;
 
 export default async function ContentPage() {
   const person = await requirePerson("editor");
   const list = await backend().fetchAuthQuery(api.content.list, {});
   const rows = new Map(list.map((row) => [row.key, row]));
   const added = list.filter((row) => row.waiting || row.version);
+  /* صفحات الهبوط المكتوبة في الملفات بتظهر في القايمة حتى لو عمرها ما اتعدلت. */
+  const written = Object.entries(writtenOffers).map(([slug, { name }]) => {
+    const key = offerPageKey(slug);
+    const row = rows.get(key);
+    return { waiting: false, draftBy: undefined, publishedAt: undefined, publishedBy: undefined, hidden: false, ...row, key, name: row?.name || name, written: true };
+  });
+  const listed = [...written, ...added.filter((row) => !addedPiece(row.key)?.written).map((row) => ({ ...row, written: false }))];
   return (
     <AdminShell person={person} active="/admin/content" title="المحتوى">
       <p>اختار الصفحة، عدل الكلمة أو الصورة، احفظ مسودة، عاين، وبعدها انشر.</p>
       {kinds.map((kind) => {
         const say = adding[kind];
-        const mine = added.filter((row) => addedPiece(row.key)?.kind === kind);
+        const mine = listed.filter((row) => addedPiece(row.key)?.kind === kind);
         return (
           <section key={kind} className="ad-card">
             <h2>{say.title}</h2>
@@ -52,7 +68,7 @@ export default async function ContentPage() {
                     <div>
                       <a href={`/admin/content/${row.key}`}>{row.name || "من غير عنوان"}</a>
                       <small>
-                        {row.publishedAt ? `آخر نشر ${when(row.publishedAt)}، ${row.publishedBy}` : say.draft}
+                        {row.publishedAt ? `آخر نشر ${when(row.publishedAt)}، ${row.publishedBy}` : row.written ? "الكلام الأصلي" : say.draft}
                       </small>
                     </div>
                     {row.hidden ? <span className="ad-tag">{say.hidden}</span> : null}

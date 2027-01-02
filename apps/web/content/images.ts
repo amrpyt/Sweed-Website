@@ -87,6 +87,71 @@ export const images = {
   "home-20": { src: "/approved/images/home-20.webp", width: 720, height: 480 },
   "home-21": { src: "/approved/images/home-21.webp", width: 720, height: 480 },
   "home-22": { src: "/approved/images/home-22.webp", width: 720, height: 480 },
+  "offer-page-card": {
+    src: "/approved/images/offer-page-card.webp",
+    width: 900,
+    height: 1325,
+  },
+  "offer-page-check": {
+    src: "/approved/images/offer-page-check.webp",
+    width: 900,
+    height: 1325,
+  },
+  "offer-page-files": {
+    src: "/approved/images/offer-page-files.webp",
+    width: 900,
+    height: 1325,
+  },
+  "offer-page-guide": {
+    src: "/approved/images/offer-page-guide.webp",
+    width: 900,
+    height: 1325,
+  },
+  "offer-page-logos": {
+    src: "/approved/images/offer-page-logos.webp",
+    width: 900,
+    height: 1325,
+  },
+  "offer-page-proof": {
+    src: "/approved/images/offer-page-proof.webp",
+    width: 900,
+    height: 1325,
+  },
+  "offer-page-quote": {
+    src: "/approved/images/offer-page-quote.webp",
+    width: 900,
+    height: 1325,
+  },
+  "offer-page-report": {
+    src: "/approved/images/offer-page-report.webp",
+    width: 900,
+    height: 1325,
+  },
+  "offer-page-rivals": {
+    src: "/approved/images/offer-page-rivals.webp",
+    width: 900,
+    height: 1325,
+  },
+  "offer-page-shop-before": {
+    src: "/approved/images/offer-page-shop-before.webp",
+    width: 1400,
+    height: 972,
+  },
+  "offer-page-shop": {
+    src: "/approved/images/offer-page-shop.webp",
+    width: 1400,
+    height: 972,
+  },
+  "offer-page-size": {
+    src: "/approved/images/offer-page-size.webp",
+    width: 900,
+    height: 1325,
+  },
+  "offer-page-words": {
+    src: "/approved/images/offer-page-words.webp",
+    width: 900,
+    height: 1325,
+  },
   "offers-01": {
     src: "/approved/images/offers-01.webp",
     width: 1600,

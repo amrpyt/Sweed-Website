@@ -27,7 +27,7 @@ const choice = v.object({ value: v.string(), shown: v.string(), text: v.optional
 
 /** الخانات بنفس أسماء الفورم المعتمد. */
 export const requestFields = {
-  form: v.union(v.literal("booking"), v.literal("offer"), v.literal("whatsapp")),
+  form: v.union(v.literal("booking"), v.literal("offer"), v.literal("whatsapp"), v.literal("landing")),
   name: v.string(),
   phone: v.string(),
   offer: v.optional(v.string()),

@@ -2,8 +2,9 @@ import { fetchMutation } from "convex/nextjs";
 import { z } from "zod";
 import { articles } from "@content/articles";
 import { api } from "../../../../convex/_generated/api";
-import { CONSENT_VERSION, requestSchemaWith, shownDay, type RequestValues } from "@/features/requests/schema";
-import { publishedArticles, publishedServices } from "@/features/content/published";
+import type { OfferPage } from "@content/new-offer-pages";
+import { CONSENT_VERSION, LANDING_CONSENT_VERSION, requestSchemaWith, shownDay, type RequestValues } from "@/features/requests/schema";
+import { publishedArticles, publishedOfferPages, publishedServices } from "@/features/content/published";
 import { backendUrl, isBackendConnected, serverKey } from "@/lib/backend";
 import { isBookingLive } from "@/lib/booking-flag";
 import { isHuman } from "@/lib/human-check";
@@ -21,9 +22,27 @@ const envelope = z.strictObject({ request: z.unknown(), website: z.string().max(
 const reply = (body: object, status: number) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
-function toRow(values: RequestValues) {
-  const { page, source, qr, utm } = values;
-  const origin = { page, source: source || undefined, qr: qr || undefined, utm };
+type Landing = Extract<RequestValues, { form: "landing" }>;
+
+/** الكلام بيتسجل من صفحة العرض نفسها، مش من اللي المتصفح بعته. */
+function landingRow({ n, t, pains, option }: Landing, { name, code, pains: shown, form }: OfferPage) {
+  const marked = shown.items.filter(({ text }) => pains.includes(text)).map(({ text }) => text);
+  const answer = form.options.find((text) => text === option);
+  const message = [marked.length ? `علم على: ${marked.join("، ")}` : "", answer ? `${form.question} ${answer}` : ""].filter(Boolean).join("\n");
+  return {
+    form: "landing" as const,
+    name: n,
+    phone: t,
+    offer: `${name}، ${code}`,
+    message: message || undefined,
+    consent: { at: Date.now(), version: LANDING_CONSENT_VERSION },
+  };
+}
+
+function toRow(values: RequestValues, page?: OfferPage) {
+  const { page: path, source, qr, utm } = values;
+  const origin = { page: path, source: source || undefined, qr: qr || undefined, utm };
+  if (values.form === "landing") return { ...landingRow(values, page!), ...origin };
   if (values.form === "offer")
     return { form: "offer" as const, name: values.n, phone: values.t, offer: values.o || undefined, ...origin };
   const { need, pain, sec, stg, goal, who, hour, place } = values;
@@ -55,6 +74,11 @@ export async function POST(request: Request) {
   const parsed = requestSchemaWith(services.map(({ name }) => name)).safeParse(outer.data.request);
   if (!parsed.success) return reply({ ok: false, field: String(parsed.error.issues[0]?.path[0] ?? "form") }, 422);
 
+  const asked = parsed.data;
+  /* المخفية واللي ميعادها خلص مقبولين، لنفس السبب. */
+  const page = asked.form === "landing" ? (await publishedOfferPages().catch(() => [])).find(({ slug }) => slug === asked.offer) : undefined;
+  if (asked.form === "landing" && !page) return reply({ ok: false, field: "offer" }, 422);
+
   if (!isBackendConnected()) return reply({ ok: false }, 503);
   if (!(await isHuman(outer.data.human))) return reply({ ok: false }, 403);
 
@@ -69,7 +93,7 @@ export async function POST(request: Request) {
         idempotencyKey: parsed.data.key,
         isTest: !isSiteLaunched() || process.env.VERCEL_ENV === "preview",
         exclusive: isBookingLive(),
-        request: toRow(parsed.data),
+        request: toRow(parsed.data, page),
         articles: read.length ? read : undefined,
       },
       { url: backendUrl() },

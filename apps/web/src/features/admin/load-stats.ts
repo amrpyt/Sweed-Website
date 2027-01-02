@@ -2,7 +2,7 @@ import "server-only";
 import { api } from "../../../convex/_generated/api";
 import { articles, fullTitle } from "@content/articles";
 import { loadContent } from "@/features/content/load";
-import { publishedArticles, publishedServices } from "@/features/content/published";
+import { publishedArticles, publishedOfferPages, publishedServices } from "@/features/content/published";
 import { backend } from "./session";
 import { articleStats, readRange, startsAt, summarise, type ReadRow, type StatRow } from "./stats";
 
@@ -35,12 +35,16 @@ export async function loadStats(params: { period?: string; from?: string; to?: s
     more = !result.isDone;
   }
   await loadContent();
-  const [services, added] = await Promise.all([publishedServices().catch(() => []), publishedArticles().catch(() => [])]);
+  const [services, added, offers] = await Promise.all([
+    publishedServices().catch(() => []),
+    publishedArticles().catch(() => []),
+    publishedOfferPages().catch(() => []),
+  ]);
   const written = [...articles, ...added].map((article) => ({ slug: article.slug, name: fullTitle(article) }));
   return {
     period: range.period,
     complete: done,
-    stats: summarise(rows, range, [...services, ...added.map((article) => ({ route: article.route, name: fullTitle(article) }))]),
+    stats: summarise(rows, range, [...services, ...added.map((article) => ({ route: article.route, name: fullTitle(article) })), ...offers.map(({ route, name }) => ({ route, name: `صفحة هبوط ${name}` }))]),
     articles: articleStats(reads, written),
   };
 }

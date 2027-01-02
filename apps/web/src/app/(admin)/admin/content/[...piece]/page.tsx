@@ -38,7 +38,7 @@ export default async function PiecePage({ params }: { params: Promise<{ piece: s
   const { piece, versions } = await backend().fetchAuthQuery(api.content.piece, { key });
   const added = addedPiece(key);
   /* خدمة أو مقال لسه ما اتضافتش، أو مسودتها اتلغت قبل ما تتنشر. */
-  if (added && !piece?.draft && !piece?.version) redirect("/admin/content");
+  if (added && !added.written && !piece?.draft && !piece?.version) redirect("/admin/content");
   const fields = pieceFields(key).map((field) =>
     field.type === "image" && field.original
       ? { ...field, src: images[field.original as ImageName].src as string }
@@ -55,16 +55,16 @@ export default async function PiecePage({ params }: { params: Promise<{ piece: s
       changes: i + 1 < versions.length || version.version === 1 ? changes(key, versions[i + 1]?.values ?? [], version.values) : [],
     })),
     /* اللي اتضاف من اللوحة مالوش كلام أصلي يرجعله. */
-    ...(added ? [] : [{ version: 0, by: "", when: "", note: "", changes: [] }]),
+    ...(added && !added.written ? [] : [{ version: 0, by: "", when: "", note: "", changes: [] }]),
   ];
   const hidden = piece?.live?.some(({ path }) => path === "hidden") ?? false;
   return (
-    <AdminShell person={person} active="/admin/content" title={(added && edited.get(added.kind === "article" ? "title" : "name")) || info.title}>
+    <AdminShell person={person} active="/admin/content" title={(added && values[added.kind === "article" ? "title" : "name"]) || info.title}>
       <p>
         <Link href="/admin/content">كل الصفحات</Link>
       </p>
       {added ? (
-        <Visibility piece={key} kind={added.kind} page={added.page} revision={piece!.revision} published={Boolean(piece!.version)} hidden={hidden} />
+        <Visibility piece={key} kind={added.kind} page={added.page} revision={piece?.revision ?? 0} published={Boolean(added.written || piece?.version)} hidden={hidden} />
       ) : null}
       <ContentEditor
         piece={key}

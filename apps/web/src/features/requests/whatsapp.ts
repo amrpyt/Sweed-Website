@@ -8,7 +8,14 @@ const answer = ({ shown, text, pack }: Answer) => [shown, pack, text].filter(Boo
 /** رسالة الواتساب فيها نفس اللي الزائر كتبه، عشان ما يكتبوش تاني لو الطلب ما وصلش. */
 export function requestWhatsappLink(request: RequestInput) {
   const rows: [string, string | undefined][] =
-    request.form === "offer"
+    request.form === "landing"
+      ? [
+          ["الاسم", request.n],
+          ["الواتساب", request.t],
+          ["اللي حاصل معايا", request.pains?.join("، ")],
+          ["مشروعي", request.option],
+        ]
+      : request.form === "offer"
       ? [
           ["العرض", request.o],
           ["الاسم", request.n],

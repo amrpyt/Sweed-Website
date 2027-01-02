@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { applyEdits } from "@content/editable";
 import { wrongValue, type Field } from "@content/fields";
-import { checked, pieceFields, pieceKeys } from "./pieces";
+import { addedPiece, checked, pieceFields, pieceKeys } from "./pieces";
 
 const content = join(import.meta.dir, "../../../content");
 
@@ -52,6 +52,30 @@ describe("تعديل المحتوى من اللوحة", () => {
       { key: "__proto__", values: [{ path: "x", value: "لأ" }] },
     ]);
     expect(edits).toEqual({ "pages/home": { "hero.title": "عنوان جديد" } });
+  });
+
+  test("صفحة الهبوط بتتعدل من اللوحة، والمكتوبة منها ليها كلام أصلي", () => {
+    expect(addedPiece("offer/asas")).toMatchObject({
+      kind: "offer",
+      page: "/offer/asas",
+      written: true,
+    });
+    expect(addedPiece("offer/new-one")).toMatchObject({ written: false });
+    expect(addedPiece("offer/Bad One")).toBeUndefined();
+    const price = (key: string) =>
+      pieceFields(key).find(({ path }) => path === "price.now")!.original;
+    expect([price("offer/asas"), price("offer/new-one")]).toEqual([
+      "54990",
+      "",
+    ]);
+    const saved = [
+      { path: "price.now", value: "49990" },
+      { path: "icon", value: "لأ" },
+      { path: "hidden", value: "1" },
+    ];
+    expect(checked([{ key: "offer/asas", values: saved }])).toEqual({
+      "offer/asas": { "price.now": 49990, hidden: "1" },
+    });
   });
 
   test("كل نوع خانة بيراجع قيمته", () => {

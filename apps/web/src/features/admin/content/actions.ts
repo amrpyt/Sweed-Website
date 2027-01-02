@@ -2,7 +2,7 @@
 
 import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { wrongValue } from "@content/fields";
+import { parsed, wrongValue } from "@content/fields";
 import {
   articleKey,
   newArticleFields,
@@ -10,6 +10,16 @@ import {
   unfinishedArticle,
   wrongArticleSlug,
 } from "@content/new-articles";
+import {
+  copyOfOffer,
+  nextCode,
+  offerPageFields,
+  offerPageKey,
+  offerPageSlug,
+  unfinishedOffer,
+  writtenOffers,
+  wrongOfferSlug,
+} from "@content/new-offer-pages";
 import {
   newServiceFields,
   serviceKey,
@@ -110,7 +120,40 @@ export async function createArticle(_: Saved, form: FormData): Promise<Saved> {
   return answer.error ? answer : redirect(pathOf(articleKey(slug)));
 }
 
-/** اللي ناقص في مسودة الخدمة أو المقال الجديد. */
+/**
+ * صفحة هبوط جديدة بكلام عرض موجود، عشان يتغير فيها البيانات بس. السعر والميعاد والآراء
+ * ما بيتنسخوش، والكود بيتكتب لوحده.
+ */
+export async function createOffer(_: Saved, form: FormData): Promise<Saved> {
+  const { name, slug } = written(form);
+  const from = String(form.get("from") ?? "");
+  const answer = await attempt<Saved>(async () => {
+    const error =
+      (name ? undefined : "اكتب اسم العرض.") ??
+      wrongValue(offerPageFields[0]!, name) ??
+      wrongOfferSlug(slug);
+    if (error) return { error };
+    const drafts = await backend().fetchAuthQuery(api.content.drafts, {});
+    const all: Record<string, Values> = { ...writtenOffers };
+    for (const { key, values } of drafts) {
+      const offer = offerPageSlug(key);
+      if (!offer) continue;
+      const edited = values.map(({ path, value }) => [path, value] as const);
+      all[offer] = { ...all[offer], ...Object.fromEntries(edited) };
+    }
+    const code = nextCode(
+      Object.values(all).map((values) => values.code ?? ""),
+    );
+    await backend().fetchAuthMutation(api.content.createOffer, {
+      slug,
+      values: copyOfOffer(all[from] ?? {}, name, code),
+    });
+    return {};
+  });
+  return answer.error ? answer : redirect(pathOf(offerPageKey(slug)));
+}
+
+/** اللي ناقص في مسودة الخدمة أو المقال أو صفحة الهبوط. */
 async function missing(key: string): Promise<Record<string, string>> {
   const kind = addedPiece(key)?.kind;
   if (!kind) return {};
@@ -119,6 +162,14 @@ async function missing(key: string): Promise<Record<string, string>> {
     (piece?.draft ?? []).map(({ path, value }) => [path, value]),
   );
   if (kind === "article") return unfinishedArticle(values);
+  if (kind === "offer") {
+    const slug = offerPageSlug(key)!;
+    const whole: Record<string, unknown> = { ...writtenOffers[slug] };
+    for (const field of pieceFields(key))
+      if (values[field.path] !== undefined)
+        whole[field.path] = parsed(field, values[field.path]!);
+    return unfinishedOffer(whole);
+  }
   const rows = await backend().fetchAuthQuery(api.content.list, {});
   const others = rows.flatMap((row) =>
     row.key !== key && addedPiece(row.key)?.kind === "service" && row.name

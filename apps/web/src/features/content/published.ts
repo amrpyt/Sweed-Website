@@ -2,6 +2,7 @@ import { fetchQuery } from "convex/nextjs";
 import { unstable_cache } from "next/cache";
 import { ENOUGH } from "@content/articles/most-read";
 import { articlesIn } from "@content/new-articles";
+import { offerPagesIn } from "@content/new-offer-pages";
 import { servicesIn } from "@content/new-services";
 import { api } from "../../../convex/_generated/api";
 import { backendUrl, isBackendConnected, serverKey } from "@/lib/backend";
@@ -49,3 +50,7 @@ export const publishedServices = async () =>
 /** المقالات الجديدة المنشورة ومعاها المخفية. */
 export const publishedArticles = async () =>
   isBackendConnected() ? articlesIn(checked(await published())) : [];
+
+/** صفحات الهبوط ومعاها المخفية. الصفحتين المكتوبين في الملفات موجودين حتى من غير قاعدة. */
+export const publishedOfferPages = async () =>
+  offerPagesIn(isBackendConnected() ? checked(await published()) : {});

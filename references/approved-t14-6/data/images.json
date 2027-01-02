@@ -1,0 +1,2791 @@
+[
+ {
+  "file": "images/about-01.webp",
+  "size": [
+   720,
+   576
+  ],
+  "kb": 12,
+  "alt": "",
+  "pages": [
+   "about",
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/about-02.webp",
+  "size": [
+   720,
+   480
+  ],
+  "kb": 38,
+  "alt": "",
+  "pages": [
+   "about",
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/about-03.webp",
+  "size": [
+   640,
+   877
+  ],
+  "kb": 25,
+  "alt": "محمد سويد، المؤسس ورئيس مجلس الإدارة",
+  "pages": [
+   "about"
+  ]
+ },
+ {
+  "file": "images/about-04.webp",
+  "size": [
+   800,
+   699
+  ],
+  "kb": 25,
+  "alt": "",
+  "pages": [
+   "about"
+  ]
+ },
+ {
+  "file": "images/about-05.webp",
+  "size": [
+   800,
+   699
+  ],
+  "kb": 23,
+  "alt": "",
+  "pages": [
+   "about"
+  ]
+ },
+ {
+  "file": "images/about-06.webp",
+  "size": [
+   800,
+   699
+  ],
+  "kb": 24,
+  "alt": "",
+  "pages": [
+   "about"
+  ]
+ },
+ {
+  "file": "images/about-07.webp",
+  "size": [
+   800,
+   699
+  ],
+  "kb": 33,
+  "alt": "",
+  "pages": [
+   "about"
+  ]
+ },
+ {
+  "file": "images/about-08.webp",
+  "size": [
+   800,
+   699
+  ],
+  "kb": 29,
+  "alt": "",
+  "pages": [
+   "about"
+  ]
+ },
+ {
+  "file": "images/articles-01.webp",
+  "size": [
+   1200,
+   800
+  ],
+  "kb": 102,
+  "alt": "",
+  "pages": [
+   "articles"
+  ]
+ },
+ {
+  "file": "images/articles-02.webp",
+  "size": [
+   640,
+   427
+  ],
+  "kb": 28,
+  "alt": "",
+  "pages": [
+   "articles",
+   "service-digital-marketing",
+   "service-media",
+   "article-ads-without-return",
+   "article-five-brand-decisions",
+   "article-marketing-metrics-that-matter",
+   "article-how-to-choose-marketing-package",
+   "article-why-ai-demo-helps-sales"
+  ]
+ },
+ {
+  "file": "images/articles-03.webp",
+  "size": [
+   900,
+   600
+  ],
+  "kb": 35,
+  "alt": "",
+  "pages": [
+   "articles",
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/articles-04.webp",
+  "size": [
+   900,
+   600
+  ],
+  "kb": 36,
+  "alt": "",
+  "pages": [
+   "articles",
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/home-01.svg",
+  "size": null,
+  "kb": 2,
+  "alt": "SWEED",
+  "pages": [
+   "home",
+   "about",
+   "services",
+   "portfolio",
+   "offers",
+   "articles",
+   "contact",
+   "service-branding",
+   "service-digital-marketing",
+   "service-consulting",
+   "service-identity",
+   "service-media",
+   "service-advertising",
+   "service-software-development",
+   "service-diagnosis",
+   "article-project-needs-direction",
+   "article-ads-without-return",
+   "article-five-brand-decisions",
+   "article-marketing-metrics-that-matter",
+   "article-how-to-choose-marketing-package",
+   "article-why-ai-demo-helps-sales"
+  ]
+ },
+ {
+  "file": "images/home-02.webp",
+  "size": [
+   1600,
+   900
+  ],
+  "kb": 62,
+  "alt": "واجهة مبنى SWEED",
+  "pages": [
+   "home",
+   "services",
+   "offers",
+   "articles",
+   "contact",
+   "service-branding",
+   "service-digital-marketing",
+   "service-consulting",
+   "service-identity",
+   "service-media",
+   "service-advertising",
+   "service-software-development",
+   "service-diagnosis",
+   "article-project-needs-direction",
+   "article-ads-without-return",
+   "article-five-brand-decisions",
+   "article-marketing-metrics-that-matter",
+   "article-how-to-choose-marketing-package",
+   "article-why-ai-demo-helps-sales"
+  ]
+ },
+ {
+  "file": "images/home-03.webp",
+  "size": [
+   1100,
+   619
+  ],
+  "kb": 37,
+  "alt": "اتفرج في دقيقتين: مين سويد، وبنشتغل إزاي",
+  "pages": [
+   "home",
+   "offers"
+  ]
+ },
+ {
+  "file": "images/home-04.webp",
+  "size": [
+   1100,
+   733
+  ],
+  "kb": 24,
+  "alt": "صورة لخدمة جلسة التشخيص",
+  "pages": [
+   "home",
+   "about",
+   "services",
+   "portfolio",
+   "offers",
+   "articles",
+   "contact",
+   "service-branding",
+   "service-digital-marketing",
+   "service-consulting",
+   "service-identity",
+   "service-media",
+   "service-advertising",
+   "service-software-development",
+   "service-diagnosis",
+   "article-project-needs-direction",
+   "article-ads-without-return",
+   "article-five-brand-decisions",
+   "article-marketing-metrics-that-matter",
+   "article-how-to-choose-marketing-package",
+   "article-why-ai-demo-helps-sales"
+  ]
+ },
+ {
+  "file": "images/home-05.webp",
+  "size": [
+   640,
+   427
+  ],
+  "kb": 31,
+  "alt": "صورة لخدمة الاستشارات وتطوير الأعمال",
+  "pages": [
+   "home",
+   "articles",
+   "article-project-needs-direction",
+   "article-ads-without-return",
+   "article-five-brand-decisions",
+   "article-why-ai-demo-helps-sales"
+  ]
+ },
+ {
+  "file": "images/home-06.webp",
+  "size": [
+   640,
+   427
+  ],
+  "kb": 37,
+  "alt": "صورة لخدمة تأسيس البراندات",
+  "pages": [
+   "home",
+   "services",
+   "articles",
+   "service-branding",
+   "service-identity",
+   "article-project-needs-direction",
+   "article-marketing-metrics-that-matter",
+   "article-how-to-choose-marketing-package",
+   "article-why-ai-demo-helps-sales"
+  ]
+ },
+ {
+  "file": "images/home-07.webp",
+  "size": [
+   720,
+   480
+  ],
+  "kb": 36,
+  "alt": "صورة لخدمة الهوية البصرية",
+  "pages": [
+   "home",
+   "services",
+   "portfolio",
+   "articles",
+   "service-identity",
+   "service-media",
+   "article-five-brand-decisions"
+  ]
+ },
+ {
+  "file": "images/home-08.webp",
+  "size": [
+   640,
+   427
+  ],
+  "kb": 25,
+  "alt": "صورة لخدمة التسويق الشهري",
+  "pages": [
+   "home",
+   "portfolio",
+   "articles",
+   "article-project-needs-direction",
+   "article-ads-without-return",
+   "article-how-to-choose-marketing-package",
+   "article-why-ai-demo-helps-sales"
+  ]
+ },
+ {
+  "file": "images/home-09.webp",
+  "size": [
+   640,
+   427
+  ],
+  "kb": 32,
+  "alt": "صورة لخدمة المحتوى والفيديو",
+  "pages": [
+   "home",
+   "services",
+   "portfolio",
+   "articles",
+   "service-consulting",
+   "service-media",
+   "service-diagnosis",
+   "article-ads-without-return",
+   "article-five-brand-decisions",
+   "article-marketing-metrics-that-matter",
+   "article-how-to-choose-marketing-package"
+  ]
+ },
+ {
+  "file": "images/home-10.webp",
+  "size": [
+   720,
+   405
+  ],
+  "kb": 20,
+  "alt": "صورة لخدمة الدعاية واللوحات والمطبوعات",
+  "pages": [
+   "home",
+   "offers"
+  ]
+ },
+ {
+  "file": "images/home-11.webp",
+  "size": [
+   640,
+   427
+  ],
+  "kb": 26,
+  "alt": "صورة لخدمة البرمجة",
+  "pages": [
+   "home",
+   "services",
+   "articles",
+   "service-media",
+   "service-software-development",
+   "article-project-needs-direction",
+   "article-ads-without-return",
+   "article-five-brand-decisions",
+   "article-marketing-metrics-that-matter"
+  ]
+ },
+ {
+  "file": "images/home-12.webp",
+  "size": [
+   900,
+   600
+  ],
+  "kb": 47,
+  "alt": "صورة مشروع تنظيم إدارة لمصنع",
+  "pages": [
+   "home",
+   "services",
+   "articles",
+   "service-consulting",
+   "article-project-needs-direction",
+   "article-why-ai-demo-helps-sales"
+  ]
+ },
+ {
+  "file": "images/home-13.webp",
+  "size": [
+   900,
+   600
+  ],
+  "kb": 46,
+  "alt": "صورة مشروع تطوير أعمال لمطعم",
+  "pages": [
+   "home",
+   "articles",
+   "service-digital-marketing",
+   "service-identity",
+   "article-ads-without-return",
+   "article-five-brand-decisions",
+   "article-marketing-metrics-that-matter"
+  ]
+ },
+ {
+  "file": "images/home-14.webp",
+  "size": [
+   900,
+   600
+  ],
+  "kb": 29,
+  "alt": "صورة مشروع تسويق شهري لمتجر أونلاين",
+  "pages": [
+   "home",
+   "services",
+   "articles",
+   "service-media",
+   "article-marketing-metrics-that-matter",
+   "article-how-to-choose-marketing-package"
+  ]
+ },
+ {
+  "file": "images/home-15.webp",
+  "size": [
+   900,
+   600
+  ],
+  "kb": 24,
+  "alt": "صورة مشروع منصة لشركة خدمات",
+  "pages": [
+   "home",
+   "portfolio",
+   "articles",
+   "article-how-to-choose-marketing-package",
+   "article-why-ai-demo-helps-sales"
+  ]
+ },
+ {
+  "file": "images/home-16.webp",
+  "size": [
+   900,
+   600
+  ],
+  "kb": 37,
+  "alt": "صورة مشروع حملة إعلانات لشركة",
+  "pages": [
+   "home",
+   "services",
+   "articles",
+   "service-identity",
+   "service-media",
+   "article-project-needs-direction"
+  ]
+ },
+ {
+  "file": "images/home-17.webp",
+  "size": [
+   900,
+   600
+  ],
+  "kb": 32,
+  "alt": "صورة مشروع هوية كاملة لبراند جديد",
+  "pages": [
+   "home",
+   "services",
+   "articles",
+   "service-identity",
+   "service-media",
+   "article-ads-without-return",
+   "article-five-brand-decisions"
+  ]
+ },
+ {
+  "file": "images/home-18.webp",
+  "size": [
+   720,
+   480
+  ],
+  "kb": 37,
+  "alt": "صورة مقال ليه بتتعب كتير والنتيجة قليلة؟",
+  "pages": [
+   "home",
+   "articles",
+   "service-identity",
+   "article-project-needs-direction"
+  ]
+ },
+ {
+  "file": "images/home-19.webp",
+  "size": [
+   720,
+   480
+  ],
+  "kb": 42,
+  "alt": "صورة مقال إعلاناتك مش بتبيع؟ راجع دول الأول",
+  "pages": [
+   "home",
+   "articles",
+   "service-digital-marketing",
+   "article-ads-without-return"
+  ]
+ },
+ {
+  "file": "images/home-20.webp",
+  "size": [
+   720,
+   480
+  ],
+  "kb": 30,
+  "alt": "صورة مقال إزاي تختار باقة التسويق الصح؟",
+  "pages": [
+   "home",
+   "portfolio",
+   "articles",
+   "service-media",
+   "article-how-to-choose-marketing-package"
+  ]
+ },
+ {
+  "file": "images/home-21.webp",
+  "size": [
+   720,
+   480
+  ],
+  "kb": 27,
+  "alt": "صورة مقال ليه العميل بيقرر أسرع لما يجرب؟",
+  "pages": [
+   "home",
+   "articles",
+   "service-media",
+   "article-why-ai-demo-helps-sales"
+  ]
+ },
+ {
+  "file": "images/home-22.webp",
+  "size": [
+   720,
+   480
+  ],
+  "kb": 48,
+  "alt": "صورة مقال 5 أرقام قبل ما تزود الميزانية",
+  "pages": [
+   "home",
+   "articles",
+   "service-digital-marketing",
+   "service-diagnosis",
+   "article-ads-without-return",
+   "article-marketing-metrics-that-matter"
+  ]
+ },
+ {
+  "file": "images/offers-01.webp",
+  "size": [
+   1600,
+   760
+  ],
+  "kb": 44,
+  "alt": "",
+  "pages": [
+   "offers",
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/offers-02.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 22,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/offers-03.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 22,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/offers-04.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 11,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/offers-05.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 13,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/offers-06.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 20,
+  "alt": "",
+  "pages": [
+   "offers",
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/offers-07.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 20,
+  "alt": "",
+  "pages": [
+   "offers",
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/offers-08.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 21,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/offers-09.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 20,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/offers-10.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 17,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/offers-11.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 22,
+  "alt": "",
+  "pages": [
+   "offers",
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/offers-12.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 21,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/offers-13.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 20,
+  "alt": "",
+  "pages": [
+   "offers",
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/offers-14.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 19,
+  "alt": "",
+  "pages": [
+   "offers",
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/offers-15.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 24,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/offers-16.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 14,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/offers-17.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 19,
+  "alt": "",
+  "pages": [
+   "offers",
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/offers-18.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 22,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/offers-19.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 20,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/offers-20.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 14,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/offers-21.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 24,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/offers-22.webp",
+  "size": [
+   760,
+   620
+  ],
+  "kb": 18,
+  "alt": "",
+  "pages": [
+   "offers"
+  ]
+ },
+ {
+  "file": "images/portfolio-01.webp",
+  "size": [
+   720,
+   900
+  ],
+  "kb": 37,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-02.webp",
+  "size": [
+   1600,
+   760
+  ],
+  "kb": 69,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-03.webp",
+  "size": [
+   560,
+   700
+  ],
+  "kb": 39,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-04.webp",
+  "size": [
+   560,
+   700
+  ],
+  "kb": 37,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/portfolio-05.webp",
+  "size": [
+   560,
+   700
+  ],
+  "kb": 32,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-06.webp",
+  "size": [
+   560,
+   700
+  ],
+  "kb": 59,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/portfolio-07.webp",
+  "size": [
+   560,
+   700
+  ],
+  "kb": 52,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/portfolio-08.webp",
+  "size": [
+   560,
+   700
+  ],
+  "kb": 39,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-09.webp",
+  "size": [
+   900,
+   640
+  ],
+  "kb": 43,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-10.webp",
+  "size": [
+   900,
+   640
+  ],
+  "kb": 49,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-11.webp",
+  "size": [
+   900,
+   640
+  ],
+  "kb": 39,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-12.webp",
+  "size": [
+   620,
+   480
+  ],
+  "kb": 30,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/portfolio-13.webp",
+  "size": [
+   620,
+   480
+  ],
+  "kb": 20,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-14.webp",
+  "size": [
+   620,
+   480
+  ],
+  "kb": 33,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-15.webp",
+  "size": [
+   400,
+   720
+  ],
+  "kb": 18,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/portfolio-16.webp",
+  "size": [
+   400,
+   720
+  ],
+  "kb": 24,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/portfolio-17.webp",
+  "size": [
+   400,
+   720
+  ],
+  "kb": 14,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-18.webp",
+  "size": [
+   400,
+   720
+  ],
+  "kb": 39,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/portfolio-19.webp",
+  "size": [
+   400,
+   720
+  ],
+  "kb": 19,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/portfolio-20.webp",
+  "size": [
+   400,
+   720
+  ],
+  "kb": 26,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-21.webp",
+  "size": [
+   400,
+   720
+  ],
+  "kb": 27,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/portfolio-22.webp",
+  "size": [
+   400,
+   720
+  ],
+  "kb": 27,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-23.webp",
+  "size": [
+   400,
+   720
+  ],
+  "kb": 22,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/portfolio-24.webp",
+  "size": [
+   400,
+   720
+  ],
+  "kb": 20,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/portfolio-25.webp",
+  "size": [
+   400,
+   720
+  ],
+  "kb": 25,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-26.webp",
+  "size": [
+   400,
+   720
+  ],
+  "kb": 26,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/portfolio-27.webp",
+  "size": [
+   1240,
+   560
+  ],
+  "kb": 26,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-28.webp",
+  "size": [
+   1240,
+   560
+  ],
+  "kb": 44,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-29.webp",
+  "size": [
+   1240,
+   560
+  ],
+  "kb": 62,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-30.webp",
+  "size": [
+   1240,
+   560
+  ],
+  "kb": 50,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-31.webp",
+  "size": [
+   1240,
+   560
+  ],
+  "kb": 41,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-32.webp",
+  "size": [
+   1240,
+   560
+  ],
+  "kb": 44,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-33.webp",
+  "size": [
+   1300,
+   900
+  ],
+  "kb": 58,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-identity",
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/portfolio-34.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 31,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/portfolio-35.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 24,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/portfolio-36.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 37,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/portfolio-37.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 58,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-38.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 32,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/portfolio-39.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 24,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-40.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 22,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-consulting"
+  ]
+ },
+ {
+  "file": "images/portfolio-41.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 43,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "offers",
+   "service-consulting",
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/portfolio-42.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 44,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-consulting"
+  ]
+ },
+ {
+  "file": "images/portfolio-43.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 22,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-44.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 21,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "offers"
+  ]
+ },
+ {
+  "file": "images/portfolio-45.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 30,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-consulting"
+  ]
+ },
+ {
+  "file": "images/portfolio-46.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 26,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-47.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 14,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-48.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 24,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-49.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 30,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "offers"
+  ]
+ },
+ {
+  "file": "images/portfolio-50.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 25,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-51.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 35,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-52.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 29,
+  "alt": "",
+  "pages": [
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/portfolio-53.webp",
+  "size": [
+   560,
+   440
+  ],
+  "kb": 24,
+  "alt": "",
+  "pages": [
+   "portfolio",
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/service-advertising-01.webp",
+  "size": [
+   864,
+   900
+  ],
+  "kb": 87,
+  "alt": "",
+  "pages": [
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/service-advertising-02.webp",
+  "size": [
+   1100,
+   640
+  ],
+  "kb": 31,
+  "alt": "",
+  "pages": [
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/service-advertising-03.webp",
+  "size": [
+   1100,
+   640
+  ],
+  "kb": 39,
+  "alt": "",
+  "pages": [
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/service-advertising-04.webp",
+  "size": [
+   760,
+   442
+  ],
+  "kb": 22,
+  "alt": "",
+  "pages": [
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/service-advertising-05.webp",
+  "size": [
+   941,
+   552
+  ],
+  "kb": 75,
+  "alt": "",
+  "pages": [
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/service-advertising-06.webp",
+  "size": [
+   1100,
+   640
+  ],
+  "kb": 46,
+  "alt": "",
+  "pages": [
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/service-advertising-07.webp",
+  "size": [
+   1100,
+   640
+  ],
+  "kb": 55,
+  "alt": "",
+  "pages": [
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/service-advertising-08.webp",
+  "size": [
+   1100,
+   640
+  ],
+  "kb": 55,
+  "alt": "",
+  "pages": [
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/service-branding-01.webp",
+  "size": [
+   819,
+   655
+  ],
+  "kb": 85,
+  "alt": "",
+  "pages": [
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/service-branding-02.webp",
+  "size": [
+   819,
+   655
+  ],
+  "kb": 46,
+  "alt": "مبنى سويد",
+  "pages": [
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/service-branding-03.webp",
+  "size": [
+   819,
+   655
+  ],
+  "kb": 56,
+  "alt": "",
+  "pages": [
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/service-branding-04.webp",
+  "size": [
+   420,
+   330
+  ],
+  "kb": 17,
+  "alt": "",
+  "pages": [
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/service-branding-05.webp",
+  "size": [
+   420,
+   330
+  ],
+  "kb": 19,
+  "alt": "",
+  "pages": [
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/service-branding-06.webp",
+  "size": [
+   420,
+   330
+  ],
+  "kb": 19,
+  "alt": "",
+  "pages": [
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/service-branding-07.webp",
+  "size": [
+   420,
+   330
+  ],
+  "kb": 21,
+  "alt": "",
+  "pages": [
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/service-branding-08.webp",
+  "size": [
+   420,
+   330
+  ],
+  "kb": 24,
+  "alt": "",
+  "pages": [
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/service-branding-09.webp",
+  "size": [
+   420,
+   330
+  ],
+  "kb": 22,
+  "alt": "",
+  "pages": [
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/service-branding-10.webp",
+  "size": [
+   420,
+   330
+  ],
+  "kb": 30,
+  "alt": "",
+  "pages": [
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/service-branding-11.webp",
+  "size": [
+   420,
+   330
+  ],
+  "kb": 18,
+  "alt": "",
+  "pages": [
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/service-branding-12.webp",
+  "size": [
+   1000,
+   260
+  ],
+  "kb": 23,
+  "alt": "",
+  "pages": [
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/service-branding-13.webp",
+  "size": [
+   1000,
+   260
+  ],
+  "kb": 32,
+  "alt": "",
+  "pages": [
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/service-branding-14.webp",
+  "size": [
+   1000,
+   260
+  ],
+  "kb": 23,
+  "alt": "",
+  "pages": [
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/service-branding-15.webp",
+  "size": [
+   620,
+   620
+  ],
+  "kb": 35,
+  "alt": "",
+  "pages": [
+   "service-branding",
+   "service-advertising",
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-consulting-01.webp",
+  "size": [
+   1040,
+   860
+  ],
+  "kb": 48,
+  "alt": "",
+  "pages": [
+   "service-consulting",
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-consulting-02.webp",
+  "size": [
+   420,
+   420
+  ],
+  "kb": 13,
+  "alt": "",
+  "pages": [
+   "service-consulting",
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-consulting-03.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 26,
+  "alt": "",
+  "pages": [
+   "service-consulting"
+  ]
+ },
+ {
+  "file": "images/service-consulting-04.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 24,
+  "alt": "",
+  "pages": [
+   "service-consulting",
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-consulting-05.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 21,
+  "alt": "",
+  "pages": [
+   "service-consulting",
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-consulting-06.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 17,
+  "alt": "",
+  "pages": [
+   "service-consulting",
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-consulting-07.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 20,
+  "alt": "",
+  "pages": [
+   "service-consulting",
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-consulting-08.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 23,
+  "alt": "",
+  "pages": [
+   "service-consulting"
+  ]
+ },
+ {
+  "file": "images/service-consulting-09.webp",
+  "size": [
+   620,
+   620
+  ],
+  "kb": 25,
+  "alt": "",
+  "pages": [
+   "service-consulting",
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-consulting-10.webp",
+  "size": [
+   720,
+   640
+  ],
+  "kb": 33,
+  "alt": "",
+  "pages": [
+   "service-consulting",
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-consulting-11.webp",
+  "size": [
+   900,
+   620
+  ],
+  "kb": 49,
+  "alt": "",
+  "pages": [
+   "service-consulting",
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-consulting-12.webp",
+  "size": [
+   900,
+   620
+  ],
+  "kb": 47,
+  "alt": "",
+  "pages": [
+   "service-consulting"
+  ]
+ },
+ {
+  "file": "images/service-consulting-13.webp",
+  "size": [
+   620,
+   620
+  ],
+  "kb": 31,
+  "alt": "",
+  "pages": [
+   "service-consulting",
+   "service-media",
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-diagnosis-01.webp",
+  "size": [
+   1040,
+   860
+  ],
+  "kb": 39,
+  "alt": "جلسة تشخيص مع استشاري",
+  "pages": [
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-diagnosis-02.webp",
+  "size": [
+   620,
+   620
+  ],
+  "kb": 45,
+  "alt": "",
+  "pages": [
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-diagnosis-03.webp",
+  "size": [
+   620,
+   620
+  ],
+  "kb": 19,
+  "alt": "",
+  "pages": [
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-diagnosis-04.webp",
+  "size": [
+   720,
+   640
+  ],
+  "kb": 19,
+  "alt": "",
+  "pages": [
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-diagnosis-05.webp",
+  "size": [
+   720,
+   640
+  ],
+  "kb": 37,
+  "alt": "",
+  "pages": [
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-diagnosis-06.webp",
+  "size": [
+   720,
+   640
+  ],
+  "kb": 35,
+  "alt": "",
+  "pages": [
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-diagnosis-07.webp",
+  "size": [
+   720,
+   640
+  ],
+  "kb": 30,
+  "alt": "",
+  "pages": [
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-diagnosis-08.webp",
+  "size": [
+   760,
+   460
+  ],
+  "kb": 38,
+  "alt": "",
+  "pages": [
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-diagnosis-09.webp",
+  "size": [
+   760,
+   440
+  ],
+  "kb": 57,
+  "alt": "",
+  "pages": [
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-digital-marketing-01.webp",
+  "size": [
+   820,
+   820
+  ],
+  "kb": 42,
+  "alt": "",
+  "pages": [
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/service-digital-marketing-02.webp",
+  "size": [
+   320,
+   320
+  ],
+  "kb": 17,
+  "alt": "",
+  "pages": [
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/service-digital-marketing-03.webp",
+  "size": [
+   320,
+   320
+  ],
+  "kb": 21,
+  "alt": "",
+  "pages": [
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/service-digital-marketing-04.webp",
+  "size": [
+   320,
+   320
+  ],
+  "kb": 14,
+  "alt": "",
+  "pages": [
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/service-digital-marketing-05.webp",
+  "size": [
+   320,
+   320
+  ],
+  "kb": 16,
+  "alt": "",
+  "pages": [
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/service-digital-marketing-06.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 25,
+  "alt": "",
+  "pages": [
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/service-digital-marketing-07.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 20,
+  "alt": "",
+  "pages": [
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/service-digital-marketing-08.webp",
+  "size": [
+   560,
+   300
+  ],
+  "kb": 23,
+  "alt": "",
+  "pages": [
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/service-digital-marketing-09.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 23,
+  "alt": "",
+  "pages": [
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/service-digital-marketing-10.webp",
+  "size": [
+   1000,
+   260
+  ],
+  "kb": 21,
+  "alt": "",
+  "pages": [
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/service-digital-marketing-11.webp",
+  "size": [
+   1500,
+   700
+  ],
+  "kb": 97,
+  "alt": "",
+  "pages": [
+   "service-digital-marketing",
+   "service-consulting",
+   "service-media",
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/service-digital-marketing-12.webp",
+  "size": [
+   560,
+   300
+  ],
+  "kb": 20,
+  "alt": "",
+  "pages": [
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/service-digital-marketing-13.webp",
+  "size": [
+   560,
+   300
+  ],
+  "kb": 22,
+  "alt": "",
+  "pages": [
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/service-digital-marketing-14.webp",
+  "size": [
+   620,
+   620
+  ],
+  "kb": 40,
+  "alt": "",
+  "pages": [
+   "service-digital-marketing",
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-identity-01.webp",
+  "size": [
+   1024,
+   701
+  ],
+  "kb": 67,
+  "alt": "",
+  "pages": [
+   "service-identity",
+   "service-media",
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/service-identity-02.webp",
+  "size": [
+   777,
+   777
+  ],
+  "kb": 60,
+  "alt": "",
+  "pages": [
+   "service-identity",
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-identity-03.webp",
+  "size": [
+   852,
+   1460
+  ],
+  "kb": 70,
+  "alt": "",
+  "pages": [
+   "service-identity"
+  ]
+ },
+ {
+  "file": "images/service-identity-04.webp",
+  "size": [
+   836,
+   774
+  ],
+  "kb": 32,
+  "alt": "",
+  "pages": [
+   "service-identity",
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-identity-05.webp",
+  "size": [
+   728,
+   760
+  ],
+  "kb": 12,
+  "alt": "",
+  "pages": [
+   "service-identity"
+  ]
+ },
+ {
+  "file": "images/service-identity-06.webp",
+  "size": [
+   760,
+   537
+  ],
+  "kb": 14,
+  "alt": "",
+  "pages": [
+   "service-identity"
+  ]
+ },
+ {
+  "file": "images/service-identity-07.webp",
+  "size": [
+   760,
+   551
+  ],
+  "kb": 15,
+  "alt": "",
+  "pages": [
+   "service-identity"
+  ]
+ },
+ {
+  "file": "images/service-identity-08.webp",
+  "size": [
+   860,
+   608
+  ],
+  "kb": 40,
+  "alt": "",
+  "pages": [
+   "service-identity"
+  ]
+ },
+ {
+  "file": "images/service-identity-09.webp",
+  "size": [
+   760,
+   537
+  ],
+  "kb": 13,
+  "alt": "",
+  "pages": [
+   "service-identity"
+  ]
+ },
+ {
+  "file": "images/service-identity-10.webp",
+  "size": [
+   800,
+   565
+  ],
+  "kb": 39,
+  "alt": "",
+  "pages": [
+   "service-identity"
+  ]
+ },
+ {
+  "file": "images/service-identity-11.webp",
+  "size": [
+   800,
+   433
+  ],
+  "kb": 18,
+  "alt": "",
+  "pages": [
+   "service-identity"
+  ]
+ },
+ {
+  "file": "images/service-identity-12.webp",
+  "size": [
+   800,
+   433
+  ],
+  "kb": 21,
+  "alt": "",
+  "pages": [
+   "service-identity"
+  ]
+ },
+ {
+  "file": "images/service-identity-13.webp",
+  "size": [
+   700,
+   435
+  ],
+  "kb": 7,
+  "alt": "",
+  "pages": [
+   "service-identity"
+  ]
+ },
+ {
+  "file": "images/service-identity-14.webp",
+  "size": [
+   900,
+   535
+  ],
+  "kb": 18,
+  "alt": "",
+  "pages": [
+   "service-identity"
+  ]
+ },
+ {
+  "file": "images/service-identity-15.webp",
+  "size": [
+   848,
+   820
+  ],
+  "kb": 49,
+  "alt": "",
+  "pages": [
+   "service-identity"
+  ]
+ },
+ {
+  "file": "images/service-identity-16.webp",
+  "size": [
+   720,
+   640
+  ],
+  "kb": 27,
+  "alt": "",
+  "pages": [
+   "service-identity",
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-identity-17.webp",
+  "size": [
+   620,
+   620
+  ],
+  "kb": 34,
+  "alt": "",
+  "pages": [
+   "service-identity",
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/service-media-01.webp",
+  "size": [
+   864,
+   500
+  ],
+  "kb": 61,
+  "alt": "",
+  "pages": [
+   "service-media",
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/service-media-02.webp",
+  "size": [
+   340,
+   560
+  ],
+  "kb": 20,
+  "alt": "",
+  "pages": [
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/service-media-03.webp",
+  "size": [
+   340,
+   560
+  ],
+  "kb": 13,
+  "alt": "",
+  "pages": [
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/service-media-04.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 27,
+  "alt": "",
+  "pages": [
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/service-media-05.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 13,
+  "alt": "",
+  "pages": [
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/service-media-06.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 24,
+  "alt": "",
+  "pages": [
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/service-media-07.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 22,
+  "alt": "",
+  "pages": [
+   "service-media"
+  ]
+ },
+ {
+  "file": "images/service-media-08.webp",
+  "size": [
+   1024,
+   600
+  ],
+  "kb": 58,
+  "alt": "",
+  "pages": [
+   "service-media",
+   "service-advertising"
+  ]
+ },
+ {
+  "file": "images/service-software-development-01.webp",
+  "size": [
+   1300,
+   860
+  ],
+  "kb": 38,
+  "alt": "",
+  "pages": [
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-software-development-02.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 21,
+  "alt": "",
+  "pages": [
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-software-development-03.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 24,
+  "alt": "",
+  "pages": [
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-software-development-04.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 23,
+  "alt": "",
+  "pages": [
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-software-development-05.webp",
+  "size": [
+   600,
+   300
+  ],
+  "kb": 16,
+  "alt": "",
+  "pages": [
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-software-development-06.webp",
+  "size": [
+   900,
+   420
+  ],
+  "kb": 37,
+  "alt": "",
+  "pages": [
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-software-development-07.webp",
+  "size": [
+   200,
+   200
+  ],
+  "kb": 8,
+  "alt": "",
+  "pages": [
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-software-development-08.webp",
+  "size": [
+   200,
+   200
+  ],
+  "kb": 8,
+  "alt": "",
+  "pages": [
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-software-development-09.webp",
+  "size": [
+   200,
+   200
+  ],
+  "kb": 6,
+  "alt": "",
+  "pages": [
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-software-development-10.webp",
+  "size": [
+   200,
+   200
+  ],
+  "kb": 11,
+  "alt": "",
+  "pages": [
+   "service-software-development"
+  ]
+ },
+ {
+  "file": "images/service-software-development-11.webp",
+  "size": [
+   620,
+   620
+  ],
+  "kb": 28,
+  "alt": "",
+  "pages": [
+   "service-software-development",
+   "service-diagnosis"
+  ]
+ },
+ {
+  "file": "images/services-01.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 16,
+  "alt": "",
+  "pages": [
+   "services",
+   "offers"
+  ]
+ },
+ {
+  "file": "images/services-02.webp",
+  "size": [
+   620,
+   480
+  ],
+  "kb": 42,
+  "alt": "",
+  "pages": [
+   "services",
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/services-03.webp",
+  "size": [
+   900,
+   640
+  ],
+  "kb": 39,
+  "alt": "",
+  "pages": [
+   "services",
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/services-04.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 19,
+  "alt": "",
+  "pages": [
+   "services",
+   "offers",
+   "service-digital-marketing"
+  ]
+ },
+ {
+  "file": "images/services-05.webp",
+  "size": [
+   620,
+   480
+  ],
+  "kb": 25,
+  "alt": "",
+  "pages": [
+   "services",
+   "portfolio"
+  ]
+ },
+ {
+  "file": "images/services-06.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 23,
+  "alt": "",
+  "pages": [
+   "services",
+   "offers"
+  ]
+ },
+ {
+  "file": "images/services-07.webp",
+  "size": [
+   900,
+   600
+  ],
+  "kb": 56,
+  "alt": "",
+  "pages": [
+   "services",
+   "articles",
+   "service-digital-marketing",
+   "article-ads-without-return"
+  ]
+ },
+ {
+  "file": "images/services-08.webp",
+  "size": [
+   620,
+   480
+  ],
+  "kb": 38,
+  "alt": "",
+  "pages": [
+   "services",
+   "portfolio",
+   "service-branding"
+  ]
+ },
+ {
+  "file": "images/services-09.webp",
+  "size": [
+   480,
+   270
+  ],
+  "kb": 17,
+  "alt": "",
+  "pages": [
+   "services",
+   "offers"
+  ]
+ }
+]

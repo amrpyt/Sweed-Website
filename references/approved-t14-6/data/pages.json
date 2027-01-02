@@ -1,0 +1,216 @@
+[
+ {
+  "route": "/",
+  "name": "الرئيسية",
+  "html": "pages/home.html",
+  "css": "css/home.css",
+  "js": [
+   "js/site.js",
+   "js/home.data.js"
+  ],
+  "texts": "texts/home.txt"
+ },
+ {
+  "route": "/about",
+  "name": "من نحن",
+  "html": "pages/about.html",
+  "css": "css/about.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/about.txt"
+ },
+ {
+  "route": "/services",
+  "name": "خدماتنا",
+  "html": "pages/services.html",
+  "css": "css/services.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/services.txt"
+ },
+ {
+  "route": "/portfolio",
+  "name": "أعمالنا",
+  "html": "pages/portfolio.html",
+  "css": "css/portfolio.css",
+  "js": [
+   "js/site.js",
+   "js/portfolio.data.js"
+  ],
+  "texts": "texts/portfolio.txt"
+ },
+ {
+  "route": "/offers",
+  "name": "العروض",
+  "html": "pages/offers.html",
+  "css": "css/offers.css",
+  "js": [
+   "js/site.js",
+   "js/offers.data.js"
+  ],
+  "texts": "texts/offers.txt"
+ },
+ {
+  "route": "/articles",
+  "name": "المقالات",
+  "html": "pages/articles.html",
+  "css": "css/articles.css",
+  "js": [
+   "js/site.js",
+   "js/articles.data.js"
+  ],
+  "texts": "texts/articles.txt"
+ },
+ {
+  "route": "/contact",
+  "name": "اتصل بنا",
+  "html": "pages/contact.html",
+  "css": "css/contact.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/contact.txt"
+ },
+ {
+  "route": "/services/branding",
+  "name": "تأسيس البراندات",
+  "html": "pages/service-branding.html",
+  "css": "css/service-branding.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/service-branding.txt"
+ },
+ {
+  "route": "/services/digital-marketing",
+  "name": "التسويق الشهري",
+  "html": "pages/service-digital-marketing.html",
+  "css": "css/service-digital-marketing.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/service-digital-marketing.txt"
+ },
+ {
+  "route": "/services/consulting",
+  "name": "الاستشارات وتطوير الأعمال",
+  "html": "pages/service-consulting.html",
+  "css": "css/service-consulting.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/service-consulting.txt"
+ },
+ {
+  "route": "/services/identity",
+  "name": "الهوية البصرية",
+  "html": "pages/service-identity.html",
+  "css": "css/service-identity.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/service-identity.txt"
+ },
+ {
+  "route": "/services/media",
+  "name": "المحتوى والفيديو",
+  "html": "pages/service-media.html",
+  "css": "css/service-media.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/service-media.txt"
+ },
+ {
+  "route": "/services/advertising",
+  "name": "الدعاية واللوحات والمطبوعات",
+  "html": "pages/service-advertising.html",
+  "css": "css/service-advertising.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/service-advertising.txt"
+ },
+ {
+  "route": "/services/software-development",
+  "name": "البرمجة",
+  "html": "pages/service-software-development.html",
+  "css": "css/service-software-development.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/service-software-development.txt"
+ },
+ {
+  "route": "/services/diagnosis",
+  "name": "جلسة التشخيص",
+  "html": "pages/service-diagnosis.html",
+  "css": "css/service-diagnosis.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/service-diagnosis.txt"
+ },
+ {
+  "route": "/articles/project-needs-direction",
+  "name": "ليه بتتعب كتير والنتيجة قليلة؟",
+  "html": "pages/article-project-needs-direction.html",
+  "css": "css/article-project-needs-direction.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/article-project-needs-direction.txt"
+ },
+ {
+  "route": "/articles/ads-without-return",
+  "name": "إعلاناتك مش بتبيع؟ راجع دول الأول",
+  "html": "pages/article-ads-without-return.html",
+  "css": "css/article-ads-without-return.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/article-ads-without-return.txt"
+ },
+ {
+  "route": "/articles/five-brand-decisions",
+  "name": "5 قرارات قبل ما تعمل اللوجو",
+  "html": "pages/article-five-brand-decisions.html",
+  "css": "css/article-five-brand-decisions.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/article-five-brand-decisions.txt"
+ },
+ {
+  "route": "/articles/marketing-metrics-that-matter",
+  "name": "5 أرقام قبل ما تزود الميزانية",
+  "html": "pages/article-marketing-metrics-that-matter.html",
+  "css": "css/article-marketing-metrics-that-matter.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/article-marketing-metrics-that-matter.txt"
+ },
+ {
+  "route": "/articles/how-to-choose-marketing-package",
+  "name": "إزاي تختار باقة التسويق الصح؟",
+  "html": "pages/article-how-to-choose-marketing-package.html",
+  "css": "css/article-how-to-choose-marketing-package.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/article-how-to-choose-marketing-package.txt"
+ },
+ {
+  "route": "/articles/why-ai-demo-helps-sales",
+  "name": "ليه العميل بيقرر أسرع لما يجرب؟",
+  "html": "pages/article-why-ai-demo-helps-sales.html",
+  "css": "css/article-why-ai-demo-helps-sales.css",
+  "js": [
+   "js/site.js"
+  ],
+  "texts": "texts/article-why-ai-demo-helps-sales.txt"
+ }
+]

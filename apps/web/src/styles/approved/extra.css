@@ -1,0 +1,91 @@
+/*
+ * إضافات صغيرة للصفحات اللي مالهاش تصميم معتمد. الألوان والمقاسات من الصفحات
+ * المعتمدة، والملف ده بيظبط الأماكن اللي الصورة أو التاريخ مش موجودين فيها بس.
+ */
+html[data-v][data-page][lang]:not([data-v="0"]) main .rdh.plain {
+  padding-bottom: 46px !important;
+  background: linear-gradient(180deg, #261b3e, #33264f);
+}
+html[data-v][data-page][lang]:not([data-v="0"]) .rdh.plain .btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) .rb:empty {
+  display: none;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) .landing-act {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) .rdh figure {
+  margin-top: 26px;
+}
+html[data-v][data-page][lang]:not([data-v="0"])
+  :is(.rdh.plain, .landing-act)
+  .btn-primary {
+  --sweed-action-bg: #ed2062;
+  --sweed-action-border: #ed2062;
+  --sweed-action-color: #fff;
+  background: #ed2062 !important;
+  border-color: #ed2062 !important;
+  color: #fff !important;
+}
+html[data-v][data-page][lang]:not([data-v="0"])
+  :is(.rdh.plain, .landing-act)
+  .btn-primary
+  .sweed-action-icon {
+  background: #fff !important;
+  color: #c4144c !important;
+}
+html[data-v][data-page][lang]:not([data-v="0"])
+  :is(.rdh.plain, .landing-act)
+  .btn-primary:hover
+  .sweed-action-label {
+  color: #261b3e;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) #x-steps
+  :is(.sec-title, .eyebrow, .sec-lead) {
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) #x-steps .xw-s {
+  text-align: start;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) main #x-steps h2:not(#x) {
+  margin: 12px auto 0 !important;
+  padding-bottom: 26px !important;
+  text-align: center !important;
+}
+html[data-v][data-page][lang]:not([data-v="0"])
+  main
+  #x-steps
+  h2:not(#x)::after {
+  content: "" !important;
+}
+@media (max-width: 720px) {
+  html[data-v][data-page][lang]:not([data-v="0"]) main #x-steps h2:not(#x) {
+    padding-bottom: 20px !important;
+  }
+}
+/* الخدمة الجديدة عدد كروتها مش ثابت، فالصف اللي مش مليان بيتوزع في النص. */
+@media (min-width: 861px) {
+  html[data-v][data-page][lang]:not([data-v="0"]) .xa-g.n1 article {
+    grid-column: 2 / span 4;
+  }
+  html[data-v][data-page][lang]:not([data-v="0"])
+    .xa-g:is(.n2, .n4)
+    article {
+    grid-column: span 3;
+  }
+  html[data-v][data-page][lang]:not([data-v="0"]) .xk-tilt {
+    display: flex;
+    justify-content: center;
+  }
+  html[data-v][data-page][lang]:not([data-v="0"]) .xk-tilt figure {
+    flex: 0 0 calc((100% - 48px) / 4);
+  }
+}

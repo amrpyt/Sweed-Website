@@ -1,0 +1,689 @@
+/*
+ * مساحات الموبايل والتابلت من مراجعة صاحب المشروع، T14-8. اللاب من 1200 وفوق ما بيتغيرش.
+ * الأولوية أعلى من التصميم المعتمد بصفة واحدة، عشان المقاس هنا هو اللي يشتغل.
+ */
+@media (max-width: 1199px) {
+  html[data-v][data-page][lang][dir]:not([data-v="0"]) {
+    --sec: 40px;
+    --sec-strip: 32px;
+    --gap-head: 12px;
+    --gap-body: 24px;
+    --section-content-gap: 24px;
+
+    main :is(.xp, .xc, .xk, .xq, .xg, .xa, .xw, .xw-l, .vm, .vj):not(#x) {
+      padding-block: 40px !important;
+    }
+    main .xe:not(#x) {
+      padding-block: 16px 40px !important;
+    }
+    main .xm:not(#x):not(#y):has(+ .xw:not(.xw-l)) {
+      padding-bottom: 32px !important;
+    }
+    main .eyebrow {
+      margin-bottom: 8px;
+    }
+    main
+      > section:not(#home, #about-hero, #work-hero, #offers-hero, .xw, .xe, .vp)
+      h2:not(dialog h2, .vx-h, #x) {
+      padding-bottom: 16px !important;
+    }
+    main .sec-lead {
+      margin-top: 12px !important;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .cue.cue.cue {
+      margin-block: 12px;
+    }
+    main :is(.xa-g, .bz-c, .xq-l, .vs-g, .xk-fan, .xk-tilt) {
+      margin-top: 16px !important;
+    }
+    .xw-g {
+      gap: 24px;
+    }
+    .xw-l .xw-g figure {
+      aspect-ratio: 1.9;
+    }
+    main .xw p {
+      line-height: 1.75;
+    }
+    .xw-f {
+      margin-top: 16px !important;
+    }
+    main .xw-f li {
+      padding-top: 8px !important;
+    }
+    .xk-b {
+      margin-top: 16px;
+    }
+    .xq summary {
+      min-height: 52px;
+      padding-block: 8px;
+    }
+    main .xq details p {
+      padding-bottom: 16px;
+      line-height: 1.75;
+    }
+
+    /* 6: البوصلة، مسافة تحت آخر كلمة، والكارت كلامه فوق وزراره تحت بعرضه. */
+    .vd-c {
+      display: grid;
+      justify-content: stretch;
+      gap: 8px;
+    }
+    .vd-c > span {
+      padding: 0;
+      text-align: center;
+    }
+    .vd-c .btn {
+      width: 100%;
+      max-width: none;
+    }
+
+    /* 13 و8: كارت الخدمة في صفحة الخدمات. */
+    .vx.vx.vx {
+      gap: 16px;
+      padding: 16px 0 24px !important;
+    }
+    .vx-t ul {
+      margin: 12px 0 16px !important;
+    }
+    .vh h1 {
+      font-size: var(--fz, 2rem) !important;
+    }
+    .vh h1 .hl {
+      display: inline !important;
+    }
+    .xa-g :is(ul, .n3 ul) {
+      column-gap: 4px;
+      padding-inline: 12px;
+    }
+    .vm-r {
+      margin-top: 12px;
+    }
+    .vp-n {
+      display: none;
+    }
+
+    /* 5: كلمات البحث في خانات متساوية، والنجمة بعيد عنها. */
+    .as-h {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: min(100%, 40rem);
+    }
+    .as-h > span {
+      grid-column: 1 / -1;
+      text-align: center;
+    }
+    .as-h button {
+      min-height: 44px;
+      padding-inline: 4px;
+      white-space: nowrap;
+    }
+    .ahn {
+      display: none;
+    }
+    main .ah:not(#x) {
+      height: auto !important;
+      min-height: 0 !important;
+      padding-block: 24px 160px !important;
+    }
+    .ahs:not(#x) {
+      bottom: -12rem;
+    }
+
+    /* اختيارات الباقة في سطر لوحدها، والمبنى والباقة تحتها. */
+    .bp-c {
+      grid-column: 1 / -1;
+    }
+    .bp-c .bp-n {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* الخيوط في الاستشارات: الكارت ما يخرجش من حرف الشاشة. */
+    .bz-o button {
+      left: clamp(6.5rem, var(--x), 100% - 6.5rem);
+    }
+  }
+}
+
+@media (min-width: 736px) and (max-width: 1199px) {
+  html[data-v][data-page][lang][dir]:not([data-v="0"]) {
+    .bp {
+      grid-template-columns: 1fr 1fr;
+    }
+    /* كارت الخدمة على التابلت: الكلام جنب المثال. */
+    .vx.vx.vx:nth-child(n) {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .vx.vx .vx-t {
+      text-align: start;
+    }
+    main .vx.vx :is(h3, p):not(#x) {
+      text-align: start !important;
+    }
+    .vx.vx .vx-s {
+      display: none;
+    }
+    main .vx .vx-h:not(#x) {
+      font-size: 1.3rem !important;
+    }
+    main .vx-t li {
+      padding-inline: 8px !important;
+    }
+
+    .as-h {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 735px) {
+  html[data-v][data-page][lang][dir]:not([data-v="0"]) {
+    /* سطر واحد من أول ما الصفحة تفتح، عشان اللي تحته ما يتحركش مع النت البطيء. */
+    #paper-hero h1 + p {
+      font-size: clamp(14px, (100vw - 32px) * 0.0446, 18px);
+
+      @media (min-width: 360px) {
+        white-space: nowrap;
+      }
+    }
+    #paper-hero ~ .rd .rs {
+      font-size: clamp(14px, (100vw - 32px) * 0.0425, 17px);
+    }
+    #paper-hero ~ .rd .rtmp {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    #paper-hero ~ .rd li {
+      font-size: clamp(14px, (100vw - 32px) * 0.038, 16px);
+    }
+    .ahs:not(#x) {
+      bottom: -5.5rem;
+    }
+    --sec: 32px;
+    --sec-strip: 24px;
+    --gap-body: 16px;
+    --section-content-gap: 16px;
+
+    main :is(.xp, .xc, .xk, .xq, .xg, .xa, .xw, .xw-l, .vm, .vj):not(#x) {
+      padding-block: 32px !important;
+    }
+    main #service-hero:not(#y, .xh-ads, .xh-diag, .xh-film) {
+      padding-block: 16px 32px !important;
+    }
+    main .sec-lead {
+      margin-top: 8px !important;
+      font-size: 1rem;
+    }
+    .cue.cue.cue {
+      margin-block: 8px;
+    }
+    main .xh .btns {
+      margin-top: 16px;
+    }
+    main .xh p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    /* كل اللي جوه الخدمة */
+    main .xa-g header {
+      height: 64px;
+    }
+    .xa-g header > i {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+    }
+    main .xa-g :is(ul, .n3 ul) {
+      gap: 0 4px;
+      padding: 8px 8px 12px;
+    }
+    main .xa-g li {
+      min-height: 32px;
+      padding: 0 !important;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .xw-l .xw-g figure {
+      aspect-ratio: 2.1;
+    }
+    .xw-g {
+      gap: 16px;
+    }
+    main :is(.xw, .xe) p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .xw-f b {
+      font-size: 1.35rem;
+    }
+    .xk-fan {
+      height: 26rem;
+      gap: 8px;
+    }
+    .xk-tilt figure {
+      aspect-ratio: 1.35;
+    }
+    .xk-tilt {
+      gap: 8px;
+      padding-bottom: 0;
+    }
+    .xk-tilt figure:nth-child(even) {
+      transform: none;
+    }
+    .xm-c figure {
+      height: 6rem;
+    }
+    main .xm-c p {
+      padding: 8px 16px 16px;
+      font-size: 1.25rem;
+    }
+    .xe-c {
+      min-height: 0;
+      padding: 24px 16px;
+    }
+    main .xe p {
+      margin-bottom: 16px !important;
+    }
+    .xe-c > figure {
+      width: calc(100% + 32px);
+      height: 10rem;
+      margin: 0 -16px -24px;
+    }
+
+    /* 10 و11: صفحة الاستشارات. */
+    .bz-d {
+      gap: 12px 8px;
+    }
+    .bz-d button {
+      flex-direction: row;
+      align-items: center;
+      gap: 4px;
+      min-height: 48px;
+      padding: 4px;
+      border-radius: 14px;
+    }
+    .bz-d button i {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+    }
+    .bz-d b {
+      flex: 1;
+      font-size: 15px;
+      text-wrap: wrap;
+    }
+    .bz-d s {
+      position: static;
+      font-size: 14px;
+    }
+    .bz-f header {
+      height: 5rem;
+      padding: 0 16px 8px;
+      align-items: center;
+    }
+    .bz-f header i {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+    }
+    .bz-f ul {
+      padding: 0 16px;
+    }
+    main .bz-f li {
+      padding: 4px 0 !important;
+      font-size: 1rem;
+    }
+    main .bz-f p {
+      margin: 4px 12px 12px !important;
+      padding: 8px 16px;
+    }
+    .bz-h {
+      gap: 8px;
+    }
+    .bz-ph {
+      gap: 8px;
+      min-height: 0;
+      padding: 24px 12px 12px;
+      border-radius: 32px;
+    }
+    .bz-ph header {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+    }
+    .bz-ph header b {
+      font-size: 1.8rem;
+    }
+    .bz-ph ul {
+      gap: 8px;
+    }
+    main .bz-ph li {
+      padding: 4px 12px 8px !important;
+      border-radius: 14px;
+    }
+    main .bz-ph li p {
+      font-size: 15px;
+    }
+    .bz-ph footer span {
+      padding: 4px 16px 8px;
+    }
+
+    /* صفحة الخدمات */
+    main .vx .vx-h:not(#x) {
+      gap: 8px;
+      margin-bottom: 8px !important;
+      padding: 4px 8px 4px 16px !important;
+      border-radius: 16px;
+      font-size: clamp(1.15rem, 5.4vw, 1.5rem) !important;
+    }
+    .vx-h i {
+      width: 44px;
+      height: 44px;
+    }
+    main .vx h3 {
+      margin-bottom: 4px;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+    .vx .vx-s.vx-s {
+      display: none;
+    }
+    main .vx p {
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    main .vx-t li {
+      min-height: 40px;
+      padding: 4px !important;
+      gap: 4px;
+    }
+    .vm-r {
+      margin-top: 0;
+      padding-top: 0;
+    }
+    main .vm li {
+      grid-template-columns: 48px 1fr;
+      padding: 4px 0 !important;
+    }
+    .vm-i {
+      width: 48px;
+      height: 48px;
+    }
+    .vm li:not(:last-child)::after {
+      top: 56px;
+      right: 24px;
+      height: calc(100% - 48px);
+    }
+    main .vm li p {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* الرئيسية */
+    main [class*="-section__"] h2,
+    main .sec-title {
+      padding-bottom: 12px !important;
+    }
+    .home-about-section__sectionHeader,
+    .home-about-section__introBlock,
+    .home-services-section__introInner,
+    .home-why-metrics-section__headingLayout,
+    .home-offers-section__headingLayout,
+    .home-offers-section__headingLayout > div,
+    .home-faq-blog-section__faqHeading,
+    .home-faq-blog-section__blogHeading > div,
+    .home-archigreen-projects-section__headingCopy,
+    .home-testimonials-section__heading {
+      gap: 8px !important;
+    }
+    .home-testimonials-section__heading {
+      margin-bottom: 8px !important;
+    }
+    .home-about-section__storyGrid,
+    .home-about-section__copyColumn {
+      gap: 16px !important;
+    }
+    .home-about-section__points {
+      gap: 8px !important;
+    }
+    .home-about-section__points li {
+      padding-top: 8px !important;
+    }
+    .home-about-section__directionBand {
+      gap: 12px !important;
+      margin-top: 16px !important;
+      padding: 16px !important;
+    }
+    .home-about-section__lead,
+    .home-about-section__story p {
+      font-size: 16px !important;
+      line-height: 1.7 !important;
+    }
+    .home-services-section__serviceList {
+      gap: 12px !important;
+    }
+    .home-services-section__servicesContent {
+      gap: 16px !important;
+    }
+    .home-services-section__media {
+      min-height: 0 !important;
+    }
+    .home-services-section__content {
+      gap: 4px !important;
+      padding: 8px 12px 0 !important;
+    }
+    .home-services-section__actionLabel {
+      margin: 4px 12px 8px !important;
+    }
+    .home-why-metrics-section__pointsGrid {
+      gap: 8px !important;
+    }
+    .home-why-metrics-section__point {
+      gap: 12px !important;
+      padding: 12px !important;
+    }
+    .home-problems-compass-section__problemList {
+      gap: 8px !important;
+    }
+    .home-problems-compass-section__problemCard {
+      min-height: 52px !important;
+      padding-block: 4px !important;
+    }
+    .home-problems-compass-section__directionHub {
+      min-height: 0 !important;
+      padding: 12px !important;
+    }
+    .home-archigreen-projects-section__section {
+      min-height: 0 !important;
+    }
+    .home-archigreen-projects-section__carouselStage {
+      margin-top: 12px !important;
+    }
+    .home-testimonials-section__card {
+      min-height: 0 !important;
+      padding: 16px !important;
+    }
+    .home-testimonials-section__marquee {
+      margin-bottom: 0 !important;
+      padding-bottom: 8px !important;
+    }
+    .home-offers-section__offerCard {
+      padding: 16px !important;
+    }
+    .home-offers-section__summary {
+      margin-top: 12px !important;
+    }
+    .home-offers-section__items {
+      gap: 4px !important;
+      margin-block: 12px 16px !important;
+    }
+    .home-offers-section__items li {
+      padding-block: 4px !important;
+    }
+    .home-offers-section__allOffersLink {
+      margin-top: 16px !important;
+      padding: 0 !important;
+    }
+    .home-offers-section__bottomActions {
+      gap: 8px !important;
+      margin-top: 12px !important;
+    }
+    .home-faq-blog-section__accordion {
+      gap: 8px !important;
+    }
+    .home-faq-blog-section__accordion h3 button {
+      min-height: 56px !important;
+      padding-block: 8px !important;
+    }
+    .home-faq-blog-section__faqPanel {
+      padding-bottom: 16px !important;
+    }
+    .home-faq-blog-section__faqPanel p {
+      line-height: 1.7 !important;
+    }
+    .home-faq-blog-section__articleMedia {
+      aspect-ratio: 1.7 !important;
+    }
+
+    /* أعمالنا */
+    .w-hero,
+    .about-hero {
+      min-height: 0 !important;
+      padding-block: 24px !important;
+    }
+    .w-hero .trust {
+      margin-top: 16px !important;
+    }
+    .w-hero .trust > .container:not(#x) {
+      grid-template-columns: 1fr 1fr !important;
+    }
+    .w-hero .t-item:not(#x):not(#y) {
+      grid-column: auto !important;
+      width: 100% !important;
+      transform: none !important;
+    }
+    main .crumb {
+      margin-bottom: 8px !important;
+    }
+    main :is(.w-hero, .about-hero, .ah) p {
+      margin-top: 8px !important;
+    }
+    .w-hero .btns {
+      margin-top: 16px !important;
+    }
+    main :is(.fnd, .brandw, .mkt, .wall, #sectors, .numbers, .partners) {
+      padding-block: 32px !important;
+    }
+    .br-row {
+      margin-top: 24px !important;
+    }
+    .mq.m1 {
+      margin-top: 12px !important;
+    }
+    .mk {
+      gap: 12px !important;
+      margin-top: 8px !important;
+    }
+    .mk-t {
+      gap: 4px !important;
+      padding: 8px 4px !important;
+    }
+    .mk-did,
+    .mk-d {
+      gap: 8px !important;
+    }
+    main .mk-d p {
+      padding: 8px 12px !important;
+    }
+    .web-grid {
+      gap: 12px !important;
+    }
+    .ux-notes .note {
+      padding: 8px 12px !important;
+    }
+    .portfolio-system-slider,
+    .browser {
+      min-height: 256px !important;
+    }
+
+    /* العروض */
+    .qz-card {
+      margin-top: 64px !important;
+      padding-bottom: 12px !important;
+    }
+    .qz-o {
+      gap: 8px !important;
+    }
+    .qz-o button {
+      padding: 8px 4px !important;
+      gap: 4px !important;
+    }
+    .pk-g,
+    .lv-g,
+    .pk-x {
+      gap: 12px !important;
+      margin-top: 16px !important;
+    }
+    main .pk ul {
+      gap: 4px !important;
+      margin-block: 8px 12px !important;
+    }
+    .pk figure {
+      height: 88px !important;
+    }
+    .tk-p {
+      min-height: 0 !important;
+      height: 176px !important;
+    }
+    .tk-l,
+    .tk-a {
+      padding: 16px !important;
+    }
+    .tk-r {
+      padding: 24px 16px 16px !important;
+      gap: 8px !important;
+    }
+    .tk-t {
+      padding: 32px 16px 16px !important;
+      gap: 8px !important;
+    }
+    .tk-a .tk-f {
+      margin-block: 8px 12px !important;
+    }
+    .cg {
+      gap: 16px !important;
+    }
+
+    /* من نحن */
+    .founder-card,
+    main .pledge-box {
+      padding: 16px !important;
+    }
+    .about-hero {
+      padding-bottom: 96px !important;
+    }
+    .story-grid {
+      gap: 16px !important;
+    }
+    .method-track .steps {
+      gap: 8px !important;
+    }
+    .method-track .step {
+      padding: 12px 16px !important;
+    }
+    .method-track .step > div:last-child {
+      padding-top: 0 !important;
+    }
+    main .method-track .step p {
+      margin-bottom: 8px !important;
+    }
+  }
+}

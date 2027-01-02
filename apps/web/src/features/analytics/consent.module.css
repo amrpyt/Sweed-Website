@@ -1,0 +1,54 @@
+.bar {
+  position: fixed;
+  z-index: 1600;
+  inset-inline: 1rem;
+  bottom: 1rem;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: #261b3e;
+  box-shadow: 0 24px 60px rgb(30 28 38 / 0.28);
+  text-align: center;
+}
+
+.bar p {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.bar > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* الزرارين بنفس الشكل والمقاس بقصد، عشان الاختيار يبقى حر. */
+.bar button {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem 0.25rem;
+  border: 1px solid #261b3e;
+  border-radius: 1rem;
+  background: #fff;
+  color: #261b3e;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.bar button:hover,
+.bar button:focus-visible {
+  background: #261b3e;
+  color: #fff;
+}
+
+.bar button:focus-visible {
+  outline: 3px solid rgb(237 32 98 / 0.28);
+  outline-offset: 3px;
+}

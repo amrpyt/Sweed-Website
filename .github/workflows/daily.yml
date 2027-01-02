@@ -1,0 +1,27 @@
+name: daily
+
+# كل يوم الصبح: الرئيسية وصفحة الحجز شغالين على الموقع الحقيقي. لو فشلت، GitHub بيبعت إيميل
+# لصاحب الريبو. الجدول بيشتغل من فرع main بس، فهيبدأ بعد الدمج.
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run --cwd apps/web smoke:live
+        env:
+          PLAYWRIGHT_CHROMIUM_PATH: /usr/bin/google-chrome
+          LIVE_URL: ${{ vars.LIVE_URL || 'https://sweed-website.vercel.app' }}

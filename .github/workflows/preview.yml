@@ -1,0 +1,31 @@
+name: preview
+
+# أول ما Vercel يخلص لينك المراجعة، بيفتح كل صفحاته ويتأكد إنها شغالة. بيقرا بس، وما بيبعتش أي طلب.
+# اللينك مقفول بدخول Vercel، فالفحص محتاج السر VERCEL_AUTOMATION_BYPASS_SECRET والمتغير
+# PREVIEW_CHECK=true في إعدادات الريبو. من غيرهم بيتكتب skipped، ومعناها إن اللينك ما اتفحصش.
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  open:
+    if: >-
+      vars.PREVIEW_CHECK == 'true'
+      && github.event.deployment_status.state == 'success'
+      && github.event.deployment.environment == 'Preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run --cwd apps/web smoke:live
+        env:
+          PLAYWRIGHT_CHROMIUM_PATH: /usr/bin/google-chrome
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+          LIVE_URL: ${{ github.event.deployment_status.environment_url }}

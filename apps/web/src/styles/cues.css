@@ -1,0 +1,305 @@
+/*
+ * علامة التفاعل: اضغط هنا، أو اسحب. شكل واحد فوق الأبيض وفوق الغامق.
+ * الأولوية عالية عشان قواعد الصفحات المعتمدة على div و span و button ما تغيرش شكلها.
+ */
+html[data-v][data-page][lang] .cue.cue.cue {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 36px;
+  margin: 16px auto;
+  padding: 4px 16px 4px 12px;
+  border: 1.5px solid #ed2062;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgb(38 27 62 / 0.1);
+  color: #261b3e;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: start;
+  pointer-events: none;
+}
+
+/* المسافة اللي بعدها بتخليها في سطر لوحدها. */
+html[data-v][data-page][lang] .cue.cue.cue-start {
+  --cue-line: 17rem;
+  margin-inline: 0 calc(100% - var(--cue-line));
+}
+html[data-v][data-page][lang] .cue.cue.cue[data-at="phone"] {
+  display: none;
+  order: 1;
+  margin-block: 0;
+}
+@media (max-width: 720px) {
+  html[data-v][data-page][lang] .cue.cue.cue[data-at="phone"] {
+    display: flex;
+  }
+  html[data-v][data-page][lang] .cue.cue.cue[data-at="wide"] {
+    display: none;
+  }
+}
+
+/* المكان اللي بعدها ليه مسافة لوحده، فالعلامة بتقرب منه. */
+html[data-v][data-page][lang]
+  :is(
+    .xp,
+    .xc,
+    .xg,
+    .xq,
+    .xk,
+    .xk > .container,
+    .xp > .container,
+    .xc > .container,
+    .xg > .container,
+    .xq > .container
+  )
+  > .cue.cue.cue:not(:has(+ .ad-l)) {
+  margin-bottom: 2px;
+}
+
+/* أول صفحة المقالات طولها ثابت، فبتطول بقد العلامة عشان الكلمات ما تتغطاش. */
+html[data-v][data-page][lang]:not([data-v="0"])
+  main
+  .ah:has([data-cue]:not([hidden])) {
+  height: calc(37rem + 62px);
+}
+@media (max-width: 720px) {
+  html[data-v][data-page][lang]:not([data-v="0"])
+    main
+    .ah:has([data-cue]:not([hidden])) {
+    height: auto;
+    min-height: calc(44rem + 62px);
+  }
+}
+
+/* كلام أول الصفحة بيتظبط لما خط الموقع يوصل، فالعلامة بتستنى لحد ما يثبت وبعدين تظهر في مكانها. */
+html[data-v][data-page][lang] .ah .cue.cue.cue:not([data-ready]) {
+  visibility: hidden;
+}
+
+/* السن اللي بيشاور على الزراير. */
+html[data-v][data-page][lang] .cue.cue::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 4px);
+  inset-inline-start: calc(50% - 5px);
+  width: 9px;
+  height: 9px;
+  border: solid #ed2062;
+  border-width: 0 1.5px 1.5px 0;
+  background: #fff;
+  transform: rotate(45deg);
+}
+html[data-v][data-page][lang] .cue.cue.cue-start::after {
+  inset-inline-start: 20px;
+}
+
+html[data-v][data-page][lang] .cue.cue .cue-hand {
+  position: static;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  fill: none;
+  stroke: #ed2062;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cue-ring {
+  opacity: 0.45;
+}
+
+html[data-v][data-page][lang] .cue.cue :is(span, b) {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* الشريط بيتمسك ويتسحب، T14-8 بند 14. */
+html[data-v][data-page][lang] [data-strip] {
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+html[data-v][data-page][lang] [data-strip]:active {
+  cursor: grabbing;
+}
+html[data-v][data-page][lang] [data-strip="loop"] {
+  touch-action: pan-y;
+}
+html[data-v][data-page][lang] [data-strip="row"][data-strip] {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+/* مع تقليل الحركة الشريط ثابت، والزائر بيسحبه بنفسه ويشوف باقيه. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-v][data-page][lang]
+    :is([class*="-section__marquee"], .mq, .vg-m, .vr-m) {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+/* الإيد بتضغط أو بتسحب طول ما العلامة شغالة، وبعدها بتثبت. */
+@media (prefers-reduced-motion: no-preference) {
+  .cue[data-cue="tap"] .cue-hand {
+    animation: cue-tap 1.3s ease-in-out 3 both paused;
+  }
+  .cue[data-cue="drag"] .cue-hand {
+    animation: cue-drag 1.3s ease-in-out 3 both paused;
+  }
+  .cue[data-moving] .cue-hand {
+    animation-play-state: running;
+  }
+}
+@keyframes cue-tap {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(3px) scale(0.86);
+  }
+}
+@keyframes cue-drag {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-4px);
+  }
+}
+@media print {
+  [data-cue] {
+    display: none !important;
+  }
+}
+
+/* في الشاشة العريضة الصورة بتبقى جنب الكلام، فالسن مالوش مكان يشاور عليه. */
+@media (min-width: 1001px) {
+  html[data-v][data-page][lang] .cue.cue[data-of=".fl-b"]::after {
+    content: none;
+  }
+}
+
+/* تحت القايمة المختصرة، T14-8 بند 15. */
+html[data-v][data-page][lang] main .some-of.some-of:not(#x):not(#y) {
+  grid-column: 1 / -1;
+  margin: 8px 0 0 !important;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  /* لون الكارت نفسه، عشان يتقري على الفاتح والغامق. */
+  color: inherit;
+  font-size: 0.95rem;
+  opacity: 0.8;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: start;
+}
+
+html[data-v][data-page][lang]
+  main
+  .some-of.some-of:not(#x):not(#y):not(:last-child) {
+  margin-bottom: 16px !important;
+}
+html[data-v][data-page][lang] main ul:has(+ .some-of):not(#x):not(#y) {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+html[data-v][data-page][lang] main .bz-f .some-of.some-of:not(#x):not(#y) {
+  padding-inline: 24px;
+}
+/* على اللاب القايمة جنب العنوان، فالسطر بيفضل تحتها. */
+html[data-v][data-page][lang] main .cd-v .some-of.some-of:not(#x):not(#y) {
+  grid-column: -2 / -1;
+}
+
+/* البند المتعلم بلون وعلامة صح في كل الأشكال، T14-8 بند 16. */
+html[data-v][data-page][lang] [data-picks] button > i {
+  position: relative;
+}
+html[data-v][data-page][lang] [data-picks] [aria-pressed="true"] > i::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -6px;
+  inset-inline-end: -8px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ed2062;
+  border-radius: 50%;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ed2062' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.500 4.500 9-10'/%3E%3C/svg%3E")
+    center / 13px no-repeat;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) .bc-l li button.on {
+  background: #ed2062;
+}
+html[data-v][data-page][lang]:not([data-v="0"])
+  .bc-l
+  li
+  button.on
+  :is(b, small):not(#x) {
+  color: #fff;
+}
+html[data-v][data-page][lang]:not([data-v="0"]) .bc-l li button.on i {
+  background: #fff;
+}
+
+/* الباقة الأنسب فوق الاختيارات، T14-8 بند 17. */
+html[data-v][data-page][lang] .bp-c {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+html[data-v][data-page][lang] .bp-c .bp-n {
+  flex: 1;
+}
+html[data-v][data-page][lang] .bp-now {
+  position: sticky;
+  top: 80px;
+  z-index: 4;
+}
+html[data-v][data-page][lang] .bp-now button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 16px 8px;
+  border: 0;
+  border-radius: 16px;
+  background: #261b3e;
+  box-shadow: 0 8px 20px rgb(38 27 62 / 0.22);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  text-align: start;
+  cursor: pointer;
+}
+html[data-v][data-page][lang] .bp-now b {
+  color: #ff9dbb;
+  font-size: 1.15rem;
+  font-weight: 500;
+}

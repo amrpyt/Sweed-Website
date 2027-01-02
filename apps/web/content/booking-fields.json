@@ -1,0 +1,299 @@
+[
+ {
+  "key": "need",
+  "question": "محتاج إيه؟",
+  "options": [
+   {
+    "shown": "تأسيس براند كامل",
+    "value": "",
+    "free_text": false,
+    "opens_packages": true
+   },
+   {
+    "shown": "تسويق شهري",
+    "value": "تسويق شهري",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "استشارات وتطوير أعمال",
+    "value": "استشارات وبوصلة",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "دعاية ولوحات",
+    "value": "دعاية ولوحات",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "برمجة",
+    "value": "برمجة",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "مش عارف، محتاج تشخيص",
+    "value": "مش عارف، محتاج تشخيص",
+    "free_text": false,
+    "opens_packages": false
+   }
+  ],
+  "packages": [
+   {
+    "shown": "الأساس",
+    "value": "باقة الأساس"
+   },
+   {
+    "shown": "المتكاملة",
+    "value": "الباقة المتكاملة"
+   },
+   {
+    "shown": "الشاملة",
+    "value": "الباقة الشاملة"
+   },
+   {
+    "shown": "لسه مش عارف",
+    "value": "مش عارف، محتاج تشخيص"
+   }
+  ]
+ },
+ {
+  "key": "pain",
+  "question": "إيه أكتر حاجة تعباك دلوقتي؟",
+  "options": [
+   {
+    "shown": "المبيعات",
+    "value": "المبيعات",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "محتاج عملاء جداد",
+    "value": "عملاء جداد",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "شكل البراند",
+    "value": "شكل البراند",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "الفريق والتنظيم",
+    "value": "الفريق والتنظيم",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "حاجة تانية",
+    "value": "حاجة تانية",
+    "free_text": true,
+    "opens_packages": false
+   }
+  ]
+ },
+ {
+  "key": "sec",
+  "question": "مشروعك بيشتغل في إيه؟",
+  "options": [
+   {
+    "shown": "مصنع أو ورشة إنتاج",
+    "value": "مصنع أو ورشة إنتاج، تطوير أو تسويق عقاري، نشاط زراعي",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "عقارات، تطوير أو تسويق",
+    "value": "مصنع أو ورشة إنتاج، تطوير أو تسويق عقاري، نشاط زراعي",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "نشاط زراعي",
+    "value": "مصنع أو ورشة إنتاج، تطوير أو تسويق عقاري، نشاط زراعي",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "محل أو متجر",
+    "value": "محل أو مطعم أو خدمة",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "مطعم أو كافيه",
+    "value": "محل أو مطعم أو خدمة",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "شركة خدمات",
+    "value": "محل أو مطعم أو خدمة",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "حاجة تانية",
+    "value": "حاجة تانية",
+    "free_text": true,
+    "opens_packages": false
+   }
+  ]
+ },
+ {
+  "key": "stg",
+  "question": "مشروعك وصل لحد إيه؟",
+  "options": [
+   {
+    "shown": "بيبيع من أكتر من سنة",
+    "value": "بيبيع من أكتر من سنة",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "شغال من أقل من سنة",
+    "value": "شغال من أقل من سنة",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "لسه بيجهز أو فكرة",
+    "value": "لسه بيجهز أو فكرة",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "حاجة تانية",
+    "value": "حاجة تانية",
+    "free_text": true,
+    "opens_packages": false
+   }
+  ]
+ },
+ {
+  "key": "goal",
+  "question": "عايز توصل بيه لإيه بعد 3 لـ 5 سنين؟",
+  "options": [
+   {
+    "shown": "فروع أو توسع أو رقم مبيعات محدد",
+    "value": "فروع أو توسع أو رقم مبيعات محدد",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "يكبر عن دلوقتي، من غير رقم محدد",
+    "value": "أكبر من دلوقتي من غير رقم",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "لسه ما حددتش",
+    "value": "لسه مش محدد",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "حاجة تانية",
+    "value": "حاجة تانية",
+    "free_text": true,
+    "opens_packages": false
+   }
+  ]
+ },
+ {
+  "key": "who",
+  "question": "مين بياخد القرار النهائي في التعاقد؟",
+  "options": [
+   {
+    "shown": "أنا",
+    "value": "أنا",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "أنا وشريكي، وهيحضر الجلسة",
+    "value": "أنا وشريك وهيحضر الجلسة",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "حد تاني، ومش هيحضر",
+    "value": "حد تاني مش هيحضر",
+    "free_text": false,
+    "opens_packages": false
+   },
+   {
+    "shown": "حاجة تانية",
+    "value": "حاجة تانية",
+    "free_text": true,
+    "opens_packages": false
+   }
+  ]
+ },
+ {
+  "key": "data",
+  "question": "نكلم مين؟",
+  "fields": [
+   {
+    "key": "n",
+    "label": "اسمك",
+    "required": true
+   },
+   {
+    "key": "m",
+    "label": "رقم الواتساب",
+    "required": true
+   },
+   {
+    "key": "a",
+    "label": "النشاط ومكانه",
+    "required": true
+   },
+   {
+    "key": "msg",
+    "label": "حابب تضيف حاجة؟",
+    "required": false
+   }
+  ]
+ },
+ {
+  "key": "time",
+  "question": "يناسبك امتى؟",
+  "fields": [
+   {
+    "key": "day",
+    "label": "اليوم",
+    "required": true
+   },
+   {
+    "key": "hour",
+    "label": "الساعة",
+    "required": true,
+    "options": [
+     "11:00 ص",
+     "12:30 م",
+     "2:00 م",
+     "4:00 م"
+    ]
+   },
+   {
+    "key": "place",
+    "label": "المكان",
+    "required": true,
+    "options": [
+     "المقر",
+     "زووم",
+     "زيارة"
+    ]
+   },
+   {
+    "key": "agree",
+    "label": "موافق أستقبل رسايل من سويد بخصوص طلبي. سياسة الخصوصية",
+    "required": true
+   }
+  ]
+ }
+]

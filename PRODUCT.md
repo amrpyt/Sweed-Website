@@ -1,33 +1,47 @@
-# SWEED Product Context
+# سويد، المنتج والجمهور
 
-SWEED is an Arabic-first agency website for marketing, advertising, creative production, offers, products, portfolio, articles, FAQs, and contact conversion.
+سويد للإستشارات وتأسيس البراندات، شغالين من 2011. السلوجن: في مستوى تاني.
 
-## Users
+الموقع عربي بالعامية المصرية البسيطة. هدفه إن صاحب المشروع يفهم سويد بتعمل إيه، ويثق، ويحجز جلسة التشخيص أو يبعت على واتساب.
 
-- Egyptian business owners.
-- Marketing managers.
-- Founders comparing agency options.
-- Leads who prefer WhatsApp over long forms.
+## الزائر
 
-## Jobs To Be Done
+- أصحاب المشروعات في مصر والعالم العربي.
+- مديرو التسويق.
+- مؤسسون بيقارنوا بين أكتر من شركة.
+- ناس بتفضل واتساب على الفورم الطويل.
 
-- Understand what SWEED does quickly.
-- Trust the agency from visual quality, copy, portfolio, and offers.
-- Pick a service or offer.
-- Contact SWEED with minimal friction.
+## الخدمات
 
-## Brand Voice
+| الخدمة | الصفحة |
+|---|---|
+| جلسة التشخيص | `/services/diagnosis` |
+| الاستشارات وتطوير الأعمال | `/services/consulting` |
+| تأسيس البراندات | `/services/branding` |
+| الهوية البصرية | `/services/identity` |
+| التسويق الشهري | `/services/digital-marketing` |
+| المحتوى والفيديو | `/services/media` |
+| الدعاية واللوحات والمطبوعات | `/services/advertising` |
+| البرمجة | `/services/software-development` |
 
-- Direct.
-- Confident.
-- Practical.
-- Arabic-first.
-- No overhyped AI-style copy.
+الباقات والعروض في `/offers`. مفيش أسعار ولا نسب خصم فيها.
 
-## Design Constraints
+## الطلب
 
-- Use SWEED pink `#ed2062` and deep purple `#261b3e`.
-- Keep typography readable in Arabic.
-- Preserve existing route structure unless explicitly approved.
-- Prefer modular React sections under `apps/web/src`.
-- Do not expand legacy HTML except for urgent temporary fixes.
+فورمين بس: الحجز في `/contact`، وطلب العرض في `/offers`. أي زرار في الموقع بيفتح واحد منهم ومعاه المصدر والاختيار. رسالة النجاح بتظهر بعد ما الطلب يتسجل برقم فعلا، وأي فشل بيتقال بصراحة والكلام بيفضل مكانه ومعاه واتساب.
+
+## لوحة الإدارة
+
+| الدور | بيعمل إيه |
+|---|---|
+| المالك | كل حاجة، والموظفين، والتصدير والمسح |
+| مسؤول الطلبات | الطلبات ومحادثات الواتساب |
+| المحرر | الكلام والصور بس |
+
+الدخول بدعوة وخطوتين إجباري.
+
+## قواعد الكلام
+
+- بسيط ومباشر ومن غير مبالغة ولا وعود.
+- مفيش رقم أو رأي عميل أو نتيجة أو سعر من غير مصدر حقيقي. والعميل ما بيظهرش للجمهور غير بموافقة مكتوبة.
+- المؤقت بيفضل عليه علامة مؤقت في لينك المراجعة، وقراره في `content/temporary.ts`.

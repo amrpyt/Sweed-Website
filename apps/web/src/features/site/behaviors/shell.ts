@@ -161,9 +161,9 @@ export const fitTitles: Behavior = ({ on, fontsReady }) => {
     width = innerWidth;
     fit();
   });
-  fit();
-  /* لو الخط الرسمي وصل قبل الكود، القياس اللي فات صح ومش محتاج يتعاد. */
-  if (document.fonts.status !== "loaded") fontsReady(fit);
+  /* لو الخط الرسمي وصل قبل الكود بنقيس مرة واحدة، بعد ما باقي الصفحة تخبي اللي مش ظاهر. */
+  if (document.fonts.status !== "loaded") fit();
+  fontsReady(fit);
 };
 
 /** الأجزاء اللي بتظهر بهدوء وإنت نازل. من غير JavaScript كلها ظاهرة. */

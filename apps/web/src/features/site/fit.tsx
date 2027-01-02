@@ -6,26 +6,40 @@ export function fitTitles(selector: string) {
   /* على الموبايل والتابلت العنوان بيفضل سطر واحد لحد 20، وباقي العناوين لحد 16. */
   const small = document.documentElement.clientWidth < 1200;
   const least = { h1: small ? 20 : 30, rest: small ? 16 : 18 };
-  for (const title of document.querySelectorAll<HTMLElement>(selector)) {
+  const all = [...document.querySelectorAll<HTMLElement>(selector)];
+  for (const title of all) {
     title.style.removeProperty("--fz");
     title.classList.remove("two");
-    if (!title.offsetParent) continue;
-    const range = document.createRange();
-    range.selectNodeContents(title);
-    const width = () => range.getBoundingClientRect().width;
-    const max = parseFloat(getComputedStyle(title).fontSize);
-    const room = title.closest(".xh,.xw")
-      ? title.parentElement!.clientWidth
-      : 1240;
-    const available =
-      Math.min(room, document.documentElement.clientWidth - 32, 1240) - 2;
-    let size = Math.min(max, (max * available) / width());
-    if (size < (title.tagName === "H1" ? least.h1 : least.rest)) {
-      title.classList.add("two");
-      size = Math.min(max, (max * available) / width());
-    }
-    title.style.setProperty("--fz", `${Math.floor(size * 10) / 10}px`);
   }
+  /* القياس كله الأول وبعده الكتابة، عشان المتصفح ما يرتبش الصفحة من جديد مع كل عنوان. */
+  const sizes = (titles: HTMLElement[]) =>
+    titles.map((title) => {
+      const range = document.createRange();
+      range.selectNodeContents(title);
+      const max = parseFloat(getComputedStyle(title).fontSize);
+      const room = title.closest(".xh,.xw")
+        ? title.parentElement!.clientWidth
+        : 1240;
+      const available =
+        Math.min(room, document.documentElement.clientWidth - 32, 1240) - 2;
+      const size = Math.min(
+        max,
+        (max * available) / range.getBoundingClientRect().width,
+      );
+      return { title, size };
+    });
+  const shown = sizes(all.filter((title) => title.offsetParent));
+  const long = shown.filter(
+    ({ title, size }) =>
+      size < (title.tagName === "H1" ? least.h1 : least.rest),
+  );
+  for (const { title } of long) title.classList.add("two");
+  const split = sizes(long.map(({ title }) => title));
+  for (const { title, size } of [
+    ...shown.filter((one) => !long.includes(one)),
+    ...split,
+  ])
+    title.style.setProperty("--fz", `${Math.floor(size * 10) / 10}px`);
 }
 
 /*

@@ -24,7 +24,8 @@ test("رحلة بناء البراند بتعلم البند وبتشيله، و
   await rooms.first().click();
   await expect(rooms.first()).toHaveAttribute("aria-pressed", "false");
   await expect(percent).toHaveText(share(1));
-  expect((await rooms.first().boundingBox())!.height).toBe(height);
+  /* فايرفوكس بيرجع الطول بكسور صغيرة بتختلف من مرة للتانية. */
+  expect((await rooms.first().boundingBox())!.height).toBeCloseTo(height, 2);
 });
 
 test("سطر الباقة الأنسب بيتغير مع الاختيار وبينزل للباقة", async ({ page }) => {

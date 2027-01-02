@@ -11,6 +11,16 @@ import { strips } from "./strips";
 export function useBehaviors(behaviors: Behavior[]) {
   useEffect(() => {
     rememberOrigin();
-    return start([...behaviors, strips, cues, restOffscreen]);
+    const stop = start(behaviors);
+    /* الحركات بتبدأ بعد ما الصفحة ترد على الزائر، عشان الموبايل الضعيف ما يقفش وهي بتفتح. */
+    let rest: (() => void) | undefined;
+    const later = setTimeout(
+      () => (rest = start([strips, cues, restOffscreen])),
+    );
+    return () => {
+      clearTimeout(later);
+      rest?.();
+      stop();
+    };
   }, [behaviors]);
 }

@@ -93,11 +93,13 @@ test("الماوس بيوقف الشريط وبيسحبه في الناحيتي�
     const before = await place(page, LOOP);
     await page.mouse.down();
     await page.mouse.move(x + way * 80, y, { steps: 8 });
-    const after = await place(page, LOOP);
+    /* المكان الجديد بيترسم مع الفريم اللي بعد الحركة، والماوس لسه ماسك الشريط. */
+    await expect
+      .poll(async () => Math.abs((await place(page, LOOP)) - before))
+      .toBeGreaterThan(50);
     await page.mouse.up();
     await page.mouse.move(x, y);
     await page.waitForTimeout(900);
-    expect(Math.abs(after - before)).toBeGreaterThan(50);
   }
 });
 

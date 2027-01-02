@@ -104,7 +104,7 @@ test("الفورم: الغلط بيتقال، والفشل معاه واتساب
   await form.locator("[name=n]").fill("محمد علي");
   await form.locator("[name=t]").fill("٠١٠١٢٣٤٥٦٧٨");
   await expect(form.locator(".er")).toHaveCount(0);
-  await press(form.getByText("لسه فكرة"));
+  await press(form.getByRole("radio", { name: "لسه فكرة" }));
   await press(send);
   await expect(
     form.locator('a[href="https://wa.me/201068274662"]'),

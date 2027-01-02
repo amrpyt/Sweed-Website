@@ -1399,7 +1399,7 @@ form .of b {
 }
 form .of span {
   margin-inline-start: auto;
-  color: var(--rb);
+  color: #d81656;
   white-space: nowrap;
 }
 form label,
